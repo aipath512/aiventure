@@ -85,6 +85,9 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .ist-it{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);padding:10px 0;cursor:pointer;font:15px Inter,sans-serif}
 .ist-it small{display:block;color:var(--mut);font-size:12.5px}
 .link{background:none;border:0;color:var(--gold);font:600 14px Inter,sans-serif;padding:10px 0;cursor:pointer}
+.rap{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.rap-btn{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 15px "Inter Tight",sans-serif;cursor:pointer}
+.rap form label:first-child{margin-top:0}
 @media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.out.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -202,7 +205,24 @@ const arata=r=>{out.textContent='';const sec=(h,l)=>{if(!l||!l.length)return;out
  sec('Ce a văzut agentul',r.vazut);sec('Ce a lipsit',r.lipsa);sec('Ce se poate corecta',r.corectii);
  if(r.surse&&r.surse.length){out.append(el('h4',null,'Surse citite'));const u=el('ul','src');r.surse.forEach(x=>{const li=el('li');const a=el('a',null,x);a.href=x;a.rel='noopener nofollow';li.append(a);u.append(li);});out.append(u);}
  if(!(r.vazut||[]).length&&!(r.lipsa||[]).length)out.append(el('p',null,'Agentul nu a găsit destule informații publice pentru această sarcină. Reformulați, cu adresa site-ului.'));
- out.append(el('p','seal2',new Date(r.data).toLocaleString('ro-RO')+' · amprentă SHA-256: '+r.sha256+(r.salvat?' · păstrat la AiVenture 30 de zile':'')));out.classList.add('on');};
+ out.append(el('p','seal2',new Date(r.data).toLocaleString('ro-RO')+' · amprentă SHA-256: '+r.sha256+(r.salvat?' · păstrat la AiVenture 30 de zile':'')));if(r.id)out.append(formRaport(r.id));out.classList.add('on');};
+function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn','📧 Unde să vă trimit raportul?');b.type='button';box.append(b);
+ b.addEventListener('click',()=>{if(box.querySelector('form'))return;b.style.display='none';
+  const f=el('form');f.noValidate=true;
+  const lb=el('label',null,'Adresa dumneavoastră de email');lb.htmlFor='rap-email';
+  const e=el('input');e.type='email';e.id='rap-email';e.autocomplete='email';e.inputMode='email';e.placeholder='nume@firma.ro';e.required=true;
+  const g=el('label','acord');const gc=el('input');gc.type='checkbox';gc.required=true;g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai. (obligatoriu)'));
+  const m=el('label','acord');const mc=el('input');mc.type='checkbox';m.append(mc,document.createTextNode(' Accept să primesc și alte informări AiVenture, cel mult una pe lună. (opțional)'));
+  const sb=el('button','go','Trimite raportul');sb.type='submit';const st=el('p','note');st.setAttribute('aria-live','polite');
+  f.append(lb,e,g,m,sb,st);box.append(f);e.focus();
+  f.addEventListener('submit',async ev=>{ev.preventDefault();
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())){st.textContent='Adresa de email nu pare corectă.';return;}
+   if(!gc.checked){st.textContent='Bifați acordul ca să vă putem trimite raportul.';return;}
+   sb.disabled=true;st.textContent='Se trimite…';
+   try{const r=await fetch('/api/wao-raport',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,email:e.value.trim(),gdpr:true,marketing:mc.checked})});const j=await r.json();
+    st.textContent=j.mesaj||j.eroare||'A apărut o eroare.';if(j.ok){f.querySelectorAll('input,button').forEach(x=>x.disabled=true);}else sb.disabled=false;}
+   catch(err){st.textContent='Nu s-a putut trimite acum. Scrieți-ne pe WhatsApp: +40 737 123 540.';sb.disabled=false;}});});
+ return box;}
 const IK='wao_istoric',rd=()=>{try{return JSON.parse(localStorage.getItem(IK)||'[]')}catch(e){return[]}},wr=l=>{try{localStorage.setItem(IK,JSON.stringify(l.slice(0,20)))}catch(e){}};
 const ist=document.getElementById('ist'),istL=document.getElementById('ist-lista'),istN=document.getElementById('ist-n');
 const desen=()=>{const l=rd();ist.style.display=l.length?'':'none';istN.textContent='('+l.length+')';istL.textContent='';

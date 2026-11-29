@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ agent în timp real · /api/wao
+ * v1.1 · 2026-11-29 — fiecare rulare păstrată tehnic 1 oră (pentru trimiterea raportului pe email); cu acord 30 de zile.
  * v1.0 · 2026-11-29
  *
  * Ce face:
@@ -144,17 +145,19 @@ export async function onRequestPost({ request, env }) {
   const canonic = JSON.stringify(inregistrare);
   const amprenta = await sha256(canonic);
 
+  // Fără acord: păstrare tehnică 1 oră (doar ca butonul „Unde să vă trimit raportul?” să poată trimite exact acest raport).
+  // Cu acord: 30 de zile, plus înregistrarea completă în R2.
   let salvat = false;
-  if (acord && env.WAODB) {
-    const expira = new Date(Date.now() + PASTRARE_ZILE * 864e5).toISOString();
+  if (env.WAODB) {
+    const expira = new Date(Date.now() + (acord ? PASTRARE_ZILE * 864e5 : 36e5)).toISOString();
     const cheieR2 = `jurnal/${data.slice(0, 10)}/${id}.json`;
     try {
-      if (env.WAOR2) await env.WAOR2.put(cheieR2, canonic, { httpMetadata: { contentType: 'application/json' }, customMetadata: { sha256: amprenta, expira } });
+      if (acord && env.WAOR2) await env.WAOR2.put(cheieR2, canonic, { httpMetadata: { contentType: 'application/json' }, customMetadata: { sha256: amprenta, expira } });
       const site = domenii(sarcina)[0] || null;
       await env.WAODB.prepare('DELETE FROM wao_cereri WHERE expira_la < ?').bind(data).run();
-      await env.WAODB.prepare('INSERT INTO wao_cereri (id, creat_la, expira_la, site, sarcina, tip, stare, sha256, r2_cheie, acord) VALUES (?,?,?,?,?,?,?,?,?,1)')
-        .bind(id, data, expira, site, sarcina, 'citire', 'gata', amprenta, env.WAOR2 ? cheieR2 : null).run();
-      salvat = true;
+      await env.WAODB.prepare('INSERT INTO wao_cereri (id, creat_la, expira_la, site, sarcina, tip, stare, sha256, r2_cheie, acord, rezultat) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+        .bind(id, data, expira, site, sarcina, 'citire', acord ? 'pastrat' : 'temporar', amprenta, acord && env.WAOR2 ? cheieR2 : null, acord ? 1 : 0, canonic).run();
+      salvat = acord;
     } catch (_) { salvat = false; }
   }
   return json({ mod: 'gata', id, data, sha256: amprenta, salvat, ...rez });
