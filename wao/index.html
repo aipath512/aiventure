@@ -88,6 +88,10 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .rap{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .rap-btn{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 15px "Inter Tight",sans-serif;cursor:pointer}
 .rap form label:first-child{margin-top:0}
+.act{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.act .rap{border:0;padding-top:0}
+.act-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.act-row .rap-btn{text-decoration:none;display:inline-flex;align-items:center}
+.urm select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.urm-ist{font-size:14px;padding:0 0 8px}.urm-ist ul{padding-left:18px;margin:6px 0}
 @media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.out.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -118,7 +122,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 <label class="acord"><input type="checkbox" id="acord"> Păstrați cererea și răspunsul la AiVenture 30 de zile, ca să le pot cere ulterior. Le puteți șterge oricând.</label>
 <p class="note">Răspunsul apare aici, în 10–30 de secunde: 3 rulări gratuite pe zi. Sarcinile care cer un agent care apasă butoane sau intră în conturi se fac la cerere, pe WhatsApp.</p>
 <div class="out" id="out" role="status" aria-live="polite"></div>
-<details class="ist" id="ist"><summary>Cererile mele <span id="ist-n"></span></summary><div id="ist-lista"></div><button type="button" class="link" id="ist-sterge">Șterge istoricul de pe acest telefon</button></details>
+<details class="ist" id="ist"><summary>Istoricul meu: cereri și urmăriri <span id="ist-n"></span></summary><div id="ist-lista"></div><button type="button" class="link" id="ist-sterge">Șterge istoricul de pe acest telefon</button></details>
 <p class="lbl" style="margin-top:22px">Sau alegeți un exemplu (un clic completează câmpul):</p>
 <div class="chips" id="chips" style="margin-bottom:0"></div>
 </div>
@@ -205,8 +209,43 @@ const arata=r=>{out.textContent='';const sec=(h,l)=>{if(!l||!l.length)return;out
  sec('Ce a văzut agentul',r.vazut);sec('Ce a lipsit',r.lipsa);sec('Ce se poate corecta',r.corectii);
  if(r.surse&&r.surse.length){out.append(el('h4',null,'Surse citite'));const u=el('ul','src');r.surse.forEach(x=>{const li=el('li');const a=el('a',null,x);a.href=x;a.rel='noopener nofollow';li.append(a);u.append(li);});out.append(u);}
  if(!(r.vazut||[]).length&&!(r.lipsa||[]).length)out.append(el('p',null,'Agentul nu a găsit destule informații publice pentru această sarcină. Reformulați, cu adresa site-ului.'));
- out.append(el('p','seal2',new Date(r.data).toLocaleString('ro-RO')+' · amprentă SHA-256: '+r.sha256+(r.salvat?' · păstrat la AiVenture 30 de zile':'')));if(r.id)out.append(formRaport(r.id));out.classList.add('on');};
-function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn','📧 Unde să vă trimit raportul?');b.type='button';box.append(b);
+ out.append(el('p','seal2',new Date(r.data).toLocaleString('ro-RO')+' · amprentă SHA-256: '+r.sha256+(r.salvat?' · păstrat la AiVenture 30 de zile':'')));if(r.id)out.append(actiuni(r));out.classList.add('on');};
+function actiuni(r){const box=el('div','act');
+ box.append(el('p','lbl','Ce faceți cu acest raport?'));
+ const rand=el('div','act-row');
+ const w=el('a','rap-btn','💬 Raport pe WhatsApp');const sarc=(r.sarcina||task.value||'').slice(0,300);
+ w.href='https://wa.me/'+WA+'?text='+encodeURIComponent('WAO · cod '+r.id.slice(0,8)+' · Vă rog trimiteți-mi pe WhatsApp raportul pentru: '+sarc+'\n\nSunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească numărul meu de WhatsApp pentru a-mi trimite acest raport și să-l păstreze 3 ani, cu drept de ștergere oricând.');
+ w.rel='noopener';w.addEventListener('click',()=>{try{fetch('/api/wao-raport',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,canal:'whatsapp'})})}catch(e){}});
+ const u=el('button','rap-btn','🔁 Urmărește (zilnic / săptămânal)');u.type='button';
+ rand.append(w,u);box.append(rand,formRaport(r.id));
+ u.addEventListener('click',()=>{if(box.querySelector('.urm'))return;u.style.display='none';
+  const f=el('form','urm');f.noValidate=true;
+  f.append(el('p','note','Agentul reia aceleași pagini (concurenți, prețuri, oferte) și vă trimite raport doar când se schimbă ceva. Durată: 90 de zile. Istoricul verificărilor rămâne salvat.'));
+  const fr=el('select');fr.id='urm-fr';[['zilnic','Zilnic'],['saptamanal','Săptămânal']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fr.append(o);});
+  const lf=el('label',null,'Cât de des');lf.htmlFor='urm-fr';
+  const cn=el('select');cn.id='urm-cn';[['email','Pe email'],['whatsapp','Pe WhatsApp']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;cn.append(o);});
+  const lc=el('label',null,'Unde primiți raportul');lc.htmlFor='urm-cn';
+  const ct=el('input');ct.id='urm-ct';ct.type='email';ct.autocomplete='email';ct.placeholder='nume@firma.ro';
+  const lt=el('label',null,'Adresa de email');lt.htmlFor='urm-ct';
+  cn.addEventListener('change',()=>{const wa=cn.value==='whatsapp';ct.type=wa?'tel':'email';ct.autocomplete=wa?'tel':'email';ct.placeholder=wa?'07xx xxx xxx':'nume@firma.ro';lt.textContent=wa?'Numărul de WhatsApp':'Adresa de email';});
+  const g=el('label','acord');const gc=el('input');gc.type='checkbox';g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa/numărul meu pentru a-mi trimite rapoartele acestei urmăriri, pe durata ei (max. 90 de zile), cu drept de oprire și ștergere oricând. (obligatoriu)'));
+  const sb=el('button','go','Pornește urmărirea');sb.type='submit';const st=el('p','note');st.setAttribute('aria-live','polite');
+  f.append(lf,fr,lc,cn,lt,ct,g,sb,st);box.append(f);
+  f.addEventListener('submit',async ev=>{ev.preventDefault();if(!ct.value.trim()){st.textContent='Completați unde primiți raportul.';return;}if(!gc.checked){st.textContent='Bifați acordul ca să vă putem trimite rapoartele.';return;}
+   sb.disabled=true;st.textContent='Agentul memorează paginile de pornire…';
+   try{const q=await fetch('/api/wao-urmarire',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,frecventa:fr.value,canal:cn.value,contact:ct.value.trim(),gdpr:true})});const j=await q.json();
+    st.textContent=j.mesaj||j.eroare||'A apărut o eroare.';
+    if(j.ok){f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);const l=rdU();l.unshift({id:j.id_urmarire,sarcina:sarc,frecventa:j.frecventa,canal:j.canal,creat:new Date().toISOString()});wrU(l);desen();}else sb.disabled=false;}
+   catch(e){st.textContent='Nu s-a putut porni acum. Scrieți-ne pe WhatsApp: +40 737 123 540.';sb.disabled=false;}});});
+ return box;}
+const UK='wao_urmariri',rdU=()=>{try{return JSON.parse(localStorage.getItem(UK)||'[]')}catch(e){return[]}},wrU=l=>{try{localStorage.setItem(UK,JSON.stringify(l.slice(0,20)))}catch(e){}};
+async function istoricUrm(x,host){host.textContent='Se încarcă…';try{const j=await(await fetch('/api/wao-urmarire?id='+encodeURIComponent(x.id))).json();host.textContent='';
+ if(j.eroare){host.textContent=j.eroare;return;}
+ host.append(el('p','note',(j.activ?'Activă':'Oprită')+' · '+(j.frecventa==='zilnic'?'zilnic':'săptămânal')+' · '+(j.canal==='whatsapp'?'WhatsApp':'email')+(j.contact?' '+j.contact:'')+' · până la '+new Date(j.expira_la).toLocaleDateString('ro-RO')));
+ const ul=el('ul');(j.istoric||[]).forEach(v=>{const li=el('li',null,new Date(v.data).toLocaleString('ro-RO')+' — '+(v.schimbari?'⚠️ ':'')+(v.rezumat||''));ul.append(li);});host.append(ul);
+ if(j.activ){const b=el('button','link','Oprește urmărirea și șterge datele mele');b.type='button';b.addEventListener('click',async()=>{await fetch('/api/wao-urmarire?id='+encodeURIComponent(x.id),{method:'DELETE'});istoricUrm(x,host);});host.append(b);}
+ }catch(e){host.textContent='Istoricul nu poate fi încărcat acum.';}}
+function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn','📧 Raport pe email');b.type='button';box.append(b);
  b.addEventListener('click',()=>{if(box.querySelector('form'))return;b.style.display='none';
   const f=el('form');f.noValidate=true;
   const lb=el('label',null,'Adresa dumneavoastră de email');lb.htmlFor='rap-email';
@@ -225,7 +264,8 @@ function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn',
  return box;}
 const IK='wao_istoric',rd=()=>{try{return JSON.parse(localStorage.getItem(IK)||'[]')}catch(e){return[]}},wr=l=>{try{localStorage.setItem(IK,JSON.stringify(l.slice(0,20)))}catch(e){}};
 const ist=document.getElementById('ist'),istL=document.getElementById('ist-lista'),istN=document.getElementById('ist-n');
-const desen=()=>{const l=rd();ist.style.display=l.length?'':'none';istN.textContent='('+l.length+')';istL.textContent='';
+const desen=()=>{const l=rd(),lu=rdU();ist.style.display=(l.length||lu.length)?'':'none';istN.textContent='('+(l.length+lu.length)+')';istL.textContent='';
+ if(lu.length){istL.append(el('p','lbl','Urmăririle mele'));lu.forEach(x=>{const b=el('button','ist-it','🔁 '+x.sarcina.slice(0,120));b.type='button';b.append(el('small',null,'pornită '+new Date(x.creat).toLocaleDateString('ro-RO')+' · '+(x.frecventa==='zilnic'?'zilnic':'săptămânal')+' · '+(x.canal==='whatsapp'?'WhatsApp':'email')+' · apăsați pentru istoric'));const h=el('div','urm-ist');b.addEventListener('click',()=>istoricUrm(x,h));istL.append(b,h);});if(l.length)istL.append(el('p','lbl','Cererile mele'));}
  l.forEach(x=>{const b=el('button','ist-it',x.sarcina.slice(0,140));b.type='button';b.append(el('small',null,new Date(x.data).toLocaleString('ro-RO')+(x.salvat?' · păstrat la AiVenture':'')));
   b.addEventListener('click',()=>{task.value=x.sarcina;arata(x);out.scrollIntoView({block:'start',behavior:'smooth'});});istL.append(b);});};
 document.getElementById('ist-sterge').addEventListener('click',async()=>{const l=rd();for(const x of l)if(x.salvat){try{await fetch('/api/wao?id='+encodeURIComponent(x.id),{method:'DELETE'})}catch(e){}}wr([]);desen();say('Istoricul a fost șters, inclusiv cererile păstrate la AiVenture.');});

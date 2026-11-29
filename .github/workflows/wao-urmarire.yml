@@ -1,0 +1,15 @@
+# WAO™ — robotul de urmărire (monitorizare concurență / prețuri)
+# Din oră în oră cere site-ului să verifice urmăririle scadente (zilnice sau săptămânale).
+# Sigur: /api/wao-urmarire?run=1 procesează doar ce e scadent, max 8 pe apel.
+name: wao-urmarire
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verifică urmăririle scadente
+        run: curl -sS -X POST --max-time 540 "https://aiventure.ro/api/wao-urmarire?run=1"

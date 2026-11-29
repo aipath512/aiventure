@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ agent în timp real · /api/wao
+ * v1.2 · 2026-11-29 — răspunsul include pagini_urls (paginile citite), folosite de urmărire.
  * v1.1 · 2026-11-29 — fiecare rulare păstrată tehnic 1 oră (pentru trimiterea raportului pe email); cu acord 30 de zile.
  * v1.0 · 2026-11-29
  *
@@ -98,7 +99,8 @@ Fiecare listă: 1–5 propoziții scurte și concrete.`;
   return {
     vazut: lista(r?.vazut), lipsa: lista(r?.lipsa), corectii: lista(r?.corectii),
     surse: lista(r?.surse).filter(u => cunoscute.has(u)).slice(0, 5),
-    pagini_citite: pagini.length, rezultate_cautare: rezultate.length
+    pagini_citite: pagini.length, rezultate_cautare: rezultate.length,
+    pagini_urls: pagini.map(x => x.url).slice(0, MAX_PAGINI)
   };
 }
 

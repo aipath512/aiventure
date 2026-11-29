@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ „Unde să vă trimit raportul?” · /api/wao-raport
+ * v1.1 · 2026-11-29 — canal WhatsApp: păstrează raportul 30 de zile și anunță echipa; numărul vine prin WhatsApp, nu se stochează aici.
  * v1.0 · 2026-11-29
  *
  * POST { id, email, gdpr: true, marketing: bool }
@@ -47,6 +48,19 @@ export async function onRequestPost({ request, env }) {
   const id = String(b?.id || '');
   const email = String(b?.email || '').trim().toLowerCase();
   if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ eroare: 'Rulați întâi agentul, apoi cereți raportul.' }, 400);
+  if (b?.canal === 'whatsapp') {
+    // Raport cerut pe WhatsApp: vizitatorul trimite el mesajul (cu acordul GDPR scris în mesaj); aici doar păstrăm raportul 30 de zile
+    // ca echipa să-l poată trimite, și anunțăm echipa. Nu stocăm niciun număr de telefon.
+    const acumW = new Date().toISOString();
+    const c = await env.WAODB.prepare('SELECT rezultat, sha256, expira_la FROM wao_cereri WHERE id = ?').bind(id).first();
+    if (!c || c.expira_la < acumW) return json({ eroare: 'Raportul a expirat (se păstrează o oră). Rulați din nou agentul.' }, 410);
+    await env.WAODB.prepare('UPDATE wao_cereri SET expira_la = MAX(expira_la, ?) WHERE id = ?').bind(new Date(Date.now() + 30 * 864e5).toISOString(), id).run();
+    if (env.RESEND_KEY && env.LEAD_FROM && env.LEAD_TO) {
+      try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: env.LEAD_FROM, to: [env.LEAD_TO], subject: 'WAO · raport cerut pe WhatsApp (cod ' + id.slice(0, 8) + ')', html: corpEmail({ ...JSON.parse(c.rezultat), sha256: c.sha256 }) }) }); } catch (_) {}
+    }
+    return json({ ok: true });
+  }
   if (!emailValid(email)) return json({ eroare: 'Adresa de email nu pare corectă.' }, 400);
   if (b?.gdpr !== true) return json({ eroare: 'Pentru a vă trimite raportul avem nevoie de acordul dumneavoastră.' }, 400);
   const marketing = b?.marketing === true;
