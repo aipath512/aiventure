@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ agent în timp real · /api/wao
+ * v1.3 · 2026-11-29 — Firecrawl ca rezervă când TinyFish atinge cota zilnică (FIRECRAWL_API_KEY, max 40 pagini/zi).
  * v1.2 · 2026-11-29 — răspunsul include pagini_urls (paginile citite), folosite de urmărire.
  * v1.1 · 2026-11-29 — fiecare rulare păstrată tehnic 1 oră (pentru trimiterea raportului pe email); cu acord 30 de zile.
  * v1.0 · 2026-11-29
@@ -55,6 +56,31 @@ async function tf(env, url, init) {
   return r.json();
 }
 
+// Firecrawl = rezervă pentru citiri în masă: intră doar când TinyFish își atinge cota gratuită zilnică (402/429).
+// Plafon propriu: FC_ZI pagini/zi, ca să nu consume tot abonamentul lunar (1.000 credite/lună, 1 credit = 1 pagină).
+const FC_ZI = 40;
+async function firecrawl(env, urls) {
+  if (!env.FIRECRAWL_API_KEY || !env.WAODB || !urls.length) return null;
+  const zi = new Date().toISOString().slice(0, 10), cheie = 'firecrawl|' + zi;
+  const r0 = await env.WAODB.prepare('SELECT numar FROM wao_limita WHERE cheie = ?').bind(cheie).first();
+  const ramase = FC_ZI - (r0?.numar || 0);
+  if (ramase <= 0) return null;
+  const lot = urls.slice(0, ramase);
+  const rez = await Promise.all(lot.map(async url => {
+    try {
+      const r = await fetch('https://api.firecrawl.dev/v2/scrape', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + env.FIRECRAWL_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true, maxAge: 0 })
+      });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j?.data ? { url: j.data.metadata?.sourceURL || url, final_url: j.data.metadata?.url || url, title: j.data.metadata?.title || '', text: j.data.markdown || '' } : null;
+    } catch (_) { return null; }
+  }));
+  await env.WAODB.prepare('INSERT INTO wao_limita (cheie, zi, numar) VALUES (?, ?, ?) ON CONFLICT(cheie) DO UPDATE SET numar = numar + ?').bind(cheie, zi, lot.length, lot.length).run();
+  return { results: rez.filter(Boolean), sursa: 'firecrawl' };
+}
+
 async function ruleaza(env, sarcina) {
   const site = domenii(sarcina);
   const gazde = site.map(u => new URL(u).hostname.replace(/^www\./, ''));
@@ -68,10 +94,17 @@ async function ruleaza(env, sarcina) {
   const deCitit = [...site, ...rezultate.map(r => r.url)].filter((u, i, a) => u && a.indexOf(u) === i).slice(0, MAX_PAGINI);
   let pagini = [];
   if (deCitit.length) {
-    const f = await tf(env, 'https://api.fetch.tinyfish.ai', {
-      method: 'POST',
-      body: JSON.stringify({ urls: deCitit, format: 'markdown', ttl: 86400, per_url_timeout_ms: 25000, purpose: 'Sarcină de afaceri: ' + sarcina.slice(0, 500) })
-    });
+    let f;
+    try {
+      f = await tf(env, 'https://api.fetch.tinyfish.ai', {
+        method: 'POST',
+        body: JSON.stringify({ urls: deCitit, format: 'markdown', ttl: 86400, per_url_timeout_ms: 25000, purpose: 'Sarcină de afaceri: ' + sarcina.slice(0, 500) })
+      });
+    } catch (e) {
+      if (e.status !== 402 && e.status !== 429) throw e;
+      f = await firecrawl(env, deCitit);
+      if (!f) throw e;
+    }
     pagini = (f.results || []).map(p => ({ url: p.final_url || p.url, titlu: p.title || '', text: String(p.text || '').slice(0, 5000) }));
   }
 

@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ URMĂRIRE (monitorizare concurență, prețuri, oferte) · /api/wao-urmarire
+ * v1.1 · 2026-11-29 — Firecrawl ca rezervă când TinyFish atinge cota zilnică (FIRECRAWL_API_KEY, max 40 pagini/zi).
  * v1.0 · 2026-11-29
  *
  * Funcția business: agentul reia aceleași pagini (concurenți, prețuri, oferte) zilnic sau săptămânal și
@@ -41,14 +42,42 @@ async function sha256(text) {
 const normal = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 8000);
 const masca = c => c.includes('@') ? c.replace(/^(.).*?(@.*)$/, '$1***$2') : c.replace(/^(\+?\d{3}).*(\d{2})$/, '$1*****$2');
 
+// Firecrawl = rezervă pentru citiri în masă: intră doar când TinyFish își atinge cota gratuită zilnică (402/429).
+// Plafon propriu: FC_ZI pagini/zi, ca să nu consume tot abonamentul lunar (1.000 credite/lună, 1 credit = 1 pagină).
+const FC_ZI = 40;
+async function firecrawl(env, urls) {
+  if (!env.FIRECRAWL_API_KEY || !env.WAODB || !urls.length) return null;
+  const zi = new Date().toISOString().slice(0, 10), cheie = 'firecrawl|' + zi;
+  const r0 = await env.WAODB.prepare('SELECT numar FROM wao_limita WHERE cheie = ?').bind(cheie).first();
+  const ramase = FC_ZI - (r0?.numar || 0);
+  if (ramase <= 0) return null;
+  const lot = urls.slice(0, ramase);
+  const rez = await Promise.all(lot.map(async url => {
+    try {
+      const r = await fetch('https://api.firecrawl.dev/v2/scrape', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + env.FIRECRAWL_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true, maxAge: 0 })
+      });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j?.data ? { url: j.data.metadata?.sourceURL || url, final_url: j.data.metadata?.url || url, title: j.data.metadata?.title || '', text: j.data.markdown || '' } : null;
+    } catch (_) { return null; }
+  }));
+  await env.WAODB.prepare('INSERT INTO wao_limita (cheie, zi, numar) VALUES (?, ?, ?) ON CONFLICT(cheie) DO UPDATE SET numar = numar + ?').bind(cheie, zi, lot.length, lot.length).run();
+  return { results: rez.filter(Boolean), sursa: 'firecrawl' };
+}
+
 async function citeste(env, urls) {
   const r = await fetch('https://api.fetch.tinyfish.ai', {
     method: 'POST',
     headers: { 'X-API-Key': env.TINYFISH_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify({ urls, format: 'markdown', ttl: 0, per_url_timeout_ms: 25000, purpose: 'Monitorizare schimbări prețuri și ofertă pentru o firmă' })
   });
-  if (!r.ok) { const e = new Error('furnizor ' + r.status); e.status = r.status; throw e; }
-  const j = await r.json();
+  let j;
+  if (!r.ok) {
+    if (r.status === 402 || r.status === 429) j = await firecrawl(env, urls);
+    if (!j) { const e = new Error('furnizor ' + r.status); e.status = r.status; throw e; }
+  } else j = await r.json();
   return (j.results || []).map(p => ({ url: p.url, text: normal(p.text) }));
 }
 
