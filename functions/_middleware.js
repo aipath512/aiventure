@@ -332,7 +332,7 @@ const GLOBAL_MENU = [
     {title:"FirmsFinder",href:"https://firmsfinder.eu/"},{title:"Produse și prețuri",href:"/produse/"}
   ]},
   {id:"creste",title:"CREȘTE CU GOOGLE & AI",href:"/#creste-cu-ai",children:[
-    {title:"Web-Om",href:"/web-om/"},{title:"Web-AI",href:"/web-ai/"},{title:"Web-A2A",href:"/web-a2a/"},{title:"3 Webs",href:"/three-webs/"}
+    {title:"Web-Om",href:"/web-om/"},{title:"Web-AI",href:"/web-ai/"},{title:"Web-A2A",href:"/web-a2a/"},{title:"WAO™ · Agenți pe web",href:"/wao/"},{title:"3 Webs",href:"/three-webs/"}
   ]}
 ];
 const GLOBAL_RESOURCES = [
