@@ -103,7 +103,7 @@ const ASSISTANT = `
  <aside id="aiv-global-help-panel" aria-label="Ajutor AiVenture" aria-hidden="true">
   <h2>Cum te putem ajuta?</h2>
   <p>Alege ce vrei să faci pentru firma ta.</p>
-  <a href="/#verifica">Verifică dacă firma este găsită</a>
+  <a href="/audit/">Verifică dacă firma este găsită</a>
   <a href="https://firmsfinder.eu/">Găsește potențiali clienți</a>
   <a href="/contact/">Discută cu AiVenture</a>
   <small>Panou de ajutor. Chatul AI conversațional nu este conectat în această interfață.</small>
@@ -344,7 +344,7 @@ const renderMenu = () => `<div class="aiv-nav-tree" data-aiv-menu="v2"><div clas
 <section class="aiv-nav-branch aiv-nav-${g.id}">
 <div class="aiv-nav-heading"><a href="${g.href}">${g.title}</a><button type="button" aria-expanded="false" aria-label="Extinde ${g.title}" aria-controls="aiv-sub-${g.id}" data-aiv-expand="aiv-sub-${g.id}">⌄</button></div>
 <div class="aiv-nav-subtree" id="aiv-sub-${g.id}">${g.children.map((c,i)=>`<div class="aiv-nav-sub" data-group="${c.group||""}"><div class="aiv-nav-sub-row"><a href="${c.href}">${g.id==="fii"?`${i+1}. `:""}${c.title}</a>${c.links?`<button type="button" aria-expanded="false" aria-label="Opțiuni ${c.title}" aria-controls="aiv-third-${g.id}-${i}" data-aiv-expand="aiv-third-${g.id}-${i}">⌄</button>`:""}</div>${c.links?`<div class="aiv-nav-tertiary" id="aiv-third-${g.id}-${i}">${c.links.map(([label,href])=>`<a href="${href}">${label}</a>`).join("")}</div>`:""}</div>`).join("")}
-${g.id==="fii"?'<a class="aiv-nav-cta" href="/#verifica">Cere testul gratuit</a>':""}</div></section>`).join("")}</div>
+${g.id==="fii"?'<a class="aiv-nav-cta" href="/audit/">Cere testul gratuit</a>':""}</div></section>`).join("")}</div>
 <div class="aiv-nav-resources"><strong>Resurse & companie</strong><div>${GLOBAL_RESOURCES.map(([url,label])=>`<a href="${url}">${label}</a>`).join("")}</div></div></div>`;
 const header = () => `<header class="aiv-global-header" data-aiv-header="v2"><div class="aiv-gh-row"><a class="aiv-gh-brand" href="/"><span class="aiv-gh-mark" aria-hidden="true">AI</span>AiVenture</a><button class="aiv-gh-control aiv-gh-theme" type="button" aria-label="Comută tema">☀</button><label class="aiv-gh-language"><span class="sr" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Alege limba</span><select aria-label="Limba site-ului"><option value="ro">RO</option><option value="en">EN</option><option value="fr">FR</option></select></label><button class="aiv-gh-control aiv-gh-menu" type="button" aria-controls="aiv-global-menu" aria-expanded="false" aria-label="Deschide meniul">☰</button></div><nav class="aiv-gh-panel" id="aiv-global-menu" aria-label="Navigație">${renderMenu()}</nav></header>`;
 const GLOBAL_HEADER_SCRIPT = `<script id="aiv-global-header-script">(function(){
