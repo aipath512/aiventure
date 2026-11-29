@@ -18,6 +18,11 @@ const TEXT_ACORD_MARKETING = 'Accept să primesc și alte informări AiVenture (
 const PASTRARE_EMAIL_ZILE = 3 * 365;
 const LIMITA_ZI = 3;
 
+// Resend: aceeași cheie ca Worker-ele eu-ai-act (partnership-email-worker, magic-link-worker); expeditor verificat alerts@eu-ai-act-ready.eu.
+const RK = env => env.RESEND_API_KEY || env.RESEND_KEY;
+const RF = env => env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>';
+const RT = env => env.LEAD_TO || 'contact@5thelement.ai';
+
 const json = (o, s = 200) => new Response(JSON.stringify(o), {
   status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 });
@@ -55,9 +60,9 @@ export async function onRequestPost({ request, env }) {
     const c = await env.WAODB.prepare('SELECT rezultat, sha256, expira_la FROM wao_cereri WHERE id = ?').bind(id).first();
     if (!c || c.expira_la < acumW) return json({ eroare: 'Raportul a expirat (se păstrează o oră). Rulați din nou agentul.' }, 410);
     await env.WAODB.prepare('UPDATE wao_cereri SET expira_la = MAX(expira_la, ?) WHERE id = ?').bind(new Date(Date.now() + 30 * 864e5).toISOString(), id).run();
-    if (env.RESEND_KEY && env.LEAD_FROM && env.LEAD_TO) {
-      try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: env.LEAD_FROM, to: [env.LEAD_TO], subject: 'WAO · raport cerut pe WhatsApp (cod ' + id.slice(0, 8) + ')', html: corpEmail({ ...JSON.parse(c.rezultat), sha256: c.sha256 }) }) }); } catch (_) {}
+    if (RK(env) && RF(env) && RT(env)) {
+      try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: 'WAO · raport cerut pe WhatsApp (cod ' + id.slice(0, 8) + ')', html: corpEmail({ ...JSON.parse(c.rezultat), sha256: c.sha256 }) }) }); } catch (_) {}
     }
     return json({ ok: true });
   }
@@ -87,19 +92,19 @@ export async function onRequestPost({ request, env }) {
   const textAcord = TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : '');
 
   let trimis = false;
-  if (env.RESEND_KEY && env.LEAD_FROM) {
+  if (RK(env) && RF(env)) {
     try {
       const rr = await fetch('https://api.resend.com/emails', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: env.LEAD_FROM, to: [email], reply_to: env.LEAD_TO || 'contact@5thelement.ai', subject: 'Raportul WAO™ AiVenture', html: corpEmail(r) })
+        headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: RF(env), to: [email], reply_to: RT(env) || 'contact@5thelement.ai', subject: 'Raportul WAO™ AiVenture', html: corpEmail(r) })
       });
       trimis = rr.ok;
-      if (env.LEAD_TO) {
+      if (RT(env)) {
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
-          headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: env.LEAD_FROM, to: [env.LEAD_TO], subject: `WAO · raport cerut de ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`, html: `<p>Email: ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'}</p>` + corpEmail(r) })
+          headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: `WAO · raport cerut de ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`, html: `<p>Email: ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'}</p>` + corpEmail(r) })
         });
       }
     } catch (_) { trimis = false; }

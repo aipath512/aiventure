@@ -25,6 +25,11 @@ const MAX_ACTIVE = 150;
 const PE_APEL = 8;
 const TEXT_ACORD = 'Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa/numărul meu pentru a-mi trimite rapoartele acestei urmăriri, pe durata ei (max. 90 de zile), cu drept de oprire și ștergere oricând.';
 
+// Resend: aceeași cheie ca Worker-ele eu-ai-act (partnership-email-worker, magic-link-worker); expeditor verificat alerts@eu-ai-act-ready.eu.
+const RK = env => env.RESEND_API_KEY || env.RESEND_KEY;
+const RF = env => env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>';
+const RT = env => env.LEAD_TO || 'contact@5thelement.ai';
+
 const json = (o, s = 200) => new Response(JSON.stringify(o), {
   status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 });
@@ -48,11 +53,11 @@ async function citeste(env, urls) {
 }
 
 async function trimiteEmail(env, catre, subiect, html) {
-  if (!env.RESEND_KEY || !env.LEAD_FROM) return false;
+  if (!RK(env) || !RF(env)) return false;
   try {
     const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.LEAD_FROM, to: [catre], reply_to: env.LEAD_TO || 'contact@5thelement.ai', subject: subiect, html })
+      method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: RF(env), to: [catre], reply_to: RT(env) || 'contact@5thelement.ai', subject: subiect, html })
     });
     return r.ok;
   } catch (_) { return false; }
@@ -103,7 +108,7 @@ async function porneste(request, env) {
   await env.WAODB.prepare('UPDATE wao_cereri SET expira_la = MAX(expira_la, ?) WHERE id = ?').bind(expira, id).run();
   await env.WAODB.batch(st);
 
-  if (env.LEAD_TO) await trimiteEmail(env, env.LEAD_TO, `WAO · urmărire nouă (${canal}, ${frecventa})`, `<p>Contact: ${esc(contact)}</p><p>Sarcina: ${esc(cerere.sarcina)}</p><p>Pagini: ${pagini.map(p => esc(p.url)).join('<br>')}</p>`);
+  if (RT(env)) await trimiteEmail(env, RT(env), `WAO · urmărire nouă (${canal}, ${frecventa})`, `<p>Contact: ${esc(contact)}</p><p>Sarcina: ${esc(cerere.sarcina)}</p><p>Pagini: ${pagini.map(p => esc(p.url)).join('<br>')}</p>`);
   return json({ ok: true, id_urmarire: idU, frecventa, canal, pagini: pagini.length, expira_la: expira,
     mesaj: `Urmărirea a pornit (${frecventa === 'zilnic' ? 'zilnic' : 'săptămânal'}, ${pagini.length} pagini). Primiți raport doar când se schimbă ceva, timp de ${ZILE_URMARIRE} de zile.` });
 }
@@ -139,7 +144,7 @@ async function verifica(env, u) {
   if (relevant) {
     const html = `<div style="font-family:Arial,sans-serif;max-width:640px;line-height:1.5"><h2>WAO™ · s-a schimbat ceva</h2><p style="color:#5d5a52">Urmărire: ${esc(u.sarcina)}</p><ul>${rezumat.split('\n').map(x => `<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:12px;color:#5d5a52">Data: ${esc(acum)} · SHA-256: ${esc(amprenta)}<br>Oprire oricând: aiventure.ro/wao/ → „Urmăririle mele” → Oprește.</p></div>`;
     if (u.canal === 'email') notificat = (await trimiteEmail(env, u.contact, 'WAO™ · schimbare la concurență', html)) ? 1 : 0;
-    if (env.LEAD_TO) await trimiteEmail(env, env.LEAD_TO, `WAO · schimbare · ${u.canal === 'whatsapp' ? 'DE TRIMIS PE WHATSAPP la ' + u.contact : u.contact + (notificat ? '' : ' (DE TRIMIS MANUAL)')}`, html);
+    if (RT(env)) await trimiteEmail(env, RT(env), `WAO · schimbare · ${u.canal === 'whatsapp' ? 'DE TRIMIS PE WHATSAPP la ' + u.contact : u.contact + (notificat ? '' : ' (DE TRIMIS MANUAL)')}`, html);
   }
   st.push(env.WAODB.prepare('INSERT INTO wao_urmariri_rulari (id, id_urmarire, data, schimbari, rezumat, sha256, notificat) VALUES (?,?,?,?,?,?,?)').bind(crypto.randomUUID(), u.id, acum, relevant ? 1 : 0, rezumat, amprenta, notificat));
   st.push(env.WAODB.prepare('UPDATE wao_urmariri SET ultima_rulare = ? WHERE id = ?').bind(acum, u.id));
