@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head><base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WAO™ · AiVenture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobru, de inginer — ce a văzut agentul, fără promisiuni
+   IDEA: fișa de lucru a unui agent de teren: cerere sus, raport datat jos
+   PICTURE: consola de comandă (butoane-exemplu + câmp) ca piesă centrală
+   COLOUR and TYPE: identitatea AiVenture — fond întunecat, auriu ca accent; Inter Tight + Inter
+   LAYOUT: o coloană calmă; consola sus, raportul ECBTAX pe 5 fișe, sigiliu SHA-256 la final */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#0d0f12);--panel:light-dark(#ffffff,#161a1f);--ink:light-dark(#16181b,#ece7da);--mut:light-dark(#5d5a52,#a39d8e);--line:light-dark(#e2dccb,#2a2f36);--gold:light-dark(#9a7414,#d4a93a);--ok:light-dark(#1f7a4a,#5fc58e);--na:light-dark(#9a5b14,#e0a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:920px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}h3{font-size:19px}
+.lead{font-size:18px;color:var(--mut);max-width:62ch;margin:14px 0 0}
+.brand{color:var(--gold)}
+.console{margin-top:22px}
+.lbl{font-size:13px;color:var(--mut);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.chip:focus-visible,input:focus-visible,textarea:focus-visible,.go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.go{margin-top:16px;min-height:48px;padding:12px 22px;border:0;border-radius:10px;background:var(--gold);color:#111;font:700 16px "Inter Tight",sans-serif;cursor:pointer}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.out{margin-top:14px;padding:14px;border-radius:10px;border:1px dashed var(--gold);display:none}
+.out.on{display:block}
+.out a{color:var(--gold);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:6px 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.card h3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.tag{font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{color:var(--ok);border:1px solid var(--ok)}.t-na{color:var(--na);border:1px solid var(--na)}
+.rows{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 14px;margin-top:12px;font-size:15.5px}
+.rows dt{color:var(--mut);font-weight:600}.rows dd{margin:0}
+.bar{position:relative;height:38px;margin:14px 0 4px;border-radius:8px;background:light-dark(#efe9d9,#1f242b)}
+.bar span{position:absolute;top:0;bottom:0;border-radius:8px;background:color-mix(in srgb,var(--gold) 55%,transparent)}
+.bar b{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.seal{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
+code{overflow-wrap:anywhere;font-size:13.5px}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+/* v1.1: asistentul site-ului stă în pagină, sub textul de deschidere, nu plutește peste conținut */
+#wao-chat{margin-top:22px}
+#wao-chat #aiv-global-help{position:static!important;right:auto!important;bottom:auto!important;z-index:auto!important}
+#wao-chat #aiv-global-help-panel{display:block!important;position:static!important;width:100%!important;max-width:none!important;box-shadow:none!important}
+#wao-chat #aiv-global-help-button,#wao-chat .aiv-assistant-tools button[aria-label*="Închide"],#wao-chat .aiv-assistant-tools button[aria-label*="închide"]{display:none!important}
+/* v1.5: caseta agentului ca o casetă de chat, cu contur vizibil, distinctă de restul paginii */
+.composer{border:1.5px solid color-mix(in srgb,var(--gold) 70%,var(--line));border-radius:26px;background:light-dark(#fffdf7,#1b1f25);padding:10px 10px 10px 18px;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 12%,transparent),0 14px 34px -20px rgba(0,0,0,.6);transition:box-shadow .2s,border-color .2s}
+.composer:focus-within{border-color:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 22%,transparent),0 14px 34px -20px rgba(0,0,0,.6)}
+.composer textarea{border:0;background:transparent;padding:8px 0;min-height:110px;resize:vertical;font-size:17px;max-height:60vh}
+.composer textarea:focus-visible{outline:none}
+.composer-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tools{display:flex;gap:4px;margin-right:auto}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ico:hover{border-color:var(--gold);color:var(--gold)}
+.ico:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ico svg{width:20px;height:20px}
+.ico.rec{background:#c0392b;border-color:#c0392b;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}
+.hint{font-size:13px;color:var(--mut);margin:8px 4px 0;min-height:1em}
+@media(max-width:600px){.console{margin-left:-10px;margin-right:-10px}.composer{border-radius:22px;padding-left:14px}}
+.composer .go{margin-top:4px;border-radius:999px;min-height:46px;padding:10px 20px}
+/* v2.0: răspuns în timp real + istoric */
+.acord{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut);margin:12px 4px 0}
+.acord input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
+.out h4{font:700 15px "Inter Tight",sans-serif;margin:12px 0 4px;color:var(--gold)}.out h4:first-child{margin-top:0}
+.out ul{margin:0;padding-left:20px}.out li{margin:3px 0}
+.out .src a{color:var(--gold);overflow-wrap:anywhere;font-size:14px}
+.out .seal2{font-size:12.5px;color:var(--mut);margin-top:12px;overflow-wrap:anywhere}
+.wait{display:flex;gap:10px;align-items:center}.wait i{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ist{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ist summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:6px}
+.ist-it{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);padding:10px 0;cursor:pointer;font:15px Inter,sans-serif}
+.ist-it small{display:block;color:var(--mut);font-size:12.5px}
+.link{background:none;border:0;color:var(--gold);font:600 14px Inter,sans-serif;padding:10px 0;cursor:pointer}
+.rap{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.rap-btn{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 15px "Inter Tight",sans-serif;cursor:pointer}
+.rap form label:first-child{margin-top:0}
+.act{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.act .rap{border:0;padding-top:0}
+.act-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.act-row .rap-btn{text-decoration:none;display:inline-flex;align-items:center}
+.urm select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.urm-ist{font-size:14px;padding:0 0 8px}.urm-ist ul{padding-left:18px;margin:6px 0}
+.pret-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.pret{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.pret h3{font-size:18px;margin-bottom:8px}.pret-ce{color:var(--mut);margin:0 0 10px;font-size:15.5px}
+.pret ul{margin:0;padding-left:18px}.pret li{margin:6px 0}.pret b{color:var(--gold)}
+.pret-tot{border:1.5px solid var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 12%,transparent)}
+@media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.out.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>addEventListener("load",()=>setTimeout(()=>document.getElementById("preturi").scrollIntoView(),800))</script></head>
+<body><div style="position:sticky;top:0;z-index:2000;background:#22b9a9;color:#032a2b;font:700 15px system-ui,sans-serif;padding:10px 16px;text-align:center">PREVIZUALIZARE — secțiunea de prețuri WAO (mai jos, după caseta agentului). Pagina reală nu e modificată.</div>
+
+<section class="band">
+<div class="wrap">
+<h1><span class="brand">WAO™</span> — agenții AI lucrează pe web pentru firma dumneavoastră</h1>
+<p class="lead">Urmăresc piața, citesc oferta concurenței și verifică ce vede un agent AI când vă caută. Cu dată și amprentă digitală.</p>
+
+<div class="console" id="consola">
+<form id="f" novalidate>
+<label for="task" style="margin-top:0">Ce să facă agentul?</label>
+<div class="composer">
+<textarea id="task" name="task" rows="2" placeholder="ex. Urmărește prețurile a 3 concurenți ai ecbtax.com din București"></textarea>
+<div class="composer-bar">
+<div class="tools">
+<button type="button" class="ico" id="b-paste" aria-label="Lipește textul copiat" title="Lipește"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg></button>
+<button type="button" class="ico" id="b-copy" aria-label="Copiază textul din casetă" title="Copiază"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+<button type="button" class="ico" id="b-mic" aria-label="Dictează cu microfonul" aria-pressed="false" title="Microfon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+</div>
+<button class="go" type="submit">Pornește agentul <span aria-hidden="true">→</span></button>
+</div>
+</div>
+<p class="hint" id="hint" aria-live="polite"></p>
+</form>
+<label class="acord"><input type="checkbox" id="acord"> Păstrați cererea și răspunsul la AiVenture 30 de zile, ca să le pot cere ulterior. Le puteți șterge oricând.</label>
+<p class="note">Răspunsul apare aici, în 10–30 de secunde: 3 rulări gratuite pe zi. Sarcinile care cer un agent care apasă butoane sau intră în conturi se fac la cerere, pe WhatsApp.</p>
+<div class="out" id="out" role="status" aria-live="polite"></div>
+<details class="ist" id="ist"><summary>Istoricul meu: cereri și urmăriri <span id="ist-n"></span></summary><div id="ist-lista"></div><button type="button" class="link" id="ist-sterge">Șterge istoricul de pe acest telefon</button></details>
+<p class="lbl" style="margin-top:22px">Sau alegeți un exemplu (un clic completează câmpul):</p>
+<div class="chips" id="chips" style="margin-bottom:0"></div>
+</div>
+<div id="wao-chat"></div>
+</div>
+</section>
+
+<section class="band" id="preturi" style="padding-top:0">
+<div class="wrap">
+<h2>Ce primiți și cât costă</h2>
+<p class="lead" style="margin-top:6px">Începeți gratuit. Plătiți doar ce vă aduce bani. Prețuri în EUR, fără TVA.</p>
+<div class="pret-grid">
+<article class="pret">
+<h3>1 · Monitorizarea concurenței și a prețurilor</h3>
+<p class="pret-ce">Agentul urmărește prețurile, serviciile și promoțiile concurenților și vă anunță doar când se schimbă ceva.</p>
+<ul><li><b>Gratuit:</b> 1 urmărire săptămânală, 90 de zile</li><li><b>PRO · 9 €/lună:</b> 5 urmăriri zilnice, alertă pe email sau WhatsApp</li><li><b>BUSINESS · 29 €/lună:</b> 20 de urmăriri zilnice + raport lunar al pieței</li></ul>
+</article>
+<article class="pret">
+<h3>2 · Analiza ofertei concurenței</h3>
+<p class="pret-ce">Ce oferă concurenții, la ce prețuri (minim, mediu, maxim în orașul dumneavoastră) și ce vă lipsește.</p>
+<ul><li><b>Gratuit:</b> 3 analize pe zi, pe ecran</li><li><b>Raport complet · 19 €</b> o dată: tabelul prețurilor, pachetele concurenței și recomandarea de preț, pe email</li></ul>
+</article>
+<article class="pret">
+<h3>3 · Ce vede AI-ul despre firma dumneavoastră</h3>
+<p class="pret-ce">Verifică dacă un agent AI găsește la dumneavoastră prețul, serviciile, contactul și dovezile de încredere.</p>
+<ul><li><b>Gratuit:</b> verificarea pe ecran</li><li><b>Raport + plan de corecții · 19 €</b> o dată, pe email</li></ul>
+</article>
+<article class="pret">
+<h3>4 · Identitatea publică a firmei</h3>
+<p class="pret-ce">Compară datele firmei din registre și de pe web și arată unde se contrazic.</p>
+<ul><li><b>Gratuit:</b> verificarea pe ecran</li><li><b>Corectarea pe site · 49 €</b> o dată: denumire, adresă și date de identificare aliniate peste tot</li></ul>
+</article>
+<article class="pret">
+<h3>5 · Agentul care acționează</h3>
+<p class="pret-ce">Un agent AI se comportă ca un client real: verifică profilul Google, caută oferta și cere o ofertă pe site.</p>
+<ul><li><b>Test complet · 29 €</b> pe test, cu raport înainte/după</li></ul>
+</article>
+<article class="pret pret-tot">
+<h3>WAO™ complet</h3>
+<p class="pret-ce">Toate cele 5 funcții, pentru o firmă.</p>
+<ul><li><b>39 €/lună</b>: monitorizare BUSINESS + rapoartele 2, 3 și 4 lunar + 1 test de agent pe trimestru</li></ul>
+<a class="go" style="display:inline-flex;text-decoration:none;margin-top:6px" href="https://wa.me/40737123540?text=Vreau%20oferta%20WAO%E2%84%A2%20complet%20pentru%20firma%20mea.">Cer oferta pe WhatsApp →</a>
+</article>
+</div>
+<p class="note" style="margin-top:14px">Plată lunară, oprire oricând. Rapoartele cu amprentă digitală (dată și SHA-256).</p>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Exemplu real: ECBTAX</h2>
+<div class="meta"><span>Firma: ECB TAX ACCOUNTING &amp; HR · CAEN 6920 · București, Sector 1</span><span>Captură: 29 noiembrie 2026, 07:58</span><span>Metoda: citirea paginilor publice și căutare web, fără niciun formular trimis</span></div>
+
+<article class="card">
+<h3>1 · Prețurile concurenților <span class="tag t-ok">verificat</span></h3>
+<p class="lbl" style="margin-top:10px">Preț lunar publicat pentru contabilitatea unui SRL mic, București, 6 surse publice:</p>
+<div class="bar" aria-label="Interval de preț observat: 149 până la 600 lei pe lună"><span style="left:14.9%;width:45.1%"></span><b style="left:15.5%">149 lei</b><b style="left:calc(60% + 6px)">600 lei</b></div>
+<div class="scale"><span>0</span><span>500 lei</span><span>1.000 lei / lună</span></div>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Concurenții afișează prețuri „de la …” și pachete după numărul de documente pe lună.</dd>
+<dt>Ce a lipsit</dt><dd>ECBTAX nu afișează niciun preț. Scrie doar „Cere o ofertă personalizată”.</dd>
+<dt>Ce se corectează</dt><dd>Un preț „începând de la … / lună” pentru SRL mic, în intervalul pieței, plus un pachet după numărul de documente.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>2 · Serviciile oferite <span class="tag t-ok">verificat</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>7 linii de servicii: contabilitate, conformitate fiscală, salarizare, HR, consultanță fiscală, recrutare și CFO part-time.</dd>
+<dt>Ce a lipsit</dt><dd>Un pachet pentru firma nou-înființată cu 1 salariat, adică exact ce caută un fondator la început.</dd>
+<dt>Ce se corectează</dt><dd>O pagină pentru Start-Up Pack cu înființare, contabilitate și primul salariat, cu preț de pornire.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>3 · Agentul AI ca viitor client <span class="tag t-ok">verificat · doar citire</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Canalele WhatsApp, Apel, „Programează o discuție” și „Rezervă 15 min”. Credențialele se verifică ușor: CECCAR SE.9463, CUI, ORC, EUID și adresa.</dd>
+<dt>Ce a lipsit</dt><dd>Nicio adresă de email nu apare în textul citit. Textul român și cel englez sunt lipite („ContabilitateAccounting”), deci agentul primește cele două limbi amestecate.</dd>
+<dt>Ce se corectează</dt><dd>Emailul vizibil ca text, plus versiuni separate RO și EN ale paginii, ca agentul să citească o singură limbă.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>4 · Profilul Google <span class="tag t-na">indisponibil</span></h3>
+<dl class="rows">
+<dt>Stare</dt><dd>Site-ul trimite corect spre harta Google. Verificarea profilului cere o rulare interactivă, care nu a fost pornită. Nu afișăm nimic presupus.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>5 · Datele publice ale firmei <span class="tag t-ok">verificat</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Registrele publice scriu „ECB TAX<b>,</b> ACCOUNTING &amp; HR SRL”, cu virgulă. Site-ul scrie „ECB TAX ACCOUNTING &amp; HR SRL”, fără virgulă. Adresa este aceeași peste tot.</dd>
+<dt>Ce a lipsit</dt><dd>Chiar fișierele ECBTAX se contrazic: unul folosește denumirea cu virgulă, altul pe cea fără. Un director public arată profilul firmei ca „nerevendicat”.</dd>
+<dt>Ce se corectează</dt><dd>Denumirea legală exactă din ONRC în toate fișierele site-ului, iar profilul din director, revendicat.</dd>
+</dl>
+</article>
+
+<p class="seal">Amprenta capturii (SHA-256), fișierul <code>captura_ecbtax_2026-11-29.json</code>:<br><code>2adc322678826306214417b665863ad785cecea58a282d9ae799e67c866cf91d</code><br>Amprenta dovedește că datele nu au fost modificate după captură. Ea nu garantează adevărul surselor.</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">AiVenture S.R.L. · CUI 51415878 · București · WhatsApp +40 737 123 540 · <a href="https://aiventure.ro/legal/" style="color:inherit">Legal</a></div>
+</footer>
+
+<script>
+{
+const ex=[
+ ["Urmărește prețurile a 3 concurenți","Urmărește prețurile a 3 concurenți din orașul meu și anunță-mă la orice schimbare."],
+ ["Ce servicii oferă concurenții mei?","Ce servicii și pachete oferă concurenții mei din București și ce îmi lipsește mie?"],
+ ["Poate un agent AI să-mi ceară ofertă?","Testează dacă un agent AI poate găsi firma mea, compara oferta și ajunge la cererea de ofertă pe site."],
+ ["Verifică profilul meu Google","Verifică profilul Google al firmei: denumire, categorie, program, telefon, recenzii."],
+ ["Ce date publice are firma mea?","Ce date publice despre firma mea apar pe web și unde se contrazic?"]
+];
+const chips=document.getElementById('chips'),task=document.getElementById('task'),out=document.getElementById('out');
+chips.innerHTML=ex.map((e,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${e[0]}</button>`).join('');
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;
+ chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');task.value='Site-ul meu: \n'+ex[+b.dataset.i][1];task.focus();task.setSelectionRange(13,13);task.scrollIntoView({block:'center',behavior:'smooth'});});
+const WA='40737123540',el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const wa=(t,motiv)=>{out.textContent='';if(motiv)out.append(el('p',null,motiv));const a=el('a',null,'Trimite cererea pe WhatsApp');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('WAO · Sarcina: '+t);a.rel='noopener';out.append(a,el('p','note','Sau scrieți-ne la +40 737 123 540.'));out.classList.add('on');};
+const arata=r=>{out.textContent='';const sec=(h,l)=>{if(!l||!l.length)return;out.append(el('h4',null,h));const u=el('ul');l.forEach(x=>u.append(el('li',null,x)));out.append(u);};
+ sec('Ce a văzut agentul',r.vazut);sec('Ce a lipsit',r.lipsa);sec('Ce se poate corecta',r.corectii);
+ if(r.surse&&r.surse.length){out.append(el('h4',null,'Surse citite'));const u=el('ul','src');r.surse.forEach(x=>{const li=el('li');const a=el('a',null,x);a.href=x;a.rel='noopener nofollow';li.append(a);u.append(li);});out.append(u);}
+ if(!(r.vazut||[]).length&&!(r.lipsa||[]).length)out.append(el('p',null,'Agentul nu a găsit destule informații publice pentru această sarcină. Reformulați, cu adresa site-ului.'));
+ out.append(el('p','seal2',new Date(r.data).toLocaleString('ro-RO')+' · amprentă SHA-256: '+r.sha256+(r.salvat?' · păstrat la AiVenture 30 de zile':'')));if(r.id)out.append(actiuni(r));out.classList.add('on');};
+function actiuni(r){const box=el('div','act');
+ box.append(el('p','lbl','Ce faceți cu acest raport?'));
+ const rand=el('div','act-row');
+ const w=el('a','rap-btn','💬 Raport pe WhatsApp');const sarc=(r.sarcina||task.value||'').slice(0,300);
+ w.href='https://wa.me/'+WA+'?text='+encodeURIComponent('WAO · cod '+r.id.slice(0,8)+' · Vă rog trimiteți-mi pe WhatsApp raportul pentru: '+sarc+'\n\nSunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească numărul meu de WhatsApp pentru a-mi trimite acest raport și să-l păstreze 3 ani, cu drept de ștergere oricând.');
+ w.rel='noopener';w.addEventListener('click',()=>{try{fetch('/api/wao-raport',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,canal:'whatsapp'})})}catch(e){}});
+ const u=el('button','rap-btn','🔁 Urmărește (zilnic / săptămânal)');u.type='button';
+ rand.append(w,u);box.append(rand,formRaport(r.id));
+ u.addEventListener('click',()=>{if(box.querySelector('.urm'))return;u.style.display='none';
+  const f=el('form','urm');f.noValidate=true;
+  f.append(el('p','note','Agentul reia aceleași pagini (concurenți, prețuri, oferte) și vă trimite raport doar când se schimbă ceva. Durată: 90 de zile. Istoricul verificărilor rămâne salvat.'));
+  const fr=el('select');fr.id='urm-fr';[['zilnic','Zilnic'],['saptamanal','Săptămânal']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fr.append(o);});
+  const lf=el('label',null,'Cât de des');lf.htmlFor='urm-fr';
+  const cn=el('select');cn.id='urm-cn';[['email','Pe email'],['whatsapp','Pe WhatsApp']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;cn.append(o);});
+  const lc=el('label',null,'Unde primiți raportul');lc.htmlFor='urm-cn';
+  const ct=el('input');ct.id='urm-ct';ct.type='email';ct.autocomplete='email';ct.placeholder='nume@firma.ro';
+  const lt=el('label',null,'Adresa de email');lt.htmlFor='urm-ct';
+  cn.addEventListener('change',()=>{const wa=cn.value==='whatsapp';ct.type=wa?'tel':'email';ct.autocomplete=wa?'tel':'email';ct.placeholder=wa?'07xx xxx xxx':'nume@firma.ro';lt.textContent=wa?'Numărul de WhatsApp':'Adresa de email';});
+  const g=el('label','acord');const gc=el('input');gc.type='checkbox';g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa/numărul meu pentru a-mi trimite rapoartele acestei urmăriri, pe durata ei (max. 90 de zile), cu drept de oprire și ștergere oricând. (obligatoriu)'));
+  const sb=el('button','go','Pornește urmărirea');sb.type='submit';const st=el('p','note');st.setAttribute('aria-live','polite');
+  f.append(lf,fr,lc,cn,lt,ct,g,sb,st);box.append(f);
+  f.addEventListener('submit',async ev=>{ev.preventDefault();if(!ct.value.trim()){st.textContent='Completați unde primiți raportul.';return;}if(!gc.checked){st.textContent='Bifați acordul ca să vă putem trimite rapoartele.';return;}
+   sb.disabled=true;st.textContent='Agentul memorează paginile de pornire…';
+   try{const q=await fetch('/api/wao-urmarire',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,frecventa:fr.value,canal:cn.value,contact:ct.value.trim(),gdpr:true})});const j=await q.json();
+    st.textContent=j.mesaj||j.eroare||'A apărut o eroare.';
+    if(j.ok){f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);const l=rdU();l.unshift({id:j.id_urmarire,sarcina:sarc,frecventa:j.frecventa,canal:j.canal,creat:new Date().toISOString()});wrU(l);desen();}else sb.disabled=false;}
+   catch(e){st.textContent='Nu s-a putut porni acum. Scrieți-ne pe WhatsApp: +40 737 123 540.';sb.disabled=false;}});});
+ return box;}
+const UK='wao_urmariri',rdU=()=>{try{return JSON.parse(localStorage.getItem(UK)||'[]')}catch(e){return[]}},wrU=l=>{try{localStorage.setItem(UK,JSON.stringify(l.slice(0,20)))}catch(e){}};
+async function istoricUrm(x,host){host.textContent='Se încarcă…';try{const j=await(await fetch('/api/wao-urmarire?id='+encodeURIComponent(x.id))).json();host.textContent='';
+ if(j.eroare){host.textContent=j.eroare;return;}
+ host.append(el('p','note',(j.activ?'Activă':'Oprită')+' · '+(j.frecventa==='zilnic'?'zilnic':'săptămânal')+' · '+(j.canal==='whatsapp'?'WhatsApp':'email')+(j.contact?' '+j.contact:'')+' · până la '+new Date(j.expira_la).toLocaleDateString('ro-RO')));
+ const ul=el('ul');(j.istoric||[]).forEach(v=>{const li=el('li',null,new Date(v.data).toLocaleString('ro-RO')+' — '+(v.schimbari?'⚠️ ':'')+(v.rezumat||''));ul.append(li);});host.append(ul);
+ if(j.activ){const b=el('button','link','Oprește urmărirea și șterge datele mele');b.type='button';b.addEventListener('click',async()=>{await fetch('/api/wao-urmarire?id='+encodeURIComponent(x.id),{method:'DELETE'});istoricUrm(x,host);});host.append(b);}
+ }catch(e){host.textContent='Istoricul nu poate fi încărcat acum.';}}
+function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn','📧 Raport pe email');b.type='button';box.append(b);
+ b.addEventListener('click',()=>{if(box.querySelector('form'))return;b.style.display='none';
+  const f=el('form');f.noValidate=true;
+  const lb=el('label',null,'Adresa dumneavoastră de email');lb.htmlFor='rap-email';
+  const e=el('input');e.type='email';e.id='rap-email';e.autocomplete='email';e.inputMode='email';e.placeholder='nume@firma.ro';e.required=true;
+  const g=el('label','acord');const gc=el('input');gc.type='checkbox';gc.required=true;g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai. (obligatoriu)'));
+  const m=el('label','acord');const mc=el('input');mc.type='checkbox';m.append(mc,document.createTextNode(' Accept să primesc și alte informări AiVenture, cel mult una pe lună. (opțional)'));
+  const sb=el('button','go','Trimite raportul');sb.type='submit';const st=el('p','note');st.setAttribute('aria-live','polite');
+  f.append(lb,e,g,m,sb,st);box.append(f);e.focus();
+  f.addEventListener('submit',async ev=>{ev.preventDefault();
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())){st.textContent='Adresa de email nu pare corectă.';return;}
+   if(!gc.checked){st.textContent='Bifați acordul ca să vă putem trimite raportul.';return;}
+   sb.disabled=true;st.textContent='Se trimite…';
+   try{const r=await fetch('/api/wao-raport',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,email:e.value.trim(),gdpr:true,marketing:mc.checked})});const j=await r.json();
+    st.textContent=j.mesaj||j.eroare||'A apărut o eroare.';if(j.ok){f.querySelectorAll('input,button').forEach(x=>x.disabled=true);}else sb.disabled=false;}
+   catch(err){st.textContent='Nu s-a putut trimite acum. Scrieți-ne pe WhatsApp: +40 737 123 540.';sb.disabled=false;}});});
+ return box;}
+const IK='wao_istoric',rd=()=>{try{return JSON.parse(localStorage.getItem(IK)||'[]')}catch(e){return[]}},wr=l=>{try{localStorage.setItem(IK,JSON.stringify(l.slice(0,20)))}catch(e){}};
+const ist=document.getElementById('ist'),istL=document.getElementById('ist-lista'),istN=document.getElementById('ist-n');
+const desen=()=>{const l=rd(),lu=rdU();ist.style.display=(l.length||lu.length)?'':'none';istN.textContent='('+(l.length+lu.length)+')';istL.textContent='';
+ if(lu.length){istL.append(el('p','lbl','Urmăririle mele'));lu.forEach(x=>{const b=el('button','ist-it','🔁 '+x.sarcina.slice(0,120));b.type='button';b.append(el('small',null,'pornită '+new Date(x.creat).toLocaleDateString('ro-RO')+' · '+(x.frecventa==='zilnic'?'zilnic':'săptămânal')+' · '+(x.canal==='whatsapp'?'WhatsApp':'email')+' · apăsați pentru istoric'));const h=el('div','urm-ist');b.addEventListener('click',()=>istoricUrm(x,h));istL.append(b,h);});if(l.length)istL.append(el('p','lbl','Cererile mele'));}
+ l.forEach(x=>{const b=el('button','ist-it',x.sarcina.slice(0,140));b.type='button';b.append(el('small',null,new Date(x.data).toLocaleString('ro-RO')+(x.salvat?' · păstrat la AiVenture':'')));
+  b.addEventListener('click',()=>{task.value=x.sarcina;arata(x);out.scrollIntoView({block:'start',behavior:'smooth'});});istL.append(b);});};
+document.getElementById('ist-sterge').addEventListener('click',async()=>{const l=rd();for(const x of l)if(x.salvat){try{await fetch('/api/wao?id='+encodeURIComponent(x.id),{method:'DELETE'})}catch(e){}}wr([]);desen();say('Istoricul a fost șters, inclusiv cererile păstrate la AiVenture.');});
+desen();
+let ocupat=false;
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();if(ocupat)return;
+ const t=task.value.trim();if(t.length<8){out.textContent='Scrieți ce să facă agentul, cu adresa site-ului dumneavoastră.';out.classList.add('on');return;}
+ ocupat=true;const go=document.querySelector('.go');go.disabled=true;out.textContent='';const w=el('div','wait');w.append(el('i'),el('span',null,'Agentul caută și citește paginile… 10–30 de secunde.'));out.append(w);out.classList.add('on');
+ try{const r=await fetch('/api/wao',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sarcina:t,acord:document.getElementById('acord').checked})});
+  const j=await r.json();
+  if(j.mod==='gata'){arata(j);const l=rd();l.unshift({...j,sarcina:t});wr(l);desen();}
+  else wa(t,j.motiv||j.eroare);
+ }catch(e){wa(t,'Agentul nu a răspuns acum.');}
+ finally{ocupat=false;go.disabled=false;}});
+const hint=document.getElementById('hint'),say=t=>{hint.textContent=t;};
+document.getElementById('b-paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(t){const a=task.selectionStart??task.value.length;task.value=task.value.slice(0,a)+t+task.value.slice(task.selectionEnd??a);say('Text lipit.');}else say('Clipboard-ul este gol.');}catch(e){task.focus();say('Țineți apăsat în casetă și alegeți „Lipire”.');}});
+document.getElementById('b-copy').addEventListener('click',async()=>{if(!task.value.trim()){say('Caseta este goală.');return;}try{await navigator.clipboard.writeText(task.value);say('Text copiat.');}catch(e){task.select();say('Textul e selectat: alegeți „Copiere”.');}});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('b-mic');let rec=null,on=false;
+if(!SR){mic.addEventListener('click',()=>{task.focus();say('Folosiți microfonul de pe tastatura telefonului.');});}
+else{mic.addEventListener('click',()=>{if(on){rec.stop();return;}
+ rec=new SR();rec.lang='ro-RO';rec.interimResults=true;rec.continuous=false;const base=task.value?task.value.replace(/\s*$/,' '):'';
+ rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;task.value=base+t;};
+ rec.onstart=()=>{on=true;mic.classList.add('rec');mic.setAttribute('aria-pressed','true');say('Vă ascult… apăsați din nou ca să opriți.');};
+ rec.onend=()=>{on=false;mic.classList.remove('rec');mic.setAttribute('aria-pressed','false');say('');};
+ rec.onerror=e=>{say(e.error==='not-allowed'?'Permiteți accesul la microfon în browser.':'Microfonul nu a pornit. Folosiți microfonul tastaturii.');};
+ try{rec.start();}catch(e){say('Microfonul nu a pornit.');}});}
+const slot=document.getElementById('wao-chat');
+const place=()=>{const h=document.getElementById('aiv-global-help');if(!h||h.parentNode===slot)return !!h;
+ slot.appendChild(h);const pn=document.getElementById('aiv-global-help-panel');if(pn)pn.setAttribute('aria-hidden','false');return true;};
+if(!place()){const mo=new MutationObserver(()=>{if(place())mo.disconnect();});mo.observe(document.body,{childList:true,subtree:true});}
+document.addEventListener('DOMContentLoaded',place);window.addEventListener('load',place);
+}
+</script>
+</body>
+</html>
