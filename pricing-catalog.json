@@ -499,6 +499,194 @@
         },
         "@id": "https://aiventure.ro/contact/#offer-business-servicii-si-implementari-personalizate"
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Monitorizare PRO",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Agent AI care urmărește zilnic 5 pagini de concurență (prețuri, servicii, promoții) și anunță doar schimbările relevante, pe email sau WhatsApp. Nivel gratuit: 1 urmărire săptămânală, 90 de zile.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 9,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "billingDuration": 1,
+          "unitCode": "MON"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Monitorizare PRO"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-pro"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Monitorizare BUSINESS",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "20 de urmăriri zilnice ale concurenței și prețurilor + raport lunar al pieței.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 29,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "billingDuration": 1,
+          "unitCode": "MON"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Monitorizare BUSINESS"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-business"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Raport analiza ofertei concurenței",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Raport complet pe email: prețuri minime, medii și maxime în oraș, pachetele concurenței și recomandarea de preț. Analiza pe ecran este gratuită (3 pe zi).",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 19,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "raport"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Raport analiza ofertei concurenței"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-raport-concurenta"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Raport ce vede AI-ul despre firmă",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Raport pe email și plan de corecții: ce găsește un agent AI despre preț, servicii, contact și încredere. Verificarea pe ecran este gratuită.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 19,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "raport"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Raport ce vede AI-ul despre firmă"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-raport-ai"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Corectarea identității publice",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Alinierea pe site a denumirii, adresei și datelor de identificare ale firmei cu registrele publice. Verificarea pe ecran este gratuită.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 49,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "intervenție"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Corectarea identității publice"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-identitate"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ · Test agent care acționează",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Un agent AI se comportă ca un client real: verifică profilul Google, caută oferta și cere o ofertă pe site; raport înainte/după.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 29,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "test"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ · Test agent care acționează"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-test-agent"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Offer",
+        "name": "WAO™ complet",
+        "url": "https://aiventure.ro/wao/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "description": "Toate cele 5 funcții WAO pentru o firmă: monitorizare BUSINESS, rapoartele de analiză lunar și 1 test de agent pe trimestru.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 39,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "billingDuration": 1,
+          "unitCode": "MON"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "WAO™ complet"
+        },
+        "@id": "https://aiventure.ro/wao/#offer-wao-complet"
+      }
     }
   ]
 }
