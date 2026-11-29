@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WAO™ · AiVenture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobru, de inginer — ce a văzut agentul, fără promisiuni
+   IDEA: fișa de lucru a unui agent de teren: cerere sus, raport datat jos
+   PICTURE: consola de comandă (butoane-exemplu + câmp) ca piesă centrală
+   COLOUR and TYPE: identitatea AiVenture — fond întunecat, auriu ca accent; Inter Tight + Inter
+   LAYOUT: o coloană calmă; consola sus, raportul ECBTAX pe 5 fișe, sigiliu SHA-256 la final */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#0d0f12);--panel:light-dark(#ffffff,#161a1f);--ink:light-dark(#16181b,#ece7da);--mut:light-dark(#5d5a52,#a39d8e);--line:light-dark(#e2dccb,#2a2f36);--gold:light-dark(#9a7414,#d4a93a);--ok:light-dark(#1f7a4a,#5fc58e);--na:light-dark(#9a5b14,#e0a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:920px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}h3{font-size:19px}
+.lead{font-size:18px;color:var(--mut);max-width:62ch;margin:14px 0 0}
+.brand{color:var(--gold)}
+.console{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.lbl{font-size:13px;color:var(--mut);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.chip:focus-visible,input:focus-visible,textarea:focus-visible,.go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.go{margin-top:16px;min-height:48px;padding:12px 22px;border:0;border-radius:10px;background:var(--gold);color:#111;font:700 16px "Inter Tight",sans-serif;cursor:pointer}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.out{margin-top:14px;padding:14px;border-radius:10px;border:1px dashed var(--gold);display:none}
+.out.on{display:block}
+.out a{color:var(--gold);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:6px 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.card h3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.tag{font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{color:var(--ok);border:1px solid var(--ok)}.t-na{color:var(--na);border:1px solid var(--na)}
+.rows{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 14px;margin-top:12px;font-size:15.5px}
+.rows dt{color:var(--mut);font-weight:600}.rows dd{margin:0}
+.bar{position:relative;height:38px;margin:14px 0 4px;border-radius:8px;background:light-dark(#efe9d9,#1f242b)}
+.bar span{position:absolute;top:0;bottom:0;border-radius:8px;background:color-mix(in srgb,var(--gold) 55%,transparent)}
+.bar b{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.seal{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
+code{overflow-wrap:anywhere;font-size:13.5px}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.out.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1><span class="brand">WAO™</span> — agenții AI lucrează pe web pentru firma dumneavoastră</h1>
+<p class="lead">Urmăresc piața, citesc oferta concurenței și verifică ce vede un agent AI când vă caută. Fiecare constatare are dată și amprentă SHA-256.</p>
+
+<div class="console" id="consola">
+<p class="lbl">Alegeți un exemplu sau scrieți propria sarcină:</p>
+<div class="chips" id="chips"></div>
+<form id="f" novalidate>
+<label for="site">Adresa site-ului dumneavoastră</label>
+<input id="site" name="site" type="text" inputmode="url" placeholder="ex. ecbtax.com" autocomplete="url">
+<label for="task">Ce să facă agentul?</label>
+<textarea id="task" name="task" placeholder="ex. Urmărește prețurile a 3 concurenți din București"></textarea>
+<button class="go" type="submit">Pornește agentul</button>
+</form>
+<p class="note">Versiunea 1.0: cererea ajunge la noi pe WhatsApp, iar raportul vi-l trimitem noi, cu dată și amprentă.</p>
+<div class="out" id="out" role="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Exemplu real: ECBTAX</h2>
+<div class="meta"><span>Firma: ECB TAX ACCOUNTING &amp; HR · CAEN 6920 · București, Sector 1</span><span>Captură: 29 noiembrie 2026, 07:58</span><span>Metoda: citirea paginilor publice și căutare web, fără niciun formular trimis</span></div>
+
+<article class="card">
+<h3>1 · Prețurile concurenților <span class="tag t-ok">verificat</span></h3>
+<p class="lbl" style="margin-top:10px">Preț lunar publicat pentru contabilitatea unui SRL mic, București, 6 surse publice:</p>
+<div class="bar" aria-label="Interval de preț observat: 149 până la 600 lei pe lună"><span style="left:14.9%;width:45.1%"></span><b style="left:15.5%">149 lei</b><b style="left:calc(60% + 6px)">600 lei</b></div>
+<div class="scale"><span>0</span><span>500 lei</span><span>1.000 lei / lună</span></div>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Concurenții afișează prețuri „de la …” și pachete după numărul de documente pe lună.</dd>
+<dt>Ce a lipsit</dt><dd>ECBTAX nu afișează niciun preț. Scrie doar „Cere o ofertă personalizată”.</dd>
+<dt>Ce se corectează</dt><dd>Un preț „începând de la … / lună” pentru SRL mic, în intervalul pieței, plus un pachet după numărul de documente.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>2 · Serviciile oferite <span class="tag t-ok">verificat</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>7 linii de servicii: contabilitate, conformitate fiscală, salarizare, HR, consultanță fiscală, recrutare și CFO part-time.</dd>
+<dt>Ce a lipsit</dt><dd>Un pachet pentru firma nou-înființată cu 1 salariat, adică exact ce caută un fondator la început.</dd>
+<dt>Ce se corectează</dt><dd>O pagină pentru Start-Up Pack cu înființare, contabilitate și primul salariat, cu preț de pornire.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>3 · Agentul AI ca viitor client <span class="tag t-ok">verificat · doar citire</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Canalele WhatsApp, Apel, „Programează o discuție” și „Rezervă 15 min”. Credențialele se verifică ușor: CECCAR SE.9463, CUI, ORC, EUID și adresa.</dd>
+<dt>Ce a lipsit</dt><dd>Nicio adresă de email nu apare în textul citit. Textul român și cel englez sunt lipite („ContabilitateAccounting”), deci agentul primește cele două limbi amestecate.</dd>
+<dt>Ce se corectează</dt><dd>Emailul vizibil ca text, plus versiuni separate RO și EN ale paginii, ca agentul să citească o singură limbă.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>4 · Profilul Google <span class="tag t-na">indisponibil</span></h3>
+<dl class="rows">
+<dt>Stare</dt><dd>Site-ul trimite corect spre harta Google. Verificarea profilului cere o rulare interactivă, care nu a fost pornită. Nu afișăm nimic presupus.</dd>
+</dl>
+</article>
+
+<article class="card">
+<h3>5 · Datele publice ale firmei <span class="tag t-ok">verificat</span></h3>
+<dl class="rows">
+<dt>Ce a văzut</dt><dd>Registrele publice scriu „ECB TAX<b>,</b> ACCOUNTING &amp; HR SRL”, cu virgulă. Site-ul scrie „ECB TAX ACCOUNTING &amp; HR SRL”, fără virgulă. Adresa este aceeași peste tot.</dd>
+<dt>Ce a lipsit</dt><dd>Chiar fișierele ECBTAX se contrazic: unul folosește denumirea cu virgulă, altul pe cea fără. Un director public arată profilul firmei ca „nerevendicat”.</dd>
+<dt>Ce se corectează</dt><dd>Denumirea legală exactă din ONRC în toate fișierele site-ului, iar profilul din director, revendicat.</dd>
+</dl>
+</article>
+
+<p class="seal">Amprenta capturii (SHA-256), fișierul <code>captura_ecbtax_2026-11-29.json</code>:<br><code>2adc322678826306214417b665863ad785cecea58a282d9ae799e67c866cf91d</code><br>Amprenta dovedește că datele nu au fost modificate după captură. Ea nu garantează adevărul surselor.</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">AiVenture S.R.L. · CUI 51415878 · București · WhatsApp +40 737 123 540 · <a href="https://aiventure.ro/legal/" style="color:inherit">Legal</a></div>
+</footer>
+
+<script>
+{
+const ex=[
+ ["Urmărește prețurile a 3 concurenți","Urmărește prețurile a 3 concurenți din orașul meu și anunță-mă la orice schimbare."],
+ ["Ce servicii oferă concurenții mei?","Ce servicii și pachete oferă concurenții mei din București și ce îmi lipsește mie?"],
+ ["Poate un agent AI să-mi ceară ofertă?","Testează dacă un agent AI poate găsi firma mea, compara oferta și ajunge la cererea de ofertă pe site."],
+ ["Verifică profilul meu Google","Verifică profilul Google al firmei: denumire, categorie, program, telefon, recenzii."],
+ ["Ce date publice are firma mea?","Ce date publice despre firma mea apar pe web și unde se contrazic?"]
+];
+const chips=document.getElementById('chips'),task=document.getElementById('task'),site=document.getElementById('site'),out=document.getElementById('out');
+chips.innerHTML=ex.map((e,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${e[0]}</button>`).join('');
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;
+ chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');task.value=ex[+b.dataset.i][1];task.focus();});
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();
+ const s=site.value.trim(),t=task.value.trim();
+ if(!s||!t){out.textContent='Completați adresa site-ului și sarcina agentului.';out.classList.add('on');return;}
+ const msg='WAO · Site: '+s+' · Sarcina: '+t;
+ const a=document.createElement('a');a.href='https://wa.me/40737123540?text='+encodeURIComponent(msg);a.textContent='Trimite cererea pe WhatsApp';a.rel='noopener';
+ out.textContent='';const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent='Cererea este pregătită: „'+msg+'”';
+ const n=document.createElement('p');n.style.margin='8px 0 0';n.className='note';n.textContent='Sau scrieți-ne direct la +40 737 123 540.';
+ out.append(p,a,n);out.classList.add('on');});
+}
+</script>
+</body>
+</html>
