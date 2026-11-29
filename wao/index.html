@@ -51,6 +51,11 @@ textarea{min-height:92px;resize:vertical}
 .seal{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
 code{overflow-wrap:anywhere;font-size:13.5px}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+/* v1.1: asistentul site-ului stă în pagină, sub textul de deschidere, nu plutește peste conținut */
+#wao-chat{margin-top:22px}
+#wao-chat #aiv-global-help{position:static!important;right:auto!important;bottom:auto!important;z-index:auto!important}
+#wao-chat #aiv-global-help-panel{display:block!important;position:static!important;width:100%!important;max-width:none!important;box-shadow:none!important}
+#wao-chat #aiv-global-help-button,#wao-chat .aiv-assistant-tools button[aria-label*="Închide"],#wao-chat .aiv-assistant-tools button[aria-label*="închide"]{display:none!important}
 @media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.out.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -61,6 +66,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 <div class="wrap">
 <h1><span class="brand">WAO™</span> — agenții AI lucrează pe web pentru firma dumneavoastră</h1>
 <p class="lead">Urmăresc piața, citesc oferta concurenței și verifică ce vede un agent AI când vă caută. Fiecare constatare are dată și amprentă SHA-256.</p>
+<div id="wao-chat"></div>
 
 <div class="console" id="consola">
 <p class="lbl">Alegeți un exemplu sau scrieți propria sarcină:</p>
@@ -159,6 +165,11 @@ document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();
  out.textContent='';const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent='Cererea este pregătită: „'+msg+'”';
  const n=document.createElement('p');n.style.margin='8px 0 0';n.className='note';n.textContent='Sau scrieți-ne direct la +40 737 123 540.';
  out.append(p,a,n);out.classList.add('on');});
+const slot=document.getElementById('wao-chat');
+const place=()=>{const h=document.getElementById('aiv-global-help');if(!h||h.parentNode===slot)return !!h;
+ slot.appendChild(h);const pn=document.getElementById('aiv-global-help-panel');if(pn)pn.setAttribute('aria-hidden','false');return true;};
+if(!place()){const mo=new MutationObserver(()=>{if(place())mo.disconnect();});mo.observe(document.body,{childList:true,subtree:true});}
+document.addEventListener('DOMContentLoaded',place);window.addEventListener('load',place);
 }
 </script>
 </body>
