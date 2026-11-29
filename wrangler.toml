@@ -7,3 +7,17 @@ pages_build_output_dir = "."
 binding = "DB"
 database_name = "aiventure-leads"
 database_id = "576bdffc-0530-4f69-8c01-72fc45f12cb0"
+
+# WAO™ agent în timp real (/api/wao) — adăugat 2026-11-29
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "WAODB"
+database_name = "aiventure-wao"
+database_id = "81d5bfde-6e3c-4fc2-b33d-3502706564a1"
+
+# R2 pentru jurnalul complet — se activează după crearea bucket-ului aiventure-wao-jurnal:
+# [[r2_buckets]]
+# binding = "WAOR2"
+# bucket_name = "aiventure-wao-jurnal"
