@@ -178,6 +178,34 @@ def page_issues(d, html, fix=False):
         else: err.append('OfferCatalog (Schema.org) nu e sincronizat cu registrul')
     return err, html
 
+PCAT = ROOT / 'pricing-catalog.json'
+PCAT_DESC = ('Catalog oficial de produse și servicii AiVenture. Prețurile numerice sunt fără TVA: în EUR, '
+             'cu excepția serviciilor GEO (GEO-01…GEO-11), care sunt în lei (RON), ca în registrul servicii-geo.json. '
+             'Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.')
+
+def pcat_items(d):
+    """v1.2.1 — serviciile GEO comerciale în tarifarul oficial, cu aceleași date ca pe /servicii-geo/ (vânzătorul după convenția tarifarului)."""
+    out = []
+    for o in catalog(d):
+        if o['sku'] == 'GEO-00': continue  # verificarea gratuită există deja în tarifar
+        o = json.loads(json.dumps(o)); o['seller'] = {"@id": "https://5thelement.ai/#organization"}
+        o['itemOffered']['provider'] = {"@id": "https://5thelement.ai/#organization"}
+        o['@id'] = f"https://aiventure.ro/servicii-geo/#offer-{o['sku'].lower()}"
+        out.append(o)
+    return out
+
+def pcat_issues(d, fix=False):
+    cat = json.loads(PCAT.read_text())
+    keep = [x for x in cat['itemListElement'] if not x['item'].get('url', '').startswith('https://aiventure.ro/servicii-geo/')]
+    want = keep + [{"@type": "ListItem", "item": o} for o in pcat_items(d)]
+    for i, x in enumerate(want, 1): x['position'] = i
+    if cat['itemListElement'] != want or cat.get('description') != PCAT_DESC:
+        if fix:
+            cat['itemListElement'] = want; cat['description'] = PCAT_DESC
+            PCAT.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + '\n'); return []
+        return ['pricing-catalog.json: serviciile GEO nu sunt sincronizate cu registrul']
+    return []
+
 if __name__ == '__main__':
     if '--preview' in sys.argv:
         dd = json.loads(REG.read_text())
@@ -191,8 +219,9 @@ if __name__ == '__main__':
     if '--sync' in sys.argv and not errs:
         _, html = page_issues(d, html, fix=True); PAGE.write_text(html)
         date_issues(d, fix=True)
+        pcat_issues(d, fix=True)
     perr, _ = page_issues(d, PAGE.read_text())
-    errs += perr + date_issues(d)
+    errs += perr + date_issues(d) + pcat_issues(d)
     for e in errs: print('EROARE:', e)
     print('OK: registrul și pagina sunt sincronizate' if not errs else f'{len(errs)} erori')
     sys.exit(1 if errs else 0)

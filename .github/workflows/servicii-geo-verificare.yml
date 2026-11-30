@@ -1,10 +1,10 @@
 # Registrul servicii-geo.json = sursa unică. La fiecare modificare:
-# 1) sincronizează automat datele (pagina /servicii-geo/, llms.txt, ai.json) cu data registrului și face commit dacă e nevoie;
+# 1) sincronizează automat datele (pagina /servicii-geo/, llms.txt, ai.json, pricing-catalog.json) cu data registrului și face commit dacă e nevoie;
 # 2) verifică amont/aval, 11 servicii + GEO-00, prețuri și nume identice pe pagină, Schema.org și datele.
 name: servicii-geo-verificare
 on:
   push:
-    paths: ['servicii-geo.json', 'servicii-geo/index.html', 'scripts/servicii-geo.py', 'llms.txt', 'ai.json']
+    paths: ['servicii-geo.json', 'servicii-geo/index.html', 'scripts/servicii-geo.py', 'llms.txt', 'ai.json', 'pricing-catalog.json']
   workflow_dispatch:
 permissions:
   contents: write

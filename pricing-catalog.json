@@ -4,7 +4,7 @@
   "@id": "https://aiventure.ro/pricing-catalog.json#catalog",
   "name": "Tarifar comercial oficial AiVenture",
   "url": "https://aiventure.ro/produse/",
-  "description": "Catalog oficial de produse și servicii AiVenture. Toate prețurile numerice sunt în EUR, fără TVA. Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.",
+  "description": "Catalog oficial de produse și servicii AiVenture. Prețurile numerice sunt fără TVA: în EUR, cu excepția serviciilor GEO (GEO-01…GEO-11), care sunt în lei (RON), ca în registrul servicii-geo.json. Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -12,7 +12,7 @@
       "item": {
         "@type": "Offer",
         "name": "Verificare vizibilitate AI",
-        "url": "https://aiventure.ro/#verifica",
+        "url": "https://aiventure.ro/audit/",
         "seller": {
           "@id": "https://5thelement.ai/#organization"
         },
@@ -687,6 +687,426 @@
         },
         "@id": "https://aiventure.ro/wao/#offer-wao-complet"
       }
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-01",
+        "name": "Verificarea vizibilității Google și AI",
+        "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
+        "url": "https://aiventure.ro/servicii-geo/#s1",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Verificarea vizibilității Google și AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "alternateName": "Verificare profesională GEO",
+        "price": 149,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 149,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-01"
+      },
+      "position": 25
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-02",
+        "name": "Audit complet GEO și SEO pentru AI",
+        "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+        "url": "https://aiventure.ro/servicii-geo/#s2",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Audit complet GEO și SEO pentru AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 1250,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 1250,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-02"
+      },
+      "position": 26
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-07",
+        "name": "Analiza concurenței în motoarele AI",
+        "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+        "url": "https://aiventure.ro/servicii-geo/#s7",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Analiza concurenței în motoarele AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 4999,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 4999,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-07"
+      },
+      "position": 27
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-09",
+        "name": "Strategie GEO și SEO pentru AI",
+        "description": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
+        "url": "https://aiventure.ro/servicii-geo/#s9",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strategie GEO și SEO pentru AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 2184,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 2184,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-09"
+      },
+      "position": 28
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-03",
+        "name": "Pregătirea site-ului pentru Google și AI",
+        "description": "Optimizează arhitectura informațională și tehnică a întregului site.",
+        "url": "https://aiventure.ro/servicii-geo/#s3",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pregătirea site-ului pentru Google și AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Optimizează arhitectura informațională și tehnică a întregului site.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 2250,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 2250,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-03"
+      },
+      "position": 29
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-04",
+        "name": "Optimizarea tehnică a paginilor pentru AI",
+        "description": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
+        "url": "https://aiventure.ro/servicii-geo/#s4",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Optimizarea tehnică a paginilor pentru AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 345,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 345,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-04"
+      },
+      "position": 30
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-05",
+        "name": "Crearea unei pagini optimizate pentru răspunsurile AI",
+        "description": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
+        "url": "https://aiventure.ro/servicii-geo/#s5",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Crearea unei pagini optimizate pentru răspunsurile AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 275,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 275,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-05"
+      },
+      "position": 31
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-06",
+        "name": "Optimizarea identității firmei în surse externe",
+        "description": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
+        "url": "https://aiventure.ro/servicii-geo/#s6",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Optimizarea identității firmei în surse externe",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "price": 1000,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 1000,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-06"
+      },
+      "position": 32
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-08",
+        "name": "Monitorizarea vizibilității în motoarele AI",
+        "description": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Volum inclus: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.",
+        "url": "https://aiventure.ro/servicii-geo/#s8",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monitorizarea vizibilității în motoarele AI",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Volum inclus: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 195,
+          "priceCurrency": "RON",
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          },
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-08"
+      },
+      "position": 33
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-10",
+        "name": "Administrare și optimizare GEO lunară",
+        "description": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Volum inclus: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).",
+        "url": "https://aiventure.ro/servicii-geo/#s10",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Administrare și optimizare GEO lunară",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Volum inclus: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 650,
+          "priceCurrency": "RON",
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          },
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-10"
+      },
+      "position": 34
+    },
+    {
+      "@type": "ListItem",
+      "item": {
+        "@type": "Offer",
+        "sku": "GEO-11",
+        "name": "Optimizare SEO + GEO integrată",
+        "description": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
+        "url": "https://aiventure.ro/servicii-geo/#s11",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Optimizare SEO + GEO integrată",
+          "serviceType": "Generative Engine Optimization (GEO)",
+          "description": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 780,
+          "priceCurrency": "RON",
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          },
+          "valueAddedTaxIncluded": false
+        },
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-11"
+      },
+      "position": 35
     }
   ]
 }
