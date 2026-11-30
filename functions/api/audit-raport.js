@@ -85,13 +85,13 @@ export async function onRequestPost({ request, env }) {
   const data = new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' });
   const html = corpEmail(domeniu, r, data);
 
-  let trimis = false;
+  let trimis = false, motiv = RK(env) ? '' : 'fara cheie Resend in proiectul aiventure';
   if (RK(env)) {
     try {
       const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: RF(env), to: [email], reply_to: RT(env), subject: `Raportul auditului gratuit · ${domeniu}`, html }) });
-      trimis = rr.ok;
-    } catch { trimis = false; }
+      trimis = rr.ok; if (!rr.ok) motiv = 'Resend ' + rr.status + ': ' + (await rr.text()).slice(0, 200);
+    } catch (e) { trimis = false; motiv = 'eroare: ' + String(e?.message || e).slice(0, 200); }
     try {
       await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: `Lead audit · ${domeniu} · ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`,
@@ -100,8 +100,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   const expira = new Date(Date.now() + 3 * 365 * 864e5).toISOString();
-  await env.WAODB.prepare('INSERT INTO audit_rapoarte (id, domeniu, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis, utm) VALUES (?,?,?,?,?,1,?,?,?,?)')
-    .bind(crypto.randomUUID(), domeniu, email, acum, expira, marketing ? 1 : 0, TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : ''), trimis ? 1 : 0, JSON.stringify(b?.utm || {}).slice(0, 500)).run();
+  await env.WAODB.prepare('INSERT INTO audit_rapoarte (id, domeniu, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis, utm, motiv) VALUES (?,?,?,?,?,1,?,?,?,?,?)')
+    .bind(crypto.randomUUID(), domeniu, email, acum, expira, marketing ? 1 : 0, TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : ''), trimis ? 1 : 0, JSON.stringify(b?.utm || {}).slice(0, 500), motiv).run();
 
   return json({ ok: true, trimis, mesaj: trimis ? 'Raportul a fost trimis. Verificați și folderul Spam.' : 'Am primit cererea. Raportul vă este trimis de echipa AiVenture în cel mult o zi lucrătoare.' });
 }
