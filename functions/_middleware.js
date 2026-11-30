@@ -1,5 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
-// v1.8 · 2026-11-30
+// v1.9 · 2026-11-30
+//
+// v1.9: articolul „Cât costă SEO, AEO, GEO…” (singura intrare confirmată din Google pentru „servicii GEO”) trimite butonul
+//       direct la formularul /servicii-geo/#cerere, cu verificarea de 149 lei preselectată și UTM; celelalte articole rămân pe /geo/.
 //
 // v1.8: „Exemple” (/exemple/) adăugat în meniul global (Resurse & companie), pe toate paginile.
 // v1.7 · 2026-11-24
@@ -517,7 +520,7 @@ ${legalList(I)}</section>`;
 <p style="font-size:13px;color:#9298a4;margin:4px 0 0">Articol: ${esc(pageUrl)}<br>Autor: ${esc(authorUrl)}</p></section>`;
   const funnel = `<section class="aiv-box" aria-label="Pasul următor"><h2>Pasul următor: vă găsește AI-ul firma?</h2>
 <p>Verificați cum apare firma dumneavoastră în Google și în răspunsurile AI (ChatGPT, Gemini, Perplexity, AI Overviews): ce intenții ale clienților acoperă site-ul și ce lipsește.</p>
-<div class="aiv-row"><a class="aiv-btn p" href="/geo/?utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}">Audit GEO →</a>
+<div class="aiv-row">${slug === "cat-costa-seo-aeo-geo-serviciile-ai" ? `<a class="aiv-btn p" href="/servicii-geo/?serviciu=01&amp;utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}#cerere">Verifică firma ta · 149 lei →</a>` : `<a class="aiv-btn p" href="/geo/?utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}">Audit GEO →</a>`}
 <a class="aiv-btn" href="https://wa.me/${ph}?text=${encodeURIComponent("Bună ziua, am citit articolul " + (title || pageUrl) + " și vreau să aflu dacă AI-ul îmi găsește firma.")}" target="_blank" rel="noopener">Întrebați-ne pe WhatsApp</a></div>
 ${rel.length ? `<h2 style="margin-top:18px;font-size:17px">Citiți și</h2><ul class="aiv-rel">${rel.map((a) => `<li>${lnk(`/blog/${a.slug}/`, a.title)}<br><small>${esc([a.id, a.category, fmtRo(a)].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : ""}
 <p style="margin:8px 0 0">${lnk("/blog/", "← Toate articolele")}</p></section>`;
