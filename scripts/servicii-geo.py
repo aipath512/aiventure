@@ -136,14 +136,24 @@ def render_faze(d):
     return ''.join(out)
 
 def catalog(d):
+    """v1.2.0 — fiecare ofertă poartă vânzătorul, aria deservită, disponibilitatea, serviciul oferit și volumul inclus."""
+    org = {"@id": "https://aiventure.ro/#organization"}
+    tva = bool(d.get('vat_included', False))
     items = []
     for s in d['servicii']:
-        o = {"@type": "Offer", "sku": s['id'], "name": s['nume'], "description": s['ce_face'], "url": s['url']}
+        desc = s['ce_face'] + (f" Volum inclus: {s['volum']}." if s.get('volum') else '')
+        svc = {"@type": "Service", "name": s['nume'], "serviceType": "Generative Engine Optimization (GEO)",
+               "description": desc, "provider": org, "areaServed": {"@type": "Country", "name": "România"}}
+        o = {"@type": "Offer", "sku": s['id'], "name": s['nume'], "description": desc, "url": s['url'],
+             "seller": org, "availability": "https://schema.org/InStock", "itemOffered": svc}
         if s.get('alternate'): o['alternateName'] = s['alternate']
         if s['recurenta'] == 'lunar':
-            o['priceSpecification'] = {"@type": "UnitPriceSpecification", "price": s['pret_lei'], "priceCurrency": "RON", "unitCode": "MON"}
+            o['priceSpecification'] = {"@type": "UnitPriceSpecification", "price": s['pret_lei'], "priceCurrency": "RON",
+                                       "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"},
+                                       "valueAddedTaxIncluded": tva}
         else:
             o['price'] = s['pret_lei']; o['priceCurrency'] = 'RON'
+            o['priceSpecification'] = {"@type": "PriceSpecification", "price": s['pret_lei'], "priceCurrency": "RON", "valueAddedTaxIncluded": tva}
         items.append(o)
     return items
 
@@ -163,7 +173,7 @@ def page_issues(d, html, fix=False):
     cat = next(g for g in data['@graph'] if g.get('@type') == 'OfferCatalog')
     if cat['itemListElement'] != catalog(d):
         if fix:
-            cat['itemListElement'] = catalog(d)
+            cat['itemListElement'] = catalog(d); cat['provider'] = {"@id": "https://aiventure.ro/#organization"}
             html = html[:m.start(1)] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + html[m.end(1):]
         else: err.append('OfferCatalog (Schema.org) nu e sincronizat cu registrul')
     return err, html
