@@ -74,9 +74,6 @@ Principiu A2A: THE EDGE MUST NEVER INVENT THE OFFER DURING A TRANSACTION — pre
 - https://aiventure.ro/
 - https://aiventure.ro/servicii/
 - https://aiventure.ro/produse/
-- https://aiventure.ro/web-om/
-- https://aiventure.ro/web-ai/
-- https://aiventure.ro/web-a2a/
 - https://aiventure.ro/buyer-agent/
 - https://aiventure.ro/intrebari/
 - https://aiventure.ro/faq-hub.html
@@ -88,9 +85,6 @@ Principiu A2A: THE EDGE MUST NEVER INVENT THE OFFER DURING A TRANSACTION — pre
 - https://aiventure.ro/servicii-geo.json
 - https://aiventure.ro/entities.json
 - https://aiventure.ro/intents.json
-- https://aiventure.ro/web-om/intents.json
-- https://aiventure.ro/web-ai/intents.json
-- https://aiventure.ro/web-a2a/intents.json
 - https://aiventure.ro/service.json
 - https://aiventure.ro/service-offer-contract.json
 - https://aiventure.ro/capabilities.json
