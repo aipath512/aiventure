@@ -1,5 +1,6 @@
 /**
  * AiVenture — raportul complet al auditului gratuit, trimis pe email · /api/audit-raport
+ * v1.1 · 2026-11-30 — trimitere prin Worker-ul central aiventure-email (service binding EMAIL).
  * v1.0 · 2026-11-30
  *
  * POST { url, email, gdpr: true, marketing: bool, utm }
@@ -13,12 +14,11 @@
  */
 import { onRequestPost as scaneaza } from './3webobs-scan.js';
 import { construiesteRaport } from '../../assets/audit-explica.js';
+import { trimiteEmail } from '../_lib/email.js';
 
 const TEXT_ACORD_GDPR = 'Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai.';
 const TEXT_ACORD_MARKETING = 'Accept să primesc și alte informări AiVenture (cel mult una pe lună).';
 const LIMITA_ZI = 3;
-const RK = env => env.RESEND_API_KEY || env.RESEND_KEY;
-const RF = env => env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>';
 const RT = env => env.LEAD_TO || 'contact@5thelement.ai';
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -85,19 +85,11 @@ export async function onRequestPost({ request, env }) {
   const data = new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' });
   const html = corpEmail(domeniu, r, data);
 
-  let trimis = false, motiv = RK(env) ? '' : 'fara cheie Resend in proiectul aiventure';
-  if (RK(env)) {
-    try {
-      const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: RF(env), to: [email], reply_to: RT(env), subject: `Raportul auditului gratuit · ${domeniu}`, html }) });
-      trimis = rr.ok; if (!rr.ok) motiv = 'Resend ' + rr.status + ': ' + (await rr.text()).slice(0, 200);
-    } catch (e) { trimis = false; motiv = 'eroare: ' + String(e?.message || e).slice(0, 200); }
-    try {
-      await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: `Lead audit · ${domeniu} · ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`,
-          html: `<p>Lead nou din /audit/: <b>${esc(domeniu)}</b> · ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'} · sursa: ${esc(JSON.stringify(b?.utm || {}).slice(0, 300))}</p>` + html }) });
-    } catch {}
-  }
+  const notificare = RT(env);
+  const r1 = await trimiteEmail(env, { catre: email, subiect: `Raportul auditului gratuit · ${domeniu}`, html, raspuns_la: notificare });
+  const trimis = !!r1.ok, motiv = r1.ok ? '' : String(r1.eroare || '').slice(0, 300);
+  await trimiteEmail(env, { catre: notificare, subiect: `Lead audit · ${domeniu} · ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`, raspuns_la: email,
+    html: `<p>Lead nou din /audit/: <b>${esc(domeniu)}</b> · ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'} · sursa: ${esc(JSON.stringify(b?.utm || {}).slice(0, 300))}</p>` + html });
 
   const expira = new Date(Date.now() + 3 * 365 * 864e5).toISOString();
   await env.WAODB.prepare('INSERT INTO audit_rapoarte (id, domeniu, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis, utm, motiv) VALUES (?,?,?,?,?,1,?,?,?,?,?)')

@@ -1,5 +1,6 @@
 /**
  * AiVenture — WAO™ „Unde să vă trimit raportul?” · /api/wao-raport
+ * v1.2 · 2026-11-30 — trimitere prin Worker-ul central aiventure-email (service binding EMAIL).
  * v1.1 · 2026-11-29 — canal WhatsApp: păstrează raportul 30 de zile și anunță echipa; numărul vine prin WhatsApp, nu se stochează aici.
  * v1.0 · 2026-11-29
  *
@@ -13,14 +14,14 @@
  * Limită: 3 emailuri / zi / vizitator.
  */
 
+import { trimiteEmail } from '../_lib/email.js';
+
 const TEXT_ACORD_GDPR = 'Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai.';
 const TEXT_ACORD_MARKETING = 'Accept să primesc și alte informări AiVenture (cel mult una pe lună).';
 const PASTRARE_EMAIL_ZILE = 3 * 365;
 const LIMITA_ZI = 3;
 
 // Resend: aceeași cheie ca Worker-ele eu-ai-act (partnership-email-worker, magic-link-worker); expeditor verificat alerts@eu-ai-act-ready.eu.
-const RK = env => env.RESEND_API_KEY || env.RESEND_KEY;
-const RF = env => env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>';
 const RT = env => env.LEAD_TO || 'contact@5thelement.ai';
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), {
@@ -60,10 +61,7 @@ export async function onRequestPost({ request, env }) {
     const c = await env.WAODB.prepare('SELECT rezultat, sha256, expira_la FROM wao_cereri WHERE id = ?').bind(id).first();
     if (!c || c.expira_la < acumW) return json({ eroare: 'Raportul a expirat (se păstrează o oră). Rulați din nou agentul.' }, 410);
     await env.WAODB.prepare('UPDATE wao_cereri SET expira_la = MAX(expira_la, ?) WHERE id = ?').bind(new Date(Date.now() + 30 * 864e5).toISOString(), id).run();
-    if (RK(env) && RF(env) && RT(env)) {
-      try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: 'WAO · raport cerut pe WhatsApp (cod ' + id.slice(0, 8) + ')', html: corpEmail({ ...JSON.parse(c.rezultat), sha256: c.sha256 }) }) }); } catch (_) {}
-    }
+    await trimiteEmail(env, { catre: RT(env), subiect: 'WAO · raport cerut pe WhatsApp (cod ' + id.slice(0, 8) + ')', html: corpEmail({ ...JSON.parse(c.rezultat), sha256: c.sha256 }) });
     return json({ ok: true });
   }
   if (!emailValid(email)) return json({ eroare: 'Adresa de email nu pare corectă.' }, 400);
@@ -91,24 +89,9 @@ export async function onRequestPost({ request, env }) {
   const expiraEmail = new Date(Date.now() + PASTRARE_EMAIL_ZILE * 864e5).toISOString();
   const textAcord = TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : '');
 
-  let trimis = false;
-  if (RK(env) && RF(env)) {
-    try {
-      const rr = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: RF(env), to: [email], reply_to: RT(env) || 'contact@5thelement.ai', subject: 'Raportul WAO™ AiVenture', html: corpEmail(r) })
-      });
-      trimis = rr.ok;
-      if (RT(env)) {
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${RK(env)}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: RF(env), to: [RT(env)], subject: `WAO · raport cerut de ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`, html: `<p>Email: ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'}</p>` + corpEmail(r) })
-        });
-      }
-    } catch (_) { trimis = false; }
-  }
+  const r1 = await trimiteEmail(env, { catre: email, subiect: 'Raportul WAO™ AiVenture', html: corpEmail(r), raspuns_la: RT(env) });
+  const trimis = !!r1.ok;
+  await trimiteEmail(env, { catre: RT(env), subiect: `WAO · raport cerut de ${email}${trimis ? '' : ' (DE TRIMIS MANUAL)'}`, raspuns_la: email, html: `<p>Email: ${esc(email)} · marketing: ${marketing ? 'da' : 'nu'}</p>` + corpEmail(r) });
 
   await env.WAODB.prepare('DELETE FROM wao_rapoarte WHERE expira_la < ?').bind(acum).run();
   await env.WAODB.prepare('INSERT INTO wao_rapoarte (id, id_cerere, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis) VALUES (?,?,?,?,?,1,?,?,?)')
