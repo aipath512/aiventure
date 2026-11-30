@@ -179,9 +179,7 @@ def page_issues(d, html, fix=False):
     return err, html
 
 PCAT = ROOT / 'pricing-catalog.json'
-PCAT_DESC = ('Catalog oficial de produse și servicii AiVenture. Prețurile numerice sunt fără TVA: în EUR, '
-             'cu excepția serviciilor GEO (GEO-01…GEO-11), care sunt în lei (RON), ca în registrul servicii-geo.json. '
-             'Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.')
+PCAT_DESC = 'Catalog oficial de produse și servicii AiVenture — sursa unică a prețurilor pe aiventure.ro. Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; afișarea în euro folosește 1 € = 5,2 lei, rotunjit la euro întreg. Serviciile GEO (GEO-01…GEO-11) vin din registrul servicii-geo.json. Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.'
 
 def pcat_items(d):
     """v1.2.1 — serviciile GEO comerciale în tarifarul oficial, cu aceleași date ca pe /servicii-geo/ (vânzătorul după convenția tarifarului)."""

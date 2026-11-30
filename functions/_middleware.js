@@ -1,5 +1,11 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
-// v1.11 · 2026-11-30
+// v1.12 · 2026-11-30
+//
+// v1.12: PARTEA COMUNĂ schema.org, scrisă o singură dată și pusă pe TOATE paginile (inclusiv homepage și articole):
+//        firma (din masterul aiventure-identity), site-ul „aiventure.ro by AiVenture” și catalogul de oferte cu prețuri
+//        (din /pricing-catalog.json = sursa unică a prețurilor, în lei, fără TVA; GEO vine din servicii-geo.json).
+//        În JSON-LD-ul scris de mână în pagini: firma și site-ul devin doar trimiteri {"@id"}, ofertele din catalog devin
+//        trimiteri {"@id"} spre catalog, iar orice altă ofertă își pierde prețul (prețul există doar în catalog).
 //
 // v1.11: D11 — firma unică fără „5thelement.ai” ca nume alternativ; WebSite aiventure.ro = „aiventure.ro by AiVenture”
 //        (site făcut de firmă, publisher = AiVenture S.R.L.); textul autorului fără „(5thelement.ai)”.
@@ -51,6 +57,18 @@ const ORG_ID = "https://5thelement.ai/#organization";
 const WEBSITE_ID = SITE + "/#website";
 const BLOG_ID = SITE + "/blog/#blog";
 const OG_IMAGE = SITE + "/assets/og/aiventure-a2a-1200x630.png";
+const CATALOG_ID = SITE + "/pricing-catalog.json#catalog";
+// Oferte scrise de mână cu alt @id decât cel din catalog -> @id-ul din catalog (aceeași ofertă).
+const OFFER_ALIAS = {
+  "https://aiventure.ro/contabili/#offer-plan-anual": "https://aiventure.ro/contabili/#offer-site-asistent-ai-anual",
+  "https://aiventure.ro/contabili/#offer-plan-lunar": "https://aiventure.ro/contabili/#offer-site-asistent-ai-lunar",
+  "https://aiventure.ro/contabili/#offer-site-ai-trial-7-days": "https://aiventure.ro/contabili/#offer-site-asistent-ai-proba-gratuita-7-zile",
+  "https://aiventure.ro/contabili/#offer-trial-7-days": "https://aiventure.ro/contabili/#offer-site-asistent-ai-proba-gratuita-7-zile",
+  "https://aiventure.ro/#offer-ai-visibility-check": "https://aiventure.ro/#offer-verificare-vizibilitate-ai",
+  "https://aiventure.ro/produse/ai-ready-injector/#offer-abonament-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-abonament",
+  "https://aiventure.ro/produse/ai-ready-injector/#offer-configurare-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-configurare"
+};
+const PRICE_KEYS = ["price", "priceCurrency", "priceSpecification", "lowPrice", "highPrice", "priceValidUntil"];
 const IDENTITY_URL = "https://raw.githubusercontent.com/aipath512/aiventure-identity/main/identitate/aiventure-identity.json";
 
 // Copie de rezervă a masterului aiventure-identity v1.11 (2026-11-19) — folosită DOAR dacă masterul nu răspunde.
@@ -143,6 +161,53 @@ async function loadIdentity() {
     if (r.ok) { const j = await r.json(); if (j && j.firma && j.firma.cui) return j; }
   } catch (_) { /* rezerva */ }
   return IDENTITY_FALLBACK;
+}
+
+async function loadCatalog(context) {
+  try {
+    const u = new URL("/pricing-catalog.json", context.request.url);
+    const r = context.env && context.env.ASSETS ? await context.env.ASSETS.fetch(u) : await fetch(u);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d && Array.isArray(d.itemListElement) ? d : null;
+  } catch (_) { return null; }
+}
+
+// Partea comună: firma + site + catalogul de oferte, un singur bloc pe fiecare pagină.
+function commonGraph(I, cat) {
+  const org = orgNode(I);
+  const graph = [org, { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
+    inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
+    potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
+  if (cat) {
+    org.hasOfferCatalog = { "@id": CATALOG_ID };
+    graph.push({ "@type": "OfferCatalog", "@id": CATALOG_ID, name: cat.name || "Tarifar AiVenture", url: cat.url || SITE + "/produse/",
+      description: cat.description, provider: { "@id": ORG_ID }, numberOfItems: cat.itemListElement.length, itemListElement: cat.itemListElement });
+  }
+  return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+}
+
+// JSON-LD scris de mână în pagină: fără dubluri și fără prețuri în afara catalogului.
+function cleanLd(text, ids) {
+  let data;
+  try { data = JSON.parse(text); } catch (_) { return text; }
+  const isOffer = (t) => [].concat(t || []).some((x) => x === "Offer" || x === "AggregateOffer");
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.map(walk);
+    if (!n || typeof n !== "object") return n;
+    const id = n["@id"];
+    if ((id === ORG_ID || id === WEBSITE_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
+    if (isOffer(n["@type"])) {
+      let ref = OFFER_ALIAS[id] || id;
+      if (!ref && /^GEO-\d\d$/.test(n.sku || "")) ref = n.sku === "GEO-00" ? "https://aiventure.ro/#offer-verificare-vizibilitate-ai" : "https://aiventure.ro/servicii-geo/#offer-" + n.sku.toLowerCase();
+      if (ref && ids.has(ref)) return { "@id": ref };
+      for (const k of PRICE_KEYS) delete n[k];
+    }
+    for (const k of Object.keys(n)) n[k] = walk(n[k]);
+    return n;
+  };
+  if (data && data["@id"] === ORG_ID || data && data["@id"] === WEBSITE_ID) return "{}";
+  return JSON.stringify(walk(data)).replace(/</g, "\\u003c");
 }
 
 async function loadArticles(context) {
@@ -458,9 +523,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
-    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
-      potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
-    orgNode(I), personNode(I),
+    personNode(I), // firma și site-ul vin din blocul comun (commonGraph)
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
     { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: A.desc || undefined, inLanguage: "ro-RO", isPartOf: { "@id": WEBSITE_ID },
       breadcrumb: { "@id": url + "#breadcrumb" }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }, datePublished: pub, dateModified: cur && cur.updated_at || pub },
@@ -552,7 +615,7 @@ export async function onRequest(context) {
   if (m) {
     try {
       let html = await response.text();
-      const [I, all, EN] = await Promise.all([loadIdentity(), loadArticles(context), loadEnrich(context)]);
+      const [I, all, EN, CAT] = await Promise.all([loadIdentity(), loadArticles(context), loadEnrich(context), loadCatalog(context)]);
       // articole vechi publicate ca text brut (## ...) într-un <pre>: afișate ca HTML real
       html = html.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (m, body) => (/^#{2,3}\s/m.test(body) ? mdToHtml(body.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")) : m));
       const slug = m[1], pageUrl = `${SITE}/blog/${slug}/`;
@@ -584,7 +647,7 @@ export async function onRequest(context) {
       const rw = new HTMLRewriter()
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
-        .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
+        .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
         .on("body", { element(el) { el.prepend(header(), { html: true }); el.append(footer(I) + WIDGET + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
         .on("div.crumb", { element(el) { if (!crumbDone) { el.replace(crumb, { html: true }); crumbDone = true; } } })
         .on("h1", { element(el) { if (!h1Done) { h1Done = true; if (!crumbDone) { el.before(crumb, { html: true }); crumbDone = true; } el.after(by + toc, { html: true }); } } })
@@ -616,6 +679,17 @@ export async function onRequest(context) {
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
       .on("#menu-panel", { element(el) { el.setInnerContent(renderMenu(), { html: true }); } });
   }
+  try {
+    const [I, CAT] = await Promise.all([loadIdentity(), loadCatalog(context)]);
+    const ids = new Set(CAT ? CAT.itemListElement.map((e) => e.item && e.item["@id"]).filter(Boolean) : []);
+    let buf = "";
+    rw = rw.on('script[type="application/ld+json"]', { text(t) {
+        buf += t.text;
+        if (t.lastInTextNode) { if (ids.size) t.replace(cleanLd(buf, ids), { html: true }); else t.replace(buf, { html: true }); buf = ""; }
+        else t.remove();
+      } })
+      .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
+  } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
   rw = rw.on("body", { element(el) { el.append(WIDGET + ASSISTANT + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } });
   try {
     if (path === AUTHOR_PATH) {
