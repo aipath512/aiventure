@@ -20,6 +20,37 @@
 /*.pdf
   X-Robots-Tag: index, follow
 
+# Resurse tehnice citibile de agenți AI, dar fără pagini separate în Google Search.
+# Sunt crawlable; nu le blocați din robots.txt.
+/rapoarte/ecbtax-verificare-tehnica-ai-2026-11-23/report.json
+  X-Robots-Tag: noindex
+
+/rapoarte/ecbtax-verificare-tehnica-ai-2026-11-23/manifest.json
+  X-Robots-Tag: noindex
+
+/rapoarte/ecbtax-3webobs-2026-11-23/manifest.json
+  X-Robots-Tag: noindex
+
+/ai-ready-score.json
+  X-Robots-Tag: noindex
+
+/adn.json
+  X-Robots-Tag: noindex
+
+/service-offer-contract.json
+  X-Robots-Tag: noindex
+
+/evidence.json
+  X-Robots-Tag: noindex
+
+/digital-dna.json
+  X-Robots-Tag: noindex
+
+# .ots este dovadă binară OpenTimestamps, nu un șablon OpenDocument.
+/blog/cine-cumpara-de-la-firma-ta-in-era-ai-umani-agentii/article.txt.ots
+  Content-Type: application/octet-stream
+  X-Robots-Tag: noindex
+
 # Copii de lucru pe adrese *.pages.dev: niciodată indexabile (nu afectează domeniul real)
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
