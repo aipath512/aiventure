@@ -1,0 +1,14 @@
+# Registrul servicii-geo.json = sursa unică. La fiecare modificare verifică automat:
+# amont/aval coerente, 11 servicii comerciale + GEO-00, prețuri și nume identice pe /servicii-geo/, Schema.org sincronizat.
+name: servicii-geo-verificare
+on:
+  push:
+    paths: ['servicii-geo.json', 'servicii-geo/index.html', 'scripts/servicii-geo.py']
+  workflow_dispatch:
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifică registrul și pagina
+        run: python3 scripts/servicii-geo.py --check

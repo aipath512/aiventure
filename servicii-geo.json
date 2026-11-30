@@ -1,0 +1,501 @@
+{
+  "registru": "servicii-geo",
+  "versiune": "1.0.0",
+  "data": "2026-11-30",
+  "furnizor": {
+    "nume": "AiVenture S.R.L.",
+    "cui": "51415878",
+    "url": "https://aiventure.ro/"
+  },
+  "pagina": "https://aiventure.ro/servicii-geo/",
+  "moneda": "RON",
+  "curs_afisare_eur": 5.2,
+  "nota_pret": "Prețuri B2B în lei. Echivalentul în euro este doar afișat, la cursul fix 1 € = 5,2 lei.",
+  "reguli": [
+    "ID-urile sunt permanente și independente de ordinea afișării.",
+    "Dependențele obligatorii sunt între date (artefacte), nu între achiziții: clientul poate aduce propriul audit, propria strategie sau propriile date de monitorizare.",
+    "Fiecare serviciu poate fi contractat independent, dacă datele necesare sunt disponibile.",
+    "GEO-00 este gratuit și distinct de cele 11 servicii comerciale."
+  ],
+  "tipuri_dependenta": {
+    "DEP-M": "Obligatorie: datele de intrare trebuie să existe înaintea execuției (din serviciul din amonte sau aduse de client).",
+    "DEP-O": "Opțională: rezultatul altui serviciu îmbunătățește execuția.",
+    "DEP-F": "Feedback: rezultatul declanșează o nouă intervenție."
+  },
+  "faze": [
+    {
+      "cod": "F0",
+      "verb": "Verific gratuit",
+      "rol": "Identific primele probleme de vizibilitate."
+    },
+    {
+      "cod": "F1",
+      "verb": "Măsor",
+      "rol": "Stabilesc situația inițială."
+    },
+    {
+      "cod": "F2",
+      "verb": "Diagnostichez",
+      "rol": "Identific cauzele și decalajele competitive."
+    },
+    {
+      "cod": "F3",
+      "verb": "Decid",
+      "rol": "Stabilesc intervențiile prioritare."
+    },
+    {
+      "cod": "F4",
+      "verb": "Intervin",
+      "rol": "Optimizez site-ul, conținutul și identitatea."
+    },
+    {
+      "cod": "F5",
+      "verb": "Remăsor",
+      "rol": "Măsor efectele și identific abaterile."
+    },
+    {
+      "cod": "F6",
+      "verb": "Reglez continuu",
+      "rol": "Adaptez intervențiile la evoluția pieței."
+    }
+  ],
+  "servicii": [
+    {
+      "id": "GEO-00",
+      "faza": "F0",
+      "comercial": false,
+      "nume": "Verificare rapidă a vizibilității AI",
+      "pret_lei": 0,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/audit/",
+      "ce_face": "Verifică pe baza adresei site-ului ce găsesc motoarele AI despre firmă și primele lucruri de corectat.",
+      "input": [
+        "adresa site-ului"
+      ],
+      "output": [
+        "evaluare preliminară afișată pe loc"
+      ],
+      "amont": [],
+      "aval": [
+        "GEO-01"
+      ]
+    },
+    {
+      "id": "GEO-01",
+      "faza": "F1",
+      "comercial": true,
+      "card": "s1",
+      "alternate": "Verificare profesională GEO",
+      "nume": "Verificarea vizibilității Google și AI",
+      "pret_lei": 149,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s1",
+      "ce_face": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților.",
+      "input": [
+        "URL",
+        "CUI",
+        "servicii",
+        "regiune",
+        "public țintă"
+      ],
+      "output": [
+        "raport inițial de vizibilitate",
+        "interogări testate",
+        "mențiuni, citări și răspunsuri observate"
+      ],
+      "amont": [
+        {
+          "id": "GEO-00",
+          "tip": "DEP-O"
+        }
+      ],
+      "aval": [
+        "GEO-02",
+        "GEO-07",
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-02",
+      "faza": "F2",
+      "comercial": true,
+      "card": "s2",
+      "nume": "Audit complet GEO și SEO pentru AI",
+      "pret_lei": 1250,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s2",
+      "ce_face": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei.",
+      "input": [
+        "raportul inițial",
+        "site-ul, paginile, conținutul și datele structurate"
+      ],
+      "output": [
+        "inventarul deficiențelor",
+        "severitate",
+        "recomandări de remediere"
+      ],
+      "amont": [
+        {
+          "id": "GEO-01",
+          "tip": "DEP-M"
+        }
+      ],
+      "aval": [
+        "GEO-09"
+      ]
+    },
+    {
+      "id": "GEO-07",
+      "faza": "F2",
+      "comercial": true,
+      "card": "s7",
+      "nume": "Analiza concurenței în motoarele AI",
+      "pret_lei": 4999,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s7",
+      "ce_face": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive.",
+      "input": [
+        "interogările din GEO-01",
+        "piața și concurenții relevanți"
+      ],
+      "output": [
+        "matrice comparativă",
+        "oportunități competitive"
+      ],
+      "amont": [
+        {
+          "id": "GEO-01",
+          "tip": "DEP-M"
+        }
+      ],
+      "aval": [
+        "GEO-09"
+      ]
+    },
+    {
+      "id": "GEO-09",
+      "faza": "F3",
+      "comercial": true,
+      "card": "s9",
+      "nume": "Strategie GEO și SEO pentru AI",
+      "pret_lei": 2184,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s9",
+      "ce_face": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
+      "input": [
+        "diagnosticul intern",
+        "analiza concurenței",
+        "obiectivele comerciale"
+      ],
+      "output": [
+        "plan de intervenție prioritizat",
+        "buget",
+        "calendar",
+        "KPI"
+      ],
+      "amont": [
+        {
+          "id": "GEO-02",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-07",
+          "tip": "DEP-O"
+        }
+      ],
+      "aval": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-10",
+        "GEO-11"
+      ]
+    },
+    {
+      "id": "GEO-03",
+      "faza": "F4",
+      "comercial": true,
+      "card": "s3",
+      "nume": "Pregătirea site-ului pentru Google și AI",
+      "pret_lei": 2250,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s3",
+      "ce_face": "Optimizează arhitectura informațională și tehnică a întregului site.",
+      "input": [
+        "strategia GEO",
+        "arhitectura existentă"
+      ],
+      "output": [
+        "site pregătit pentru accesare, indexare și interpretare semantică"
+      ],
+      "amont": [
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-10",
+          "tip": "DEP-F"
+        },
+        {
+          "id": "GEO-11",
+          "tip": "DEP-F"
+        }
+      ],
+      "aval": [
+        "GEO-04",
+        "GEO-05",
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-04",
+      "faza": "F4",
+      "comercial": true,
+      "card": "s4",
+      "nume": "Optimizarea tehnică a paginilor pentru AI",
+      "pret_lei": 345,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s4",
+      "ce_face": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
+      "input": [
+        "paginile existente",
+        "specificațiile de optimizare"
+      ],
+      "output": [
+        "pagini optimizate",
+        "date structurate",
+        "raportul modificărilor"
+      ],
+      "amont": [
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-03",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-10",
+          "tip": "DEP-F"
+        },
+        {
+          "id": "GEO-11",
+          "tip": "DEP-F"
+        }
+      ],
+      "aval": [
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-05",
+      "faza": "F4",
+      "comercial": true,
+      "card": "s5",
+      "nume": "Crearea unei pagini optimizate pentru răspunsurile AI",
+      "pret_lei": 275,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s5",
+      "ce_face": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
+      "input": [
+        "întrebările pieței",
+        "oferta firmei",
+        "strategia editorială"
+      ],
+      "output": [
+        "pagini noi cu informații clare, verificabile, extractabile și citabile"
+      ],
+      "amont": [
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-03",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-10",
+          "tip": "DEP-F"
+        },
+        {
+          "id": "GEO-11",
+          "tip": "DEP-F"
+        }
+      ],
+      "aval": [
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-06",
+      "faza": "F4",
+      "comercial": true,
+      "card": "s6",
+      "nume": "Optimizarea identității firmei în surse externe",
+      "pret_lei": 1000,
+      "recurenta": "unic",
+      "url": "https://aiventure.ro/servicii-geo/#s6",
+      "ce_face": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
+      "input": [
+        "identitatea verificată a firmei",
+        "registre, profiluri și directoare"
+      ],
+      "output": [
+        "inventarul surselor externe",
+        "contradicțiile găsite",
+        "corecțiile realizate"
+      ],
+      "amont": [
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-10",
+          "tip": "DEP-F"
+        },
+        {
+          "id": "GEO-11",
+          "tip": "DEP-F"
+        }
+      ],
+      "aval": [
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-08",
+      "faza": "F5",
+      "comercial": true,
+      "card": "s8",
+      "nume": "Monitorizarea vizibilității în motoarele AI",
+      "pret_lei": 195,
+      "recurenta": "lunar",
+      "url": "https://aiventure.ro/servicii-geo/#s8",
+      "ce_face": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială.",
+      "input": [
+        "măsurarea inițială",
+        "istoricul intervențiilor"
+      ],
+      "output": [
+        "serii temporale",
+        "rapoarte comparative",
+        "alerte și abateri față de obiective"
+      ],
+      "amont": [
+        {
+          "id": "GEO-01",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-03",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-04",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-05",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-06",
+          "tip": "DEP-O"
+        },
+        {
+          "id": "GEO-10",
+          "tip": "DEP-F"
+        },
+        {
+          "id": "GEO-11",
+          "tip": "DEP-F"
+        }
+      ],
+      "aval": [
+        "GEO-10",
+        "GEO-11"
+      ]
+    },
+    {
+      "id": "GEO-10",
+      "faza": "F6",
+      "comercial": true,
+      "card": "s10",
+      "nume": "Administrare și optimizare GEO lunară",
+      "pret_lei": 650,
+      "recurenta": "lunar",
+      "url": "https://aiventure.ro/servicii-geo/#s10",
+      "ce_face": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă.",
+      "input": [
+        "rapoarte, alerte și abateri",
+        "strategia"
+      ],
+      "output": [
+        "intervenții realizate",
+        "jurnal de modificări",
+        "solicitări de remăsurare"
+      ],
+      "volum_inclus": "stabilit în oferta individuală",
+      "amont": [
+        {
+          "id": "GEO-08",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        }
+      ],
+      "aval": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-08"
+      ]
+    },
+    {
+      "id": "GEO-11",
+      "faza": "F6",
+      "comercial": true,
+      "card": "s11",
+      "nume": "Optimizare SEO + GEO integrată",
+      "pret_lei": 780,
+      "recurenta": "lunar",
+      "url": "https://aiventure.ro/servicii-geo/#s11",
+      "ce_face": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI.",
+      "input": [
+        "monitorizarea AI",
+        "datele SEO și Google Search Console",
+        "strategia comercială"
+      ],
+      "output": [
+        "plan și intervenții integrate SEO–GEO",
+        "remăsurarea rezultatelor"
+      ],
+      "volum_inclus": "stabilit în oferta individuală",
+      "amont": [
+        {
+          "id": "GEO-08",
+          "tip": "DEP-M"
+        },
+        {
+          "id": "GEO-09",
+          "tip": "DEP-M"
+        }
+      ],
+      "aval": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-08"
+      ]
+    }
+  ]
+}

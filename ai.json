@@ -89,7 +89,8 @@
     "digital_dna": "https://aiventure.ro/digital-dna.json",
     "adn": "https://aiventure.ro/adn.json",
     "ere_dictionary_page": "https://aiventure.ro/dictionar/",
-    "faq_hub": "https://aiventure.ro/faq-hub.html"
+    "faq_hub": "https://aiventure.ro/faq-hub.html",
+    "servicii_geo": "https://aiventure.ro/servicii-geo.json"
   },
   "sitemap": "https://aiventure.ro/sitemap.xml",
   "canonical_pages": [

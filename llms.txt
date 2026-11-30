@@ -36,7 +36,8 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 - AI KEY MAKER: 290 € (plată unică).
 - ECO TWINS B2B: 1.490 € (plată unică).
 - BUSINESS: la ofertă.
-- Toate prețurile sunt în EUR, fără TVA. Catalogul canonic: https://aiventure.ro/pricing-catalog.json.
+- Prețurile de mai sus sunt în EUR, fără TVA. Catalogul canonic: https://aiventure.ro/pricing-catalog.json.
+- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 149 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru cu faze și dependențe: https://aiventure.ro/servicii-geo.json
 
 ## Parcursul clientului
 
@@ -84,6 +85,7 @@ Principiu A2A: THE EDGE MUST NEVER INVENT THE OFFER DURING A TRANSACTION — pre
 ## Machine-readable resources
 
 - https://aiventure.ro/ai.json
+- https://aiventure.ro/servicii-geo.json
 - https://aiventure.ro/entities.json
 - https://aiventure.ro/intents.json
 - https://aiventure.ro/web-om/intents.json
