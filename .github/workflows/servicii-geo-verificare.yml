@@ -1,14 +1,26 @@
-# Registrul servicii-geo.json = sursa unică. La fiecare modificare verifică automat:
-# amont/aval coerente, 11 servicii comerciale + GEO-00, prețuri și nume identice pe /servicii-geo/, Schema.org sincronizat.
+# Registrul servicii-geo.json = sursa unică. La fiecare modificare:
+# 1) sincronizează automat datele (pagina /servicii-geo/, llms.txt, ai.json) cu data registrului și face commit dacă e nevoie;
+# 2) verifică amont/aval, 11 servicii + GEO-00, prețuri și nume identice pe pagină, Schema.org și datele.
 name: servicii-geo-verificare
 on:
   push:
-    paths: ['servicii-geo.json', 'servicii-geo/index.html', 'scripts/servicii-geo.py']
+    paths: ['servicii-geo.json', 'servicii-geo/index.html', 'scripts/servicii-geo.py', 'llms.txt', 'ai.json']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   verifica:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sincronizează datele cu registrul
+        run: |
+          python3 scripts/servicii-geo.py --sync
+          if ! git diff --quiet; then
+            git config user.name "servicii-geo-bot"
+            git config user.email "contact@5thelement.ai"
+            git commit -am "Sincronizare automată: date aliniate pe registrul servicii-geo.json"
+            git push
+          fi
       - name: Verifică registrul și pagina
         run: python3 scripts/servicii-geo.py --check

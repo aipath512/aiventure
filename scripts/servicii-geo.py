@@ -3,11 +3,43 @@
 
   python3 scripts/servicii-geo.py --check   # validează registrul și pagina (folosit de GitHub Actions)
   python3 scripts/servicii-geo.py --sync    # rescrie în pagină prețurile cardurilor și OfferCatalog (Schema.org)
+                                            # + data registrului în pagină, llms.txt și ai.json (NC-02, NC-03, NC-04)
 """
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REG = ROOT / 'servicii-geo.json'
 PAGE = ROOT / 'servicii-geo' / 'index.html'
+LLMS = ROOT / 'llms.txt'
+AIJSON = ROOT / 'ai.json'
+LUNI = ['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie']
+
+def data_ro(iso):
+    y, m, d = iso.split('-'); return f"{int(d)} {LUNI[int(m)-1]} {y}"
+
+def date_issues(d, fix=False):
+    """Data registrului trebuie să apară în pagină (data tarifelor), llms.txt (Updated) și ai.json (generated_at).
+    Nicio dată nu poate rămâne mai veche decât registrul."""
+    err, data = [], d['data']
+    html = PAGE.read_text()
+    m = re.search(r'Tarifele sunt valorile aprobate la ([^.]+)\.', html)
+    want = data_ro(data)
+    if not m: err.append('pagina: lipsește fraza cu data tarifelor')
+    elif m.group(1) != want:
+        if fix: PAGE.write_text(html[:m.start(1)] + want + html[m.end(1):])
+        else: err.append(f'pagina: tarife datate {m.group(1)} ≠ registru {want}')
+    t = LLMS.read_text()
+    m = re.search(r'^Updated: (\d{4}-\d{2}-\d{2})$', t, re.M)
+    if not m: err.append('llms.txt: lipsește linia Updated')
+    elif m.group(1) < data:
+        if fix: LLMS.write_text(t[:m.start(1)] + data + t[m.end(1):])
+        else: err.append(f'llms.txt: Updated {m.group(1)} < registru {data}')
+    j = AIJSON.read_text()
+    m = re.search(r'"generated_at": "(\d{4}-\d{2}-\d{2})[^"]*"', j)
+    if not m: err.append('ai.json: lipsește generated_at')
+    elif m.group(1) < data:
+        if fix: AIJSON.write_text(j[:m.start()] + f'"generated_at": "{data}T00:00:00+02:00"' + j[m.end():])
+        else: err.append(f'ai.json: generated_at {m.group(1)} < registru {data}')
+    return err
 
 def lei(n, rec):
     t = f"{n:,}".replace(',', '.') + ' lei'
@@ -74,8 +106,9 @@ if __name__ == '__main__':
     html = PAGE.read_text()
     if '--sync' in sys.argv and not errs:
         _, html = page_issues(d, html, fix=True); PAGE.write_text(html)
+        date_issues(d, fix=True)
     perr, _ = page_issues(d, PAGE.read_text())
-    errs += perr
+    errs += perr + date_issues(d)
     for e in errs: print('EROARE:', e)
     print('OK: registrul și pagina sunt sincronizate' if not errs else f'{len(errs)} erori')
     sys.exit(1 if errs else 0)
