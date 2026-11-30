@@ -2,7 +2,7 @@
 // v1.12 · 2026-11-30
 //
 // v1.12: PARTEA COMUNĂ schema.org, scrisă o singură dată și pusă pe TOATE paginile (inclusiv homepage și articole):
-//        firma (din masterul aiventure-identity), site-ul „aiventure.ro by AiVenture” și catalogul de oferte cu prețuri
+//        site-ul „aiventure.ro by AiVenture” și catalogul de oferte cu prețuri
 //        (din /pricing-catalog.json = sursa unică a prețurilor, în lei, fără TVA; GEO vine din servicii-geo.json).
 //        În JSON-LD-ul scris de mână în pagini: firma și site-ul devin doar trimiteri {"@id"}, ofertele din catalog devin
 //        trimiteri {"@id"} spre catalog, iar orice altă ofertă își pierde prețul (prețul există doar în catalog).
@@ -174,15 +174,17 @@ async function loadCatalog(context) {
 }
 
 // Partea comună: firma + site + catalogul de oferte, un singur bloc pe fiecare pagină.
+// Nodul complet al firmei îl pune stratul de rețea aiventure-legal-worker (o singură definiție pe toate site-urile);
+// aici firma apare doar ca trimitere @id. Ofertele fără preț („la cerere”) nu intră în catalogul schema.org.
 function commonGraph(I, cat) {
-  const org = orgNode(I);
-  const graph = [org, { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
+  const graph = [{ "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   if (cat) {
-    org.hasOfferCatalog = { "@id": CATALOG_ID };
+    const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
+    const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => ({ ...e, position: i + 1 }));
     graph.push({ "@type": "OfferCatalog", "@id": CATALOG_ID, name: cat.name || "Tarifar AiVenture", url: cat.url || SITE + "/produse/",
-      description: cat.description, provider: { "@id": ORG_ID }, numberOfItems: cat.itemListElement.length, itemListElement: cat.itemListElement });
+      description: cat.description, provider: { "@id": ORG_ID }, numberOfItems: items.length, itemListElement: items });
   }
   return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
@@ -610,11 +612,6 @@ export async function onRequest(context) {
 
   const url = new URL(context.request.url);
   const path = url.pathname;
-  if (url.searchParams.get("__aiv") === "cat") {
-    const CAT = await loadCatalog(context);
-    if (url.searchParams.get("h") === "1") { const I = await loadIdentity(); return new Response("<!doctype html><html><head>" + commonGraph(I, CAT) + "</head><body>x</body></html>", { headers: { "content-type": url.searchParams.get("t") === "j" ? "application/json" : "text/html; charset=utf-8", "cache-control": "no-store" } }); }
-    return new Response(JSON.stringify({ n: CAT && CAT.itemListElement.length, i14: CAT && CAT.itemListElement[13], g: commonGraph(IDENTITY_FALLBACK, CAT) }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-  }
   const m = /^\/blog\/([a-z0-9-]+)\/$/.exec(path);
 
   if (m) {
