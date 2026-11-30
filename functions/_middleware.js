@@ -1,5 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
-// v1.10 · 2026-11-30
+// v1.11 · 2026-11-30
+//
+// v1.11: D11 — firma unică fără „5thelement.ai” ca nume alternativ; WebSite aiventure.ro = „aiventure.ro by 5thelement.ai”
+//        (isPartOf https://5thelement.ai/#website); textul autorului fără „(5thelement.ai)”.
 //
 // v1.10: butonul din articolul despre costuri = „Solicită verificarea GEO · 149 lei”; fiecare clic se numără separat
 //        în D1 aiventure-leads, tabela clic (ev=cta_articol_costuri_149); cererile reușite rămân în leads, cu UTM.
@@ -54,7 +57,7 @@ const IDENTITY_URL = "https://raw.githubusercontent.com/aipath512/aiventure-iden
 const IDENTITY_FALLBACK = {
   _meta: { versiune: "1.11 (copie de rezervă)" },
   firma: {
-    denumire_legala: "AiVenture S.R.L.", brand_operare: "5thelement.ai",
+    denumire_legala: "AiVenture S.R.L.", site_principal: "https://5thelement.ai/",
     cui: "51415878", cod_tva: "RO51415878", euid: "ROONRC.J2025016406000", nr_registrul_comertului: "J2025016406000",
     data_infiintare: "2025-03-07", caen_principal: "6210",
     sediu: { strada: "Drumul Pădurea Pustnicu nr. 141C, Corp A, Etaj 2, Ap. 5", localitate: "București", sector: "Sector 1", cod_postal: "014044", tara: "RO" },
@@ -439,7 +442,7 @@ function personNode(I) {
 function orgNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
-    alternateName: ["AiVenture", "5thelement.ai"], url: "https://5thelement.ai/", taxID: f.cui, areaServed: "RO",
+    alternateName: "AiVenture", url: "https://5thelement.ai/", taxID: f.cui, areaServed: "RO",
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
@@ -455,7 +458,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
-    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
+    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by 5thelement.ai", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": "https://5thelement.ai/#website" },
       potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
     orgNode(I), personNode(I),
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
@@ -510,7 +513,7 @@ function articleBlocks(I, all, slug, pageUrl) {
   const cur = all.find((a) => a.slug === slug);
   const title = cur ? cur.title : "";
   const author = `<section class="aiv-box" id="autor" aria-label="Despre autor"><h2>Despre autor: ${lnk(AUTHOR_PATH, AUTHOR_NAME)}</h2>
-<p><strong>${esc(AUTHOR_NAME)}</strong> este fondatorul ${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} (${esc((I.firma || {}).brand_operare || "5thelement.ai")}), arhitect de sisteme informatice, cu peste 40 de ani de experiență (IBM Global Services, Cap Gemini, Société Générale, Crédit Agricole). ORCID ${lnk("https://orcid.org/0009-0002-5498-1046", "0009-0002-5498-1046")} · ${lnk(((I.profiluri || {}).linkedin_personal) || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", "LinkedIn")} · ${lnk(AUTHOR_PATH, "toate articolele")}.</p>
+<p><strong>${esc(AUTHOR_NAME)}</strong> este fondatorul ${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")}, arhitect de sisteme informatice, cu peste 40 de ani de experiență (IBM Global Services, Cap Gemini, Société Générale, Crédit Agricole). ORCID ${lnk("https://orcid.org/0009-0002-5498-1046", "0009-0002-5498-1046")} · ${lnk(((I.profiluri || {}).linkedin_personal) || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", "LinkedIn")} · ${lnk(AUTHOR_PATH, "toate articolele")}.</p>
 <h2 style="font-size:17px;margin-top:16px">Publicat de</h2>
 ${legalList(I)}</section>`;
   const share = `<section class="aiv-box" aria-label="Distribuiți"><h2>Distribuiți</h2>

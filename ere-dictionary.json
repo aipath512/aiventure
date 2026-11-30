@@ -178,46 +178,6 @@
       ]
     },
     {
-      "id": "E_BRAND_AIVENTURE",
-      "type": "Brand",
-      "name": "AiVenture",
-      "canonical_uri": "https://aiventure.ro/#brand",
-      "identity_keys": [
-        "name",
-        "canonical_uri"
-      ],
-      "attributes": [
-        {
-          "name": "name",
-          "datatype": "string",
-          "required": true,
-          "multiplicity": "1",
-          "description": ""
-        },
-        {
-          "name": "canonical_uri",
-          "datatype": "uri",
-          "required": true,
-          "multiplicity": "1",
-          "description": ""
-        },
-        {
-          "name": "slogan",
-          "datatype": "string",
-          "required": false,
-          "multiplicity": "0..N",
-          "description": ""
-        },
-        {
-          "name": "visual_identity",
-          "datatype": "uri",
-          "required": false,
-          "multiplicity": "0..N",
-          "description": ""
-        }
-      ]
-    },
-    {
       "id": "E_WEBSITE_AIVENTURE",
       "type": "Website",
       "name": "aiventure.ro",
@@ -1398,13 +1358,6 @@
     }
   ],
   "relationship_instances": [
-    {
-      "subject": "E_ORG_AIVENTURE",
-      "predicate": "HAS_BRAND",
-      "object": "E_BRAND_AIVENTURE",
-      "inverse_predicate": "BRAND_OF",
-      "level": "L1_IDENTITY"
-    },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "OWNS_WEBSITE",

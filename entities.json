@@ -11,9 +11,7 @@
       "canonical_uri": "https://5thelement.ai/#organization",
       "name": "AiVenture S.R.L.",
       "relationships": {
-        "HAS_BRAND": [
-          "E_BRAND_AIVENTURE"
-        ],
+        "HAS_BRAND": [],
         "PROVIDES": [
           "E_SERVICE_AGENT_READY_B2B"
         ],
@@ -22,20 +20,6 @@
         ],
         "PUBLISHES": [
           "E_WEBSITE_AIVENTURE"
-        ]
-      }
-    },
-    {
-      "id": "E_BRAND_AIVENTURE",
-      "type": "Brand",
-      "canonical_uri": "https://aiventure.ro/#brand",
-      "name": "AiVenture",
-      "relationships": {
-        "BELONGS_TO": [
-          "E_ORG_AIVENTURE"
-        ],
-        "REPRESENTS": [
-          "Agent-Ready B2B Services"
         ]
       }
     },
