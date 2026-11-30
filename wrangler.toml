@@ -21,3 +21,8 @@ database_id = "81d5bfde-6e3c-4fc2-b33d-3502706564a1"
 # [[r2_buckets]]
 # binding = "WAOR2"
 # bucket_name = "aiventure-wao-jurnal"
+
+# E-mail prin Worker-ul central aiventure-email (cheia Resend stă doar acolo) — 2026-11-30
+[[services]]
+binding = "EMAIL"
+service = "aiventure-email"
