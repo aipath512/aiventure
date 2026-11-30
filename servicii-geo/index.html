@@ -94,11 +94,22 @@ body #aiventure-legal-strip{display:none!important}
   recommended.append(recommendCheck,recommendText);
   options.append(recommended);
   const choices=[];
+  function priceOf(code){
+    const card=document.getElementById('s'+parseInt(code,10));
+    if(!card)return '';
+    for(const st of card.querySelectorAll('.prices strong')){
+      const t=st.textContent.trim();
+      if(/\d/.test(t))return t;
+    }
+    return '';
+  }
   for(const option of Array.from(select.options).slice(1)){
     const label=document.createElement('label');
     const checkbox=document.createElement('input');
     checkbox.type='checkbox';
     const name=document.createElement('span');
+    const price=priceOf(option.textContent.slice(0,2));
+    option.textContent=option.textContent+(price?' · '+price:'');
     name.textContent=option.textContent;
     label.append(checkbox,name);
     options.append(label);
@@ -113,7 +124,18 @@ body #aiventure-legal-strip{display:none!important}
   recommendCheck.addEventListener('change',()=>{if(recommendCheck.checked)choices.forEach(x=>x.checkbox.checked=false);refresh()});
   choices.forEach(x=>x.checkbox.addEventListener('change',()=>{if(x.checkbox.checked)recommendCheck.checked=false;refresh()}));
   function preselect(code){if(!code)return;let hit=false;choices.forEach(x=>{x.checkbox.checked=x.name.startsWith(code+' ');if(x.checkbox.checked)hit=true});if(hit){recommendCheck.checked=false;refresh()}}
-  try{preselect((new URLSearchParams(location.search).get('serviciu')||'').padStart(2,'0').slice(0,2))}catch(_){}
+  try{
+    const code=(new URLSearchParams(location.search).get('serviciu')||'').padStart(2,'0').slice(0,2);
+    preselect(code);
+    const hit=choices.find(x=>x.checkbox.checked);
+    if(hit){
+      const intro=document.createElement('p');
+      intro.id='geo-preselect';
+      intro.style.cssText='margin:0 0 6px;padding:12px 14px;border:1px solid #c5a34b;border-radius:8px;background:#1b1b1b;color:#f4f4f4';
+      intro.innerHTML='<strong>Ai ales:</strong> '+hit.name.replace(/</g,'&lt;')+'.<br>Completează site-ul firmei și e-mailul. Îți confirmăm termenul înainte de orice plată.';
+      form.prepend(intro);
+    }
+  }catch(_){}
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-serviciu]');if(a)preselect(a.getAttribute('data-serviciu'))});
   picker.append(summary,options);
   select.before(picker);
