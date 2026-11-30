@@ -1,0 +1,23 @@
+# sitemap.xml se regenerează singur la orice modificare de pagină (scripts/sitemap.py): pagini publice, fără noindex și fără redirecționări.
+name: sitemap
+on:
+  push:
+    paths: ['**/*.html', '_redirects', 'scripts/sitemap.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerează sitemap.xml
+        run: |
+          python3 scripts/sitemap.py
+          if ! git diff --quiet sitemap.xml; then
+            git config user.name "sitemap-bot"
+            git config user.email "contact@5thelement.ai"
+            git commit -m "Sitemap regenerat automat" sitemap.xml
+            git pull --rebase -q || true
+            git push
+          fi

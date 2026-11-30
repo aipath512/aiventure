@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.14: comutatorul nu atinge prețurile din exemple (/intentii/, /blog/, /assets/, zonele data-aiv-no-convert).
 // v1.13: comutator lei / € (implicit lei, € rotunjit la întreg, 1 € = 5,2 lei) pe toate paginile cu prețuri, lângă butonul de temă;
 //        Web-Om, Web-AI și Web-A2A scoase din meniul global (nu mai sunt în ofertă).
 //
@@ -118,7 +119,7 @@ function wrap(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{a
   var f=document.createDocumentFragment();out.forEach(function(n){f.appendChild(n)});t.parentNode.replaceChild(f,t)});}
 function apply(m){document.querySelectorAll('[data-aiv-pret]').forEach(function(el){show(el,m)});
  document.querySelectorAll('.aiv-moneda').forEach(function(b){b.textContent=m==='eur'?'\\u20ac':'lei';b.setAttribute('aria-label',m==='eur'?'Pre\\u021buri \\u00een euro. Ap\\u0103sa\\u021bi pentru lei':'Pre\\u021buri \\u00een lei. Ap\\u0103sa\\u021bi pentru euro')})}
-function init(){wrap(document.body);if(!document.querySelector('[data-aiv-pret]'))return;
+function init(){if(/^\\/(intentii|blog|assets)(-|\\/|$)/.test(location.pathname))return;wrap(document.body);if(!document.querySelector('[data-aiv-pret]'))return;
  var ref=document.querySelector('.aiv-gh-theme')||document.getElementById('theme');
  if(ref&&!document.querySelector('.aiv-moneda')){var b=document.createElement('button');b.type='button';b.className=ref.className+' aiv-moneda';
   b.style.cssText='width:auto;min-width:46px;padding:0 10px;font-size:15px;font-weight:700';b.title='1 \\u20ac = 5,2 lei';
