@@ -24,7 +24,7 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 
 ## Oferta și prețuri (EUR, fără TVA)
 
-- Verificare vizibilitate AI: gratuită, un test pentru fiecare CUI.
+- Verificare vizibilitate AI: gratuită, un test pe zi pentru fiecare site; rezultat imediat pe ecran, raport complet pe e-mail.
 - FirmsFinder: căutare gratuită; export și monitorizare 3,99 €/lună sau 39,99 €/an.
 - Site + Asistent AI: 10 €/lună sau 96 €/an.
 - 3WEBOBS: 49 € (plată unică).

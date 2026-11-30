@@ -16,7 +16,7 @@
         "seller": {
           "@id": "https://5thelement.ai/#organization"
         },
-        "description": "Verificare gratuită, fără card, un test pentru fiecare CUI. Analizăm cum apare firma în Google și în răspunsurile AI, identificăm întrebările clienților la care site-ul nu răspunde și recomandăm acțiuni prioritizate. Rezultatul este transmis pe e-mail, de regulă în 24 de ore lucrătoare.",
+        "description": "Verificare gratuită, fără card, un test pe zi pentru fiecare site. Analizăm cum apare firma în Google și în răspunsurile AI, identificăm întrebările clienților la care site-ul nu răspunde și recomandăm acțiuni prioritizate. Rezultatul apare imediat pe ecran; raportul complet se trimite pe e-mail, dacă vizitatorul lasă adresa.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Service",
@@ -34,7 +34,7 @@
         "eligibleQuantity": {
           "@type": "QuantitativeValue",
           "value": 1,
-          "unitText": "test per CUI"
+          "unitText": "test pe zi per site"
         },
         "@id": "https://aiventure.ro/#offer-verificare-vizibilitate-ai"
       }
