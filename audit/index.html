@@ -102,10 +102,19 @@ const ETI = { DA: ['e-da', 'Te cunoaște'], PARTIAL: ['e-partial', 'Te cunoaște
 let scan = null, motoare = [], urlCurent = '';
 const utm = (() => { try { const p = new URLSearchParams(location.search); const o = {}; for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) if (p.get(k)) o[k] = p.get(k); return o; } catch { return {}; } })();
 
+function motiv(e) {
+  e = String(e || '').toLowerCase();
+  if (/quota|credit|billing|balance|insufficient/.test(e)) return 'creditul AiVenture pentru acest motor AI este epuizat; testul cu el se reia după reîncărcare.';
+  if (/high demand|overloaded|try again|503|529|unavailable/.test(e)) return 'motorul AI era supraîncărcat în acel moment; reîncercați mai târziu.';
+  if (/timp|timeout|abort/.test(e)) return 'motorul AI nu a răspuns în timpul alocat.';
+  if (/cheie|api_key|not configured/.test(e)) return 'motorul AI nu este încă activat pentru acest test.';
+  if (!e) return 'motorul AI nu a răspuns la acest test.';
+  return 'motorul AI a răspuns cu o eroare tehnică.';
+}
 function cardMotor(m) {
   if (!m) return '';
   if (m.status === 'ASTEAPTA') return `<div class="motor"><h3>${esc(m.motor)}</h3><span class="eti e-na">Întreb…</span></div>`;
-  if (m.status !== 'PASS') return `<div class="motor"><h3>${esc(m.motor)}</h3><span class="eti e-na">Indisponibil acum</span><p class="mic">Motorul nu a răspuns la acest test. Celelalte rezultate rămân valabile.</p></div>`;
+  if (m.status !== 'PASS') return `<div class="motor"><h3>${esc(m.motor)}</h3><span class="eti e-na">Indisponibil acum</span><p class="mic"><b>Motiv:</b> ${esc(motiv(m.eroare))} Celelalte rezultate rămân valabile.</p></div>`;
   const r = m.rezultat, [cls, txt] = ETI[r.te_cunoaste] || ETI.NU;
   return `<div class="motor"><h3>${esc(m.motor)}</h3><span class="mic">${esc(m.mod)}</span><br><span class="eti ${cls}">${txt}</span>
 <p><span class="lbl">Fără site</span><br>${esc(r.raspuns_fara_site)}</p>
