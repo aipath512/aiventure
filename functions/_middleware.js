@@ -1,8 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.11 · 2026-11-30
 //
-// v1.11: D11 — firma unică fără „5thelement.ai” ca nume alternativ; WebSite aiventure.ro = „aiventure.ro by 5thelement.ai”
-//        (isPartOf https://5thelement.ai/#website); textul autorului fără „(5thelement.ai)”.
+// v1.11: D11 — firma unică fără „5thelement.ai” ca nume alternativ; WebSite aiventure.ro = „aiventure.ro by AiVenture”
+//        (site făcut de firmă, publisher = AiVenture S.R.L.); textul autorului fără „(5thelement.ai)”.
 //
 // v1.10: butonul din articolul despre costuri = „Solicită verificarea GEO · 149 lei”; fiecare clic se numără separat
 //        în D1 aiventure-leads, tabela clic (ev=cta_articol_costuri_149); cererile reușite rămân în leads, cu UTM.
@@ -458,7 +458,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
-    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by 5thelement.ai", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": "https://5thelement.ai/#website" },
+    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
       potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
     orgNode(I), personNode(I),
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
