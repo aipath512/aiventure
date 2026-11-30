@@ -137,7 +137,7 @@ def render_faze(d):
 
 def catalog(d):
     """v1.2.0 — fiecare ofertă poartă vânzătorul, aria deservită, disponibilitatea, serviciul oferit și volumul inclus."""
-    org = {"@id": "https://aiventure.ro/#organization"}
+    org = {"@id": "https://5thelement.ai/#organization"}
     tva = bool(d.get('vat_included', False))
     items = []
     for s in d['servicii']:
@@ -173,7 +173,7 @@ def page_issues(d, html, fix=False):
     cat = next(g for g in data['@graph'] if g.get('@type') == 'OfferCatalog')
     if cat['itemListElement'] != catalog(d):
         if fix:
-            cat['itemListElement'] = catalog(d); cat['provider'] = {"@id": "https://aiventure.ro/#organization"}
+            cat['itemListElement'] = catalog(d); cat['provider'] = {"@id": "https://5thelement.ai/#organization"}
             html = html[:m.start(1)] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + html[m.end(1):]
         else: err.append('OfferCatalog (Schema.org) nu e sincronizat cu registrul')
     return err, html
