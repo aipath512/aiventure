@@ -37,7 +37,7 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 - ECO TWINS B2B: 1.490 € (plată unică).
 - BUSINESS: la ofertă.
 - Prețurile de mai sus sunt în EUR, fără TVA. Catalogul canonic: https://aiventure.ro/pricing-catalog.json.
-- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 149 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru cu faze și dependențe: https://aiventure.ro/servicii-geo.json
+- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 149 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru v1.1.0 cu faze, dependențe și contracte informaționale (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
 
 ## Parcursul clientului
 

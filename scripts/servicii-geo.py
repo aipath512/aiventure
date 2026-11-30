@@ -65,6 +65,29 @@ def validate(d):
         for b in s['aval']:
             if b not in by: err.append(f"{s['id']}: aval inexistent {b}")
             elif s['id'] not in [a['id'] for a in by[b]['amont']]: err.append(f"{s['id']}: {b} e în aval, dar {s['id']} lipsește din amontele lui")
+    # v1.1.0 — contracte informaționale: artefactele trebuie să fie coerente cu serviciile
+    arts = {a['artifact_id']: a for a in d.get('artefacte', [])}
+    for s in d['servicii']:
+        o = s.get('output_artifact')
+        if o not in arts: err.append(f"{s['id']}: output_artifact inexistent {o}")
+        elif arts[o]['produced_by'] != s['id']: err.append(f"{s['id']}: {o} e produs de {arts[o]['produced_by']}")
+        for i in s.get('input_artifacts', []):
+            a = arts.get(i['artifact_id'])
+            if not a: err.append(f"{s['id']}: input_artifact inexistent {i['artifact_id']}")
+            elif s['id'] not in a['consumed_by']: err.append(f"{s['id']}: lipsește din consumed_by al {i['artifact_id']}")
+        mand = {aid['id'] for aid in s['amont'] if aid['tip'] == 'DEP-M'}
+        got = {arts[i['artifact_id']]['produced_by'] for i in s.get('input_artifacts', []) if i['artifact_id'] in arts and i['required']}
+        if mand - got: err.append(f"{s['id']}: dependențe obligatorii fără artefact obligatoriu: {sorted(mand - got)}")
+    for a in arts.values():
+        for c in a['consumed_by']:
+            if c not in by: err.append(f"{a['artifact_id']}: consumator inexistent {c}")
+    if 'artefacte' in d and not isinstance(d.get('tva_inclus'), bool): err.append('tva_inclus lipsește sau nu e boolean')
+    try:
+        import jsonschema
+        jsonschema.Draft7Validator.check_schema(d['plic_artefact']['schema'])
+        for a in arts.values(): jsonschema.Draft7Validator.check_schema(a['continut_schema'])
+    except ImportError: pass
+    except Exception as e: err.append(f'schemă JSON invalidă: {e}')
     return err
 
 def catalog(d):

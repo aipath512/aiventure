@@ -1,6 +1,6 @@
 {
   "registru": "servicii-geo",
-  "versiune": "1.0.0",
+  "versiune": "1.1.0",
   "data": "2026-11-30",
   "furnizor": {
     "nume": "AiVenture S.R.L.",
@@ -15,7 +15,9 @@
     "ID-urile sunt permanente și independente de ordinea afișării.",
     "Dependențele obligatorii sunt între date (artefacte), nu între achiziții: clientul poate aduce propriul audit, propria strategie sau propriile date de monitorizare.",
     "Fiecare serviciu poate fi contractat independent, dacă datele necesare sunt disponibile.",
-    "GEO-00 este gratuit și distinct de cele 11 servicii comerciale."
+    "GEO-00 este gratuit și distinct de cele 11 servicii comerciale.",
+    "Fiecare serviciu consumă și produce artefacte identificate (GEO-ART-xxx). Un artefact obligatoriu poate veni din serviciul din amonte sau de la client (input extern), dacă validează pe schema lui.",
+    "Valoarea \"de_stabilit\" marchează un atribut încă nedecis de AiVenture; agenții nu trebuie să presupună o valoare în locul lui."
   ],
   "tipuri_dependenta": {
     "DEP-M": "Obligatorie: datele de intrare trebuie să existe înaintea execuției (din serviciul din amonte sau aduse de client).",
@@ -78,6 +80,29 @@
       "amont": [],
       "aval": [
         "GEO-01"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-IN-CLIENT",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-000",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-000 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -113,6 +138,34 @@
         "GEO-02",
         "GEO-07",
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-IN-CLIENT",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-000",
+          "required": false,
+          "external_input_accepted": false
+        }
+      ],
+      "output_artifact": "GEO-ART-001",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-001 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -142,6 +195,29 @@
       ],
       "aval": [
         "GEO-09"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-001",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-002",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-002 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -170,6 +246,29 @@
       ],
       "aval": [
         "GEO-09"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-001",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-007",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-007 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -210,6 +309,34 @@
         "GEO-06",
         "GEO-10",
         "GEO-11"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-002",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-007",
+          "required": false,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-009",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-009 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -247,6 +374,31 @@
         "GEO-04",
         "GEO-05",
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-003",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-003 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [
+        "acces de modificare la site"
+      ],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -288,6 +440,36 @@
       ],
       "aval": [
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-003",
+          "required": false,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-004",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-004 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [
+        "acces de modificare la site"
+      ],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -328,6 +510,36 @@
       ],
       "aval": [
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-003",
+          "required": false,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-005",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-005 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [
+        "acces de modificare la site"
+      ],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -365,6 +577,31 @@
       ],
       "aval": [
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-006",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-006 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [
+        "acces autorizat la profilurile externe ale firmei"
+      ],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -419,6 +656,50 @@
       "aval": [
         "GEO-10",
         "GEO-11"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-001",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-003",
+          "required": false,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-004",
+          "required": false,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-005",
+          "required": false,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-006",
+          "required": false,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-008",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-008 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "volum_inclus": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -440,7 +721,7 @@
         "jurnal de modificări",
         "solicitări de remăsurare"
       ],
-      "volum_inclus": "stabilit în oferta individuală",
+      "volum_inclus": "de_stabilit",
       "amont": [
         {
           "id": "GEO-08",
@@ -457,6 +738,34 @@
         "GEO-05",
         "GEO-06",
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-008",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-010",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-010 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     },
     {
@@ -478,7 +787,7 @@
         "plan și intervenții integrate SEO–GEO",
         "remăsurarea rezultatelor"
       ],
-      "volum_inclus": "stabilit în oferta individuală",
+      "volum_inclus": "de_stabilit",
       "amont": [
         {
           "id": "GEO-08",
@@ -495,7 +804,681 @@
         "GEO-05",
         "GEO-06",
         "GEO-08"
+      ],
+      "input_artifacts": [
+        {
+          "artifact_id": "GEO-ART-008",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-ART-009",
+          "required": true,
+          "external_input_accepted": true
+        },
+        {
+          "artifact_id": "GEO-IN-GSC",
+          "required": true,
+          "external_input_accepted": true
+        }
+      ],
+      "output_artifact": "GEO-ART-011",
+      "acceptance_criteria": {
+        "tehnic": [
+          "GEO-ART-011 validează pe plicul artefactului și pe continut_schema",
+          "sha256 calculat pe conținutul livrat"
+        ],
+        "comercial": "de_stabilit"
+      },
+      "execution_mode": "de_stabilit",
+      "authorization_required": [
+        "acces autorizat Google Search Console"
+      ],
+      "sla": "de_stabilit",
+      "kpi": "de_stabilit",
+      "evidence": [
+        "sha256 al artefactului livrat",
+        "data livrării"
       ]
     }
-  ]
+  ],
+  "tva_inclus": false,
+  "nota_tva": "Prețuri B2B, fără TVA.",
+  "plic_artefact": {
+    "descriere": "Câmpuri comune oricărui artefact, indiferent de tip.",
+    "schema": {
+      "type": "object",
+      "required": [
+        "artifact_id",
+        "cui",
+        "url_site",
+        "data",
+        "produs_de",
+        "sha256"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^GEO-ART-0\\d{2}$|^GEO-IN-[A-Z]+$"
+        },
+        "cui": {
+          "type": "string",
+          "pattern": "^\\d{2,10}$"
+        },
+        "url_site": {
+          "type": "string",
+          "format": "uri"
+        },
+        "data": {
+          "type": "string",
+          "format": "date"
+        },
+        "produs_de": {
+          "type": "string",
+          "description": "ID serviciu GEO sau «client» pentru input extern"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "continut": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "artefacte": [
+    {
+      "artifact_id": "GEO-IN-CLIENT",
+      "nume": "Datele firmei",
+      "produced_by": "client",
+      "consumed_by": [
+        "GEO-00",
+        "GEO-01"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "url_site"
+        ],
+        "properties": {
+          "url_site": {
+            "type": "string",
+            "format": "uri"
+          },
+          "cui": {
+            "type": "string"
+          },
+          "servicii": {
+            "type": "array"
+          },
+          "regiune": {
+            "type": "string"
+          },
+          "public_tinta": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-IN-GSC",
+      "nume": "Acces Google Search Console",
+      "produced_by": "client",
+      "consumed_by": [
+        "GEO-11"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "proprietate_gsc",
+          "acces_autorizat"
+        ],
+        "properties": {
+          "proprietate_gsc": {
+            "type": "string"
+          },
+          "acces_autorizat": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-000",
+      "nume": "evaluare preliminară afișată pe loc",
+      "produced_by": "GEO-00",
+      "consumed_by": [
+        "GEO-01"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "probleme_gasite"
+        ],
+        "properties": {
+          "probleme_gasite": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-001",
+      "nume": "raport inițial de vizibilitate; interogări testate; mențiuni, citări și răspunsuri observate",
+      "produced_by": "GEO-01",
+      "consumed_by": [
+        "GEO-02",
+        "GEO-07",
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "interogari_testate",
+          "observatii"
+        ],
+        "properties": {
+          "interogari_testate": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "observatii": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "interogare",
+                "motor",
+                "data",
+                "mentionat",
+                "citat"
+              ],
+              "properties": {
+                "interogare": {
+                  "type": "string"
+                },
+                "motor": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "mentionat": {
+                  "type": "boolean"
+                },
+                "citat": {
+                  "type": "boolean"
+                },
+                "url_citat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fragment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-002",
+      "nume": "inventarul deficiențelor; severitate; recomandări de remediere",
+      "produced_by": "GEO-02",
+      "consumed_by": [
+        "GEO-09"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "deficiente"
+        ],
+        "properties": {
+          "deficiente": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "descriere",
+                "severitate",
+                "recomandare"
+              ],
+              "properties": {
+                "descriere": {
+                  "type": "string"
+                },
+                "severitate": {
+                  "type": "string"
+                },
+                "recomandare": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-007",
+      "nume": "matrice comparativă; oportunități competitive",
+      "produced_by": "GEO-07",
+      "consumed_by": [
+        "GEO-09"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "matrice_comparativa",
+          "oportunitati"
+        ],
+        "properties": {
+          "matrice_comparativa": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          },
+          "oportunitati": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-009",
+      "nume": "plan de intervenție prioritizat; buget; calendar; KPI",
+      "produced_by": "GEO-09",
+      "consumed_by": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-10",
+        "GEO-11"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "interventii_prioritizate",
+          "buget",
+          "calendar",
+          "kpi"
+        ],
+        "properties": {
+          "interventii_prioritizate": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          },
+          "buget": {
+            "type": "object"
+          },
+          "calendar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          },
+          "kpi": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-003",
+      "nume": "site pregătit pentru accesare, indexare și interpretare semantică",
+      "produced_by": "GEO-03",
+      "consumed_by": [
+        "GEO-04",
+        "GEO-05",
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "modificari"
+        ],
+        "properties": {
+          "modificari": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "data",
+                "ce",
+                "unde"
+              ],
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ce": {
+                  "type": "string"
+                },
+                "unde": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-004",
+      "nume": "pagini optimizate; date structurate; raportul modificărilor",
+      "produced_by": "GEO-04",
+      "consumed_by": [
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "pagini_optimizate",
+          "modificari"
+        ],
+        "properties": {
+          "pagini_optimizate": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "modificari": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "data",
+                "ce",
+                "unde"
+              ],
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ce": {
+                  "type": "string"
+                },
+                "unde": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-005",
+      "nume": "pagini noi cu informații clare, verificabile, extractabile și citabile",
+      "produced_by": "GEO-05",
+      "consumed_by": [
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "pagini_create"
+        ],
+        "properties": {
+          "pagini_create": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-006",
+      "nume": "inventarul surselor externe; contradicțiile găsite; corecțiile realizate",
+      "produced_by": "GEO-06",
+      "consumed_by": [
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "surse_externe",
+          "contradictii",
+          "corectii"
+        ],
+        "properties": {
+          "surse_externe": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "contradictii": {
+            "type": "array"
+          },
+          "corectii": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-008",
+      "nume": "serii temporale; rapoarte comparative; alerte și abateri față de obiective",
+      "produced_by": "GEO-08",
+      "consumed_by": [
+        "GEO-10",
+        "GEO-11"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "serie_temporala",
+          "comparatie",
+          "abateri"
+        ],
+        "properties": {
+          "serie_temporala": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "interogare",
+                "motor",
+                "data",
+                "mentionat",
+                "citat"
+              ],
+              "properties": {
+                "interogare": {
+                  "type": "string"
+                },
+                "motor": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "mentionat": {
+                  "type": "boolean"
+                },
+                "citat": {
+                  "type": "boolean"
+                },
+                "url_citat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fragment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "comparatie": {
+            "type": "object"
+          },
+          "abateri": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-010",
+      "nume": "intervenții realizate; jurnal de modificări; solicitări de remăsurare",
+      "produced_by": "GEO-10",
+      "consumed_by": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "interventii",
+          "solicitari_remasurare"
+        ],
+        "properties": {
+          "interventii": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "data",
+                "ce",
+                "unde"
+              ],
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ce": {
+                  "type": "string"
+                },
+                "unde": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "solicitari_remasurare": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "GEO-ART-011",
+      "nume": "plan și intervenții integrate SEO–GEO; remăsurarea rezultatelor",
+      "produced_by": "GEO-11",
+      "consumed_by": [
+        "GEO-03",
+        "GEO-04",
+        "GEO-05",
+        "GEO-06",
+        "GEO-08"
+      ],
+      "format": "application/json",
+      "continut_schema": {
+        "type": "object",
+        "required": [
+          "interventii",
+          "solicitari_remasurare"
+        ],
+        "properties": {
+          "interventii": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "data",
+                "ce",
+                "unde"
+              ],
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ce": {
+                  "type": "string"
+                },
+                "unde": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "solicitari_remasurare": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  ],
+  "nota_v110": "v1.1.0: contracte informaționale (artefacte, scheme, criterii tehnice de recepție). Execuția automată A2A și orchestrarea SCARA nu sunt încă active."
 }
