@@ -1,5 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
-// v1.12 · 2026-11-30
+// v1.13 · 2026-11-30
+//
+// v1.13: comutator lei / € (implicit lei, € rotunjit la întreg, 1 € = 5,2 lei) pe toate paginile cu prețuri, lângă butonul de temă;
+//        Web-Om, Web-AI și Web-A2A scoase din meniul global (nu mai sunt în ofertă).
 //
 // v1.12: PARTEA COMUNĂ schema.org, scrisă o singură dată și pusă pe TOATE paginile (inclusiv homepage și articole):
 //        site-ul „aiventure.ro by AiVenture” și catalogul de oferte cu prețuri
@@ -88,6 +91,42 @@ const IDENTITY_FALLBACK = {
     youtube: "https://www.youtube.com/@AIVenture-q8u", medium: "https://medium.com/@aipath512"
   }
 };
+
+// v1.13: comutator lei / € pe toate paginile cu prețuri. Implicit lei. Aceeași regulă ca tarifarul (pricing-catalog.json):
+// preț în € -> lei = € × 5,2, rotunjit la leu întreg; afișare în € = lei ÷ 5,2, rotunjit la euro întreg.
+const CURRENCY = `<script id="aiv-moneda">(function(){
+var R=5.2,K='aiv_moneda',SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CODE:1,PRE:1,OPTION:1,SELECT:1,NOSCRIPT:1};
+var N='(\\\\d{1,3}(?:[.\\u00a0 ]\\\\d{3})+|\\\\d+)(?:,(\\\\d{1,2}))?';
+var RE=new RegExp('(?<![\\\\w.,])'+N+'(?:(\\\\s*[\\u2013\\u2014-]\\\\s*)'+N+')?(\\\\s?)(lei|RON|\\u20ac|EUR)(?![A-Za-z\\u0103\\u00e2\\u00ee\\u0219\\u021b])','g');
+function num(i,d){return Number(String(i).replace(/[.\\u00a0 ]/g,'')+'.'+(d||0))}
+function ron(v,u){return (u==='lei'||u==='RON')?Math.round(v):Math.round(v*R)}
+function fmt(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')}
+function mode(){try{return localStorage.getItem(K)==='eur'?'eur':'ron'}catch(e){return 'ron'}}
+function show(el,m){var a=+el.dataset.ronA,b=el.dataset.ronB;var f=function(x){return fmt(m==='eur'?Math.round(x/R):x)};
+ el.textContent=f(a)+(b!=null&&b!==''?(el.dataset.sep||'\\u2013')+f(+b):'')+(m==='eur'?' \\u20ac':' lei');}
+function wrap(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(t){
+  for(var p=t.parentNode;p&&p!==document.body;p=p.parentNode){if(SKIP[p.nodeName]||(p.hasAttribute&&(p.hasAttribute('data-aiv-pret')||p.hasAttribute('data-aiv-no-convert'))))return 2}
+  return /\\d/.test(t.nodeValue)&&/(lei|RON|\\u20ac|EUR)/.test(t.nodeValue)?1:2}});
+ var list=[],t;while(t=w.nextNode())list.push(t);
+ list.forEach(function(t){var s=t.nodeValue,out=[],last=0,m;RE.lastIndex=0;
+  while(m=RE.exec(s)){var ctx=s.slice(Math.max(0,m.index-4),m.index)+s.slice(RE.lastIndex,RE.lastIndex+4);
+   if(/=/.test(ctx))continue;
+   var u=m[7],a=ron(num(m[1],m[2]),u),b=m[4]?ron(num(m[4],m[5]),u):null;
+   var sp=document.createElement('span');sp.setAttribute('data-aiv-pret','');sp.dataset.ronA=a;if(b!=null){sp.dataset.ronB=b;sp.dataset.sep=m[3].trim()||'\\u2013'}
+   out.push(document.createTextNode(s.slice(last,m.index)),sp);last=RE.lastIndex}
+  if(!out.length)return;out.push(document.createTextNode(s.slice(last)));
+  var f=document.createDocumentFragment();out.forEach(function(n){f.appendChild(n)});t.parentNode.replaceChild(f,t)});}
+function apply(m){document.querySelectorAll('[data-aiv-pret]').forEach(function(el){show(el,m)});
+ document.querySelectorAll('.aiv-moneda').forEach(function(b){b.textContent=m==='eur'?'\\u20ac':'lei';b.setAttribute('aria-label',m==='eur'?'Pre\\u021buri \\u00een euro. Ap\\u0103sa\\u021bi pentru lei':'Pre\\u021buri \\u00een lei. Ap\\u0103sa\\u021bi pentru euro')})}
+function init(){wrap(document.body);if(!document.querySelector('[data-aiv-pret]'))return;
+ var ref=document.querySelector('.aiv-gh-theme')||document.getElementById('theme');
+ if(ref&&!document.querySelector('.aiv-moneda')){var b=document.createElement('button');b.type='button';b.className=ref.className+' aiv-moneda';
+  b.style.cssText='width:auto;min-width:46px;padding:0 10px;font-size:15px;font-weight:700';b.title='1 \\u20ac = 5,2 lei';
+  b.addEventListener('click',function(){var m=mode()==='eur'?'ron':'eur';try{localStorage.setItem(K,m)}catch(e){}wrap(document.body);apply(m)});
+  ref.parentNode.insertBefore(b,ref.nextSibling)}
+ apply(mode());}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>`;
 
 const WIDGET = `
 <style>
@@ -416,7 +455,7 @@ const GLOBAL_MENU = [
     {title:"FirmsFinder",href:"https://firmsfinder.eu/"},{title:"Produse și prețuri",href:"/produse/"}
   ]},
   {id:"creste",title:"CREȘTE CU GOOGLE & AI",href:"/#creste-cu-ai",children:[
-    {title:"Web-Om",href:"/web-om/"},{title:"Web-AI",href:"/web-ai/"},{title:"Web-A2A",href:"/web-a2a/"},{title:"WAO™ · Agenți pe web",href:"/wao/"},{title:"3 Webs",href:"/three-webs/"}
+{title:"WAO™ · Agenți pe web",href:"/wao/"},{title:"3 Webs",href:"/three-webs/"}
   ]}
 ];
 const GLOBAL_RESOURCES = [
@@ -655,7 +694,7 @@ export async function onRequest(context) {
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
-        .on("body", { element(el) { el.prepend(header(), { html: true }); el.append(footer(I) + WIDGET + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
+        .on("body", { element(el) { el.prepend(header(), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
         .on("div.crumb", { element(el) { if (!crumbDone) { el.replace(crumb, { html: true }); crumbDone = true; } } })
         .on("h1", { element(el) { if (!h1Done) { h1Done = true; if (!crumbDone) { el.before(crumb, { html: true }); crumbDone = true; } el.after(by + toc, { html: true }); } } })
         .on("main h2", { element(el) { n++; if (!el.getAttribute("id")) el.setAttribute("id", "s" + n); } })
@@ -697,7 +736,7 @@ export async function onRequest(context) {
       } })
       .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
   } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
-  rw = rw.on("body", { element(el) { el.append(WIDGET + ASSISTANT + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } });
+  rw = rw.on("body", { element(el) { el.append(WIDGET + CURRENCY + ASSISTANT + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } });
   try {
     if (path === AUTHOR_PATH) {
       const [I, all] = await Promise.all([loadIdentity(), loadArticles(context)]);
