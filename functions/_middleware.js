@@ -329,7 +329,7 @@ body.aiv-nav-locked{overflow:hidden}
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
     {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["Educativ","/seo/"],["Servicii SEO","/servicii/seo/"]]},
-    {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii GEO","/servicii-geo/"]]},
+    {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"]]},
     {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["Educativ","/aeo/"],["Servicii AEO","/servicii/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/servicii/seo/"]]},
     {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["Educativ","/aio/"],["Servicii AIO","/servicii/aio/"]]},
