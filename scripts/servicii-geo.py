@@ -81,7 +81,10 @@ def validate(d):
     for a in arts.values():
         for c in a['consumed_by']:
             if c not in by: err.append(f"{a['artifact_id']}: consumator inexistent {c}")
-    if 'artefacte' in d and not isinstance(d.get('tva_inclus'), bool): err.append('tva_inclus lipsește sau nu e boolean')
+    for s in d['servicii']:  # v1.1.2 — fișa individuală completă
+        for k in ('beneficiaries','business_problem','risk_if_omitted','expected_benefits','verification_method','verification_schedule','evidence_required','limitations'):
+            if not s.get(k): err.append(f"{s['id']}: lipsește {k}")
+    if 'artefacte' in d and not isinstance(d.get('vat_included'), bool): err.append('tva_inclus lipsește sau nu e boolean')
     try:
         import jsonschema
         jsonschema.Draft7Validator.check_schema(d['plic_artefact']['schema'])

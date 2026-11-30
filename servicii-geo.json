@@ -1,6 +1,6 @@
 {
   "registru": "servicii-geo",
-  "versiune": "1.1.0",
+  "versiune": "1.1.2",
   "data": "2026-11-30",
   "furnizor": {
     "nume": "AiVenture S.R.L.",
@@ -11,13 +11,16 @@
   "moneda": "RON",
   "curs_afisare_eur": 5.2,
   "nota_pret": "Prețuri B2B în lei. Echivalentul în euro este doar afișat, la cursul fix 1 € = 5,2 lei.",
+  "vat_included": false,
+  "nota_tva": "Prețuri B2B, fără TVA (vat_included: false).",
   "reguli": [
     "ID-urile sunt permanente și independente de ordinea afișării.",
     "Dependențele obligatorii sunt între date (artefacte), nu între achiziții: clientul poate aduce propriul audit, propria strategie sau propriile date de monitorizare.",
     "Fiecare serviciu poate fi contractat independent, dacă datele necesare sunt disponibile.",
     "GEO-00 este gratuit și distinct de cele 11 servicii comerciale.",
     "Fiecare serviciu consumă și produce artefacte identificate (GEO-ART-xxx). Un artefact obligatoriu poate veni din serviciul din amonte sau de la client (input extern), dacă validează pe schema lui.",
-    "Valoarea \"de_stabilit\" marchează un atribut încă nedecis de AiVenture; agenții nu trebuie să presupună o valoare în locul lui."
+    "Valoarea \"de_stabilit\" marchează un atribut încă nedecis de AiVenture; agenții nu trebuie să presupună o valoare în locul lui.",
+    "GEO-08 (Monitorizare) este inclus în GEO-10 și GEO-11; nu se facturează separat clienților acestor abonamente."
   ],
   "tipuri_dependenta": {
     "DEP-M": "Obligatorie: datele de intrare trebuie să existe înaintea execuției (din serviciul din amonte sau aduse de client).",
@@ -42,12 +45,12 @@
     },
     {
       "cod": "F3",
-      "verb": "Decid",
+      "verb": "Planific",
       "rol": "Stabilesc intervențiile prioritare."
     },
     {
       "cod": "F4",
-      "verb": "Intervin",
+      "verb": "Optimizez",
       "rol": "Optimizez site-ul, conținutul și identitatea."
     },
     {
@@ -66,7 +69,7 @@
       "id": "GEO-00",
       "faza": "F0",
       "comercial": false,
-      "nume": "Verificare rapidă a vizibilității AI",
+      "nume": "Verificare rapidă gratuită a vizibilității Google și AI",
       "pret_lei": 0,
       "recurenta": "unic",
       "url": "https://aiventure.ro/audit/",
@@ -94,7 +97,8 @@
           "GEO-ART-000 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-000 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -103,6 +107,28 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul sau managerul firmei"
+      ],
+      "business_problem": "Nu știe dacă firma e găsită de Google și AI.",
+      "risk_if_omitted": "Nu știi dacă firma ta este găsită și prezentată corect de Google și AI.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "afli gratuit dacă există probleme care merită investigate"
+      ],
+      "verification_method": "Citește rezultatul afișat pe ecran: problemele găsite pentru adresa site-ului.",
+      "verification_schedule": {
+        "la_livrare": "rezultatul testului gratuit",
+        "ulterior": null
+      },
+      "evidence_required": [
+        "rezultatul afișat pe loc"
+      ],
+      "limitations": [
+        "evaluare preliminară, nu audit",
+        "1 test pe zi",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -157,7 +183,8 @@
           "GEO-ART-001 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-001 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -166,6 +193,31 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul sau managerul firmei",
+        "responsabilul de marketing"
+      ],
+      "business_problem": "Are nevoie de o situație inițială măsurată înainte de orice investiție.",
+      "risk_if_omitted": "Confunzi vizibilitatea după numele firmei cu vizibilitatea atunci când clienții caută serviciile tale.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "știi unde ești găsit, unde lipsești și cum e prezentată oferta ta",
+        "ai baseline-ul (BEFORE) față de care se măsoară orice îmbunătățire"
+      ],
+      "verification_method": "Repetă oricare dintre interogările testate în același motor și compară cu observația raportată (motor, dată, mențiune, citare, URL, fragment).",
+      "verification_schedule": {
+        "la_livrare": "baseline documentat",
+        "ulterior": "comparare la fiecare remăsurare (GEO-08)"
+      },
+      "evidence_required": [
+        "lista interogărilor testate",
+        "observațiile pe motor și dată",
+        "fragmentele și URL-urile citate"
+      ],
+      "limitations": [
+        "răspunsurile AI variază în timp și de la un utilizator la altul; observația e valabilă la data ei",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -209,7 +261,8 @@
           "GEO-ART-002 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-002 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -218,6 +271,30 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei",
+        "echipa sau furnizorul care administrează site-ul"
+      ],
+      "business_problem": "Vrea să știe de ce nu apare, înainte să plătească remedieri.",
+      "risk_if_omitted": "Investești în optimizări fără să cunoști cauzele problemelor.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "cunoști cauzele tehnice, informaționale și semantice",
+        "primești recomandările ordonate după severitate"
+      ],
+      "verification_method": "Confruntă fiecare deficiență raportată cu pagina indicată din site.",
+      "verification_schedule": {
+        "la_livrare": "audit și dovezi pe deficiențe",
+        "ulterior": "validarea remedierilor după intervenții (F4)"
+      },
+      "evidence_required": [
+        "inventarul deficiențelor cu severitate",
+        "recomandarea pentru fiecare deficiență"
+      ],
+      "limitations": [
+        "auditul vede doar ce e public sau accesibil cu acordul clientului",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -260,7 +337,8 @@
           "GEO-ART-007 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-007 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -269,6 +347,30 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei",
+        "responsabilul comercial"
+      ],
+      "business_problem": "Nu știe pe cine recomandă AI în locul lui și de ce.",
+      "risk_if_omitted": "Nu cunoști avantajele concurenților în răspunsurile AI.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "știi ce firme recomandă AI și pe ce surse se bazează",
+        "identifici oportunitățile comerciale"
+      ],
+      "verification_method": "Repetă interogările din matrice și verifică firmele și sursele numite.",
+      "verification_schedule": {
+        "la_livrare": "comparație competitivă",
+        "ulterior": "evoluția decalajului la remăsurare"
+      },
+      "evidence_required": [
+        "matricea comparativă",
+        "lista oportunităților"
+      ],
+      "limitations": [
+        "concurenții și răspunsurile AI se schimbă; comparația e valabilă la data ei",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -328,7 +430,8 @@
           "GEO-ART-009 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-009 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -337,6 +440,30 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei (decizia de buget)"
+      ],
+      "business_problem": "Are nevoie să știe ce face întâi, cu ce buget și cum măsoară.",
+      "risk_if_omitted": "Cheltuiești bani pe intervenții fără priorități și fără obiective măsurabile.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "știi ce trebuie făcut, în ce ordine și cu ce buget"
+      ],
+      "verification_method": "Fiecare intervenție din plan are prioritate, cost, termen și KPI; urmărește calendarul lună de lună.",
+      "verification_schedule": {
+        "la_livrare": "plan justificat",
+        "ulterior": "evaluarea implementării față de calendar și KPI"
+      },
+      "evidence_required": [
+        "planul prioritizat",
+        "bugetul",
+        "calendarul",
+        "KPI"
+      ],
+      "limitations": [
+        "planul depinde de execuția intervențiilor; KPI sunt obiective, nu garanții",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -388,7 +515,8 @@
           "GEO-ART-003 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-003 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
@@ -399,6 +527,29 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "firma",
+        "echipa care administrează site-ul"
+      ],
+      "business_problem": "Site-ul nu poate fi accesat, indexat sau interpretat corect.",
+      "risk_if_omitted": "Informațiile despre firmă rămân greu de extras.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "un site pe care Google și AI îl pot accesa, indexa și interpreta"
+      ],
+      "verification_method": "Verifică pe site fiecare modificare din jurnal; compară testele tehnice înainte/după.",
+      "verification_schedule": {
+        "la_livrare": "teste tehnice înainte/după",
+        "ulterior": "vizibilitatea observată la remăsurare"
+      },
+      "evidence_required": [
+        "jurnalul modificărilor (ce, unde, când)",
+        "testele înainte/după"
+      ],
+      "limitations": [
+        "necesită acces de modificare la site",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -459,7 +610,8 @@
           "GEO-ART-004 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-004 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
@@ -470,6 +622,29 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "firma",
+        "echipa care administrează site-ul"
+      ],
+      "business_problem": "Paginile existente nu sunt ușor de extras și interpretat.",
+      "risk_if_omitted": "Informațiile despre oferta ta rămân incomplete sau greu de extras.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "pagini existente din care AI extrage corect informația, fără refacerea site-ului"
+      ],
+      "verification_method": "Deschide fiecare pagină optimizată și compară testele de extragere înainte/după.",
+      "verification_schedule": {
+        "la_livrare": "teste de extragere înainte/după",
+        "ulterior": "mențiuni și citări la remăsurare"
+      },
+      "evidence_required": [
+        "lista paginilor optimizate",
+        "raportul modificărilor"
+      ],
+      "limitations": [
+        "necesită acces de modificare la site",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -529,7 +704,8 @@
           "GEO-ART-005 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-005 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
@@ -540,6 +716,28 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "firma",
+        "potențialii clienți care pun întrebarea"
+      ],
+      "business_problem": "Lipsește pagina care răspunde unei întrebări a clienților.",
+      "risk_if_omitted": "Dacă pagina lipsește, AI citează pe altcineva.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "o pagină clară, verificabilă și citabilă pentru o întrebare a clienților"
+      ],
+      "verification_method": "Deschide pagina la URL-ul livrat și verifică indexarea ei.",
+      "verification_schedule": {
+        "la_livrare": "pagină publicată și validată",
+        "ulterior": "descoperire, indexare și citări"
+      },
+      "evidence_required": [
+        "URL-ul paginii publicate"
+      ],
+      "limitations": [
+        "indexarea și citarea depind de Google și de sistemele AI",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -591,7 +789,8 @@
           "GEO-ART-006 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-006 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
@@ -602,6 +801,29 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "firma"
+      ],
+      "business_problem": "Datele firmei diferă între registre, profiluri și directoare.",
+      "risk_if_omitted": "Informațiile contradictorii scad încrederea sistemelor AI.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "aceleași date despre firmă în sursele externe"
+      ],
+      "verification_method": "Verifică în fiecare sursă listată corecția raportată.",
+      "verification_schedule": {
+        "la_livrare": "concordanța surselor",
+        "ulterior": "persistența corecțiilor"
+      },
+      "evidence_required": [
+        "inventarul surselor",
+        "contradicțiile găsite",
+        "corecțiile realizate"
+      ],
+      "limitations": [
+        "corectăm doar unde există acces autorizat; unele surse nu pot fi modificate de AiVenture",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -690,7 +912,8 @@
           "GEO-ART-008 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-008 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -700,6 +923,30 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei"
+      ],
+      "business_problem": "Vrea să știe dacă investițiile produc rezultate.",
+      "risk_if_omitted": "Nu știi dacă investițiile au produs rezultate sau dacă vizibilitatea ta scade.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "vezi periodic evoluția față de baseline",
+        "afli din timp abaterile"
+      ],
+      "verification_method": "Compară seria de măsurători cu baseline-ul GEO-01; aceleași interogări, aceleași condiții.",
+      "verification_schedule": {
+        "la_livrare": "raport de monitorizare",
+        "ulterior": "evoluție periodică"
+      },
+      "evidence_required": [
+        "seria temporală a măsurătorilor",
+        "rapoartele comparative",
+        "abaterile semnalate"
+      ],
+      "limitations": [
+        "când un motor nu poate fi verificat, raportul spune „indisponibil”, fără valoare estimată",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -721,7 +968,23 @@
         "jurnal de modificări",
         "solicitări de remăsurare"
       ],
-      "volum_inclus": "de_stabilit",
+      "volum_inclus": {
+        "status": "propus — volum de referință în așteptarea validării economice (costuri API, automatizare, timp uman); nu este condiție contractuală",
+        "valori": {
+          "intrebari_monitorizate": 20,
+          "sisteme_ai_urmarite_max": 6,
+          "campanii_masurare_lunare": 4,
+          "raport_lunar": 1,
+          "pagini_existente_optimizate": 2,
+          "interventii_tehnice_minore": 2,
+          "analiza_mentiuni_citari": true,
+          "analiza_concurenta_de_baza": true,
+          "google_search_console": false,
+          "analiza_cautari_google": false,
+          "monitorizare_indexare_google": false,
+          "raport_seo_integrat": false
+        }
+      },
       "amont": [
         {
           "id": "GEO-08",
@@ -757,7 +1020,8 @@
           "GEO-ART-010 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-010 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [],
@@ -766,6 +1030,33 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "include_servicii": [
+        "GEO-08"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei"
+      ],
+      "business_problem": "Piața și sistemele AI se schimbă continuu.",
+      "risk_if_omitted": "Firma pierde oportunități când piața, concurența și sistemele AI se schimbă.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "abaterile găsite de monitorizare se corectează lunar",
+        "monitorizarea GEO-08 inclusă"
+      ],
+      "verification_method": "Citește jurnalul lunar al intervențiilor și remăsurările cerute.",
+      "verification_schedule": {
+        "la_livrare": "intervenții documentate",
+        "ulterior": "evoluție GEO lunară"
+      },
+      "evidence_required": [
+        "jurnalul intervențiilor",
+        "raportul lunar",
+        "solicitările de remăsurare"
+      ],
+      "limitations": [
+        "volumul lunar inclus e propus, încă nevalidat economic",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     },
     {
@@ -787,7 +1078,23 @@
         "plan și intervenții integrate SEO–GEO",
         "remăsurarea rezultatelor"
       ],
-      "volum_inclus": "de_stabilit",
+      "volum_inclus": {
+        "status": "propus — volum de referință în așteptarea validării economice (costuri API, automatizare, timp uman); nu este condiție contractuală",
+        "valori": {
+          "intrebari_monitorizate": 20,
+          "sisteme_ai_urmarite_max": 6,
+          "campanii_masurare_lunare": 4,
+          "raport_lunar": 1,
+          "pagini_existente_optimizate": 2,
+          "interventii_tehnice_minore": 2,
+          "analiza_mentiuni_citari": true,
+          "analiza_concurenta_de_baza": true,
+          "google_search_console": true,
+          "analiza_cautari_google": true,
+          "monitorizare_indexare_google": true,
+          "raport_seo_integrat": true
+        }
+      },
       "amont": [
         {
           "id": "GEO-08",
@@ -828,7 +1135,8 @@
           "GEO-ART-011 validează pe plicul artefactului și pe continut_schema",
           "sha256 calculat pe conținutul livrat"
         ],
-        "comercial": "de_stabilit"
+        "comercial": "de_stabilit",
+        "executat_cand": "artefactul GEO-ART-011 a fost livrat, validează pe schemă și testele de recepție au trecut"
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
@@ -839,11 +1147,37 @@
       "evidence": [
         "sha256 al artefactului livrat",
         "data livrării"
+      ],
+      "include_servicii": [
+        "GEO-08"
+      ],
+      "beneficiaries": [
+        "proprietarul firmei",
+        "responsabilul de marketing"
+      ],
+      "business_problem": "Clienții caută și pe Google, și în AI.",
+      "risk_if_omitted": "Firma pierde oportunități pe Google sau în AI când piața se schimbă.",
+      "description_ref": "ce_face",
+      "expected_benefits": [
+        "tot ce include GEO-10, plus componenta SEO: Search Console, căutările Google, strategie integrată"
+      ],
+      "verification_method": "Citește jurnalul lunar și datele Search Console (afișări, clicuri reale).",
+      "verification_schedule": {
+        "la_livrare": "intervenții documentate",
+        "ulterior": "evoluție SEO + GEO lunară"
+      },
+      "evidence_required": [
+        "jurnalul intervențiilor",
+        "raportul SEO integrat",
+        "datele Search Console"
+      ],
+      "limitations": [
+        "necesită acces autorizat Google Search Console",
+        "volumul lunar inclus e propus, încă nevalidat economic",
+        "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ]
     }
   ],
-  "tva_inclus": false,
-  "nota_tva": "Prețuri B2B, fără TVA.",
   "plic_artefact": {
     "descriere": "Câmpuri comune oricărui artefact, indiferent de tip.",
     "schema": {
@@ -1480,5 +1814,98 @@
       }
     }
   ],
-  "nota_v110": "v1.1.0: contracte informaționale (artefacte, scheme, criterii tehnice de recepție). Execuția automată A2A și orchestrarea SCARA nu sunt încă active."
+  "nota_v110": "v1.1.0: contracte informaționale. v1.1.1: corecții (GEO-00, GEO-08 inclus în GEO-10/11, volume propuse, vat_included). v1.1.2: beneficiari, beneficii, riscuri, protocoale de verificare, plic de livrare. Execuția automată A2A și orchestrarea SCARA nu sunt încă active.",
+  "plic_livrare": {
+    "descriere": "Dovada execuției. SHA-256 dovedește doar integritatea artefactului față de amprenta de referință; nu dovedește singur execuția, adevărul rezultatului sau data livrării. Execuția se dovedește prin plicul complet.",
+    "schema": {
+      "type": "object",
+      "required": [
+        "execution_id",
+        "service_id",
+        "registry_version",
+        "executed_at",
+        "executor",
+        "input_artifacts",
+        "output_artifacts",
+        "acceptance_tests",
+        "sha256",
+        "delivered_at"
+      ],
+      "properties": {
+        "execution_id": {
+          "type": "string"
+        },
+        "service_id": {
+          "type": "string",
+          "pattern": "^GEO-\\d{2}$"
+        },
+        "registry_version": {
+          "type": "string"
+        },
+        "executed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "executor": {
+          "type": "string"
+        },
+        "input_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptance_tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "test",
+              "rezultat"
+            ],
+            "properties": {
+              "test": {
+                "type": "string"
+              },
+              "rezultat": {
+                "enum": [
+                  "trecut",
+                  "picat",
+                  "indisponibil"
+                ]
+              }
+            }
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "timestamp_proof": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ex. OpenTimestamps, dacă e necesar"
+        },
+        "delivered_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "client_acceptance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  }
 }
