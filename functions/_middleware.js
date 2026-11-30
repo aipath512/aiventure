@@ -1,4 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.8 · 2026-11-30
+//
+// v1.8: „Exemple” (/exemple/) adăugat în meniul global (Resurse & companie), pe toate paginile.
 // v1.7 · 2026-11-24
 //
 // v1.7: pe telefon, fereastra de cookie-uri (gdpr.aiventure.ro) devine compactă și butoanele nu mai ies din ecran.
@@ -336,7 +339,7 @@ const GLOBAL_MENU = [
   ]}
 ];
 const GLOBAL_RESOURCES = [
-  ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/dovezi/","Dovezi"],
+  ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/dovezi/","Dovezi"],
   ["/viziune/","Viziune"],["/despre/","Despre"],["/faq/","FAQ"],["/legal/","Legale"],
   ["/intentii/","Intenții și cuvinte-cheie"],["/tools/","Tools"],["/blog/","Blog"],["/contact/","Contact"]
 ];
