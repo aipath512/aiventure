@@ -31,37 +31,79 @@
     {
       "cod": "F0",
       "verb": "Verific gratuit",
-      "rol": "Identific primele probleme de vizibilitate."
+      "rol": "Identific primele probleme de vizibilitate.",
+      "card": {
+        "risti": "Nu știi dacă firma ta este găsită și prezentată corect de Google și AI.",
+        "facem": "Verificăm rapid vizibilitatea firmei tale.",
+        "castigi": "Afli gratuit dacă există probleme care merită investigate.",
+        "verifici": "Rezultatele testului, întrebările și problemele identificate."
+      }
     },
     {
       "cod": "F1",
       "verb": "Măsor",
-      "rol": "Stabilesc situația inițială."
+      "rol": "Stabilesc situația inițială.",
+      "card": {
+        "risti": "Confunzi vizibilitatea după numele firmei cu vizibilitatea atunci când clienții caută serviciile tale.",
+        "facem": "Măsurăm prezența firmei în căutările Google și în răspunsurile AI.",
+        "castigi": "Știi unde ești găsit, unde lipsești și cum este prezentată oferta ta.",
+        "verifici": "Interogări, răspunsuri, mențiuni, citări și măsurarea inițială."
+      }
     },
     {
       "cod": "F2",
       "verb": "Diagnostichez",
-      "rol": "Identific cauzele și decalajele competitive."
+      "rol": "Identific cauzele și decalajele competitive.",
+      "card": {
+        "risti": "Investești în optimizări fără să cunoști cauzele problemelor sau avantajele concurenților.",
+        "facem": "Audităm firma și analizăm concurența în motoarele AI.",
+        "castigi": "Știi ce te dezavantajează și ce oportunități comerciale ai.",
+        "verifici": "Audit documentat, matrice competitivă și probleme prioritizate."
+      }
     },
     {
       "cod": "F3",
       "verb": "Planific",
-      "rol": "Stabilesc intervențiile prioritare."
+      "rol": "Stabilesc intervențiile prioritare.",
+      "card": {
+        "risti": "Cheltuiești bani pe intervenții fără priorități și fără obiective măsurabile.",
+        "facem": "Construim strategia GEO și SEO pentru AI.",
+        "castigi": "Știi ce trebuie făcut, în ce ordine și cu ce buget.",
+        "verifici": "Plan de acțiune, priorități, costuri estimate și indicatori."
+      }
     },
     {
       "cod": "F4",
       "verb": "Optimizez",
-      "rol": "Optimizez site-ul, conținutul și identitatea."
+      "rol": "Optimizez site-ul, conținutul și identitatea.",
+      "card": {
+        "risti": "Informațiile despre firma și oferta ta rămân incomplete, greu de extras sau contradictorii.",
+        "facem": "Optimizăm site-ul, paginile, conținutul și identitatea publică.",
+        "castigi": "Firma și oferta ta devin mai accesibile și mai ușor de înțeles de Google și AI.",
+        "verifici": "Pagini optimizate, jurnalul intervențiilor și teste comparative înainte/după."
+      }
     },
     {
       "cod": "F5",
       "verb": "Remăsor",
-      "rol": "Măsor efectele și identific abaterile."
+      "rol": "Măsor efectele și identific abaterile.",
+      "card": {
+        "risti": "Nu știi dacă investițiile au produs rezultate sau dacă vizibilitatea ta scade.",
+        "facem": "Monitorizăm periodic vizibilitatea firmei și a concurenței.",
+        "castigi": "Știi ce evoluează, ce stagnează și unde trebuie să intervii.",
+        "verifici": "Istoric de măsurători, mențiuni, citări și rapoarte comparative."
+      }
     },
     {
       "cod": "F6",
       "verb": "Reglez continuu",
-      "rol": "Adaptez intervențiile la evoluția pieței."
+      "rol": "Adaptez intervențiile la evoluția pieței.",
+      "card": {
+        "risti": "Firma pierde oportunități atunci când piața, concurența și sistemele AI se schimbă.",
+        "facem": "Monitorizăm și optimizăm continuu vizibilitatea GEO sau SEO + GEO.",
+        "castigi": "Beneficiezi de un proces continuu de adaptare a prezenței firmei la piață.",
+        "verifici": "Rapoarte lunare, intervenții documentate și remăsurarea rezultatelor."
+      }
     }
   ],
   "servicii": [
@@ -1907,5 +1949,10 @@
         }
       }
     }
+  },
+  "carduri_faze": {
+    "titlu": "Știi ce cumperi. Știi de ce cumperi. Știi ce câștigi. Știi când și cum verifici.",
+    "bucla": "Buclă de reglare continuă: remăsurăm, identificăm abaterile și intervenim din nou unde este necesar.",
+    "nota": "Nu trebuie să parcurgi toate fazele. Poți cumpăra direct serviciul de care ai nevoie sau poți veni cu propriul audit, propria strategie ori propriile date de monitorizare."
   }
 }

@@ -93,6 +93,48 @@ def validate(d):
     except Exception as e: err.append(f'schemă JSON invalidă: {e}')
     return err
 
+import html as _h
+CSS_FAZE = """<style>
+.gf-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.gf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.gf-grid{grid-template-columns:1fr}}
+.gf-grid li{display:flex;flex-direction:column;background:#131318;border:1px solid #d4ac62;border-radius:14px;padding:20px 16px}
+.gf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gf-n{font-size:42px;font-weight:800;line-height:1;color:#d4ac62}
+.gf-pr{font-size:13px;font-weight:700;color:#e6c487;text-align:right}
+.gf-grid h3{margin:8px 0 14px;font-size:15px;letter-spacing:.05em;color:#f6f6f8;text-transform:uppercase}
+.gf-k{font-weight:800;margin-right:4px}
+.gf-r{margin:0 0 10px;font-size:15px;color:#c8cad1;line-height:1.5}.gf-r .gf-k{color:#e5484d}
+.gf-c{margin:0;font-size:15px;color:#f6f6f8;line-height:1.5;font-weight:700}.gf-c .gf-k{color:#3fb37f}
+.gf-dt{border-top:1px solid #2a2b33;margin-top:14px;padding-top:14px}
+.gf-f{color:#b5b8c1;font-size:14px;margin:0 0 8px;line-height:1.5}.gf-f .gf-k{color:#d4ac62}
+.gf-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.gf-ch a{font-size:13px;font-weight:600;background:#1c1c22;color:#e4e4ea;border:1px solid #33343c;border-radius:6px;padding:4px 10px;text-decoration:none}
+.gf-loop{border:1px dashed #d4ac62;border-radius:12px;padding:14px 18px;margin:22px 0 10px;color:#c8cad1;font-size:17px}
+.gf-lead{font-size:19px;color:#e6c487;font-weight:700;margin:0 0 18px}
+body.light-mode .gf-grid li{background:#fff}body.light-mode .gf-grid h3,body.light-mode .gf-c{color:#0a0a0a}
+body.light-mode .gf-r,body.light-mode .gf-f{color:#33343c}body.light-mode .gf-dt{border-top-color:#e2e2e6}
+body.light-mode .gf-ch a{background:#f3f3f5;color:#33343c;border-color:#d8d8de}body.light-mode .gf-f .gf-k{color:#8a6a24}
+</style>"""
+
+def render_faze(d):
+    """Cele 7 carduri pe faze, generate exclusiv din registru (texte, prețuri, ID-uri)."""
+    e = _h.escape; cf = d['carduri_faze']; out = [CSS_FAZE, f'<p class="gf-lead">{e(cf["titlu"])}</p><ol class="gf-grid">']
+    for i, f in enumerate(d['faze']):
+        sv = [s for s in d['servicii'] if s['faza'] == f['cod']]
+        if all(s['pret_lei'] == 0 for s in sv): pr = 'Gratuit'
+        else:
+            rec = '/lună' if all(s['recurenta'] == 'lunar' for s in sv) else ''
+            pr = ' · '.join(f"{s['pret_lei']:,}".replace(',', '.') for s in sv) + ' lei' + rec
+        c = f['card']
+        chips = ''.join(f'<a href="{e(s["url"])}">{s["id"]}</a>' for s in sv)
+        out.append(f'<li><div class="gf-top"><span class="gf-n">{i}</span><span class="gf-pr">{pr}</span></div>'
+                   f'<h3>{e(f["verb"])}</h3><p class="gf-r"><b class="gf-k">Riști:</b>{e(c["risti"])}</p>'
+                   f'<p class="gf-c"><b class="gf-k">→ Câștigi:</b>{e(c["castigi"])}</p><div class="gf-dt">'
+                   f'<p class="gf-f"><b class="gf-k">Facem:</b>{e(c["facem"])}</p><p class="gf-f"><b class="gf-k">Verifici:</b>{e(c["verifici"])}</p></div>'
+                   f'<div class="gf-ch">{chips}</div></li>')
+    out.append(f'</ol><p class="gf-loop">{e(cf["bucla"])}</p><p class="note">{e(cf["nota"])} Registrul complet: <a href="/servicii-geo.json">servicii-geo.json</a>.</p>')
+    return ''.join(out)
+
 def catalog(d):
     items = []
     for s in d['servicii']:
@@ -127,6 +169,12 @@ def page_issues(d, html, fix=False):
     return err, html
 
 if __name__ == '__main__':
+    if '--preview' in sys.argv:
+        dd = json.loads(REG.read_text())
+        out = pathlib.Path(sys.argv[sys.argv.index('--preview') + 1])
+        out.write_text('<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Previzualizare carduri faze GEO</title>'
+            '<body style="background:#0b0b0e;color:#f6f6f8;font-family:system-ui,sans-serif;margin:0;padding:28px"><p style="color:#e5484d;font-weight:700">PREVIZUALIZARE — nepublicat</p>'
+            '<h2>Parcursul: 7 faze</h2>' + render_faze(dd) + '</body></html>', encoding='utf-8'); print('preview:', out); sys.exit(0)
     d = json.loads(REG.read_text())
     errs = validate(d)
     html = PAGE.read_text()
