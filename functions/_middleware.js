@@ -5,7 +5,7 @@
 //        site-ul „aiventure.ro by AiVenture” și catalogul de oferte cu prețuri
 //        (din /pricing-catalog.json = sursa unică a prețurilor, în lei, fără TVA; GEO vine din servicii-geo.json).
 //        În JSON-LD-ul scris de mână în pagini: firma și site-ul devin doar trimiteri {"@id"}, ofertele din catalog devin
-//        trimiteri {"@id"} spre catalog, iar orice altă ofertă își pierde prețul (prețul există doar în catalog).
+//        trimiteri {"@id"} spre catalog, iar orice altă ofertă e scoasă (prețul există doar în catalog).
 //
 // v1.11: D11 — firma unică fără „5thelement.ai” ca nume alternativ; WebSite aiventure.ro = „aiventure.ro by AiVenture”
 //        (site făcut de firmă, publisher = AiVenture S.R.L.); textul autorului fără „(5thelement.ai)”.
@@ -68,7 +68,6 @@ const OFFER_ALIAS = {
   "https://aiventure.ro/produse/ai-ready-injector/#offer-abonament-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-abonament",
   "https://aiventure.ro/produse/ai-ready-injector/#offer-configurare-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-configurare"
 };
-const PRICE_KEYS = ["price", "priceCurrency", "priceSpecification", "lowPrice", "highPrice", "priceValidUntil"];
 const IDENTITY_URL = "https://raw.githubusercontent.com/aipath512/aiventure-identity/main/identitate/aiventure-identity.json";
 
 // Copie de rezervă a masterului aiventure-identity v1.11 (2026-11-19) — folosită DOAR dacă masterul nu răspunde.
@@ -195,7 +194,7 @@ function cleanLd(text, ids) {
   try { data = JSON.parse(text); } catch (_) { return text; }
   const isOffer = (t) => [].concat(t || []).some((x) => x === "Offer" || x === "AggregateOffer");
   const walk = (n) => {
-    if (Array.isArray(n)) return n.map(walk);
+    if (Array.isArray(n)) { const a = n.map(walk).filter((x) => x !== null); a.forEach((x, i) => { if (x && x["@type"] === "ListItem" && x.position != null) x.position = i + 1; }); return a; }
     if (!n || typeof n !== "object") return n;
     const id = n["@id"];
     if ((id === ORG_ID || id === WEBSITE_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
@@ -203,13 +202,19 @@ function cleanLd(text, ids) {
       let ref = OFFER_ALIAS[id] || id;
       if (!ref && /^GEO-\d\d$/.test(n.sku || "")) ref = n.sku === "GEO-00" ? "https://aiventure.ro/#offer-verificare-vizibilitate-ai" : "https://aiventure.ro/servicii-geo/#offer-" + n.sku.toLowerCase();
       if (ref && ids.has(ref)) return { "@id": ref };
-      for (const k of PRICE_KEYS) delete n[k];
+      return null; // ofertă care nu e în catalog: nu are preț oficial, deci nu rămâne ofertă în schema.org
     }
-    for (const k of Object.keys(n)) n[k] = walk(n[k]);
+    for (const k of Object.keys(n)) {
+      const v = n[k], r = walk(v);
+      if (r === null || (Array.isArray(r) && Array.isArray(v) && v.length && !r.length)) delete n[k]; else n[k] = r;
+    }
+    const t = [].concat(n["@type"] || []);
+    if (t.includes("ListItem") && !n.item && !n.name && !n.url) return null;
     return n;
   };
   if (data && data["@id"] === ORG_ID || data && data["@id"] === WEBSITE_ID) return "{}";
-  return JSON.stringify(walk(data)).replace(/</g, "\\u003c");
+  const out = walk(data);
+  return out === null ? "{}" : JSON.stringify(out).replace(/</g, "\\u003c");
 }
 
 async function loadArticles(context) {
