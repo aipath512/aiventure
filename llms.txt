@@ -22,21 +22,19 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 2. GĂSEȘTE CLIENȚI — FirmsFinder: prospectare B2B în circa 1,3 milioane de firme active din România (ONRC, setul din 2 septembrie 2026), filtrare după CAEN, zonă, număr de angajați și performanță. Surse: ONRC, Ministerul Finanțelor, ANAF unde e disponibil. Asemănarea economică nu înseamnă intenție de cumpărare.
 3. CREȘTE CU AI — site cu asistent AI care răspunde din informațiile validate de firmă și pregătește cereri de ofertă calificate pentru echipă. Oferta finală o aprobă echipa firmei.
 
-## Oferta și prețuri (EUR, fără TVA)
+## Oferta și prețuri (lei, fără TVA)
 
 - Verificare vizibilitate AI: gratuită, un test pe zi pentru fiecare site; rezultat imediat pe ecran, raport complet pe e-mail.
-- FirmsFinder: căutare gratuită; export și monitorizare 3,99 €/lună sau 39,99 €/an.
-- Site + Asistent AI: 10 €/lună sau 96 €/an.
-- 3WEBOBS: 49 € (plată unică).
-- AI-LENS: 19 €/lună.
-- Web-Om: 199 €/lună.
-- Web-AI: 249 €/lună.
-- Web-A2A: de la 990 € (plată unică).
-- AI READY INJECTOR: 290 € configurare + 49 €/lună.
-- AI KEY MAKER: 290 € (plată unică).
-- ECO TWINS B2B: 1.490 € (plată unică).
-- BUSINESS: la ofertă.
-- Prețurile de mai sus sunt în EUR, fără TVA. Catalogul canonic: https://aiventure.ro/pricing-catalog.json.
+- FirmsFinder: căutare gratuită; export și monitorizare 21 lei/lună sau 208 lei/an.
+- Site + Asistent AI: 52 lei/lună sau 499 lei/an.
+- 3WEBOBS: 255 lei (plată unică).
+- AI-LENS: 99 lei/lună.
+- AI READY INJECTOR: 1.508 lei configurare + 255 lei/lună.
+- AI KEY MAKER: 1.508 lei (plată unică).
+- ECO TWINS B2B: 7.748 lei (plată unică).
+- WAO: de la 47 lei/lună; rapoarte de la 99 lei.
+- BUSINESS (servicii și implementări personalizate): preț comunicat după evaluare, înainte de contractare.
+- Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; echivalentul în euro: 1 € = 5,2 lei, rotunjit la euro întreg. Catalogul canonic (sursa unică): https://aiventure.ro/pricing-catalog.json.
 - Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 149 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru (versiunea în fișier) cu faze, dependențe, contracte informaționale, beneficii și protocoale de verificare (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
 
 ## Parcursul clientului
