@@ -610,6 +610,10 @@ export async function onRequest(context) {
 
   const url = new URL(context.request.url);
   const path = url.pathname;
+  if (url.searchParams.get("__aiv") === "cat") {
+    const CAT = await loadCatalog(context);
+    return new Response(JSON.stringify({ n: CAT && CAT.itemListElement.length, i14: CAT && CAT.itemListElement[13], g: commonGraph(IDENTITY_FALLBACK, CAT).slice(0, 200) }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  }
   const m = /^\/blog\/([a-z0-9-]+)\/$/.exec(path);
 
   if (m) {
