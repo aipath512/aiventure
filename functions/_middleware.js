@@ -1,5 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
-// v1.9 · 2026-11-30
+// v1.10 · 2026-11-30
+//
+// v1.10: butonul din articolul despre costuri = „Solicită verificarea GEO · 149 lei”; fiecare clic se numără separat
+//        în D1 aiventure-leads, tabela clic (ev=cta_articol_costuri_149); cererile reușite rămân în leads, cu UTM.
 //
 // v1.9: articolul „Cât costă SEO, AEO, GEO…” (singura intrare confirmată din Google pentru „servicii GEO”) trimite butonul
 //       direct la formularul /servicii-geo/#cerere, cu verificarea de 149 lei preselectată și UTM; celelalte articole rămân pe /geo/.
@@ -520,11 +523,11 @@ ${legalList(I)}</section>`;
 <p style="font-size:13px;color:#9298a4;margin:4px 0 0">Articol: ${esc(pageUrl)}<br>Autor: ${esc(authorUrl)}</p></section>`;
   const funnel = `<section class="aiv-box" aria-label="Pasul următor"><h2>Pasul următor: vă găsește AI-ul firma?</h2>
 <p>Verificați cum apare firma dumneavoastră în Google și în răspunsurile AI (ChatGPT, Gemini, Perplexity, AI Overviews): ce intenții ale clienților acoperă site-ul și ce lipsește.</p>
-<div class="aiv-row">${slug === "cat-costa-seo-aeo-geo-serviciile-ai" ? `<a class="aiv-btn p" href="/servicii-geo/?serviciu=01&amp;utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}#cerere">Verifică firma ta · 149 lei →</a>` : `<a class="aiv-btn p" href="/geo/?utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}">Audit GEO →</a>`}
+<div class="aiv-row">${slug === "cat-costa-seo-aeo-geo-serviciile-ai" ? `<a class="aiv-btn p" data-clic="cta_articol_costuri_149" href="/servicii-geo/?serviciu=01&amp;utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}&amp;utm_content=cta_149#cerere">Solicită verificarea GEO · 149 lei</a>` : `<a class="aiv-btn p" href="/geo/?utm_source=blog&amp;utm_medium=articol&amp;utm_campaign=${encodeURIComponent(slug)}">Audit GEO →</a>`}
 <a class="aiv-btn" href="https://wa.me/${ph}?text=${encodeURIComponent("Bună ziua, am citit articolul " + (title || pageUrl) + " și vreau să aflu dacă AI-ul îmi găsește firma.")}" target="_blank" rel="noopener">Întrebați-ne pe WhatsApp</a></div>
 ${rel.length ? `<h2 style="margin-top:18px;font-size:17px">Citiți și</h2><ul class="aiv-rel">${rel.map((a) => `<li>${lnk(`/blog/${a.slug}/`, a.title)}<br><small>${esc([a.id, a.category, fmtRo(a)].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : ""}
 <p style="margin:8px 0 0">${lnk("/blog/", "← Toate articolele")}</p></section>`;
-  const script = `<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy'),o=b.closest('section').querySelector('.aiv-ok');function ok(){if(o)o.textContent='✓ Copiat: '+u;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copiați linkul:',u);});}else{prompt('Copiați linkul:',u);}});});})();</script>`;
+  const script = `<script>(function(){document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-clic]');if(a){try{navigator.sendBeacon('/api/clic',JSON.stringify({e:a.getAttribute('data-clic'),p:location.pathname}))}catch(_){}}});})();(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy'),o=b.closest('section').querySelector('.aiv-ok');function ok(){if(o)o.textContent='✓ Copiat: '+u;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copiați linkul:',u);});}else{prompt('Copiați linkul:',u);}});});})();</script>`;
   return CSS + author + share + funnel + script;
 }
 
