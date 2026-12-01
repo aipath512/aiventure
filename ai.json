@@ -102,9 +102,9 @@
     "https://aiventure.ro/faq-hub.html",
     "https://aiventure.ro/contact/"
   ],
-  "homepage_version": "v3.49",
+  "homepage_version": "v3.50",
   "offer": {
-    "currency": "EUR",
+    "currency": "RON",
     "vat": "excluded",
     "items": [
       {
@@ -114,12 +114,12 @@
       },
       {
         "name": "FirmsFinder",
-        "price": "3.99/lună sau 39.99/an",
+        "price": "21/lună sau 208/an",
         "note": "căutare gratuită; export 1.000 firme/lună, căutări salvate, monitorizare săptămânală"
       },
       {
         "name": "START — Site + Asistent AI",
-        "price": "10/lună sau 96/an",
+        "price": "52/lună sau 499/an",
         "note": "tarif de lansare; prima săptămână gratuită; domeniu pe numele firmei la plata anuală"
       },
       {

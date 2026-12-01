@@ -4,7 +4,7 @@
 
 Canonical site: https://aiventure.ro/
 Language: ro
-Homepage version: v3.49 (24.11.2026)
+Homepage version: v3.50 (01.12.2026)
 Updated: 2026-11-30
 Contact: contact@5thelement.ai
 Phone / WhatsApp: +40 737 123 540

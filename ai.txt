@@ -6,15 +6,16 @@ AiVenture S.R.L. (București, CUI 51415878) ajută IMM-urile și firmele de serv
 ## Category
 Vizibilitate Google și AI · Prospectare B2B · Site + Asistent AI pentru IMM-uri
 
-## Offer (EUR, without VAT)
+## Offer (RON / lei, without VAT; EUR equivalent at fixed 1 € = 5.2 lei)
 - AI visibility check: free (one test per company CUI)
-- FirmsFinder: free search; export and monitoring 3.99 EUR/month or 39.99 EUR/year
-- Site + AI Assistant: 10 EUR/month or 96 EUR/year
-- 3WEBOBS: 49 EUR one-time
-- AI-LENS: 19 EUR/month
-- AI READY INJECTOR: 290 EUR setup + 49 EUR/month
-- AI KEY MAKER: 290 EUR one-time
-- ECO TWINS B2B: 1,490 EUR one-time
+- FirmsFinder: free search; export and monitoring 21 lei/month or 208 lei/year
+- Site + AI Assistant: 52 lei/month or 499 lei/year
+- 3WEBOBS: 255 lei one-time
+- AI-LENS: 99 lei/month
+- AI READY INJECTOR: 1,508 lei setup + 255 lei/month
+- AI KEY MAKER: 1,508 lei one-time
+- ECO TWINS B2B: 7,748 lei one-time
+- GEO / SEO for AI services: 11 services from 149 lei; subscriptions from 195 lei/month — https://aiventure.ro/servicii-geo/
 - BUSINESS: custom quote
 - Canonical pricing catalog: https://aiventure.ro/pricing-catalog.json
 
@@ -39,4 +40,4 @@ Vizibilitate Google și AI · Prospectare B2B · Site + Asistent AI pentru IMM-u
 Nu garantăm poziții în Google, citări sau recomandări AI, conformitate juridică sau răspunsuri AI fără erori.
 
 ## Updated
-2026-11-24 · homepage v3.49
+2026-12-01 · homepage v3.50
