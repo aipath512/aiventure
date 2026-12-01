@@ -624,9 +624,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-01",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-01"
+          }
         },
         "alternateName": "Verificare profesională GEO",
         "price": 149,
@@ -664,9 +662,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-02",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-02"
+          }
         },
         "price": 1250,
         "priceCurrency": "RON",
@@ -703,9 +699,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-07",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-07"
+          }
         },
         "price": 4999,
         "priceCurrency": "RON",
@@ -742,9 +736,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-09",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-09"
+          }
         },
         "price": 2184,
         "priceCurrency": "RON",
@@ -781,9 +773,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-03",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-03"
+          }
         },
         "price": 2250,
         "priceCurrency": "RON",
@@ -820,9 +810,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-04",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-04"
+          }
         },
         "price": 345,
         "priceCurrency": "RON",
@@ -859,9 +847,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-05",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-05"
+          }
         },
         "price": 275,
         "priceCurrency": "RON",
@@ -898,9 +884,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-06",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-06"
+          }
         },
         "price": 1000,
         "priceCurrency": "RON",
@@ -937,9 +921,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-08",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-08"
+          }
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -980,9 +962,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-10",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-10"
+          }
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -1023,9 +1003,7 @@
           "areaServed": {
             "@type": "Country",
             "name": "România"
-          },
-          "identifier": "GEO-11",
-          "@id": "https://aiventure.ro/servicii-geo/#service-geo-11"
+          }
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
