@@ -235,7 +235,7 @@
         "description": "Audit Human Web, Web-AI și A2A Web pe baza semnalelor și dovezilor; tarif unic fără TVA.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "3WEBOBS",
           "offers": {
             "@id": "https://aiventure.ro/produse/3webobs/#offer-3webobs"
@@ -266,7 +266,7 @@
         "description": "Monitorizarea modului în care sistemele AI înțeleg și prezintă firma și informațiile care lipsesc; abonament lunar fără TVA.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "AI-LENS",
           "offers": {
             "@id": "https://aiventure.ro/produse/ai-lens/#offer-ai-lens"
@@ -299,7 +299,7 @@
         "description": "Configurarea stratului AI-READY INJECTOR peste website-ul existent; fără TVA.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "AI-READY INJECTOR — configurare",
           "offers": {
             "@id": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-configurare"
@@ -330,7 +330,7 @@
         "description": "Abonament lunar pentru operarea stratului AI-READY INJECTOR; fără TVA.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "AI-READY INJECTOR — abonament",
           "offers": {
             "@id": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-abonament"
