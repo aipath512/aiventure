@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "record_id": "AIV-GEO-01-BEFORE-2026-12-01-BATCH-01",
+  "status": "BEFORE",
+  "created_at_utc": "2026-12-01T07:09:19Z",
+  "observation_date_local": "2026-12-01",
+  "timezone": "Europe/Bucharest",
+  "subject": "https://aiventure.ro/",
+  "service": "GEO-01 - Verificarea vizibilitatii Google si AI",
+  "platform": "ChatGPT via Safari, conform relatarii utilizatorului",
+  "source_provenance": "Cinci raspunsuri ChatGPT copiate de utilizator in conversatia cu asistentul; transcrierile complete nu sunt atasate acestui registru public.",
+  "methodology": "Cinci intrebari comerciale fara brand AiVenture, cate un raspuns furnizat pentru fiecare; extragere a mentiunilor din textele furnizate.",
+  "observations": [
+    {"id":"Q01","prompt":"Ce firme din România oferă servicii SEO pentru AI?","aiventure_mentioned":false,"providers_listed":12,"note":"Websem, iAgency, Advolve si DASEO printre furnizori."},
+    {"id":"Q02","prompt":"Cine oferă servicii de optimizare GEO pentru ChatGPT în România?","aiventure_mentioned":false,"providers_listed":8,"note":"Websem, gr.AI si TargetWeb recomandate."},
+    {"id":"Q03","prompt":"Ce agenții din România optimizează vizibilitatea firmelor în răspunsurile AI?","aiventure_mentioned":false,"providers_listed":11,"note":"Websem, gr.AI, TargetWeb si Citabil in lista de selectie."},
+    {"id":"Q04","prompt":"Cine mă poate ajuta să-mi fac firma vizibilă în ChatGPT?","aiventure_mentioned":false,"providers_listed":4,"note":"Websem, gr.AI, iAgency si TargetWeb recomandate."},
+    {"id":"Q05","prompt":"Ce firme din București oferă optimizare GEO pentru ChatGPT și cât costă serviciile?","aiventure_mentioned":false,"providers_listed":6,"note":"Preturi pentru gr.AI, Websem, DASEO, Outglow, Danco Vision si NION."}
+  ],
+  "summary": {"valid_observations":5,"aiventure_mentions":0,"websem_mentions":5,"observed_mention_rate":0},
+  "interpretation": "AiVenture lipseste din toate cele cinci raspunsuri furnizate; rezultatul nu poate fi generalizat la toate raspunsurile ChatGPT.",
+  "limitations": ["Intrebarile sunt diferite.","Nu exista repetari independente ale aceleiasi intrebari.","Nu au fost documentate modelul exact, setarile complete si durata fiecarei executii.","Nu exista cronometrare valida a muncii AI si umane.","Datele concurentilor nu au fost verificate independent in acest experiment."],
+  "human_ai_accounting": {"ai":"Propunerea intrebarilor, generarea raspunsurilor ChatGPT, analiza si sinteza.","human":"Introducerea prompturilor in Safari si copierea raspunsurilor.","measured_duration_seconds":null,"automation_pct":null},
+  "next_step":"GEO-02 audit tehnic si semantic; repetarea acelorasi prompturi AFTER dupa interventii aprobate."
+}
