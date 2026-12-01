@@ -2,6 +2,7 @@
 // v1.13 · 2026-11-30
 //
 // v1.15: /tools/ șters definitiv (410 Gone) și scos din meniul de resurse.
+// v1.17 (2026-12-01): sameAs al firmei completat cu Facebook, Reddit și adresa publică LinkedIn (company/aiventure-se), din masterul aiventure-identity v1.15.
 // v1.16 (2026-12-01): nodul complet Organization (AiVenture S.R.L., din aiventure-identity) pus în blocul comun schema.org — aiventure-legal-worker scos de pe aiventure.ro.
 // v1.14: comutatorul nu atinge prețurile din exemple (/intentii/, /blog/, /assets/, zonele data-aiv-no-convert).
 // v1.13: comutator lei / € (implicit lei, € rotunjit la întreg, 1 € = 5,2 lei) pe toate paginile cu prețuri, lângă butonul de temă;
@@ -88,10 +89,11 @@ const IDENTITY_FALLBACK = {
   },
   contact: { email: "contact@5thelement.ai", whatsapp: "https://api.whatsapp.com/send/?phone=40737123540" },
   profiluri: {
-    linkedin_firma: "https://www.linkedin.com/company/107338970", linkedin_firma_nume: "AiVenture Digital",
+    linkedin_firma: "https://www.linkedin.com/company/107338970", linkedin_firma_adresa: "https://www.linkedin.com/company/aiventure-se/", linkedin_firma_nume: "AiVenture S.R.L.",
     linkedin_personal: "https://ro.linkedin.com/in/dan-ionesco-a856082a0", linkedin_personal_nume: "Dan Ionescu",
     crunchbase: "https://www.crunchbase.com/organization/aiventure-s-r-l", x: "https://x.com/aipath512",
-    youtube: "https://www.youtube.com/@AIVenture-q8u", medium: "https://medium.com/@aipath512"
+    youtube: "https://www.youtube.com/@AIVenture-q8u", medium: "https://medium.com/@aipath512",
+    facebook: "https://www.facebook.com/people/Aiventure/61573220584246/", reddit: "https://www.reddit.com/user/AiVentureRO/"
   }
 };
 
@@ -362,7 +364,7 @@ function legalList(I) {
     + li("Sediu social", esc([s.strada, s.sector, s.localitate, s.cod_postal, "România"].filter(Boolean).join(", ")))
     + li("Fondator", f.fondator ? `${esc(f.fondator.nume)}${f.fondator.orcid ? " · ORCID " + lnk(f.fondator.orcid, f.fondator.orcid.replace(/^.*orcid\.org\//, "")) : ""}` : "")
     + li("Contact", `${lnk("mailto:" + c.email, c.email)} · WhatsApp ${lnk("https://wa.me/" + ph, ph)}`)
-    + li("LinkedIn", [p.linkedin_firma && lnk(p.linkedin_firma, (p.linkedin_firma_nume || "AiVenture Digital") + " (firma)"), p.linkedin_personal && lnk(p.linkedin_personal, (p.linkedin_personal_nume || "Dan Ionescu") + " (fondator)")].filter(Boolean).join(" · "))
+    + li("LinkedIn", [p.linkedin_firma && lnk(p.linkedin_firma, (p.linkedin_firma_nume || "AiVenture S.R.L.") + " (firma)"), p.linkedin_personal && lnk(p.linkedin_personal, (p.linkedin_personal_nume || "Dan Ionescu") + " (fondator)")].filter(Boolean).join(" · "))
     + li("Alte profiluri", [p.crunchbase && lnk(p.crunchbase, "Crunchbase"), p.youtube && lnk(p.youtube, "YouTube"), p.x && lnk(p.x, "X"), p.medium && lnk(p.medium, "Medium")].filter(Boolean).join(" · "))
     + li("Site-uri", `${lnk("https://5thelement.ai/", "5thelement.ai")} · ${lnk(SITE + "/", "aiventure.ro")}`)
     + `</ul>`;
@@ -586,7 +588,7 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
-    sameAs: [p.linkedin_firma, p.crunchbase, p.x, p.youtube, p.medium, "https://5thelement.ai/", SITE + "/"].filter(Boolean) };
+    sameAs: [p.linkedin_firma, p.linkedin_firma_adresa, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit, "https://5thelement.ai/", SITE + "/"].filter(Boolean) };
 }
 
 function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
