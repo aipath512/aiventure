@@ -30,6 +30,8 @@ function validEmail(e) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 }
 
+function validWebsite(v){try{const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(u.hostname)}catch(_){return false}}
+
 async function notify(env, lead) {
   const to = env.LEAD_TO;
   const from = env.LEAD_FROM || 'site@aiventure.ro';
@@ -115,6 +117,7 @@ export async function onRequestPost({ request, env }) {
   const demoCuTelefon = lead.tip === 'demo-15-minute' && telefon.replace(/\D/g, '').length >= 9;
   if (!validEmail(lead.email) && !demoCuTelefon) return fail('Adresa de e-mail nu pare validă.');
   if (!lead.website) return fail('Completează website-ul firmei.');
+  if (!validWebsite(lead.website)) return fail('Introdu un domeniu valid (ex.: firma.ro sau https://firma.ro).');
 
   let stored = false;
 
