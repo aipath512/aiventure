@@ -157,8 +157,31 @@ def catalog(d):
         items.append(o)
     return items
 
-def page_issues(d, html, fix=False):
+def auto_html(s):
+    """v1.2.2 — blocul „Automat / Manual” al cardului, generat din registru (estimarea AiVenture)."""
+    a = s.get('automatizare'); e = _h.escape
+    if not a: return None
+    n = a['procent_estimat']
+    return (f'<p class="auto"><span class="auto-bar" aria-hidden="true"><i style="width:{n}%"></i></span>'
+            f'<strong>Automat ~{n}%:</strong> {e(a["automat"])}.<br><strong>Manual:</strong> {e(a["manual"])}.</p>')
+
+def auto_issues(d, html, fix=False):
     err = []
+    for s in d['servicii']:
+        if not s.get('card') or not s['comercial']: continue
+        want = auto_html(s)
+        if want is None: err.append(f"{s['id']}: lipsește automatizare în registru"); continue
+        n = s['automatizare']['procent_estimat']
+        if not isinstance(n, int) or not 0 <= n <= 100: err.append(f"{s['id']}: procent automatizare invalid")
+        m = re.search(r'(<article class="card" id="%s">.*?)(<p class="auto">.*?</p>)?(<div class="prices">)' % s['card'], html, re.S)
+        if not m: err.append(f"{s['id']}: cardul #{s['card']} lipsește"); continue
+        if m.group(2) != want:
+            if fix: html = html[:m.end(1)] + want + html[m.start(3):]
+            else: err.append(f"{s['id']}: blocul Automat/Manual de pe pagină ≠ registru")
+    return err, html
+
+def page_issues(d, html, fix=False):
+    err, html = auto_issues(d, html, fix)
     for s in d['servicii']:
         if not s.get('card'): continue
         m = re.search(r'(<article class="card" id="%s">.*?<h3>)(.*?)(</h3>.*?<div class="prices">.*?)(<strong>[^<]*\d[^<]*</strong>)' % s['card'], html, re.S)
