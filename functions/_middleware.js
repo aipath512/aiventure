@@ -226,6 +226,17 @@ function commonGraph(I, cat) {
       const offer = e.item;
       const geoCode = /^GEO-\d{2}$/.test(offer.sku || "") ? offer.sku
         : offer["@id"] === SITE + "/#offer-verificare-vizibilitate-ai" ? "GEO-00" : null;
+      const linkedProductOffers = new Set([
+        SITE + "/produse/3webobs/#offer-3webobs",
+        SITE + "/produse/ai-lens/#offer-ai-lens",
+        SITE + "/produse/ai-ready-injector/#offer-ai-ready-injector-configurare",
+        SITE + "/produse/ai-ready-injector/#offer-ai-ready-injector-abonament"
+      ]);
+      if (linkedProductOffers.has(offer["@id"]) && offer.itemOffered?.["@type"] === "Product") {
+        return { ...e, position: i + 1, item: { ...offer, itemOffered: {
+          ...offer.itemOffered, offers: { "@id": offer["@id"] }
+        } } };
+      }
       if (!geoCode || !offer.itemOffered || offer.itemOffered["@type"] !== "Service") return { ...e, position: i + 1 };
       return { ...e, position: i + 1, item: { ...offer, itemOffered: {
         ...offer.itemOffered,
