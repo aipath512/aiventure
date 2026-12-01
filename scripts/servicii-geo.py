@@ -157,13 +157,19 @@ def catalog(d):
         items.append(o)
     return items
 
+def auto_band(n):
+    """v1.3.0 — pe pagină se afișează doar intervalul, nu procentul (procentele exacte: secțiunea #automatizare și registrul)."""
+    if n >= 75: return ('ridicată', '75–95%', 85)
+    if n >= 50: return ('medie', '50–74%', 62)
+    return ('asistată', 'sub 50%', 35)
+
 def auto_html(s):
-    """v1.2.2 — blocul „Automat / Manual” al cardului, generat din registru (estimarea AiVenture)."""
+    """Blocul „Automatizare / Manual” al cardului, generat din registru (estimarea AiVenture, afișată ca interval)."""
     a = s.get('automatizare'); e = _h.escape
     if not a: return None
-    n = a['procent_estimat']
-    return (f'<p class="auto"><span class="auto-bar" aria-hidden="true"><i style="width:{n}%"></i></span>'
-            f'<strong>Automat ~{n}%:</strong> {e(a["automat"])}.<br><strong>Manual:</strong> {e(a["manual"])}.</p>')
+    name, rng, w = auto_band(a['procent_estimat'])
+    return (f'<p class="auto"><span class="auto-bar" aria-hidden="true"><i style="width:{w}%"></i></span>'
+            f'<strong>Automatizare {name} ({rng}):</strong> {e(a["automat"])}.<br><strong>Manual:</strong> {e(a["manual"])}.</p>')
 
 def auto_issues(d, html, fix=False):
     err = []
@@ -173,6 +179,7 @@ def auto_issues(d, html, fix=False):
         if want is None: err.append(f"{s['id']}: lipsește automatizare în registru"); continue
         n = s['automatizare']['procent_estimat']
         if not isinstance(n, int) or not 0 <= n <= 100: err.append(f"{s['id']}: procent automatizare invalid")
+        if s.get('automation_estimated_pct') not in (None, n): err.append(f"{s['id']}: automation_estimated_pct ≠ automatizare.procent_estimat")
         m = re.search(r'(<article class="card" id="%s">.*?)(<p class="auto">.*?</p>)?(<div class="prices">)' % s['card'], html, re.S)
         if not m: err.append(f"{s['id']}: cardul #{s['card']} lipsește"); continue
         if m.group(2) != want:
