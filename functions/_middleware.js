@@ -222,7 +222,17 @@ function commonGraph(I, cat) {
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   if (cat) {
     const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
-    const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => ({ ...e, position: i + 1 }));
+    const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => {
+      const offer = e.item;
+      const geoCode = /^GEO-\d{2}$/.test(offer.sku || "") ? offer.sku
+        : offer["@id"] === SITE + "/#offer-verificare-vizibilitate-ai" ? "GEO-00" : null;
+      if (!geoCode || !offer.itemOffered || offer.itemOffered["@type"] !== "Service") return { ...e, position: i + 1 };
+      return { ...e, position: i + 1, item: { ...offer, itemOffered: {
+        ...offer.itemOffered,
+        identifier: geoCode,
+        "@id": SITE + "/servicii-geo/#service-" + geoCode.toLowerCase()
+      } } };
+    });
     graph.push({ "@type": "OfferCatalog", "@id": CATALOG_ID, name: cat.name || "Tarifar AiVenture", url: cat.url || SITE + "/produse/",
       description: cat.description, provider: { "@id": ORG_ID }, numberOfItems: items.length, itemListElement: items });
   }
