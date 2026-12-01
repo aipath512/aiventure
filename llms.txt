@@ -5,7 +5,7 @@
 Canonical site: https://aiventure.ro/
 Language: ro
 Homepage version: v3.50 (01.12.2026)
-Updated: 2026-11-30
+Updated: 2026-12-01
 Contact: contact@5thelement.ai
 Phone / WhatsApp: +40 737 123 540
 Legal: AiVenture S.R.L. · CUI 51415878 · J2025016406000 · București
