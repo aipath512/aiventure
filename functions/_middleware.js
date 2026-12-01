@@ -2,6 +2,7 @@
 // v1.13 · 2026-11-30
 //
 // v1.15: /tools/ șters definitiv (410 Gone) și scos din meniul de resurse.
+// v1.16 (2026-12-01): nodul complet Organization (AiVenture S.R.L., din aiventure-identity) pus în blocul comun schema.org — aiventure-legal-worker scos de pe aiventure.ro.
 // v1.14: comutatorul nu atinge prețurile din exemple (/intentii/, /blog/, /assets/, zonele data-aiv-no-convert).
 // v1.13: comutator lei / € (implicit lei, € rotunjit la întreg, 1 € = 5,2 lei) pe toate paginile cu prețuri, lângă butonul de temă;
 //        Web-Om, Web-AI și Web-A2A scoase din meniul global (nu mai sunt în ofertă).
@@ -214,10 +215,11 @@ async function loadCatalog(context) {
 }
 
 // Partea comună: firma + site + catalogul de oferte, un singur bloc pe fiecare pagină.
-// Nodul complet al firmei îl pune stratul de rețea aiventure-legal-worker (o singură definiție pe toate site-urile);
-// aici firma apare doar ca trimitere @id. Ofertele fără preț („la cerere”) nu intră în catalogul schema.org.
+// Nodul complet al firmei (orgNode) e pus aici, o singură dată pe pagină; restul trimiterilor sunt @id. Ofertele fără preț („la cerere”) nu intră în catalogul schema.org.
 function commonGraph(I, cat) {
-  const graph = [{ "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
+  // 1 dec 2026: nodul complet al firmei revine aici (sursa unică = middleware-ul site-ului, din masterul aiventure-identity);
+  // aiventure-legal-worker a fost scos de pe aiventure.ro.
+  const graph = [orgNode(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   if (cat) {
