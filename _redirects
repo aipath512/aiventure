@@ -1,3 +1,16 @@
+# 2026-12-01 — GEO: adrese moarte citate de AI (Perplexity) sau legate din /vizibilitate-ai/
+/asistenti-ai/*                /                       301
+/asistenti-ai                  /                       301
+/vizibilitate-ai/asistenti-ai/ /servicii-geo/          301
+/vizibilitate-ai/fii-gasit/    /servicii-geo/          301
+/vizibilitate-ai/gaseste-clienti/ https://firmsfinder.eu/ 301
+/vizibilitate-ai/monitorizare/ /wao/                   301
+/fii-gasit/                    /servicii-geo/          301
+/gaseste-clienti/              https://firmsfinder.eu/ 301
+/monitorizare/                 /wao/                   301
+/seo-ai/                       /servicii-geo/          301
+/legal/ai-transparency/        /legal/                 301
+
 /web-om/               /contact/               301
 /web-om                /contact/               301
 /web-ai/               /contact/               301
