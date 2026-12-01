@@ -236,7 +236,10 @@
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Product",
-          "name": "3WEBOBS"
+          "name": "3WEBOBS",
+          "offers": {
+            "@id": "https://aiventure.ro/produse/3webobs/#offer-3webobs"
+          }
         },
         "price": 255,
         "priceCurrency": "RON",
@@ -264,7 +267,10 @@
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Product",
-          "name": "AI-LENS"
+          "name": "AI-LENS",
+          "offers": {
+            "@id": "https://aiventure.ro/produse/ai-lens/#offer-ai-lens"
+          }
         },
         "price": 99,
         "priceCurrency": "RON",
@@ -294,7 +300,10 @@
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Product",
-          "name": "AI-READY INJECTOR — configurare"
+          "name": "AI-READY INJECTOR — configurare",
+          "offers": {
+            "@id": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-configurare"
+          }
         },
         "price": 1508,
         "priceCurrency": "RON",
@@ -322,7 +331,10 @@
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Product",
-          "name": "AI-READY INJECTOR — abonament"
+          "name": "AI-READY INJECTOR — abonament",
+          "offers": {
+            "@id": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-abonament"
+          }
         },
         "price": 255,
         "priceCurrency": "RON",
