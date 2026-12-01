@@ -1258,6 +1258,58 @@
         "ChatGPT"
       ],
       "faq": []
+    },
+    "seo-pentru-ai-firma-recomandata-de-chatgpt": {
+      "description": "Ce este SEO pentru AI, ce verifică ChatGPT înainte să recomande o firmă, cum măsori dacă apari și cât costă. Ghid pentru firme din București și România.",
+      "keywords": [
+        "SEO pentru AI",
+        "SEO pentru ChatGPT",
+        "optimizare pentru ChatGPT",
+        "recomandat de ChatGPT",
+        "vizibilitate în AI",
+        "GEO",
+        "AEO",
+        "București"
+      ],
+      "about": [
+        "SEO pentru AI",
+        "Generative Engine Optimization",
+        "Answer Engine Optimization"
+      ],
+      "mentions": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity",
+        "Google AI Overviews",
+        "București"
+      ],
+      "faq": [
+        {
+          "q": "Ce înseamnă „SEO pentru AI”?",
+          "a": "Optimizarea informațiilor despre firmă astfel încât ChatGPT, Gemini, Claude, Perplexity și răspunsurile AI ale Google să o găsească, să o înțeleagă corect și să o poată cita sau recomanda. Tehnic se numește GEO sau AEO."
+        },
+        {
+          "q": "De ce nu mai ajunge SEO clasic?",
+          "a": "Un asistent AI nu afișează zece linkuri, ci alege câteva firme. Dacă informațiile despre firmă sunt neclare sau contradictorii, AI-ul alege concurentul despre care are informații mai clare."
+        },
+        {
+          "q": "Ce verifică ChatGPT înainte să recomande o firmă?",
+          "a": "Identitatea firmei, serviciile descrise explicit, răspunsuri directe la întrebările clienților, dovezi, consecvența în surse externe și accesul tehnic al crawlerelor AI la site."
+        },
+        {
+          "q": "Poate cineva garanta că ChatGPT îmi recomandă firma?",
+          "a": "Nu. Nimeni nu controlează răspunsurile ChatGPT. Se pot pune în ordine informațiile controlate de firmă și se poate măsura repetabil dacă firma apare și cum este descrisă."
+        },
+        {
+          "q": "Cum verific dacă ChatGPT îmi recomandă firma?",
+          "a": "Pui întrebările unui client real în mai mulți asistenți AI și notezi dacă apari, cum ești descris și ce concurenți apar. Pe aiventure.ro/audit/ verificarea de pornire este gratuită."
+        },
+        {
+          "q": "Cât costă SEO pentru AI?",
+          "a": "La AiVenture verificarea vizibilității în Google și AI costă 149 lei, auditul complet 1.250 lei, iar monitorizarea lunară de la 195 lei pe lună. Prețurile sunt fără TVA."
+        }
+      ]
     }
   }
 }
