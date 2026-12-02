@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-01T08:30:00+02:00",
+  "updated": "2026-12-02",
   "articles": [
     {
       "id": "ART-000001",
@@ -611,6 +611,44 @@
           "at": "2026-12-01T08:30:00+02:00",
           "sha256": "687aec5a34ced49b65b089fddfa71370d789db3b405926e28bd03f4d4b9b8c17",
           "path": "/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/"
+        }
+      ]
+    },
+    {
+      "id": "ART-000040",
+      "title": "Search Console măsoară vizibilitatea în AI (1 dec. 2026)",
+      "seo_title": "Search Console măsoară vizibilitatea în AI (1 dec. 2026) | AiVenture",
+      "description": "Grupuri de interogări AI, cota de afișări, clickuri din AI Overviews și Favorites: ce a anunțat Google pe 1 decembrie 2026 și ce înseamnă pentru o firmă.",
+      "keywords": [
+        "Search Console AI",
+        "AI Overviews",
+        "AI Mode",
+        "cota de afișări AI",
+        "grupuri de interogări AI",
+        "GEO",
+        "AEO",
+        "vizibilitate AI",
+        "Google Favorites"
+      ],
+      "faq": 15,
+      "slug": "search-console-masoara-vizibilitatea-in-ai-1-dec-2026",
+      "category": "GEO · Vizibilitate AI",
+      "author": "Dan Ionescu",
+      "publisher": "AiVenture S.R.L.",
+      "published": "2026-12-02",
+      "published_at": "2026-12-02T09:07:35+02:00",
+      "version": "1.0",
+      "status": "published",
+      "canonical": "https://aiventure.ro/blog/search-console-masoara-vizibilitatea-in-ai-1-dec-2026/",
+      "sha256": "5ae84572022c9a80c71d3cc6ce2403e30506333f78dccdad0744afd55c522354",
+      "ots_status": "PENDING",
+      "source": "pagina-de-scris",
+      "versions": [
+        {
+          "version": "1.0",
+          "at": "2026-12-02T09:07:35+02:00",
+          "sha256": "5ae84572022c9a80c71d3cc6ce2403e30506333f78dccdad0744afd55c522354",
+          "path": "/blog/search-console-masoara-vizibilitatea-in-ai-1-dec-2026/"
         }
       ]
     }

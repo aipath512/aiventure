@@ -1,0 +1,50 @@
+<p>Pe 1 decembrie 2026, Google a publicat două anunțuri oficiale pe blogul Search Central: noi rapoarte în Search Console pentru funcțiile AI generative și un ghid despre cum o firmă poate fi „auzită” în conversațiile din căutarea AI. Mai jos le explic pe rând, pe înțelesul unui patron de firmă, și spun ce nu rezolvă.</p>
+<h2>Ce a anunțat Google pe 1 decembrie 2026?</h2>
+<p>Patru actualizări în Search Console și o funcție nouă pentru utilizatori:</p>
+<ol><li>Grupuri de interogări AI și cota de afișări</li><li>Clickuri și CTR din funcțiile AI</li><li>Raportare AI pentru YouTube, Instagram, TikTok și X</li><li>Grupuri de proprietăți (o imagine unificată a brandului)</li><li>Favorites — fostele „Preferred Sources” și „Follows” din Discover, unite într-o singură funcție</li></ol>
+<h2>Ce sunt grupurile de interogări AI?</h2>
+<p>Întrebările puse în AI Mode sunt lungi și conversaționale. Google spune că o căutare medie în AI Mode este de trei ori mai lungă decât o căutare clasică. Multe sunt unice, așa că Google nu le poate arăta individual fără să încalce confidențialitatea.</p>
+<p>Soluția Google: grupează întrebările asemănătoare ca sens. În raportul Insights din Search Console apare un card nou, „Generative AI features”, cu trei categorii de grupuri: principale, în creștere și în scădere.</p>
+<p>Exemplu: o firmă de contabilitate nu va vedea zeci de variante de tipul „ce taxe plătește un PFA în 2026”, ci un singur grup despre taxele PFA — și dacă interesul pentru el crește sau scade.</p>
+<h2>Ce este cota de afișări AI?</h2>
+<p>Este procentul răspunsurilor AI pentru un grup de întrebări care au inclus cel puțin un link către site-ul dumneavoastră, din totalul răspunsurilor AI pentru acel grup.</p>
+<p>Google o afișează pe cinci intervale: 0–20%, 20–40%, 40–60%, 60–80%, 80–100%. Condiția: grupul trebuie să aibă peste 100 de afișări.</p>
+<p>Important: un link afișat nu înseamnă automat că firma a fost recomandată. Înseamnă că a fost citată ca sursă.</p>
+<h2>Pot vedea câți clienți vin din AI Overviews și AI Mode?</h2>
+<p>Da. Rapoartele de performanță AI, care până acum arătau doar afișări, primesc clickuri și CTR (rata de click), pentru Search și pentru Discover.</p>
+<p>Utilitate practică: dacă o pagină apare des în răspunsurile AI, dar primește puține clickuri, problema nu mai e vizibilitatea, ci oferta sau mesajul paginii.</p>
+<h2>Ce înseamnă pentru rețelele sociale?</h2>
+<p>Conturile de YouTube, Instagram, TikTok și X legate în Search Console primesc și ele raportare AI. Iar atunci când o firmă are site-ul și cel puțin un cont social verificate, Search Console le poate grupa automat într-un „grup de proprietăți”: un singur raport cu totalul brandului și contribuția fiecărui canal.</p>
+<p>Exemplu: un clip YouTube care explică un serviciu poate fi citat în AI Mode chiar și atunci când site-ul nu este.</p>
+<h2>Ce este butonul Favorites?</h2>
+<p>Google a unit „Preferred Sources” și „Follows” din Discover într-o singură funcție: Favorites. Un vizitator poate adăuga site-ul la favorite printr-un buton oficial Google pus pe site. Pentru acel utilizator, conținutul site-ului are mai multe șanse să apară ca link în AI Mode și AI Overviews, cu insigna „Favorite”.</p>
+<p>Condiții: se aplică doar domeniilor și subdomeniilor întregi, iar site-ul trebuie să fie inclus în funcțiile AI generative din Search Console. Verificarea se face pe pagina google.com/preferences/favorites.</p>
+<h2>Ce recomandă Google pentru a apărea în răspunsurile AI?</h2>
+<p>Google spune explicit că termenii AEO, GEO sau „AI SEO” descriu aceeași practică, iar funcțiile AI sunt construite pe sistemele de bază ale căutării. Sfaturile SEO rămân valabile. Pe lângă ele, Google recomandă:</p>
+<ul><li>conținut original, care arată experiența reală a firmei, nu informație generală găsită oriunde;</li><li>imagini și clipuri de calitate: una din cinci căutări în AI Mode folosește voce, imagini sau documente;</li><li>prezență pe platformele sociale și video;</li><li>participare autentică la discuții, forumuri și recenzii — fără mesaje plătite nedeclarate.</li></ul>
+<h2>Ce nu rezolvă aceste rapoarte?</h2>
+<p>Ca inginer de sisteme, separ ce s-a observat de ce rămâne necunoscut:</p>
+<ul><li>Pragul de 100 de afișări: majoritatea IMM-urilor nu îl ating, deci nu își vor vedea cota de afișări.</li><li>Lansare treptată: cardul nou și grupurile de proprietăți apar întâi la un subset de conturi.</li><li>Doar ecosistemul Google: ChatGPT, Claude, Perplexity și celelalte sisteme AI nu sunt acoperite.</li><li>Grupurile sunt construite de Google, nu de firmă.</li><li>Deocamdată, noii indicatori nu sunt disponibili prin API. Am verificat pe 2 decembrie 2026 printr-un instrument de extragere a datelor din Search Console: nu existau câmpuri pentru indicatorii AI.</li></ul>
+<p>Observație din propriile date: pe aiventure.ro, în ultimele 28 de zile, au apărut deja întrebări lungi, conversaționale, de tipul „ce agenții specializate în GEO/AEO sunt în România?”. Volumul este însă mic — exact situația în care rapoartele noi nu arată încă cota de afișări.</p>
+<h2>Ce poate face concret o firmă de mâine?</h2>
+<ol><li>Deschideți Search Console → Insights → „Queries leading to your site” și verificați dacă apare cardul „Generative AI features”.</li><li>Notați grupurile principale și cele în creștere. Sunt intențiile reale ale clienților dumneavoastră.</li><li>Căutați temele importante pentru afacere care lipsesc din listă. Acolo lipsește conținutul.</li><li>Legați în Search Console conturile YouTube, Instagram, TikTok sau X ale firmei.</li><li>Verificați eligibilitatea pentru Favorites și, dacă este cazul, puneți butonul pe site.</li><li>Măsurați înainte și după fiecare schimbare, cu același test. Fără măsurătoare BEFORE, nu puteți demonstra niciun AFTER.</li></ol>
+<h2>Concluzie</h2>
+<p>Google trece de la măsurarea vizibilității documentelor pentru cuvinte-cheie la măsurarea vizibilității firmelor pentru grupuri de intenții. Este confirmarea direcției „Intent First”. Pentru firmele mici, însă, măsurarea independentă și repetabilă, inclusiv în celelalte sisteme AI, rămâne necesară.</p>
+<p>Vreți să aflați dacă firma dumneavoastră apare în răspunsurile AI? Scrieți-ne pe WhatsApp: https://wa.me/40737123540 sau la contact@5thelement.ai.</p>
+<h2>Surse</h2>
+<ul><li>Google Search Central Blog, 1 decembrie 2026: „Deeper insights into your Search generative AI and property group performance in Search Console” (Moshe Samet, Hillel Maoz)</li><li>Google Search Central Blog, 1 decembrie 2026: „How to be heard within the AI search conversation” (Danny Sullivan)</li><li>Google Search Central, documentația Favorites: developers.google.com/search/docs/appearance/favorites</li></ul>
+<h2>Întrebări frecvente</h2>
+<h3>Când a anunțat Google noile rapoarte AI din Search Console?</h3>
+<h3>Pe 1 decembrie 2026, pe blogul oficial Google Search Central</h3>
+<h3>Unde găsesc grupurile de interogări AI?</h3>
+<p>În Search Console, raportul Insights, secțiunea „Queries leading to your site”, cardul „Generative AI features”. Lansarea este treptată.</p>
+<h3>De ce nu văd cota de afișări AI?</h3>
+<p>Cota apare doar pentru grupurile cu peste 100 de afișări, iar funcția este disponibilă deocamdată pentru un subset de proprietăți.</p>
+<h3>Cota de afișări înseamnă că Google mă recomandă?</h3>
+<p>Nu. Înseamnă că răspunsul AI a inclus cel puțin un link către site-ul dumneavoastră.</p>
+<h3>Rapoartele includ ChatGPT sau Perplexity?</h3>
+<p>Nu. Search Console măsoară doar funcțiile AI ale Google: AI Overviews, AI Mode și Discover.</p>
+<h3>Ce este Google Favorites?</h3>
+<p>Funcția care unește Preferred Sources și Follows din Discover. Utilizatorii care adaugă un site la favorite îl văd mai des în rezultate, inclusiv în răspunsurile AI.</p>
+<h3>Sunt noii indicatori disponibili prin API?</h3>
+<p>Anunțul Google nu menționează API-ul. La verificarea noastră din 2 decembrie 2026, indicatorii AI nu erau disponibili prin API.</p>
