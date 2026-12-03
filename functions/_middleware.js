@@ -676,6 +676,77 @@ function authorList(all) {
     + `<li class="cnt">${list.length} articole</li>`;
 }
 
+// GA4 classic: basic consent mode with the existing AiVenture CMP.
+const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win,doc){
+  if (win.__aivGA4Classic || win.location.hostname !== "aiventure.ro") return;
+  win.__aivGA4Classic = true;
+  var id = "G-145N1XM0R1", key = "aiv_consent_aiventure.ro", disabled = "ga-disable-"+id;
+  var ready = doc.readyState !== "loading", initialized = false, last = false;
+  function read(){try{return JSON.parse(win.localStorage.getItem(key))}catch(_){return null}}
+  function allowed(c){return !!c && c.analytics === true}
+  var grant = allowed(win.aivConsent || read());
+  win[disabled] = true;
+  function otherTag(){
+    if (win.zaraz) return true;
+    return Array.from(doc.scripts).some(function(s){
+      if(s.id === "aiv-ga4-gtag") return false;
+      var src=String(s.src||"");
+      return /\\/cdn-cgi\\/zaraz(?:\\/|[?.]|$)|googletagmanager\\.com\\/(?:gtag\\/js|gtm\\.js)/i.test(src);
+    });
+  }
+  function apply(){
+    if(!ready)return;
+    if(!grant||otherTag()){
+      win[disabled]=true;
+      if(initialized&&last){
+        win.gtag("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+      }
+      last=false;
+      return;
+    }
+    if(!initialized && typeof win.gtag === "function") return;
+    win[disabled]=false;
+    if(!initialized){
+      win.dataLayer=win.dataLayer||[];
+      win.gtag=function(){win.dataLayer.push(arguments)};
+      win.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+      win.gtag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+      win.gtag("js",new Date());
+      win.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+      var tag=doc.createElement("script");tag.id="aiv-ga4-gtag";tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id="+id;
+      doc.head.appendChild(tag);
+      initialized=true;
+    }else if(!last){
+      win.gtag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    }
+    last=true;
+  }
+  win.addEventListener("aiv:consent",function(e){grant=allowed(e.detail);apply()});
+  win.addEventListener("storage",function(e){if(e.key===key||e.key===null){grant=allowed(read());apply()}});
+  if(!ready)doc.addEventListener("DOMContentLoaded",function(){ready=true;apply()},{once:true});
+  else apply();
+})(window,document);
+(function restoreOriginalCMP(win,doc){
+  if (win.location.hostname !== "aiventure.ro" && win.location.hostname !== "www.aiventure.ro") return;
+  function ensure(){
+    if (win.aivConsent || doc.getElementById("aiv-consent-banner") || doc.getElementById("aiv-gdpr-fallback")) return;
+    if (Array.from(doc.scripts).some(function(s){
+      var src = String(s.src || "").split("?")[0].split("#")[0];
+      return src === "https://gdpr.aiventure.ro/gdpr.js";
+    })) return;
+    var script = doc.createElement("script");
+    script.id = "aiv-gdpr-fallback";
+    script.src = "https://gdpr.aiventure.ro/gdpr.js";
+    script.setAttribute("data-site","aiventure.ro");
+    script.setAttribute("data-lang","auto");
+    script.setAttribute("data-accent","#f5c518");
+    script.setAttribute("data-privacy-url","/legal/#privacy");
+    doc.head.appendChild(script);
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded",ensure,{once:true});
+  else ensure();
+})(window,document);</script>`;
+
 export async function onRequest(context) {
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
@@ -723,6 +794,7 @@ export async function onRequest(context) {
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
       const rw = new HTMLRewriter()
+        .on("head", { element(el) { el.prepend(GA4_CLASSIC, { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
@@ -745,7 +817,7 @@ export async function onRequest(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = new HTMLRewriter();
+  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC, { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
