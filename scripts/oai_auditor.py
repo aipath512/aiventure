@@ -28,7 +28,9 @@ def main():
     ap.add_argument('--site',default='https://aiventure.ro')
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--live',action='store_true')
+    ap.add_argument('--browser',action='store_true')
     a=ap.parse_args()
+    if a.browser and not a.live: ap.error('--browser requires --live')
     root=a.repository.resolve(); output=a.output.resolve()
     if not root.is_dir(): ap.error('repository directory missing')
     if output==root or root in output.parents: ap.error('output must be outside repository')
@@ -120,6 +122,9 @@ def main():
                         else: check(p,i,raw,site+'/','js-literal','href')
             except Exception as e: add('js_parse_failure',p,0,'','',str(e),'warning')
     live=[]
+    a2a_retests=[]
+    browser_evidence={}
+    browser_errors=[]
     reconciled=[]
     anchor_checks=[]
     anchor_targets={}
@@ -149,6 +154,51 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             live=list(pool.map(probe,sorted(live_targets)))
         live_by_url={r['url']:r for r in live}
+        # Preserve every retest, do not overwrite the initial observation.
+        for path in ('/servicii/a2a/','/solutii/a2a/'):
+            url=site+path
+            for attempt in range(1,4):
+                a2a_retests.append(dict(probe(url),attempt=attempt))
+        if a.browser:
+            try:
+                from playwright.sync_api import sync_playwright
+                with sync_playwright() as pw:
+                    browser=pw.chromium.launch(headless=True)
+                    ctx=browser.new_context(service_workers='block',accept_downloads=False)
+                    # No forms, writes, third-party tracking, API calls or query-bearing requests.
+                    def guard(route):
+                        req=route.request
+                        u=urlsplit(req.url)
+                        if (req.method not in ('GET','HEAD') or u.netloc.lower()!=host
+                            or u.query or u.path.startswith(('/api/','/cdn-cgi/','/.well-known/'))):
+                            route.abort()
+                        else: route.continue_()
+                    ctx.route('**/*',guard)
+                    for url,fragments in sorted(anchor_targets.items()):
+                        page=ctx.new_page()
+                        errors=[]
+                        page.on('pageerror',lambda e: errors.append(str(e)))
+                        evidence={'url':url,'fragments':sorted(fragments),'samples':[]}
+                        try:
+                            response=page.goto(url,wait_until='load',timeout=20000)
+                            evidence['status']=response.status if response else None
+                            evidence['final']=page.url
+                            for delay in (0,1000,3000):
+                                if delay: page.wait_for_timeout(delay)
+                                found=page.evaluate("""(ids) => ids.filter(id => document.getElementById(id) !== null || Array.from(document.querySelectorAll('a[name]')).some(a => a.name === id))""",sorted(fragments))
+                                evidence['samples'].append({'delay_ms':delay,'found':found})
+                            evidence['page_errors']=errors
+                            evidence['valid']=bool(response and 200<=response.status<300 and urlsplit(page.url).netloc.lower()==host)
+                        except Exception as e:
+                            evidence['valid']=False
+                            evidence['error']=str(e)
+                        finally:
+                            browser_evidence[url]=evidence
+                            page.close()
+                    ctx.close()
+                    browser.close()
+            except Exception as e:
+                browser_errors.append(str(e))
         retained=[]
         for issue in issues:
             u=urlsplit(issue['target'])
@@ -162,11 +212,19 @@ def main():
                 evidence=r.get('anchor_evidence','not_tested')
                 found=ok and evidence=='served_html' and unquote(u.fragment) in r.get('anchors_found',[])
                 result='present_in_served_html' if found else ('absent_in_served_html' if ok and evidence=='served_html' else 'unverified')
-                anchor_checks.append(dict(issue,result=result,http_status=r.get('status'),final=r.get('final'),evidence=evidence))
-                if found:
+                dom=browser_evidence.get(issue['target'].split('#')[0],{})
+                samples=dom.get('samples',[])
+                dom_found=bool(dom.get('valid') and samples and unquote(u.fragment) in samples[-1]['found'])
+                dom_result=('present_in_rendered_dom' if dom_found else
+                            'absent_in_sampled_dom' if dom.get('valid') and samples else 'unverified')
+                anchor_checks.append(dict(issue,result=result,http_status=r.get('status'),final=r.get('final'),evidence=evidence,dom_result=dom_result,dom=dom))
+                if dom_found:
+                    reconciled.append(dict(issue,evidence='anchor found in rendered DOM at final sample',dom=dom))
+                    continue
+                if found and not a.browser:
                     reconciled.append(dict(issue,evidence='anchor found in served HTML',http=r))
                     continue
-                issue=dict(issue,detail='Anchor '+result+'; client-side DOM not executed')
+                issue=dict(issue,detail='Anchor '+result+'; browser: '+dom_result)
             retained.append(issue)
         issues=retained
         for r in live:
@@ -175,18 +233,21 @@ def main():
             elif r.get('final')!=r['url']:
                 add('live_redirect','',0,r['url'],r['final'],'Final URL differs','warning')
     commit=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
-    report=dict(commit=commit,files=len(files),html=len(pages),sitemap_urls=sitemap_count,internal_links=len(links),live_checked=len(live),errors=sum(x['severity']=='error' for x in issues),warnings=sum(x['severity']=='warning' for x in issues),limitations=['Static routing approximation; Cloudflare runtime, generated DOM and redirect precedence require verification.','Only literal JS hrefs inspected; no browser execution.','Live probes follow redirects; no full chains.','Live probes use ordinary audit user agent, not OAI-SearchBot.','Live probes exclude form actions, APIs, query strings and embedded assets.'],issues=issues,links=links,live=live,reconciled=reconciled,anchor_checks=anchor_checks,reconciled_count=len(reconciled),anchor_checks_count=len(anchor_checks))
+    report=dict(commit=commit,files=len(files),html=len(pages),sitemap_urls=sitemap_count,internal_links=len(links),live_checked=len(live),errors=sum(x['severity']=='error' for x in issues),warnings=sum(x['severity']=='warning' for x in issues),limitations=['Static routing approximation; Cloudflare runtime, generated DOM and redirect precedence require verification.','Literal JS href scan; optional Chromium checks only anchor target pages, not full site DOM. Browser checks use bounded load and 4-second observation, with external resources, API calls and writes blocked.','Live probes follow redirects; no full chains.','Live probes use ordinary audit user agent, not OAI-SearchBot.','Live probes exclude form actions, APIs, query strings and embedded assets.'],issues=issues,links=links,live=live,reconciled=reconciled,anchor_checks=anchor_checks,reconciled_count=len(reconciled),anchor_checks_count=len(anchor_checks),browser_evidence=browser_evidence,browser_errors=browser_errors,a2a_retests=a2a_retests)
     data=json.dumps(report,ensure_ascii=False,indent=2).encode()
     (output/'report.json').write_bytes(data)
     (output/'report.sha256').write_text(hashlib.sha256(data).hexdigest()+'  report.json\n')
     with (output/'issues.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=['severity','kind','file','line','raw','target','detail'])
         w.writeheader(); w.writerows(issues)
-    print(json.dumps({k:v for k,v in report.items() if k not in ('issues','links','live','reconciled','anchor_checks')},ensure_ascii=False,indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ('issues','links','live','reconciled','anchor_checks','browser_evidence','a2a_retests')},ensure_ascii=False,indent=2))
     from collections import Counter
     print('Issue counts:',json.dumps(Counter(x['kind'] for x in issues)))
     print('Reconciled counts:',json.dumps(Counter(x['kind'] for x in reconciled)))
     print('Anchor checks:',json.dumps(Counter(x['result'] for x in anchor_checks)))
     for (target,result),count in sorted(Counter((x['target'],x['result']) for x in anchor_checks).items()): print('ANCHOR',count,result,target)
-    return 1 if report['errors'] else 0
+    print('DOM checks:',json.dumps(Counter(x['dom_result'] for x in anchor_checks)))
+    for (target,result),count in sorted(Counter((x['target'],x['dom_result']) for x in anchor_checks).items()): print('DOM',count,result,target)
+    print('A2A retests:',json.dumps(a2a_retests))
+    return 1 if report['errors'] or (a.browser and (browser_errors or any(x['dom_result']=='unverified' for x in anchor_checks))) else 0
 if __name__=='__main__': sys.exit(main())
