@@ -120,30 +120,73 @@ def main():
                         else: check(p,i,raw,site+'/','js-literal','href')
             except Exception as e: add('js_parse_failure',p,0,'','',str(e),'warning')
     live=[]
+    reconciled=[]
+    anchor_checks=[]
+    anchor_targets={}
+    for issue in issues:
+        if issue['kind']=='anchor_not_static':
+            u=urlsplit(issue['target'])
+            anchor_targets.setdefault(issue['target'].split('#')[0],set()).add(unquote(u.fragment))
     if a.live:
         def probe(url):
             try:
                 with urlopen(Request(url,headers={'User-Agent':'AiVenture-Link-Audit/1.0'}),timeout=15) as r:
-                    return dict(url=url,status=r.status,final=r.geturl())
+                    result=dict(url=url,status=r.status,final=r.geturl())
+                    if url in anchor_targets:
+                        result['anchor_evidence']='unverified'
+                        if urlsplit(r.geturl()).netloc.lower()==host and r.headers.get_content_type()=='text/html':
+                            try:
+                                body=r.read(8*1024*1024+1)
+                                if len(body)<=8*1024*1024:
+                                    h=Parser(); h.feed(body.decode(r.headers.get_content_charset() or 'utf-8',errors='replace')); h.close()
+                                    result['anchor_evidence']='served_html'
+                                    result['anchors_found']=sorted(h.ids & anchor_targets[url])
+                                else: result['anchor_evidence']='body_limit'
+                            except Exception as e: result['anchor_evidence']='parse_error'; result['anchor_error']=str(e)
+                    return result
             except HTTPError as e: return dict(url=url,status=e.code,final=e.geturl())
             except Exception as e: return dict(url=url,status=None,error=str(e))
         with ThreadPoolExecutor(max_workers=4) as pool:
             live=list(pool.map(probe,sorted(live_targets)))
+        live_by_url={r['url']:r for r in live}
+        retained=[]
+        for issue in issues:
+            u=urlsplit(issue['target'])
+            r=live_by_url.get(issue['target'].split('#')[0],{})
+            ok=isinstance(r.get('status'),int) and 200<=r['status']<300 and urlsplit(r.get('final','')).netloc.lower()==host
+            if issue['kind']=='unresolved_static_target' and ok and not u.fragment and r.get('final')==issue['target']:
+                # Evidence-based reconciliation, never an allowlist; keep original observation.
+                reconciled.append(dict(issue, evidence='same URL final 2xx',http=r))
+                continue
+            if issue['kind']=='anchor_not_static':
+                evidence=r.get('anchor_evidence','not_tested')
+                found=ok and evidence=='served_html' and unquote(u.fragment) in r.get('anchors_found',[])
+                result='present_in_served_html' if found else ('absent_in_served_html' if ok and evidence=='served_html' else 'unverified')
+                anchor_checks.append(dict(issue,result=result,http_status=r.get('status'),final=r.get('final'),evidence=evidence))
+                if found:
+                    reconciled.append(dict(issue,evidence='anchor found in served HTML',http=r))
+                    continue
+                issue=dict(issue,detail='Anchor '+result+'; client-side DOM not executed')
+            retained.append(issue)
+        issues=retained
         for r in live:
             if r['status'] is None or r['status']>=400:
                 add('live_failure','',0,r['url'],r['url'],str(r))
             elif r.get('final')!=r['url']:
                 add('live_redirect','',0,r['url'],r['final'],'Final URL differs','warning')
     commit=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
-    report=dict(commit=commit,files=len(files),html=len(pages),sitemap_urls=sitemap_count,internal_links=len(links),live_checked=len(live),errors=sum(x['severity']=='error' for x in issues),warnings=sum(x['severity']=='warning' for x in issues),limitations=['Static routing approximation; Cloudflare runtime, generated DOM and redirect precedence require verification.','Only literal JS hrefs inspected; no browser execution.','Live probes follow redirects; no full chains.','Live probes use ordinary audit user agent, not OAI-SearchBot.','Live probes exclude form actions, APIs, query strings and embedded assets.'],issues=issues,links=links,live=live)
+    report=dict(commit=commit,files=len(files),html=len(pages),sitemap_urls=sitemap_count,internal_links=len(links),live_checked=len(live),errors=sum(x['severity']=='error' for x in issues),warnings=sum(x['severity']=='warning' for x in issues),limitations=['Static routing approximation; Cloudflare runtime, generated DOM and redirect precedence require verification.','Only literal JS hrefs inspected; no browser execution.','Live probes follow redirects; no full chains.','Live probes use ordinary audit user agent, not OAI-SearchBot.','Live probes exclude form actions, APIs, query strings and embedded assets.'],issues=issues,links=links,live=live,reconciled=reconciled,anchor_checks=anchor_checks,reconciled_count=len(reconciled),anchor_checks_count=len(anchor_checks))
     data=json.dumps(report,ensure_ascii=False,indent=2).encode()
     (output/'report.json').write_bytes(data)
     (output/'report.sha256').write_text(hashlib.sha256(data).hexdigest()+'  report.json\n')
     with (output/'issues.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=['severity','kind','file','line','raw','target','detail'])
         w.writeheader(); w.writerows(issues)
-    print(json.dumps({k:v for k,v in report.items() if k not in ('issues','links','live')},ensure_ascii=False,indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ('issues','links','live','reconciled','anchor_checks')},ensure_ascii=False,indent=2))
     from collections import Counter
     print('Issue counts:',json.dumps(Counter(x['kind'] for x in issues)))
+    print('Reconciled counts:',json.dumps(Counter(x['kind'] for x in reconciled)))
+    print('Anchor checks:',json.dumps(Counter(x['result'] for x in anchor_checks)))
+    for (target,result),count in sorted(Counter((x['target'],x['result']) for x in anchor_checks).items()): print('ANCHOR',count,result,target)
     return 1 if report['errors'] else 0
 if __name__=='__main__': sys.exit(main())

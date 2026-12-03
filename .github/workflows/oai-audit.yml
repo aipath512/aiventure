@@ -25,16 +25,16 @@ jobs:
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/oai_auditor.py
       - name: Audit repository and public navigation
-        run: python3 scripts/oai_auditor.py . --site https://aiventure.ro --output "$RUNNER_TEMP/oai-audit-before" --live
+        run: python3 scripts/oai_auditor.py . --site https://aiventure.ro --output "$RUNNER_TEMP/oai-audit-after" --live
       - name: Verify evidence checksum
         if: always()
-        working-directory: ${{ runner.temp }}/oai-audit-before
+        working-directory: ${{ runner.temp }}/oai-audit-after
         run: sha256sum -c report.sha256
       - name: Preserve audit evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: oai-audit-before
-          path: ${{ runner.temp }}/oai-audit-before/
+          name: oai-audit-after
+          path: ${{ runner.temp }}/oai-audit-after/
           if-no-files-found: error
           retention-days: 30
