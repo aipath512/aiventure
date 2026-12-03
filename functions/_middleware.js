@@ -676,6 +676,38 @@ function authorList(all) {
     + `<li class="cnt">${list.length} articole</li>`;
 }
 
+// GA4: bridge the existing AiVenture CMP to Zaraz; no UI changes.
+const ZARAZ_CONSENT_BRIDGE = `<script id="aiv-zaraz-consent-bridge">(function consentBridge(win,doc){
+  if (win.__aivZarazConsentBridge) return;
+  win.__aivZarazConsentBridge = true;
+  var key = "aiv_consent_aiventure.ro", purpose = "vEwj";
+  function stored(){
+    try { return JSON.parse(win.localStorage.getItem(key)); } catch (_) { return null; }
+  }
+  function allowed(choice){ return !!choice && choice.analytics === true; }
+  var grant = allowed(win.aivConsent || stored()), queued = false;
+  function sync(){
+    try {
+      var api = win.zaraz && win.zaraz.consent;
+      if (!api || !api.APIReady || typeof api.get !== "function" || typeof api.set !== "function") return;
+      var before = api.get(purpose);
+      if (before === undefined) return;
+      if (before !== grant) {
+        var preferences = {}; preferences[purpose] = grant;
+        api.set(preferences);
+      }
+      if (grant && before !== true && !queued && api.get(purpose) === true && typeof api.sendQueuedEvents === "function") {
+        queued = true;
+        api.sendQueuedEvents();
+      }
+    } catch (_) { /* analytics must never interrupt the site */ }
+  }
+  win.addEventListener("aiv:consent",function(e){ grant = allowed(e.detail); sync(); });
+  win.addEventListener("storage",function(e){ if (e.key === key || e.key === null) { grant = allowed(stored()); sync(); } });
+  doc.addEventListener("zarazConsentAPIReady",sync);
+  sync();
+})(window,document);</script>`;
+
 export async function onRequest(context) {
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
@@ -723,6 +755,7 @@ export async function onRequest(context) {
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
       const rw = new HTMLRewriter()
+        .on("head", { element(el) { el.prepend(ZARAZ_CONSENT_BRIDGE, { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
@@ -745,7 +778,7 @@ export async function onRequest(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = new HTMLRewriter();
+  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(ZARAZ_CONSENT_BRIDGE, { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
