@@ -706,6 +706,27 @@ const ZARAZ_CONSENT_BRIDGE = `<script id="aiv-zaraz-consent-bridge">(function co
   win.addEventListener("storage",function(e){ if (e.key === key || e.key === null) { grant = allowed(stored()); sync(); } });
   doc.addEventListener("zarazConsentAPIReady",sync);
   sync();
+  // Restore the existing central CMP if its original injection is absent.
+  (function restoreOriginalCMP(win,doc){
+  if (win.location.hostname !== "aiventure.ro" && win.location.hostname !== "www.aiventure.ro") return;
+  function ensure(){
+    if (win.aivConsent || doc.getElementById("aiv-consent-banner") || doc.getElementById("aiv-gdpr-fallback")) return;
+    if (Array.from(doc.scripts).some(function(s){
+      var src = String(s.src || "").split("?")[0].split("#")[0];
+      return src === "https://gdpr.aiventure.ro/gdpr.js";
+    })) return;
+    var script = doc.createElement("script");
+    script.id = "aiv-gdpr-fallback";
+    script.src = "https://gdpr.aiventure.ro/gdpr.js";
+    script.setAttribute("data-site","aiventure.ro");
+    script.setAttribute("data-lang","auto");
+    script.setAttribute("data-accent","#f5c518");
+    script.setAttribute("data-privacy-url","/legal/#privacy");
+    doc.head.appendChild(script);
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded",ensure,{once:true});
+  else ensure();
+})(win,doc);
 })(window,document);</script>`;
 
 export async function onRequest(context) {
