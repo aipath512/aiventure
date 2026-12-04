@@ -639,11 +639,11 @@
           }
         },
         "alternateName": "Verificare profesională GEO",
-        "price": 149,
+        "price": 49,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 149,
+          "price": 49,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -676,11 +676,11 @@
             "name": "România"
           }
         },
-        "price": 1250,
+        "price": 149,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 1250,
+          "price": 149,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -713,11 +713,11 @@
             "name": "România"
           }
         },
-        "price": 4999,
+        "price": 149,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 4999,
+          "price": 149,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -750,11 +750,11 @@
             "name": "România"
           }
         },
-        "price": 2184,
+        "price": 149,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 2184,
+          "price": 149,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -787,11 +787,11 @@
             "name": "România"
           }
         },
-        "price": 2250,
+        "price": 499,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 2250,
+          "price": 499,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -824,11 +824,11 @@
             "name": "România"
           }
         },
-        "price": 345,
+        "price": 99,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 345,
+          "price": 99,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -861,11 +861,11 @@
             "name": "România"
           }
         },
-        "price": 275,
+        "price": 99,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 275,
+          "price": 99,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -898,11 +898,11 @@
             "name": "România"
           }
         },
-        "price": 1000,
+        "price": 249,
         "priceCurrency": "RON",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": 1000,
+          "price": 249,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false
         },
@@ -937,7 +937,7 @@
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": 195,
+          "price": 49,
           "priceCurrency": "RON",
           "unitCode": "MON",
           "referenceQuantity": {
@@ -978,7 +978,7 @@
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": 650,
+          "price": 299,
           "priceCurrency": "RON",
           "unitCode": "MON",
           "referenceQuantity": {
@@ -1019,7 +1019,7 @@
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": 780,
+          "price": 399,
           "priceCurrency": "RON",
           "unitCode": "MON",
           "referenceQuantity": {
