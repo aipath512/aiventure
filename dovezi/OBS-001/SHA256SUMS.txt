@@ -1,2 +1,6 @@
-eb1aba06749fc6970798998eb04badc9a33210c17ae5bc0f76eb360ba2a89770  OBS-001_aiventure-vizibilitate-AI_v1.0_2026-12-06.md
-beb7d2296cee0a91b2334afc77c91d5d7f2e938efb3a8d97d676a01d68a8b815  index.html
+eb1aba06749fc6970798998eb04badc9a33210c17ae5bc0f76eb360ba2a89770  /dovezi/OBS-001/OBS-001_aiventure-vizibilitate-AI_v1.0_2026-12-06.md
+0dea268b2ecc6af0b42e02dd5d691c60d1a498eaea976b51cefc06f9a39bbb5b  /dovezi/OBS-001/index.html
+6d36d2da3bb65b0a17631f3bd14efadad0a16074711b8f0238e7674b7c26f1be  /en/evidence/OBS-001/OBS-001_aiventure-AI-visibility_v1.0_2026-12-06_EN.md
+9b7ac0febb5fe678abc386b88a4837410f3cdae28f968aa353e5b68f163af620  /en/evidence/OBS-001/index.html
+8a3ae0bd635df9086100bf0196dedac1afc29f453a4ace2ef8cfdb60d1a238b8  /fr/preuves/OBS-001/OBS-001_aiventure-visibilite-IA_v1.0_2026-12-06_FR.md
+6185e4a54b764d77f457d334ace5da5fba1796a06fdd3b42e712ee251acd6205  /fr/preuves/OBS-001/index.html
