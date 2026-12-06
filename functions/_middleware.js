@@ -486,17 +486,17 @@ const GLOBAL_MENU = [
   ]}
 ];
 const GLOBAL_RESOURCES = [
-  ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/dovezi/","Dovezi"],
+  ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/studii-de-caz/","Studii de caz"],["/dovezi/","Dovezi"],
   ["/viziune/","Viziune"],["/despre/","Despre"],["/faq/","FAQ"],["/legal/","Legale"],
   ["/intentii/","Intenții și cuvinte-cheie"],["/blog/","Blog"],["/contact/","Contact"]
 ];
-const renderMenu = () => `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
+const renderMenu = (lang="ro") => `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
 <section class="aiv-nav-branch aiv-nav-${g.id}">
 <div class="aiv-nav-heading"><a href="${g.href}">${g.title}</a><button type="button" aria-expanded="false" aria-label="Extinde ${g.title}" aria-controls="aiv-sub-${g.id}" data-aiv-expand="aiv-sub-${g.id}">⌄</button></div>
 <div class="aiv-nav-subtree" id="aiv-sub-${g.id}">${g.children.map((c,i)=>`<div class="aiv-nav-sub" data-group="${c.group||""}"><div class="aiv-nav-sub-row"><a href="${c.href}">${g.id==="fii"?`${i+1}. `:""}${c.title}</a>${c.links?`<button type="button" aria-expanded="false" aria-label="Opțiuni ${c.title}" aria-controls="aiv-third-${g.id}-${i}" data-aiv-expand="aiv-third-${g.id}-${i}">⌄</button>`:""}</div>${c.links?`<div class="aiv-nav-tertiary" id="aiv-third-${g.id}-${i}">${c.links.map(([label,href])=>`<a href="${href}">${label}</a>`).join("")}</div>`:""}</div>`).join("")}
 ${g.id==="fii"?'<a class="aiv-nav-cta" href="/audit/">Cere testul gratuit</a>':""}</div></section>`).join("")}</div>
-<div class="aiv-nav-resources"><strong>Resurse & companie</strong><div>${GLOBAL_RESOURCES.map(([url,label])=>`<a href="${url}">${label}</a>`).join("")}</div></div></div>`;
-const header = () => `<header class="aiv-global-header" data-aiv-header="v2"><div class="aiv-gh-row"><a class="aiv-gh-brand" href="/"><span class="aiv-gh-mark" aria-hidden="true">AI</span>AiVenture</a><button class="aiv-gh-control aiv-gh-theme" type="button" aria-label="Comută tema">☀</button><label class="aiv-gh-language"><span class="sr" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Alege limba</span><select aria-label="Limba site-ului"><option value="ro">RO</option><option value="en">EN</option><option value="fr">FR</option></select></label><button class="aiv-gh-control aiv-gh-menu" type="button" aria-controls="aiv-global-menu" aria-expanded="false" aria-label="Deschide meniul">☰</button></div><nav class="aiv-gh-panel" id="aiv-global-menu" aria-label="Navigație">${renderMenu()}</nav></header>`;
+<div class="aiv-nav-resources"><strong>Resurse & companie</strong><div>${GLOBAL_RESOURCES.map(([url,label])=>{if(url==="/studii-de-caz/"){if(lang==="en"){url="/en/case-studies/";label="Case studies"}else if(lang==="fr"){url="/fr/etudes-de-cas/";label="Études de cas"}}return `<a href="${url}">${label}</a>`}).join("")}</div></div></div>`;
+const header = (lang="ro") => `<header class="aiv-global-header" data-aiv-header="v2"><div class="aiv-gh-row"><a class="aiv-gh-brand" href="/"><span class="aiv-gh-mark" aria-hidden="true">AI</span>AiVenture</a><button class="aiv-gh-control aiv-gh-theme" type="button" aria-label="Comută tema">☀</button><label class="aiv-gh-language"><span class="sr" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Alege limba</span><select aria-label="Limba site-ului"><option value="ro">RO</option><option value="en">EN</option><option value="fr">FR</option></select></label><button class="aiv-gh-control aiv-gh-menu" type="button" aria-controls="aiv-global-menu" aria-expanded="false" aria-label="Deschide meniul">☰</button></div><nav class="aiv-gh-panel" id="aiv-global-menu" aria-label="Navigație">${renderMenu(lang)}</nav></header>`;
 const GLOBAL_HEADER_SCRIPT = `<script id="aiv-global-header-script">(function(){
 const h=document.querySelector('.aiv-global-header');
 const panel=h?h.querySelector('.aiv-gh-panel'):document.querySelector('#menu-panel');
@@ -798,7 +798,7 @@ export async function onRequest(context) {
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
-        .on("body", { element(el) { el.prepend(header(), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
+        .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
         .on("div.crumb", { element(el) { if (!crumbDone) { el.replace(crumb, { html: true }); crumbDone = true; } } })
         .on("h1", { element(el) { if (!h1Done) { h1Done = true; if (!crumbDone) { el.before(crumb, { html: true }); crumbDone = true; } el.after(by + toc, { html: true }); } } })
         .on("main h2", { element(el) { n++; if (!el.getAttribute("id")) el.setAttribute("id", "s" + n); } })
@@ -821,7 +821,7 @@ export async function onRequest(context) {
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
-      .on("body", { element(el) { el.prepend(header(), { html: true }); } })
+      .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); } })
       .on("body > header", { element(el) { el.remove(); } });
   } else if (path === "/") {
     // Homepage: păstrăm intact headerul vizual, dar folosim EXACT același arbore de meniu.
