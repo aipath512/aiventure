@@ -1,0 +1,2 @@
+eb1aba06749fc6970798998eb04badc9a33210c17ae5bc0f76eb360ba2a89770  OBS-001_aiventure-vizibilitate-AI_v1.0_2026-12-06.md
+beb7d2296cee0a91b2334afc77c91d5d7f2e938efb3a8d97d676a01d68a8b815  index.html
