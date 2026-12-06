@@ -1,4 +1,5 @@
 # sitemap.xml se regenerează singur la orice modificare de pagină (scripts/sitemap.py): pagini publice, fără noindex și fără redirecționări.
+# Apoi paginile HTML modificate în push sunt anunțate prin IndexNow (Bing, Yandex, Seznam, Naver etc.), cu cheia publicată la /7a359604319b9e8555c8fe3074d402c7.txt.
 name: sitemap
 on:
   push:
@@ -11,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - name: Regenerează sitemap.xml
         run: |
           python3 scripts/sitemap.py
@@ -21,3 +24,21 @@ jobs:
             git pull --rebase -q || true
             git push
           fi
+      - name: Anunță paginile modificate prin IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          KEY=7a359604319b9e8555c8fe3074d402c7
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.html')
+          else
+            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' 2>/dev/null)
+          fi
+          URLS=$(printf '%s\n' "$FILES" | grep -v '^$' | grep -v '^404.html$' | sed -E 's#(^|/)index\.html$#\1#' | sed 's#^#https://aiventure.ro/#' | head -10000)
+          if [ -z "$URLS" ]; then echo "Nicio pagină HTML modificată."; exit 0; fi
+          echo "$URLS"
+          JSON=$(printf '%s\n' "$URLS" | python3 -c 'import json,sys;u=[l.strip() for l in sys.stdin if l.strip()];print(json.dumps({"host":"aiventure.ro","key":"'"$KEY"'","keyLocation":"https://aiventure.ro/'"$KEY"'.txt","urlList":u}))')
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/IndexNow -H 'Content-Type: application/json; charset=utf-8' -d "$JSON")
+          echo "IndexNow răspuns: $CODE"
+          case "$CODE" in 200|202) ;; *) echo "IndexNow a refuzat ($CODE)"; exit 1;; esac
