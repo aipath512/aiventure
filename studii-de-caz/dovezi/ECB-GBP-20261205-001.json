@@ -1,0 +1,19 @@
+{
+  "id": "ECB-GBP-20261205-001",
+  "subject": "ECBTAX ACCOUNTING&HR",
+  "website": "https://ecbtax.com/",
+  "observed_at": "2026-12-05T09:54:00+02:00",
+  "source_type": "historical assistant report",
+  "reported_address": "Str. Nicolae G. Caramfil 61C, București",
+  "reported_place_id": "ChIJAVGHA2P_sUARmo8fJan-5hg",
+  "public_reviews": null,
+  "rating": null,
+  "new_reviews": null,
+  "review_count_change": null,
+  "reported_submissions_20261204": 2,
+  "source_links": [
+    "https://ecbtax.com/",
+    "https://www.google.com/maps/search/?api=1&query=ECB+Tax+Accounting+HR&query_place_id=ChIJAVGHA2P_sUARmo8fJan-5hg"
+  ],
+  "limitations": "Original raw source responses unavailable; two submissions reported by user, not independently confirmed or necessarily independent opinions. No causal inference."
+}
