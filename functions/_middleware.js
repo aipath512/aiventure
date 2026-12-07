@@ -374,7 +374,7 @@ function legalList(I) {
     + li("Înființată", `${esc((f.data_infiintare || "").split("-").reverse().join("."))} · <strong>CAEN principal:</strong> ${esc(f.caen_principal)}`)
     + li("Sediu social", esc([s.strada, s.sector, s.localitate, s.cod_postal, "România"].filter(Boolean).join(", ")))
     + li("Fondator", f.fondator ? `${esc(f.fondator.nume)}${f.fondator.orcid ? " · ORCID " + lnk(f.fondator.orcid, f.fondator.orcid.replace(/^.*orcid\.org\//, "")) : ""}` : "")
-    + li("Contact", `<a href="mailto:${esc(c.email).replace("@", "%40")}" rel="noopener">${esc(c.email).replace("@", "&#64;")}</a>` · WhatsApp ${lnk("https://wa.me/" + ph, ph)}`)
+    + li("Contact", `<a href="mailto:${esc(c.email).replace("@", "%40")}" rel="noopener">${esc(c.email).replace("@", "&#64;")}</a> · WhatsApp ${lnk("https://wa.me/" + ph, ph)}`)
     + li("LinkedIn", [p.linkedin_firma && lnk(p.linkedin_firma, (p.linkedin_firma_nume || "AiVenture S.R.L.") + " (firma)"), p.linkedin_personal && lnk(p.linkedin_personal, (p.linkedin_personal_nume || "Dan Ionescu") + " (fondator)")].filter(Boolean).join(" · "))
     + li("Alte profiluri", [p.crunchbase && lnk(p.crunchbase, "Crunchbase"), p.youtube && lnk(p.youtube, "YouTube"), p.x && lnk(p.x, "X"), p.medium && lnk(p.medium, "Medium")].filter(Boolean).join(" · "))
     + li("Site-uri", `${lnk("https://5thelement.ai/", "5thelement.ai")} · ${lnk(SITE + "/", "aiventure.ro")}`)
