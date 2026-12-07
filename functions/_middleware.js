@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.26 (2026-12-07): e-mailurile codate (%40 / &#64;) — fără /cdn-cgi/l/email-protection.
 // v1.25 (2026-12-07): commonFixes aplicat ultimul (email_off încadrează și footerul injectat pe articole).
 // v1.24 (2026-12-07): commonFixes — hreflang absolut + email_off (fără /cdn-cgi/l/email-protection).
 // v1.23 (2026-12-07): /bot-96/ (dublură noindex) -> /bot96/.
@@ -825,7 +826,12 @@ const REDIRECTS_301 = {
 function commonFixes(rw) {
   return rw
     .on("link[hreflang]", { element(el) { const h = el.getAttribute("href") || ""; if (h.startsWith("/")) el.setAttribute("href", SITE + h); } })
-    .on("body", { element(el) { el.prepend("<!--email_off-->", { html: true }); el.append("<!--email_on-->", { html: true }); } });
+    .on("body", { element(el) { el.prepend("<!--email_off-->", { html: true }); el.append("<!--email_on-->", { html: true }); } })
+    // v1.26: email_off nu e respectat pe toate rutele; codăm „@” (href: %40, text: &#64;) ca protecția Cloudflare să nu-l mai transforme în /cdn-cgi/l/email-protection
+    .on('a[href^="mailto:"]', { element(el) { el.setAttribute("href", el.getAttribute("href").replace(/@/g, "%40")); } })
+    .on("body a, body li, body p, body span, body td, body footer, body small, body strong, body div, body address", { text(t) {
+      if (t.text.includes("@") && /[a-z0-9._-]+@[a-z0-9-]+\.[a-z.]+/i.test(t.text)) t.replace(t.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/@/g, "&#64;"), { html: true });
+    } });
 }
 
 // v1.19: /legal/eu-ai-act/ (legat din subsolul fiecărei pagini) nu exista pe aiventure.ro (404 pe 139 de pagini).
