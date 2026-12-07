@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.22 (2026-12-07): REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects).
 // v1.21 (2026-12-07): X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt.
 // v1.20 (2026-12-07): Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms.
 // v1.19 (2026-12-07): OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog.
@@ -769,6 +770,51 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
   else ensure();
 })(window,document);</script>`;
 
+// v1.22: redirecționări 301 mutate din _redirects (Pages respectă doar primele 100 de reguli acolo).
+const REDIRECTS_301 = {
+"/legal/gdpr-rights": "/legal/#gdpr-rights",
+"/legal/data-retention": "/legal/#data-retention",
+"/legal/security": "/legal/#security",
+"/legal/acceptable-use": "/legal/#acceptable-use",
+"/legal/ai-transparency": "/legal/#ai-transparency",
+"/legal/eu-ai-act-info": "/legal/#eu-ai-act",
+"/legal/human-oversight": "/legal/#human-oversight",
+"/legal/accessibility": "/legal/#accessibility",
+"/legal/legal-contact": "/legal/#legal-contact",
+"/kai369/": "/produse/company-intelligence/",
+"/kai369": "/produse/company-intelligence/",
+"/servicii/pil-ai-mon-ai": "/servicii/",
+"/crm-ai/": "/servicii/",
+"/crm-ai": "/servicii/",
+"/com-ai/": "/servicii/",
+"/com-ai": "/servicii/",
+"/mkt-ai/": "/servicii/",
+"/mkt-ai": "/servicii/",
+"/mon-ai/": "/servicii/",
+"/mon-ai": "/servicii/",
+"/pil-ai/": "/servicii/",
+"/pil-ai": "/servicii/",
+"/blog-ai/": "/blog/",
+"/blog-ai": "/blog/",
+"/audit-ai/": "/audit/",
+"/audit-ai": "/audit/",
+"/ready-ai/": "/audit/",
+"/ready-ai": "/audit/",
+"/funnel-ai/": "/servicii/",
+"/funnel-ai": "/servicii/",
+"/cum-sa-construiesti-un-rag-de-la-zero/": "/blog/",
+"/cum-sa-construiesti-un-rag-simplu-de-la-zero/": "/blog/",
+"/ecosistemul-aiventure/": "/arhitectura/",
+"/politica-de-prelucrare-a-datelor-in-scop-de-marketing/": "/legal/#privacy",
+"/politica-de-confidentialitate-gdpr/": "/legal/#privacy",
+"/politica-de-cookies/": "/legal/#cookies",
+"/solutii-pagina-atragere-clienti/": "/solutii/",
+"/solutii-ai/": "/solutii/",
+"/solutii-ai": "/solutii/",
+"/comments/feed/": "/blog/",
+"/daca-adaug-cateva-tipuri-noi-de-date-in-cod-am-gasit-graalul-ai/": "/blog/"
+};
+
 // v1.19: /legal/eu-ai-act/ (legat din subsolul fiecărei pagini) nu exista pe aiventure.ro (404 pe 139 de pagini).
 // Pagina e generată de aiventure-legal-worker; o luăm de pe firmsfinder.eu (aceeași limbă, ro) și o servim ca pagină aiventure.ro.
 async function legalAiActPage(url) {
@@ -782,6 +828,12 @@ async function legalAiActPage(url) {
 
 export async function onRequest(context) {
   const u0 = new URL(context.request.url);
+  const r301 = REDIRECTS_301[u0.pathname];
+  if (r301) {
+    const [dpath, frag] = r301.split("#");
+    const dest = new URL(dpath, SITE); dest.search = u0.search; if (frag) dest.hash = frag;
+    return new Response(null, { status: 301, headers: { Location: dest.toString(), "cache-control": "public, max-age=3600" } });
+  }
   if (/^\/legal\/eu-ai-act\/?$/.test(u0.pathname)) {
     if (!u0.pathname.endsWith("/")) return Response.redirect(SITE + "/legal/eu-ai-act/", 301);
     const page = await legalAiActPage(u0);
