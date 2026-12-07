@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.25 (2026-12-07): commonFixes aplicat ultimul (email_off încadrează și footerul injectat pe articole).
 // v1.24 (2026-12-07): commonFixes — hreflang absolut + email_off (fără /cdn-cgi/l/email-protection).
 // v1.23 (2026-12-07): /bot-96/ (dublură noindex) -> /bot96/.
 // v1.22 (2026-12-07): REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects).
@@ -902,7 +903,7 @@ export async function onRequest(context) {
       const toc = A.h2s.length >= 3 ? `<nav class="aiv-toc" aria-label="Cuprins"><strong>Cuprins</strong><ol>${A.h2s.map((t, i) => `<li><a href="#s${i + 1}">${esc(t)}</a></li>`).join("")}</ol></nav>` : "";
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
-      const rw = commonFixes(new HTMLRewriter())
+      const rw = new HTMLRewriter()
         .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
@@ -915,7 +916,7 @@ export async function onRequest(context) {
         .on("article", { element(el) { if (faqHtml) el.append(faqHtml, { html: true }); } });
       const out = new Response(html, response);
       out.headers.delete("content-length");
-      return rw.transform(out);
+      return commonFixes(rw).transform(out); // v1.25: la final, ca email_off/email_on să încadreze și headerul/footerul injectate
     } catch (_) {
       return response; // dacă ceva eșuează, pagina rămâne cum e în fișier
     }
@@ -926,7 +927,7 @@ export async function onRequest(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = commonFixes(new HTMLRewriter()).on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
+  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
@@ -957,5 +958,5 @@ export async function onRequest(context) {
         .on("#legal", { element(el) { el.setInnerContent(legalList(I), { html: true }); } });
     }
   } catch (_) { /* pagina rămâne cu butonul WhatsApp */ }
-  return rw.transform(response);
+  return commonFixes(rw).transform(response);
 }
