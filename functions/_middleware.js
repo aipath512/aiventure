@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.19 (2026-12-07): OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog.
 // v1.18 (2026-12-07): „Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre.
 // v1.15: /tools/ șters definitiv (410 Gone) și scos din meniul de resurse.
 // v1.17 (2026-12-01): sameAs al firmei completat cu Facebook, Reddit și adresa publică LinkedIn (company/aiventure-se), din masterul aiventure-identity v1.15.
@@ -250,7 +251,8 @@ function commonGraph(I, cat) {
       } } };
     });
     graph.push({ "@type": "OfferCatalog", "@id": CATALOG_ID, name: cat.name || "Tarifar AiVenture", url: cat.url || SITE + "/produse/",
-      description: cat.description, provider: { "@id": ORG_ID }, numberOfItems: items.length, itemListElement: items });
+      description: cat.description, numberOfItems: items.length, itemListElement: items });
+    graph[0] = { ...graph[0], hasOfferCatalog: { "@id": CATALOG_ID } }; // v1.19: provider nu există pe OfferCatalog (avertisment Google) — legătura se face din Organization
   }
   return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
@@ -470,11 +472,11 @@ body.aiv-nav-locked{overflow:hidden}
 // Sursa unică de navigație pentru ambele prezentări: mega-menu și drawer.
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
-    {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["Educativ","/seo/"],["Servicii SEO","/servicii/seo/"]]},
+    {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["Educativ","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"]]},
-    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["Educativ","/aeo/"],["Servicii AEO","/servicii/aeo/"]]},
-    {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/servicii/seo/"]]},
-    {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["Educativ","/aio/"],["Servicii AIO","/servicii/aio/"]]},
+    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
+    {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
+    {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["Educativ","/aio/"],["Servicii AIO","/aio/"]]},
     {title:"ON-SITE",href:"/seo/#faq",group:"Optimizare & autoritate"},
     {title:"ON-PAGE",href:"/seo/#faq",group:"Optimizare & autoritate"},
     {title:"OFF-PAGE",href:"/seo/#faq",group:"Optimizare & autoritate"}
@@ -748,7 +750,24 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
   else ensure();
 })(window,document);</script>`;
 
+// v1.19: /legal/eu-ai-act/ (legat din subsolul fiecărei pagini) nu exista pe aiventure.ro (404 pe 139 de pagini).
+// Pagina e generată de aiventure-legal-worker; o luăm de pe firmsfinder.eu (aceeași limbă, ro) și o servim ca pagină aiventure.ro.
+async function legalAiActPage(url) {
+  try {
+    const r = await fetch("https://firmsfinder.eu/legal/eu-ai-act/?lang=ro", { cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (!r.ok) return null;
+    const html = (await r.text()).replace(/https:\/\/firmsfinder\.eu\/legal\//g, "https://aiventure.ro/legal/").replace(/https:\/\/firmsfinder\.eu\/"/g, 'https://aiventure.ro/"');
+    return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  } catch (_) { return null; }
+}
+
 export async function onRequest(context) {
+  const u0 = new URL(context.request.url);
+  if (/^\/legal\/eu-ai-act\/?$/.test(u0.pathname)) {
+    if (!u0.pathname.endsWith("/")) return Response.redirect(SITE + "/legal/eu-ai-act/", 301);
+    const page = await legalAiActPage(u0);
+    if (page) return page;
+  }
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
   if (!type.includes("text/html")) return response;
