@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.24 (2026-12-07): commonFixes — hreflang absolut + email_off (fără /cdn-cgi/l/email-protection).
 // v1.23 (2026-12-07): /bot-96/ (dublură noindex) -> /bot96/.
 // v1.22 (2026-12-07): REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects).
 // v1.21 (2026-12-07): X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt.
@@ -818,6 +819,14 @@ const REDIRECTS_301 = {
 "/daca-adaug-cateva-tipuri-noi-de-date-in-cod-am-gasit-graalul-ai/": "/blog/"
 };
 
+// v1.24: comun pentru toate paginile HTML — hreflang absolut (Google cere URL complet) și
+// <!--email_off--> ca protecția Cloudflare să nu mai transforme e-mailurile în /cdn-cgi/l/email-protection (404 în GSC).
+function commonFixes(rw) {
+  return rw
+    .on("link[hreflang]", { element(el) { const h = el.getAttribute("href") || ""; if (h.startsWith("/")) el.setAttribute("href", SITE + h); } })
+    .on("body", { element(el) { el.prepend("<!--email_off-->", { html: true }); el.append("<!--email_on-->", { html: true }); } });
+}
+
 // v1.19: /legal/eu-ai-act/ (legat din subsolul fiecărei pagini) nu exista pe aiventure.ro (404 pe 139 de pagini).
 // Pagina e generată de aiventure-legal-worker; o luăm de pe firmsfinder.eu (aceeași limbă, ro) și o servim ca pagină aiventure.ro.
 async function legalAiActPage(url) {
@@ -893,7 +902,7 @@ export async function onRequest(context) {
       const toc = A.h2s.length >= 3 ? `<nav class="aiv-toc" aria-label="Cuprins"><strong>Cuprins</strong><ol>${A.h2s.map((t, i) => `<li><a href="#s${i + 1}">${esc(t)}</a></li>`).join("")}</ol></nav>` : "";
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
-      const rw = new HTMLRewriter()
+      const rw = commonFixes(new HTMLRewriter())
         .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
@@ -917,7 +926,7 @@ export async function onRequest(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
+  let rw = commonFixes(new HTMLRewriter()).on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
