@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.18 (2026-12-07): „Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre.
 // v1.15: /tools/ șters definitiv (410 Gone) și scos din meniul de resurse.
 // v1.17 (2026-12-01): sameAs al firmei completat cu Facebook, Reddit și adresa publică LinkedIn (company/aiventure-se), din masterul aiventure-identity v1.15.
 // v1.16 (2026-12-01): nodul complet Organization (AiVenture S.R.L., din aiventure-identity) pus în blocul comun schema.org — aiventure-legal-worker scos de pe aiventure.ro.
@@ -487,7 +488,7 @@ const GLOBAL_MENU = [
 ];
 const GLOBAL_RESOURCES = [
   ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/studii-de-caz/","Studii de caz"],["/dovezi/","Dovezi"],
-  ["/viziune/","Viziune"],["/despre/","Despre"],["/faq/","FAQ"],["/legal/","Legale"],
+  ["/viziune/","Viziune"],["/despre/","Despre"],["/presa/","Presă"],["/faq/","FAQ"],["/legal/","Legale"],
   ["/intentii/","Intenții și cuvinte-cheie"],["/blog/","Blog"],["/contact/","Contact"]
 ];
 const renderMenu = (lang="ro") => `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
