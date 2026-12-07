@@ -13,7 +13,7 @@ export async function trimiteEmail(env, { catre, subiect, html, raspuns_la }) {
   if (!cheie) return { ok: false, eroare: 'fără legătura EMAIL (aiventure-email) și fără cheie Resend locală' };
   try {
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${cheie}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>', to: Array.isArray(catre) ? catre : [catre], reply_to: raspuns_la || 'contact@5thelement.ai', subject: subiect, html }) });
+      body: JSON.stringify({ from: env.LEAD_FROM || 'AiVenture <alerts@eu-ai-act-ready.eu>', to: Array.isArray(catre) ? catre : [catre], reply_to: raspuns_la || 'contact@aiventure.ro', subject: subiect, html }) });
     return r.ok ? { ok: true } : { ok: false, eroare: 'Resend ' + r.status + ': ' + (await r.text()).slice(0, 200) };
   } catch (e) { return { ok: false, eroare: String(e?.message || e).slice(0, 200) }; }
 }
