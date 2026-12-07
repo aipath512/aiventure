@@ -650,7 +650,7 @@ function articleBlocks(I, all, slug, pageUrl) {
   const cur = all.find((a) => a.slug === slug);
   const title = cur ? cur.title : "";
   const author = `<section class="aiv-box" id="autor" aria-label="Despre autor"><h2>Despre autor: ${lnk(AUTHOR_PATH, AUTHOR_NAME)}</h2>
-<p><strong>${esc(AUTHOR_NAME)}</strong> este fondatorul ${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")}, arhitect de sisteme informatice, cu peste 40 de ani de experiență (IBM Global Services, Cap Gemini, Société Générale, Crédit Agricole). ORCID ${lnk("https://orcid.org/0009-0002-5498-1046", "0009-0002-5498-1046")} · ${lnk(((I.profiluri || {}).linkedin_personal) || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", "LinkedIn")} · ${lnk(AUTHOR_PATH, "toate articolele")}.</p>
+<p><strong>${esc(AUTHOR_NAME)}</strong> este fondatorul ${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")}, arhitect de sisteme informatice, cu peste 25 de ani de experiență (IBM Global Services, Cap Gemini, Société Générale). ORCID ${lnk("https://orcid.org/0009-0002-5498-1046", "0009-0002-5498-1046")} · ${lnk(((I.profiluri || {}).linkedin_personal) || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", "LinkedIn")} · ${lnk(AUTHOR_PATH, "toate articolele")}.</p>
 <h2 style="font-size:17px;margin-top:16px">Publicat de</h2>
 ${legalList(I)}</section>`;
   const share = `<section class="aiv-box" aria-label="Distribuiți"><h2>Distribuiți</h2>
