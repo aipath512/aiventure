@@ -19,8 +19,8 @@ https://raw.githubusercontent.com/aipath512/aiventure/main/<cale>/index.html
 Pagina servită pe aiventure.ro primește la edge scripturi comune ale rețelei
 (analiză, consimțământ), deci octeții ei diferă de fișierul marcat.
 
-Marcajele OpenTimestamps au fost trimise spre ancorare pe 6.12.2026.
-Confirmarea în Bitcoin este în așteptare.
+Marcajele OpenTimestamps au fost trimise spre ancorare pe 6.12.2026
+și sunt confirmate în blocul Bitcoin 979017 (verificat 7.12.2026).
 
 Amprenta și marcajul dovedesc integritatea și existența la o dată.
 Nu dovedesc că observația este completă sau adevărată.
