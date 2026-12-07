@@ -85,3 +85,12 @@
 /multumim-ai-ready      /audit/   301
 /solutii/ai-ready/*     /audit/   301
 /solutii/ai-ready       /audit/   301
+# 2026-12-07: adrese vechi încă știute de Bing (Site Explorer) -> pagina actuală echivalentă
+/acasa                         /                       301
+/acasa/                        /                       301
+/ghid-ai                       /blog/                  301
+/ghid-ai/                      /blog/                  301
+/intrebari-ai                  /intrebari/             301
+/intrebari-ai/                 /intrebari/             301
+/oferta-ai                     /produse/               301
+/oferta-ai/                    /produse/               301
