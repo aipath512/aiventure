@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.23 (2026-12-07): /bot-96/ (dublură noindex) -> /bot96/.
 // v1.22 (2026-12-07): REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects).
 // v1.21 (2026-12-07): X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt.
 // v1.20 (2026-12-07): Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms.
@@ -772,6 +773,8 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
 
 // v1.22: redirecționări 301 mutate din _redirects (Pages respectă doar primele 100 de reguli acolo).
 const REDIRECTS_301 = {
+"/bot-96/": "/bot96/",
+"/bot-96": "/bot96/",
 "/legal/gdpr-rights": "/legal/#gdpr-rights",
 "/legal/data-retention": "/legal/#data-retention",
 "/legal/security": "/legal/#security",
