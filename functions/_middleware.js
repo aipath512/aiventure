@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.20 (2026-12-07): Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms.
 // v1.19 (2026-12-07): OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog.
 // v1.18 (2026-12-07): „Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre.
 // v1.15: /tools/ șters definitiv (410 Gone) și scos din meniul de resurse.
@@ -680,6 +681,23 @@ function authorList(all) {
 }
 
 // GA4 classic: basic consent mode with the existing AiVenture CMP.
+// v1.20: Microsoft Clarity (Bing Webmaster, id zpdmmqb3tm) — se încarcă DOAR după acordul GDPR pentru „analytics”, ca GA4.
+const CLARITY = `<script id="aiv-clarity">(function(win,doc){
+  if (win.__aivClarity || win.location.hostname !== "aiventure.ro") return;
+  var key = "aiv_consent_aiventure.ro", loaded = false;
+  function read(){try{return JSON.parse(win.localStorage.getItem(key))}catch(_){return null}}
+  function load(){
+    if (loaded) return; loaded = true; win.__aivClarity = true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(win, doc, "clarity", "script", "zpdmmqb3tm");
+  }
+  function check(c){ if (c && c.analytics === true) load(); }
+  check(win.aivConsent || read());
+  win.addEventListener("aiv:consent", function(e){ check(e && e.detail); });
+})(window,document);</script>`;
 const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win,doc){
   if (win.__aivGA4Classic || win.location.hostname !== "aiventure.ro") return;
   win.__aivGA4Classic = true;
@@ -814,7 +832,7 @@ export async function onRequest(context) {
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
       const rw = new HTMLRewriter()
-        .on("head", { element(el) { el.prepend(GA4_CLASSIC, { html: true }); } })
+        .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
@@ -837,7 +855,7 @@ export async function onRequest(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC, { html: true }); } });
+  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
