@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.27 (2026-12-07): e-mail codat direct în șabloanele injectate (footer, bloc identitate), pe care HTMLRewriter nu le reprocesează.
 // v1.26 (2026-12-07): e-mailurile codate (%40 / &#64;) — fără /cdn-cgi/l/email-protection.
 // v1.25 (2026-12-07): commonFixes aplicat ultimul (email_off încadrează și footerul injectat pe articole).
 // v1.24 (2026-12-07): commonFixes — hreflang absolut + email_off (fără /cdn-cgi/l/email-protection).
@@ -373,7 +374,7 @@ function legalList(I) {
     + li("Înființată", `${esc((f.data_infiintare || "").split("-").reverse().join("."))} · <strong>CAEN principal:</strong> ${esc(f.caen_principal)}`)
     + li("Sediu social", esc([s.strada, s.sector, s.localitate, s.cod_postal, "România"].filter(Boolean).join(", ")))
     + li("Fondator", f.fondator ? `${esc(f.fondator.nume)}${f.fondator.orcid ? " · ORCID " + lnk(f.fondator.orcid, f.fondator.orcid.replace(/^.*orcid\.org\//, "")) : ""}` : "")
-    + li("Contact", `${lnk("mailto:" + c.email, c.email)} · WhatsApp ${lnk("https://wa.me/" + ph, ph)}`)
+    + li("Contact", `<a href="mailto:${esc(c.email).replace("@", "%40")}" rel="noopener">${esc(c.email).replace("@", "&#64;")}</a>` · WhatsApp ${lnk("https://wa.me/" + ph, ph)}`)
     + li("LinkedIn", [p.linkedin_firma && lnk(p.linkedin_firma, (p.linkedin_firma_nume || "AiVenture S.R.L.") + " (firma)"), p.linkedin_personal && lnk(p.linkedin_personal, (p.linkedin_personal_nume || "Dan Ionescu") + " (fondator)")].filter(Boolean).join(" · "))
     + li("Alte profiluri", [p.crunchbase && lnk(p.crunchbase, "Crunchbase"), p.youtube && lnk(p.youtube, "YouTube"), p.x && lnk(p.x, "X"), p.medium && lnk(p.medium, "Medium")].filter(Boolean).join(" · "))
     + li("Site-uri", `${lnk("https://5thelement.ai/", "5thelement.ai")} · ${lnk(SITE + "/", "aiventure.ro")}`)
@@ -530,7 +531,7 @@ const lang=h.querySelector('select');const p=location.pathname;lang.value=p.star
 lang.addEventListener('change',()=>{location.assign(lang.value==='ro'?'/':'/'+lang.value+'/')});
 }
 })();</script>`;
-const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
+const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const iso = (d) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : d || undefined);
@@ -647,7 +648,7 @@ function identityBlock(I) {
     + `<p><strong>Publicat de ${esc(f.denumire_legala || "AiVenture S.R.L.")}</strong> — firmă românească, cu sediul în ${esc(s.localitate || "București")}, România.</p>`
     + `<p>CUI <strong>${esc(f.cui || "51415878")}</strong> · Cod TVA <strong>${esc(f.cod_tva || "RO51415878")}</strong> · Nr. Registrul Comerțului <strong>${esc(f.nr_registrul_comertului || "J2025016406000")}</strong> · EUID <strong>${esc(f.euid || "ROONRC.J2025016406000")}</strong>${f.caen_principal ? ` · CAEN principal ${esc(f.caen_principal)}` : ""}</p>`
     + (adr ? `<p>Sediu social: ${esc(adr)}</p>` : "")
-    + `<p>Site-uri oficiale: <a href="${SITE}/">aiventure.ro</a> · <a href="https://5thelement.ai/">5thelement.ai</a> · Contact: <!--email_off--><a href="mailto:${esc(email)}">${esc(email)}</a><!--/email_off--></p>`
+    + `<p>Site-uri oficiale: <a href="${SITE}/">aiventure.ro</a> · <a href="https://5thelement.ai/">5thelement.ai</a> · Contact: <a href="mailto:${esc(email).replace("@", "%40")}">${esc(email).replace("@", "&#64;")}</a></p>`
     + `<p class="aiv-dis">Nu confundați cu alte firme sau domenii care poartă numele „AiVenture”. Datele de mai sus identifică singura firmă care publică acest articol.</p>`
     + `</div>`;
 }
