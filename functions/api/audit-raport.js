@@ -16,7 +16,7 @@ import { onRequestPost as scaneaza } from './3webobs-scan.js';
 import { construiesteRaport } from '../../assets/audit-explica.js';
 import { trimiteEmail } from '../_lib/email.js';
 
-const TEXT_ACORD_GDPR = 'Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai.';
+const TEXT_ACORD_GDPR = 'Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@aiventure.ro.';
 const TEXT_ACORD_MARKETING = 'Accept să primesc și alte informări AiVenture (cel mult una pe lună).';
 const LIMITA_ZI = 3;
 const RT = env => env.LEAD_TO || 'contact@5thelement.ai';
@@ -50,7 +50,7 @@ ${top}${ai}${site}
 ${h3('Ce urmează')}<p>Acest test arată pagina principală și ce răspund motoarele AI azi. <b>Monitorizarea</b> AiVenture urmărește lunar unde și când pierzi clienți și ce s-a schimbat după corecții.
 Răspundeți la acest email sau scrieți-ne pe WhatsApp: <a href="https://wa.me/40737123540">+40 737 123 540</a>.</p>
 <p style="font-size:12px;color:#5d5a52;margin-top:18px">Limite: verificarea site-ului citește până la 5 pagini publice. ChatGPT, Claude și Gemini răspund prin API din cunoștințele modelului, Perplexity cu căutare pe web; răspunsul din aplicația pe care o folosește un client poate fi diferit. Nicio recomandare AI nu poate fi garantată.</p>
-<p style="font-size:11px;color:#8a867c">AiVenture S.R.L. · CUI 51415878 · București · aiventure.ro · Ștergerea datelor: contact@5thelement.ai</p></div>`;
+<p style="font-size:11px;color:#8a867c">AiVenture S.R.L. · CUI 51415878 · București · aiventure.ro · Ștergerea datelor: contact@aiventure.ro</p></div>`;
 }
 
 export async function onRequestPost({ request, env }) {

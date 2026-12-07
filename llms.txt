@@ -6,7 +6,7 @@ Canonical site: https://aiventure.ro/
 Language: ro
 Homepage version: v3.50 (01.12.2026)
 Updated: 2026-12-04
-Contact: contact@5thelement.ai
+Contact: contact@aiventure.ro
 Phone / WhatsApp: +40 737 123 540
 Legal: AiVenture S.R.L. · CUI 51415878 · J2025016406000 · București
 Founder: Dan Ionescu, arhitect de sisteme informatice (IBM Global Services, Cap Gemini, Société Générale, Crédit Agricole)

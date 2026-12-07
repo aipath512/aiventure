@@ -38,7 +38,7 @@
 //       mentions, abstract, speakable, timeRequired …); articolele vechi scrise ca text brut (## în <pre>) afișate ca HTML real.
 // v1.4.3: articol inexistent sau retras (status ≠ published în articles.json) -> 410 Gone, nu pagina principală.
 // v1.4.2: buton „📋 Copiază linkul articolului” sus, lângă autor și dată.
-// v1.4.1: sub autor, vizibil pe fiecare articol: „Publicat de AiVenture S.R.L. — firmă din București, România · CUI 51415878 · contact@5thelement.ai”;
+// v1.4.1: sub autor, vizibil pe fiecare articol: „Publicat de AiVenture S.R.L. — firmă din București, România · CUI 51415878 · contact@aiventure.ro”;
 //         schema: Organization cu CUI/EUID/ONRC + contactPoint, Person cu workLocation București.
 // v1.4: AUTOR = Dan Ionescu (persoană, ORCID), PUBLICAT DE AiVenture S.R.L. (decizie 19.11.2026, varianta C).
 //   Pe fiecare articol /blog/<slug>/ (vechi și noi, inclusiv cele publicate din Telegram), fără să atingem fișierele:
@@ -87,7 +87,7 @@ const IDENTITY_FALLBACK = {
     sediu: { strada: "Drumul Pădurea Pustnicu nr. 141C, Corp A, Etaj 2, Ap. 5", localitate: "București", sector: "Sector 1", cod_postal: "014044", tara: "RO" },
     fondator: { nume: "Dan Ionescu", orcid: "https://orcid.org/0009-0002-5498-1046", linkedin: "https://ro.linkedin.com/in/dan-ionesco-a856082a0" }
   },
-  contact: { email: "contact@5thelement.ai", whatsapp: "https://api.whatsapp.com/send/?phone=40737123540" },
+  contact: { email: "contact@aiventure.ro", whatsapp: "https://api.whatsapp.com/send/?phone=40737123540" },
   profiluri: {
     linkedin_firma: "https://www.linkedin.com/company/107338970", linkedin_firma_adresa: "https://www.linkedin.com/company/aiventure-se/", linkedin_firma_nume: "AiVenture S.R.L.",
     linkedin_personal: "https://ro.linkedin.com/in/dan-ionesco-a856082a0", linkedin_personal_nume: "Dan Ionescu",
@@ -520,7 +520,7 @@ const lang=h.querySelector('select');const p=location.pathname;lang.value=p.star
 lang.addEventListener('change',()=>{location.assign(lang.value==='ro'?'/':'/'+lang.value+'/')});
 }
 })();</script>`;
-const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact@5thelement.ai">contact@5thelement.ai</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
+const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const iso = (d) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : d || undefined);
@@ -584,7 +584,7 @@ function orgNode(I) {
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@5thelement.ai", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email,
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
@@ -631,7 +631,7 @@ const fmtRo = (a) => {
 // Bloc vizibil de identitate legală: deosebește AiVenture S.R.L. (România) de alte firme / domenii cu numele „AiVenture”.
 function identityBlock(I) {
   const f = I.firma || {}, s = f.sediu || {}, c = I.contact || {};
-  const email = c.email || "contact@5thelement.ai";
+  const email = c.email || "contact@aiventure.ro";
   const adr = [s.strada, s.sector, s.localitate, s.cod_postal, "România"].filter(Boolean).join(", ");
   return `<div class="aiv-pub" id="identitate-firma" aria-label="Datele firmei care publică">`
     + `<p><strong>Publicat de ${esc(f.denumire_legala || "AiVenture S.R.L.")}</strong> — firmă românească, cu sediul în ${esc(s.localitate || "București")}, România.</p>`
@@ -784,7 +784,7 @@ export async function onRequest(context) {
       const title = (cur && cur.title) || A.h1 || "Articol";
       const blocks = articleBlocks(I, all, slug, pageUrl);
       const crumb = `<nav class="aiv-bc" aria-label="Fir de navigare"><a href="/">Acasă</a> › <a href="/blog/">Blog</a> › <span aria-current="page">${esc(title)}</span>${cur && cur.id ? ` · ${esc(cur.id)}` : ""}</nav>`;
-      const F = I.firma || {}, S = F.sediu || {}, email = (I.contact || {}).email || "contact@5thelement.ai";
+      const F = I.firma || {}, S = F.sediu || {}, email = (I.contact || {}).email || "contact@aiventure.ro";
       const metaHasAuthor = /class="meta"[^>]*>[\s\S]{0,300}?Autor:/i.test(html);
       const by = metaHasAuthor ? `<p class="aiv-by"><button class="aiv-cp" type="button" data-url="${esc(pageUrl)}" title="${esc(pageUrl)}" onclick="var b=this,u=b.dataset.url,t=b.textContent;function d(){b.textContent='✓ Copiat';setTimeout(function(){b.textContent=t},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(d,function(){prompt('Copiați linkul:',u)})}else{prompt('Copiați linkul:',u)}">📋 Copiază linkul articolului</button></p>`
         + identityBlock(I)

@@ -295,7 +295,7 @@ function formRaport(id){const box=el('div','rap');const b=el('button','rap-btn',
   const f=el('form');f.noValidate=true;
   const lb=el('label',null,'Adresa dumneavoastră de email');lb.htmlFor='rap-email';
   const e=el('input');e.type='email';e.id='rap-email';e.autocomplete='email';e.inputMode='email';e.placeholder='nume@firma.ro';e.required=true;
-  const g=el('label','acord');const gc=el('input');gc.type='checkbox';gc.required=true;g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@5thelement.ai. (obligatoriu)'));
+  const g=el('label','acord');const gc=el('input');gc.type='checkbox';gc.required=true;g.append(gc,document.createTextNode(' Sunt de acord ca AiVenture S.R.L. (CUI 51415878) să folosească adresa mea de email pentru a-mi trimite acest raport și să o păstreze 3 ani, cu drept de ștergere oricând la contact@aiventure.ro. (obligatoriu)'));
   const m=el('label','acord');const mc=el('input');mc.type='checkbox';m.append(mc,document.createTextNode(' Accept să primesc și alte informări AiVenture, cel mult una pe lună. (opțional)'));
   const sb=el('button','go','Trimite raportul');sb.type='submit';const st=el('p','note');st.setAttribute('aria-live','polite');
   f.append(lb,e,g,m,sb,st);box.append(f);e.focus();

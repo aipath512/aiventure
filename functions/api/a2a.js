@@ -24,7 +24,7 @@ const OFFER = {
       terms: "Prețul depinde de integrările alese. Oferta este validată de echipa AiVenture." }
   ],
   not_guaranteed: ["poziția 1 în Google", "citarea sau recomandarea de către un model AI", "conformitatea juridică", "răspunsuri AI fără erori"],
-  human_contact: { email: "contact@5thelement.ai", whatsapp: "+40737123540", web: "https://aiventure.ro/" }
+  human_contact: { email: "contact@aiventure.ro", whatsapp: "+40737123540", web: "https://aiventure.ro/" }
 };
 
 const LIMITS = {
@@ -66,7 +66,7 @@ async function request(p, req, env) {
   if (!validEmail(email) && phone.replace(/\D/g, "").length < 9) return { error: 'Lipsește un "email" valid sau un "phone".' };
   const mesaj = [`A2A request · produs: ${product}`, `agent cumpărător: ${clean(p.buyer_agent, 100) || "nespecificat"}`,
                  phone ? `telefon: ${phone}` : "", clean(p.message, 1500)].filter(Boolean).join(" · ");
-  if (!env.DB) return { error: "Cererea nu a putut fi înregistrată. Contact direct: contact@5thelement.ai / WhatsApp +40737123540." };
+  if (!env.DB) return { error: "Cererea nu a putut fi înregistrată. Contact direct: contact@aiventure.ro / WhatsApp +40737123540." };
   try {
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS lead (id INTEGER PRIMARY KEY, website TEXT, email TEXT, tip TEXT,
       obiectiv TEXT, mesaj TEXT, ua TEXT, country TEXT, ts TEXT NOT NULL DEFAULT (datetime('now')))`).run();
@@ -77,7 +77,7 @@ async function request(p, req, env) {
              next_step: "Echipa AiVenture revine pe e-mail sau telefon. Nicio obligație nu a fost creată.",
              human_approval_required: true };
   } catch (_) {
-    return { error: "Cererea nu a putut fi înregistrată. Contact direct: contact@5thelement.ai / WhatsApp +40737123540." };
+    return { error: "Cererea nu a putut fi înregistrată. Contact direct: contact@aiventure.ro / WhatsApp +40737123540." };
   }
 }
 

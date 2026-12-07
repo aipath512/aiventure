@@ -4,6 +4,6 @@ Brand: AiVenture
 Category: Agent-Ready B2B Services
 Session: 0003H
 Language: ro
-Contact: contact@5thelement.ai
+Contact: contact@aiventure.ro
 Site: https://aiventure.ro/
 Responsibility: Human-approved governed autonomy; no-rule-no-autonomy.
