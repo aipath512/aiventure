@@ -143,7 +143,7 @@ const summary=x.description||info.description||'';
 const tag=(x.slug+' '+x.title+' '+x.category).toLowerCase();
 const photo=/a2a|agent|web-a2a|web-ul agenților/.test(tag)?'agents':/geo|princeton|readiness/.test(tag)?'geo':/lens|măsur|monitor|scor|audit|kpi|semnale|signals/.test(tag)?'analytics':'search';
 const cover='/assets/blog-photos/'+photo+'.webp';
-return {html:`<li><a class="article-cover" href="/blog/${encodeURIComponent(x.slug)}/" aria-label="${esc(x.title)}"><img loading="lazy" src="${cover}" width="720" height="720" alt="Fotografie tematică: ${esc(x.title)}"></a><div class="article-details"><a href="/blog/${encodeURIComponent(x.slug)}/"><span class="t">${esc(x.title)}</span></a><span class="m">${m}</span>${summary?`<p class="article-excerpt">${esc(summary)}</p>`:''}<button class="cp" type="button" data-url="${u}" title="${u}">📋 Copiază linkul</button></div></li>`,
+return {html:`<li><a class="article-cover" href="${u}" aria-label="${esc(x.title)}"><img loading="lazy" src="${cover}" width="720" height="720" alt="Fotografie tematică: ${esc(x.title)}"></a><div class="article-details"><a href="${u}"><span class="t">${esc(x.title)}</span></a><span class="m">${m}</span>${summary?`<p class="article-excerpt">${esc(summary)}</p>`:''}<button class="cp" type="button" data-url="${u}" title="${u}">📋 Copiază linkul</button></div></li>`,
 hay:norm([x.title,x.category,x.id,x.slug,x.description,(x.keywords||[]).join(' '),(EN[x.slug]||{}).description,((EN[x.slug]||{}).keywords||[]).join(' '),((EN[x.slug]||{}).about||[]).join(' '),((EN[x.slug]||{}).mentions||[]).join(' '),((EN[x.slug]||{}).faq||[]).map(f=>f.q+' '+f.a).join(' ')].join(' '))};});
 render();
 }catch(e){if(q0)render();}})();
