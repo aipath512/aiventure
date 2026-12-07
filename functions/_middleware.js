@@ -1,6 +1,7 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
 // v1.13 · 2026-11-30
 //
+// v1.21 (2026-12-07): X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt.
 // v1.20 (2026-12-07): Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms.
 // v1.19 (2026-12-07): OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog.
 // v1.18 (2026-12-07): „Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre.
@@ -788,7 +789,13 @@ export async function onRequest(context) {
   }
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
-  if (!type.includes("text/html")) return response;
+  // v1.21: fișierele pentru mașini (JSON, TXT, dovezi .ots/.sha256, .md) rămân accesibile agenților AI, dar nu intră în indexul Google (GSC: „Accesată – neindexată”)
+  if (!type.includes("text/html")) {
+    if (/\.(json|txt|ots|sha256|md)$/i.test(u0.pathname) && !/^\/(robots\.txt|llms\.txt|ai\.txt)$/i.test(u0.pathname) && !/^\/[0-9a-f]{32}\.txt$/i.test(u0.pathname)) {
+      const r2 = new Response(response.body, response); r2.headers.set("X-Robots-Tag", "noindex"); return r2;
+    }
+    return response;
+  }
 
   const url = new URL(context.request.url);
   const path = url.pathname;

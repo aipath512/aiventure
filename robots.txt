@@ -2,6 +2,13 @@ Sitemap: https://aiventure.ro/sitemap.xml
 
 User-agent: *
 Allow: /
+# 2026-12-07: puncte tehnice (API apelate din pagini, protecția e-mail Cloudflare) — nu sunt pagini
+Disallow: /cdn-cgi/
+Disallow: /api/wao
+Disallow: /api/wao-raport
+Disallow: /api/wao-urmarire
+Disallow: /api/audit-raport
+Disallow: /api/conversie
 
 User-agent: GPTBot
 Allow: /
