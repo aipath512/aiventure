@@ -8,6 +8,7 @@
 // v1.23 (2026-12-07): /bot-96/ (dublură noindex) -> /bot96/.
 // v1.22 (2026-12-07): REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects).
 // v1.21 (2026-12-07): X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt.
+// v1.28 (2026-12-08): Clarity trece pe proiectul unic al rețelei zpdrkbhu2x (în loc de zpdmmqb3tm) + semnal consentv2 după acord.
 // v1.20 (2026-12-07): Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms.
 // v1.19 (2026-12-07): OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog.
 // v1.18 (2026-12-07): „Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre.
@@ -689,20 +690,21 @@ function authorList(all) {
 }
 
 // GA4 classic: basic consent mode with the existing AiVenture CMP.
-// v1.20: Microsoft Clarity (Bing Webmaster, id zpdmmqb3tm) — se încarcă DOAR după acordul GDPR pentru „analytics”, ca GA4.
+// v1.28: Microsoft Clarity (proiect unic rețea, id zpdrkbhu2x) — se încarcă DOAR după acordul GDPR pentru „analytics”, ca GA4.
 const CLARITY = `<script id="aiv-clarity">(function(win,doc){
   if (win.__aivClarity || win.location.hostname !== "aiventure.ro") return;
   var key = "aiv_consent_aiventure.ro", loaded = false;
   function read(){try{return JSON.parse(win.localStorage.getItem(key))}catch(_){return null}}
-  function load(){
+  function load(c){
     if (loaded) return; loaded = true; win.__aivClarity = true;
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(win, doc, "clarity", "script", "zpdmmqb3tm");
+    })(win, doc, "clarity", "script", "zpdrkbhu2x");
+    win.clarity("consentv2",{ad_Storage:(c&&c.marketing)?"granted":"denied",analytics_Storage:"granted"});
   }
-  function check(c){ if (c && c.analytics === true) load(); }
+  function check(c){ if (c && c.analytics === true) load(c); }
   check(win.aivConsent || read());
   win.addEventListener("aiv:consent", function(e){ check(e && e.detail); });
 })(window,document);</script>`;
