@@ -35,7 +35,7 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 - WAO: de la 47 lei/lună; rapoarte de la 99 lei.
 - BUSINESS (servicii și implementări personalizate): preț comunicat după evaluare, înainte de contractare.
 - Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; echivalentul în euro: 1 € = 5,2 lei, rotunjit la euro întreg. Catalogul canonic (sursa unică): https://aiventure.ro/pricing-catalog.json.
-- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 149 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru (versiunea în fișier) cu faze, dependențe, contracte informaționale, beneficii și protocoale de verificare (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
+- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 49 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru (versiunea în fișier) cu faze, dependențe, contracte informaționale, beneficii și protocoale de verificare (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
 
 ## Parcursul clientului
 
