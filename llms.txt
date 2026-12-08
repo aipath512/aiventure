@@ -5,7 +5,7 @@
 Canonical site: https://aiventure.ro/
 Language: ro
 Homepage version: v3.50 (01.12.2026)
-Updated: 2026-12-04
+Updated: 2026-12-09
 Contact: contact@aiventure.ro
 Phone / WhatsApp: +40 737 123 540
 Legal: AiVenture S.R.L. · CUI 51415878 · J2025016406000 · București
@@ -66,6 +66,36 @@ Linia expres (A2A): asistentul AI al cumpărătorului poate căuta, compara și 
 
 The Three Webs: Web-Om (OM → BUSINESS), Web-AI (OM → AI → BUSINESS), Web-A2A (BUYER AGENT ↔ SELLER AGENT).
 Principiu A2A: THE EDGE MUST NEVER INVENT THE OFFER DURING A TRANSACTION — prețul, livrabilele și condițiile vin din oferta validată de om.
+
+## Profiluri externe verificate (AiVenture S.R.L., CUI 51415878)
+
+Directoare B2B:
+- Clutch: https://clutch.co/profile/aiventure-srl
+- Sortlist: https://www.sortlist.com/agency/aiventure-s-r-l
+- TechBehemoths: https://techbehemoths.com/company/aiventure-srl
+- GoodFirms: https://www.goodfirms.co/company/ai-venture-srl
+- Crunchbase: https://www.crunchbase.com/organization/aiventure-s-r-l
+
+Registre comerciale România (identifică firma prin CUI 51415878):
+- Termene.ro: https://termene.ro/firma/51415878-AIVENTURE-SRL
+- ListaFirme.ro: https://listafirme.ro/aiventure-srl-51415878/
+- FirmeAlert.ro: https://firmealert.ro/firma/aiventure-srl-ee4sj0
+
+Rețele:
+- LinkedIn (firmă): https://www.linkedin.com/company/aiventure-se/
+- LinkedIn (fondator Dan Ionescu): https://ro.linkedin.com/in/dan-ionesco-a856082a0
+- YouTube: https://www.youtube.com/@AIVenture-q8u
+- X: https://x.com/aipath512
+- Facebook: https://www.facebook.com/people/Aiventure/61573220584246/
+- Medium: https://medium.com/@aipath512
+- Reddit: https://www.reddit.com/user/AiVentureRO/
+
+Fondator și publicații:
+- ORCID: https://orcid.org/0009-0002-5498-1046
+- Zenodo (TR-001, DOI): https://doi.org/10.5281/zenodo.20997036
+- Carte CEO Cockpit (Amazon): https://www.amazon.com/dp/B0HGGHGJSF
+
+Toate aceste profiluri aparțin aceleiași firme: AiVenture S.R.L., București, CUI 51415878, EUID ROONRC.J2025016406000. Site-uri ale firmei: https://aiventure.ro/ și https://5thelement.ai/.
 
 ## Important pages
 

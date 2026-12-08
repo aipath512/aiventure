@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.29 (2026-12-09): sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare).
 // v1.13 · 2026-11-30
 //
 // v1.27 (2026-12-07): e-mail codat direct în șabloanele injectate (footer, bloc identitate), pe care HTMLRewriter nu le reprocesează.
@@ -601,7 +602,9 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
-    sameAs: [p.linkedin_firma, p.linkedin_firma_adresa, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit, "https://5thelement.ai/", SITE + "/"].filter(Boolean) };
+    sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
+      ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url),
+      "https://5thelement.ai/", SITE + "/"].filter(Boolean))] };
 }
 
 function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
