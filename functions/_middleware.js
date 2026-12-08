@@ -851,6 +851,17 @@ async function legalAiActPage(url) {
 
 export async function onRequest(context) {
   const u0 = new URL(context.request.url);
+  // 2026-12-08: explicit legacy URL cleanup; never block actual /assets/* files.
+  const legacyPath = u0.pathname.replace(/\/+$/, "") || "/";
+  if (legacyPath === "/contactus" || legacyPath === "/assets" || legacyPath === "/assets/index.html") {
+    const target = new URL(legacyPath === "/contactus" ? "/contact/" : "/", SITE);
+    target.search = u0.search;
+    return new Response(null, { status: 301, headers: { Location: target.toString(), "cache-control": "public, max-age=3600" } });
+  }
+  if (/^\/(?:bysv|site|sc|np)\.php$/i.test(legacyPath) ||
+      /^\/monitorizare\/dovezi\/monitorizare(?:\/|$)/i.test(legacyPath)) {
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "cache-control": "public, max-age=300" } });
+  }
   const r301 = REDIRECTS_301[u0.pathname];
   if (r301) {
     const [dpath, frag] = r301.split("#");
