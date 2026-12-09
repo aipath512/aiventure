@@ -79,8 +79,7 @@
         "seller": {
           "@id": "https://5thelement.ai/#organization"
         },
-        "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală a firmelor selectate și firmelor noi din segmente; actualizări EU AI Act, DORA și NIS2 acolo unde sunt relevante. Căutarea este gratuită.",
-        "availability": "https://schema.org/InStock",
+        "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală a firmelor selectate și firmelor noi din segmente; actualizări EU AI Act, DORA și NIS2 acolo unde sunt relevante. Căutarea este gratuită. Abonament anunțat ca disponibil în curând; data activării nu este confirmată.",
         "itemOffered": {
           "@type": "Service",
           "name": "FirmsFinder — export și monitorizare lunar"
@@ -109,8 +108,7 @@
         "seller": {
           "@id": "https://5thelement.ai/#organization"
         },
-        "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală și actualizări informative. 208 lei/an fără TVA față de 249 lei/an la plata lunară.",
-        "availability": "https://schema.org/InStock",
+        "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală și actualizări informative. 208 lei/an fără TVA față de 252 lei/an la plata lunară. Abonament anunțat ca disponibil în curând; data activării nu este confirmată.",
         "itemOffered": {
           "@type": "Service",
           "name": "FirmsFinder — export și monitorizare anual"
@@ -450,7 +448,9 @@
           "@type": "Service",
           "name": "WAO™ · Monitorizare PRO"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-pro"
+        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-pro",
+        "price": 47,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -478,7 +478,9 @@
           "@type": "Service",
           "name": "WAO™ · Monitorizare BUSINESS"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-business"
+        "@id": "https://aiventure.ro/wao/#offer-wao-monitorizare-business",
+        "price": 151,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -504,7 +506,9 @@
           "@type": "Service",
           "name": "WAO™ · Raport analiza ofertei concurenței"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-raport-concurenta"
+        "@id": "https://aiventure.ro/wao/#offer-wao-raport-concurenta",
+        "price": 99,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -530,7 +534,9 @@
           "@type": "Service",
           "name": "WAO™ · Raport ce vede AI-ul despre firmă"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-raport-ai"
+        "@id": "https://aiventure.ro/wao/#offer-wao-raport-ai",
+        "price": 99,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -556,7 +562,9 @@
           "@type": "Service",
           "name": "WAO™ · Corectarea identității publice"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-identitate"
+        "@id": "https://aiventure.ro/wao/#offer-wao-identitate",
+        "price": 255,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -582,7 +590,9 @@
           "@type": "Service",
           "name": "WAO™ · Test agent care acționează"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-test-agent"
+        "@id": "https://aiventure.ro/wao/#offer-wao-test-agent",
+        "price": 151,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -610,7 +620,9 @@
           "@type": "Service",
           "name": "WAO™ complet"
         },
-        "@id": "https://aiventure.ro/wao/#offer-wao-complet"
+        "@id": "https://aiventure.ro/wao/#offer-wao-complet",
+        "price": 203,
+        "priceCurrency": "RON"
       }
     },
     {
@@ -947,7 +959,9 @@
           },
           "valueAddedTaxIncluded": false
         },
-        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-08"
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-08",
+        "price": 49,
+        "priceCurrency": "RON"
       },
       "position": 30
     },
@@ -988,7 +1002,9 @@
           },
           "valueAddedTaxIncluded": false
         },
-        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-10"
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-10",
+        "price": 299,
+        "priceCurrency": "RON"
       },
       "position": 31
     },
@@ -1029,9 +1045,173 @@
           },
           "valueAddedTaxIncluded": false
         },
-        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-11"
+        "@id": "https://aiventure.ro/servicii-geo/#offer-geo-11",
+        "price": 399,
+        "priceCurrency": "RON"
       },
       "position": 32
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/bot96/#offer-bot96-verificare",
+        "name": "Verificare preliminară BOT 96",
+        "description": "Verifică informațiile publice și politicile de acces observabile; nu analizează traficul intern.",
+        "url": "https://aiventure.ro/bot96/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "price": 0,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 0,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "per test"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Verificare preliminară BOT 96",
+          "description": "Verifică informațiile publice și politicile de acces observabile; nu analizează traficul intern.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/bot96/#offer-bot96-audit",
+        "name": "Audit inițial BOT 96",
+        "description": "Raport complet și plan de acțiuni; auditul aprofundat necesită acces tehnic autorizat.",
+        "url": "https://aiventure.ro/bot96/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "price": 249,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 249,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "per domeniu"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Audit inițial BOT 96",
+          "description": "Raport complet și plan de acțiuni; auditul aprofundat necesită acces tehnic autorizat.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/bot96/#offer-bot96-lunar",
+        "name": "Monitorizare lunară BOT 96",
+        "description": "O verificare lunară pentru un domeniu.",
+        "url": "https://aiventure.ro/bot96/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "price": 79,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 79,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "unitCode": "MON",
+          "billingDuration": 1
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monitorizare lunară BOT 96",
+          "description": "O verificare lunară pentru un domeniu.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/bot96/#offer-bot96-saptamanal",
+        "name": "Monitorizare săptămânală BOT 96",
+        "description": "O verificare săptămânală și alerte la constatări, pentru un domeniu.",
+        "url": "https://aiventure.ro/bot96/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "price": 149,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 149,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "unitCode": "MON",
+          "billingDuration": 1
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monitorizare săptămânală BOT 96",
+          "description": "O verificare săptămânală și alerte la constatări, pentru un domeniu.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/bot96/#offer-bot96-zilnic",
+        "name": "Monitorizare zilnică BOT 96",
+        "description": "Verificări zilnice și alerte pentru un domeniu.",
+        "url": "https://aiventure.ro/bot96/#preturi",
+        "seller": {
+          "@id": "https://5thelement.ai/#organization"
+        },
+        "price": 649,
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 649,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună",
+          "unitCode": "MON",
+          "billingDuration": 1
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monitorizare zilnică BOT 96",
+          "description": "Verificări zilnice și alerte pentru un domeniu.",
+          "provider": {
+            "@id": "https://5thelement.ai/#organization"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "numberOfItems": 37
 }
