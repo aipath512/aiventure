@@ -7,7 +7,7 @@
       "name": "AiVenture S.R.L.",
       "url": "https://5thelement.ai/",
       "email": "contact@aiventure.ro",
-      "telephone": "+40 737 123 540",
+      "telephone": "+40737123540",
       "brand": {
         "@id": "https://aiventure.ro/#brand"
       },
@@ -46,20 +46,28 @@
         "sameAs": [
           "https://orcid.org/0009-0002-5498-1046",
           "https://ro.linkedin.com/in/dan-ionesco-a856082a0"
-        ]
+        ],
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person",
+        "alternateName": "Dan Ionesco"
       },
       "sameAs": [
         "https://5thelement.ai/",
         "https://aiventure.ro/",
         "https://www.linkedin.com/company/107338970",
-        "https://www.linkedin.com/showcase/5thelement-ai/",
         "https://www.crunchbase.com/organization/aiventure-s-r-l",
         "https://www.facebook.com/people/Aiventure/61573220584246/",
         "https://x.com/aipath512",
         "https://www.youtube.com/@AIVenture-q8u",
         "https://medium.com/@aipath512",
-        "https://www.reddit.com/user/AiVentureRO/"
-      ]
+        "https://www.reddit.com/user/AiVentureRO/",
+        "https://www.linkedin.com/company/aiventure-se/",
+        "https://maps.google.com/maps?cid=16972523976510935295"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "WhatsApp",
+        "url": "https://wa.me/40737123540"
+      }
     },
     {
       "@type": "Brand",
