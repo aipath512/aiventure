@@ -237,6 +237,7 @@ function commonGraph(I, cat) {
   const graph = [orgNode(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
+  graph.push(personNode(I));
   if (cat) {
     const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
     const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => {
@@ -277,7 +278,7 @@ function cleanLd(text, ids) {
     if (Array.isArray(n)) { const a = n.map(walk).filter((x) => x !== null); a.forEach((x, i) => { if (x && x["@type"] === "ListItem" && x.position != null) x.position = i + 1; }); return a; }
     if (!n || typeof n !== "object") return n;
     const id = n["@id"];
-    if ((id === ORG_ID || id === WEBSITE_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
+    if ((id === ORG_ID || id === WEBSITE_ID || id === PERSON_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
     if (isOffer(n["@type"])) {
       let ref = OFFER_ALIAS[id] || id;
       if (!ref && /^GEO-\d\d$/.test(n.sku || "")) ref = n.sku === "GEO-00" ? "https://aiventure.ro/#offer-verificare-vizibilitate-ai" : "https://aiventure.ro/servicii-geo/#offer-" + n.sku.toLowerCase();
@@ -594,17 +595,19 @@ function personNode(I) {
 function orgNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
-    alternateName: "AiVenture", url: "https://5thelement.ai/", taxID: f.cui, areaServed: "RO",
+    alternateName: ["AiVenture", "AiVenture SRL"], url: f.site_principal || "https://5thelement.ai/", taxID: f.cui, areaServed: "RO",
+    telephone: (I.contact || {}).telefon || "+40737123540",
+    description: "AiVenture oferă servicii SEO pentru AI și optimizare GEO, audit și monitorizare a vizibilității în Google și sistemele AI, pentru firme din România.",
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email,
+    contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", telephone: (I.contact || {}).telefon || "+40737123540", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, { "@type": "ContactPoint", contactType: "WhatsApp", url: (I.contact || {}).whatsapp || "https://wa.me/40737123540", availableLanguage: ["ro", "en", "fr"] }], vatID: f.cod_tva, email: (I.contact || {}).email,
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
     sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
       ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url),
-      "https://5thelement.ai/", SITE + "/"].filter(Boolean))] };
+      "https://5thelement.ai/", SITE + "/", "https://maps.google.com/maps?cid=16972523976510935295"].filter(Boolean))] };
 }
 
 function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
@@ -612,7 +615,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
-    personNode(I), // firma și site-ul vin din blocul comun (commonGraph)
+    // Persoana, firma și site-ul vin din blocul comun (commonGraph)
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
     { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: A.desc || undefined, inLanguage: "ro-RO", isPartOf: { "@id": WEBSITE_ID },
       breadcrumb: { "@id": url + "#breadcrumb" }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }, datePublished: pub, dateModified: cur && cur.updated_at || pub },
