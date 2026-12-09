@@ -148,6 +148,7 @@ def catalog(d):
              "seller": org, "availability": "https://schema.org/InStock", "itemOffered": svc}
         if s.get('alternate'): o['alternateName'] = s['alternate']
         if s['recurenta'] == 'lunar':
+            o['price'] = s['pret_lei']; o['priceCurrency'] = 'RON'
             o['priceSpecification'] = {"@type": "UnitPriceSpecification", "price": s['pret_lei'], "priceCurrency": "RON",
                                        "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"},
                                        "valueAddedTaxIncluded": tva}
