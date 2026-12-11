@@ -70,6 +70,12 @@ function analyze(raw, finalUrl, status) {
   const structured = parsed.filter(Boolean).length;
   const headings = [...h1, ...h2].filter(Boolean);
   const textLength = body.length;
+  const scriptTags = [...raw.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(m=>m[0]).join('\n');
+  const gsc = [...raw.matchAll(/<meta\b[^>]*>/gi)].some(m=>/\bname\s*=\s*["']google-site-verification["']/i.test(m[0])&&/\bcontent\s*=\s*["'][^"']+["']/i.test(m[0]));
+  const maps = [...raw.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)].some(m=>{try{const u=new URL(m[1],finalUrl);return u.protocol==='https:'&&((['google.com','www.google.com','maps.google.com','google.ro','www.google.ro'].includes(u.hostname)&&(/\/maps(?:\/|$)/.test(u.pathname)||u.hostname==='maps.google.com'))||['maps.app.goo.gl','g.page'].includes(u.hostname));}catch{return false;}});
+  const localTypes = new Set(['LocalBusiness','ProfessionalService','AccountingService','LegalService','MedicalClinic','Dentist','Restaurant','Store','HomeAndConstructionBusiness','FinancialService','AutoRepair','RealEstateAgent','BeautySalon','Hotel']);
+  function hasLocal(v){if(!v||typeof v!=='object')return false;if(Array.isArray(v))return v.some(hasLocal);if([v['@type']].flat().some(t=>localTypes.has(String(t).split('/').pop())))return true;return Object.values(v).some(hasLocal);}
+  const publicTools = {gsc:{verificationMeta:gsc},gbp:{mapsLink:maps,localBusinessSchema:parsed.some(hasLocal)},clarity:{scriptMarker:/clarity\.ms\/tag\/|clarity\.ms\/s\/|window\.clarity\b|\bclarity\s*\(\s*["'](?:identify|set|event|consent)["']/i.test(scriptTags)}};
   const facts = {
     h1Count: h1.length, title: title.slice(0, 140), h1: h1[0] || '',
     h2Count: h2.length, textCharacters: textLength, canonical: hasLink(raw, 'canonical'),
@@ -108,7 +114,7 @@ function analyze(raw, finalUrl, status) {
       ['Condiții comerciale detectabile', facts.hasPrice, 'Indicator lexical orientativ']
     ] }
   ].map(p => ({ ...p, passed: p.checks.filter(x => x[1]).length, total: p.checks.length, checks: p.checks.map(([name,ok,evidence]) => ({ name, status: ok ? 'detectat' : 'neverificat', evidence })) }));
-  return { url: finalUrl, status, title, h1: h1[0] || '', facts, perspectives };
+  return { url: finalUrl, status, title, h1: h1[0] || '', facts, perspectives, publicTools };
 }
 function internalLinks(raw, base) {
   const origin = new URL(base).origin; const out = [];
@@ -124,7 +130,8 @@ function internalLinks(raw, base) {
 export async function onRequestPost({ request }) {
   let data;
   try { data = await request.json(); } catch { return json({ error: 'Cerere JSON invalidă' }, 400); }
-  const initial = safeUrl(String(data?.url || '').trim());
+  const input = String(data?.url || '').trim();
+  const initial = safeUrl(input && !/^[a-z][a-z0-9+.-]*:/i.test(input) ? 'https://' + input : input);
   if (!initial) return json({ error: 'Introdu un URL public HTTP(S) valid, fără IP privat sau port personalizat.' }, 400);
   const start = Date.now();
   const queue = [initial.href], visited = new Set(), pages = [], errors = [];
