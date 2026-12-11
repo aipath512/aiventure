@@ -47,7 +47,7 @@ body #aiventure-legal-strip{display:none!important}
 <form id="geo00-form" class="form"><label for="geo00-url">Adresa site-ului</label><input id="geo00-url" placeholder="firma.ro" inputmode="url" autocomplete="url" required maxlength="253"><button class="btn primary" type="submit" style="margin-top:12px">Verifică gratuit →</button></form>
 <aside id="geo00-limite" aria-label="Ce include verificarea gratuită și limitele sale" style="border-top:1px solid #ffffff35;margin-top:18px;padding-top:14px;font-size:15px">
 <p><strong>100% gratuit · Fără cont · Fără email</strong></p>
-<p><strong>Ce verificăm:</strong> informațiile publice despre firmă, identitatea și oferta identificate prin Gemini 2.5 Flash-Lite cu Google Search, semnalele tehnice ale site-ului și până la trei recomandări preliminare.</p>
+<p><strong>Ce verificăm:</strong> informațiile publice despre firmă, identitatea și oferta identificate prin Gemini 2.5 Flash-Lite cu Google Search, semnalele tehnice ale site-ului, indicii publice GSC, GBP și Clarity și până la trei recomandări preliminare.</p>
 <p><strong>Limitele verificării:</strong> folosim un singur motor AI, nu toate aplicațiile AI. Testul actual pornește de la domeniul indicat; nu măsoară recomandarea spontană, pozițiile Google, citările Copilot sau performanța privată din GSC, GBP și Clarity. Disponibilitatea depinde de cotele gratuite și de protecția împotriva abuzurilor. Rezultatele pot varia; pentru același domeniu putem reutiliza rezultatul zilei. Nu există trecere automată la servicii plătite.</p>
 <p><a href="#s1">GEO-01</a> oferă verificarea profesională în mai multe motoare AI.</p></aside>
 <p id="geo00-status" role="status" aria-live="polite"></p><div id="geo00-output" hidden>
@@ -55,22 +55,27 @@ body #aiventure-legal-strip{display:none!important}
 <h3>Ce am găsit despre firmă</h3><div id="geo00-ai" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><ul id="geo00-sources"></ul><div id="geo00-suggestions"></div>
 <h3>Verificarea tehnică a paginii publice</h3><ul id="geo00-tech"></ul>
 <p class="note">Test cu domeniul furnizat, prin API Gemini; nu măsoară recomandări spontane, clasamente Google sau citări Copilot. Datele private GSC, GBP și Clarity nu sunt accesate.</p>
-<details><summary>Folosești deja aceste instrumente? (opțional)</summary><div id="geo00-questions"></div></details>
+<h3>Google și Microsoft — instrumentele firmei</h3><div id="geo00-tools" class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"></div><p class="note">Detectăm numai indicii publice. Un cod sau link detectat nu confirmă configurarea, proprietatea, funcționarea sau performanța instrumentului. Dacă nu găsim un indiciu, instrumentul poate exista totuși.</p>
 <p><a class="btn primary" id="geo00-next" href="#s1">Vezi GEO-01 · verificare profesională →</a></p>
 </div></article></div></section>
 <script type="module">
 const el=id=>document.getElementById(id);
 const add=(parent,tag,value)=>{const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;};
-for(const name of ['Google Search Console','Google Business Profile','Microsoft Clarity']){const field=add(el('geo00-questions'),'fieldset','');add(field,'legend','Utilizezi '+name+'?');for(const answer of ['Da','Nu','Nu știu']){const label=add(field,'label','');const input=document.createElement('input');input.type='radio';input.name='geo00-'+name;input.value=answer;label.append(input,document.createTextNode(' '+answer+' '));}}
+const toolDefs=[
+{name:'Google Search Console (GSC)',benefit:'Arată dacă site-ul apare în Google și câte accesări primește.',checks:[['gsc','verificationMeta','Meta tag Google de verificare']],question:'Știi dacă site-ul tău este conectat la Google Search Console?'},
+{name:'Google Business Profile (GBP)',benefit:'Ajută clienții să găsească firma în Google Maps și în căutările locale.',checks:[['gbp','mapsLink','Link public către Google Maps'],['gbp','localBusinessSchema','Date structurate de tip afacere locală']],question:'Firma ta are o fișă Google Business Profile?'},
+{name:'Microsoft Clarity',benefit:'Ajută la analiza vizitelor și a interacțiunilor pe site.',checks:[['clarity','scriptMarker','Indiciu de script Clarity']],question:'Știi dacă site-ul folosește Microsoft Clarity?'}
+];
+function renderTools(pages=[]){const root=el('geo00-tools');root.replaceChildren();for(const [i,t] of toolDefs.entries()){const card=add(root,'article','');card.className='card';add(card,'h4',t.name);add(card,'p',t.benefit);for(const [group,key,label] of t.checks){const observed=pages.filter(p=>typeof p.publicTools?.[group]?.[key]==='boolean');const positive=observed.find(p=>p.publicTools[group][key]);add(card,'p',positive?'🟢 '+label+' — detectat pe '+positive.url:observed.length?'🟠 '+label+' — nedetectat în HTML-ul citit':'⚪ '+label+' — nemăsurat');}add(card,'p','⚪ Statisticile contului — nemăsurate');const field=add(card,'fieldset','');add(field,'legend',t.question);for(const answer of ['Da','Nu','Nu știu']){const label=add(field,'label','');label.style.cssText='display:inline-flex;align-items:center;gap:4px;margin-right:10px';const input=document.createElement('input');input.type='radio';input.name='geo00-tool-'+i;input.value=answer;label.append(input,document.createTextNode(answer));}}}
 const pre=new URLSearchParams(location.search).get('url');if(pre)el('geo00-url').value=pre;
 el('geo00-form').addEventListener('submit',async e=>{
 e.preventDefault();const url=el('geo00-url').value.trim(),button=e.target.querySelector('button');button.disabled=true;el('geo00-output').hidden=false;
 for(const id of ['geo00-ai','geo00-sources','geo00-suggestions','geo00-tech'])el(id).replaceChildren();
-el('geo00-status').textContent='Verificări în curs…';
+renderTools();el('geo00-status').textContent='Verificări în curs…';
 const request=async(endpoint)=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url}),signal:AbortSignal.timeout(60000)});const j=await r.json();if(!r.ok)throw Error(j.error||j.eroare||'Serviciu indisponibil');return j;};
 try{await Promise.all([
 request('https://ai-lens.eu/api/lens-geo00').then(j=>{el('geo00-ai').textContent=j.identity.text;add(el('geo00-ai'),'p',j.model+' · '+j.observed_at+(j.cached?' · rezultat păstrat':''));for(const s of j.identity.sources||[]){try{const u=new URL(s.uri);if(u.protocol!=='https:')continue;const a=add(add(el('geo00-sources'),'li',''),'a',s.title||u.hostname);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}catch{}}if(j.identity.searchEntryPoint){const iframe=document.createElement('iframe');iframe.title='Sugestii Google Search';iframe.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');iframe.style.cssText='width:100%;height:160px;border:0';iframe.srcdoc=j.identity.searchEntryPoint;el('geo00-suggestions').append(iframe);}}).catch(err=>{el('geo00-ai').textContent='⚪ Nemăsurat: '+err.message;}),
-request('/api/3webobs-scan').then(j=>{const p=j.pages?.[0];if(!p)throw Error('Pagina nu a putut fi citită');for(const group of p.perspectives||[])for(const check of group.checks||[])add(el('geo00-tech'),'li',(check.status==='detectat'?'🟢 ':'🟠 ')+check.name+' — '+check.status+' ('+check.evidence+')');}).catch(err=>add(el('geo00-tech'),'li','Nemăsurat: '+err.message))
+request('/api/3webobs-scan').then(j=>{renderTools(j.pages||[]);const p=j.pages?.[0];if(!p)throw Error('Pagina nu a putut fi citită');for(const group of p.perspectives||[])for(const check of group.checks||[])add(el('geo00-tech'),'li',(check.status==='detectat'?'🟢 ':'🟠 ')+check.name+' — '+check.status+' ('+check.evidence+')');}).catch(err=>add(el('geo00-tech'),'li','Nemăsurat: '+err.message))
 ]);el('geo00-status').textContent='Verificare încheiată. Vezi rezultatele disponibile.';}finally{button.disabled=false;}
 });
 </script>
