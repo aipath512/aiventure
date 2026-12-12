@@ -1,0 +1,115 @@
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "Jurnal de modificări aiventure.ro",
+ "url": "https://aiventure.ro/changelog.json",
+ "publisher": {
+  "@id": "https://5thelement.ai/#organization"
+ },
+ "inLanguage": "ro",
+ "dateModified": "2026-12-13",
+ "sursa": "Istoricul versiunilor din functions/_middleware.js și commit-urile din github.com/aipath512/aiventure",
+ "repo": "https://github.com/aipath512/aiventure/commits/main",
+ "modificari": [
+  {
+   "versiune": "homepage",
+   "data": "2026-12-13",
+   "schimbare": "Homepage GEO: hreflang ro/en/fr/x-default; telefon în Organization; adresă unificată (Sector 1); frază de identificare sub H1; twitter:title/description; geo.region/geo.placename; proof.json servit direct (fără redirecționare spre ai.json); changelog.json publicat."
+  },
+  {
+   "versiune": "middleware v1.34",
+   "data": "2026-12-13",
+   "schimbare": "telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization."
+  },
+  {
+   "versiune": "middleware v1.33",
+   "data": "2026-12-13",
+   "schimbare": "meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/)."
+  },
+  {
+   "versiune": "middleware v1.32",
+   "data": "2026-12-13",
+   "schimbare": "/confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301."
+  },
+  {
+   "versiune": "middleware v1.31",
+   "data": "2026-12-13",
+   "schimbare": "curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301."
+  },
+  {
+   "versiune": "middleware v1.30",
+   "data": "2026-12-12",
+   "schimbare": "registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe."
+  },
+  {
+   "versiune": "middleware v1.29",
+   "data": "2026-12-09",
+   "schimbare": "sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare)."
+  },
+  {
+   "versiune": "middleware v1.28",
+   "data": "2026-12-08",
+   "schimbare": "Clarity trece pe proiectul unic al rețelei zpdrkbhu2x (în loc de zpdmmqb3tm) + semnal consentv2 după acord."
+  },
+  {
+   "versiune": "middleware v1.27",
+   "data": "2026-12-07",
+   "schimbare": "e-mail codat direct în șabloanele injectate (footer, bloc identitate), pe care HTMLRewriter nu le reprocesează."
+  },
+  {
+   "versiune": "middleware v1.26",
+   "data": "2026-12-07",
+   "schimbare": "e-mailurile codate (%40 / &#64;) — fără /cdn-cgi/l/email-protection."
+  },
+  {
+   "versiune": "middleware v1.25",
+   "data": "2026-12-07",
+   "schimbare": "commonFixes aplicat ultimul (email_off încadrează și footerul injectat pe articole)."
+  },
+  {
+   "versiune": "middleware v1.24",
+   "data": "2026-12-07",
+   "schimbare": "commonFixes — hreflang absolut + email_off (fără /cdn-cgi/l/email-protection)."
+  },
+  {
+   "versiune": "middleware v1.23",
+   "data": "2026-12-07",
+   "schimbare": "/bot-96/ (dublură noindex) -> /bot96/."
+  },
+  {
+   "versiune": "middleware v1.22",
+   "data": "2026-12-07",
+   "schimbare": "REDIRECTS_301 în middleware (limita de 100 de reguli din _redirects)."
+  },
+  {
+   "versiune": "middleware v1.21",
+   "data": "2026-12-07",
+   "schimbare": "X-Robots-Tag noindex pe fișierele pentru mașini (json/txt/ots/sha256/md), fără robots/llms/ai.txt."
+  },
+  {
+   "versiune": "middleware v1.20",
+   "data": "2026-12-07",
+   "schimbare": "Microsoft Clarity (Bing) în <head> pe toate paginile, numai cu acord GDPR analytics; CSP permite clarity.ms."
+  },
+  {
+   "versiune": "middleware v1.19",
+   "data": "2026-12-07",
+   "schimbare": "OfferCatalog fără „provider” (proprietate nerecunoscută de Google); Organization.hasOfferCatalog → catalog."
+  },
+  {
+   "versiune": "middleware v1.18",
+   "data": "2026-12-07",
+   "schimbare": "„Presă” (/presa/, media kit) adăugat în meniul global (Resurse & companie), lângă Despre."
+  },
+  {
+   "versiune": "middleware v1.17",
+   "data": "2026-12-01",
+   "schimbare": "sameAs al firmei completat cu Facebook, Reddit și adresa publică LinkedIn (company/aiventure-se), din masterul aiventure-identity v1.15."
+  },
+  {
+   "versiune": "middleware v1.16",
+   "data": "2026-12-01",
+   "schimbare": "nodul complet Organization (AiVenture S.R.L., din aiventure-identity) pus în blocul comun schema.org — aiventure-legal-worker scos de pe aiventure.ro."
+  }
+ ]
+}

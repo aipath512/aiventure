@@ -1,8 +1,8 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.34 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
 // v1.33 (2026-12-13): meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/).
 // v1.32 (2026-12-13): /confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301.
 // v1.31 (2026-12-13): curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301.
-// v1.31 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
 // v1.30 (2026-12-12): registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe.
 // v1.29 (2026-12-09): sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare).
 // v1.13 · 2026-11-30
