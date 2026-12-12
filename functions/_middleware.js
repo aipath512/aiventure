@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.35 (2026-12-13): fișa Google Business (profiluri.google_business din masterul aiventure-identity v1.21) în sameAs + hasMap.
 // v1.34 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
 // v1.33 (2026-12-13): meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/).
 // v1.32 (2026-12-13): /confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301.
@@ -93,6 +94,7 @@ const OFFER_ALIAS = {
   "https://aiventure.ro/produse/ai-ready-injector/#offer-abonament-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-abonament",
   "https://aiventure.ro/produse/ai-ready-injector/#offer-configurare-ai-ready-injector": "https://aiventure.ro/produse/ai-ready-injector/#offer-ai-ready-injector-configurare"
 };
+const GBP_URL = "https://www.google.com/maps/place/?q=place_id:ChIJqZdrOrwdskAR_xC84aGEius";
 const IDENTITY_URL = "https://raw.githubusercontent.com/aipath512/aiventure-identity/main/identitate/aiventure-identity.json";
 
 // Copie de rezervă a masterului aiventure-identity v1.11 (2026-11-19) — folosită DOAR dacă masterul nu răspunde.
@@ -607,7 +609,8 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
-    sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
+    hasMap: p.google_business || GBP_URL,
+    sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.google_business || GBP_URL, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
       ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url_firma || d.url),
       "https://5thelement.ai/", SITE + "/"].filter(Boolean))] };
 }
