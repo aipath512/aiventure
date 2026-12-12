@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.36 (2026-12-13): coordonatele sediului (firma.sediu.geo din masterul aiventure-identity v1.22) în Organization.geo.
 // v1.35 (2026-12-13): fișa Google Business (profiluri.google_business din masterul aiventure-identity v1.21) în sameAs + hasMap.
 // v1.34 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
 // v1.33 (2026-12-13): meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/).
@@ -609,6 +610,7 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
+    geo: { "@type": "GeoCoordinates", latitude: (s.geo || {}).latitudine || 44.531287, longitude: (s.geo || {}).longitudine || 26.101059 },
     hasMap: p.google_business || GBP_URL,
     sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.google_business || GBP_URL, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
       ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url_firma || d.url),
