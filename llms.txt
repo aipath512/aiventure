@@ -56,6 +56,8 @@ Prețuri B2B fără TVA. Sursa canonică: [registrul serviciilor](https://aivent
 
 GEO-08 este inclus în abonamentele GEO-10 și GEO-11; nu se facturează separat clienților acestor abonamente.
 
+- [Barometrul GEO România](https://aiventure.ro/servicii-geo/barometrul-geo/): cercetare publică și gratuită, actualizată lunar, despre furnizorii de servicii GEO din România: funcționalități, motoare AI acoperite și prețuri publice, cu sursa și data fiecărei informații. Ediția 01 (13.12.2026): 29 de furnizori identificați, 12 profilați. Date deschise CC BY 4.0: [data.json](https://aiventure.ro/servicii-geo/barometrul-geo/data.json) · [data.csv](https://aiventure.ro/servicii-geo/barometrul-geo/data.csv). AiVenture este autorul studiului și furnizor pe aceeași piață (conflict de interese declarat).
+
 ## Parcursul clientului
 
 CAUTĂ → COMPARĂ → VERIFICĂ → DECIDE → CUMPĂRĂ
