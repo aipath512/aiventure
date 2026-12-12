@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.32 (2026-12-13): /confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301.
 // v1.31 (2026-12-13): curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301.
 // v1.30 (2026-12-12): registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe.
 // v1.29 (2026-12-09): sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare).
@@ -831,7 +832,11 @@ const REDIRECTS_301 = {
 // v1.31: 404 rămase în Search Console (13 dec 2026)
 "/de-la-un-rag-simplu-la-un-sistem-de-productie-este-cel-al-guardrails-si-validarii-raspunsului/": "/blog/",
 "/de-la-un-rag-simplu-la-un-sistem-de-productie-este-cel-al-guardrails-si-validarii-raspunsului": "/blog/",
-"/wp-content/uploads/2026/02/Gemini_Certified.pdf": "/autor/dan-ionescu/"
+"/wp-content/uploads/2026/02/Gemini_Certified.pdf": "/autor/dan-ionescu/",
+"/confidentialitate/": "/legal/#privacy",
+"/confidentialitate": "/legal/#privacy",
+"/termeni/": "/termeni-si-conditii/",
+"/termeni": "/termeni-si-conditii/"
 };
 
 // v1.31: tipare WordPress vechi (site-ul nu mai e WordPress) -> pagina actuală echivalentă.
