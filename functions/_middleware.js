@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.31 (2026-12-13): curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301.
 // v1.30 (2026-12-12): registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe.
 // v1.29 (2026-12-09): sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare).
 // v1.13 · 2026-11-30
@@ -826,8 +827,20 @@ const REDIRECTS_301 = {
 "/solutii-ai/": "/solutii/",
 "/solutii-ai": "/solutii/",
 "/comments/feed/": "/blog/",
-"/daca-adaug-cateva-tipuri-noi-de-date-in-cod-am-gasit-graalul-ai/": "/blog/"
+"/daca-adaug-cateva-tipuri-noi-de-date-in-cod-am-gasit-graalul-ai/": "/blog/",
+// v1.31: 404 rămase în Search Console (13 dec 2026)
+"/de-la-un-rag-simplu-la-un-sistem-de-productie-este-cel-al-guardrails-si-validarii-raspunsului/": "/blog/",
+"/de-la-un-rag-simplu-la-un-sistem-de-productie-este-cel-al-guardrails-si-validarii-raspunsului": "/blog/",
+"/wp-content/uploads/2026/02/Gemini_Certified.pdf": "/autor/dan-ionescu/"
 };
+
+// v1.31: tipare WordPress vechi (site-ul nu mai e WordPress) -> pagina actuală echivalentă.
+const LEGACY_WP_301 = [
+  [/^\/(?:wp-(?:content|includes|admin|json)(?:\/.*)?|wp-login\.php|xmlrpc\.php)$/i, "/"],
+  [/^\/(?:[^/]+\/)?feed\/?$/i, "/blog/"],
+  [/^\/(?:category|tag)(?:\/.*)?$/i, "/blog/"],
+  [/^\/author(?:\/.*)?$/i, "/autor/dan-ionescu/"]
+];
 
 // v1.24: comun pentru toate paginile HTML — hreflang absolut (Google cere URL complet) și
 // <!--email_off--> ca protecția Cloudflare să nu mai transforme e-mailurile în /cdn-cgi/l/email-protection (404 în GSC).
@@ -866,7 +879,7 @@ export async function onRequest(context) {
       /^\/monitorizare\/dovezi\/monitorizare(?:\/|$)/i.test(legacyPath)) {
     return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "cache-control": "public, max-age=300" } });
   }
-  const r301 = REDIRECTS_301[u0.pathname];
+  const r301 = REDIRECTS_301[u0.pathname] || (LEGACY_WP_301.find(([re]) => re.test(u0.pathname)) || [])[1];
   if (r301) {
     const [dpath, frag] = r301.split("#");
     const dest = new URL(dpath, SITE); dest.search = u0.search; if (frag) dest.hash = frag;
