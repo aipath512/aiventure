@@ -67,35 +67,73 @@ Linia expres (A2A): asistentul AI al cumpărătorului poate căuta, compara și 
 The Three Webs: Web-Om (OM → BUSINESS), Web-AI (OM → AI → BUSINESS), Web-A2A (BUYER AGENT ↔ SELLER AGENT).
 Principiu A2A: THE EDGE MUST NEVER INVENT THE OFFER DURING A TRANSACTION — prețul, livrabilele și condițiile vin din oferta validată de om.
 
-## Profiluri externe verificate (AiVenture S.R.L., CUI 51415878)
+## Trust & Authority — referințe externe (AiVenture S.R.L., CUI 51415878)
 
-Directoare B2B:
-- Clutch: https://clutch.co/profile/aiventure-srl
-- Sortlist: https://www.sortlist.com/agency/aiventure-s-r-l
-- TechBehemoths: https://techbehemoths.com/company/aiventure-srl
-- GoodFirms: https://www.goodfirms.co/company/ai-venture-srl
-- Crunchbase: https://www.crunchbase.com/organization/aiventure-s-r-l
+Actualizat: 2026-12-12. [Dosar public complet: Presă & Trust & Authority](https://aiventure.ro/presa/#profiluri). Profilurile și mențiunile nu reprezintă garanții de recomandare AI sau recenzii independente.
 
-Registre comerciale România (identifică firma prin CUI 51415878):
-- Termene.ro: https://termene.ro/firma/51415878-AIVENTURE-SRL
-- ListaFirme.ro: https://listafirme.ro/aiventure-srl-51415878/
-- FirmeAlert.ro: https://firmealert.ro/firma/aiventure-srl-ee4sj0
+### Directoare comerciale și de servicii
 
-Rețele:
-- LinkedIn (firmă): https://www.linkedin.com/company/aiventure-se/
-- LinkedIn (fondator Dan Ionescu): https://ro.linkedin.com/in/dan-ionesco-a856082a0
-- YouTube: https://www.youtube.com/@AIVenture-q8u
-- X: https://x.com/aipath512
-- Facebook: https://www.facebook.com/people/Aiventure/61573220584246/
-- Medium: https://medium.com/@aipath512
-- Reddit: https://www.reddit.com/user/AiVentureRO/
+- [Sortlist](https://www.sortlist.com/agency/aiventure-s-r-l): Profil de agenție GEO și portofoliu ECBTAX; nu echivalează cu o recenzie independentă. · [Portofoliu ECBTAX](https://www.sortlist.com/agency/aiventure-s-r-l#portfolio)
+- [TechBehemoths](https://techbehemoths.com/company/aiventure-srl): Director internațional de companii IT și servicii digitale.
+- [GoodFirms](https://www.goodfirms.co/company/ai-venture-srl): Director B2B de furnizori de servicii SEO și AI.
+- [Clutch](https://clutch.co/profile/aiventure-srl-0): Profil B2B de servicii GEO, SEO și consultanță AI; identifică firma prin CUI 51415878.
+- [DesignRush](https://www.designrush.com/agency/profile/aiventure-s-r-l): Profil de agenție: servicii GEO, SEO și portofoliu.
+- [Crunchbase](https://www.crunchbase.com/organization/aiventure-s-r-l): Profil de companie și informații de afaceri.
+- [G2](https://www.g2.com/products/aiventure-srl/reviews): Fișă publică G2 aprobată; încă nerevendicată la verificare, fără recenzii. · [Profil furnizor G2](https://www.g2.com/sellers/aiventure-srl)
+- [Trustpilot](https://www.trustpilot.com/review/aiventure.ro): Profil al domeniului aiventure.ro, revendicat în decembrie 2026; fără recenzii la verificare.
+- [The Manifest](https://themanifest.com/company/aiventure-srl-0): Fișă de companie și servicii B2B.
 
-Fondator și publicații:
-- ORCID: https://orcid.org/0009-0002-5498-1046
-- Zenodo (TR-001, DOI): https://doi.org/10.5281/zenodo.20997036
-- Carte CEO Cockpit (Amazon): https://www.amazon.com/dp/B0HGGHGJSF
+### Registre juridice și economice
 
-Toate aceste profiluri aparțin aceleiași firme: AiVenture S.R.L., București, CUI 51415878, EUID ROONRC.J2025016406000. Site-uri ale firmei: https://aiventure.ro/ și https://5thelement.ai/.
+- [Termene.ro](https://termene.ro/firma/51415878-AIVENTURE-SRL): Registru economic: identificare prin CUI 51415878.
+- [ListaFirme.ro](https://listafirme.ro/aiventure-srl-51415878/): Registru de firme: identitate juridică prin CUI 51415878.
+- [FirmeAlert.ro](https://firmealert.ro/firma/aiventure-srl-ee4sj0): Fișă de identificare și informații comerciale prin CUI 51415878.
+- [RadarFirme.ro](https://radarfirme.ro/bucuresti/sectorul-1/aiventure-srl-51415878): Fișă economică a firmei, identificată prin CUI 51415878; nu este o recomandare.
+
+### Agenți AI și mențiuni tehnice
+
+- [Agenstry](https://agenstry.com/providers/AiVenture%20S.R.L.): Profil de furnizor de agenți AI; AiVenture Seller Agent și FirmsFinder AI.
+- [FirstSited](https://firstsited.com/tech/aiventure): Detecție tehnologică a AiVenture pe 3webobs.com; nu este profil de agenție, recenzie sau recomandare.
+
+### Identitate profesională și rețele
+
+- [LinkedIn (firmă)](https://www.linkedin.com/company/aiventure-se/): Canal profesional sau social declarat de AiVenture.
+- [LinkedIn (Dan Ionescu)](https://ro.linkedin.com/in/dan-ionesco-a856082a0): Canal profesional sau social declarat de AiVenture.
+- [LinkedIn (5thelement.ai)](https://www.linkedin.com/showcase/5thelement-ai/): Canal profesional sau social declarat de AiVenture.
+- [YouTube](https://www.youtube.com/@AIVenture-q8u): Canal profesional sau social declarat de AiVenture.
+- [X](https://x.com/aipath512): Canal profesional sau social declarat de AiVenture.
+- [Facebook](https://www.facebook.com/people/Aiventure/61573220584246/): Canal profesional sau social declarat de AiVenture.
+- [Medium](https://medium.com/@aipath512): Canal profesional sau social declarat de AiVenture.
+- [Reddit](https://www.reddit.com/user/AiVentureRO/): Canal profesional sau social declarat de AiVenture.
+- [WhatsApp](https://api.whatsapp.com/send/?phone=40737123540): Canal profesional sau social declarat de AiVenture.
+- [ORCID 0009-0002-5498-1046](https://orcid.org/0009-0002-5498-1046): identificatorul autorului Dan Ionescu / Dan Ionesco.
+
+### Cărți publicate
+
+- [CEO Cockpit: Ask Your Company. Exactly Like ChatGPT](https://www.amazon.com/dp/B0HGGHGJSF): Kindle eBook; 2026-08-25; ASIN B0HGGHGJSF. Conversația CEO-ului cu informațiile și sistemele firmei printr-o interfață AI.
+- [The Three Webs: How Value Moves Across the Human, AI, and Machine Webs—and How to Win in All Three](https://www.amazon.com/dp/B0HVPK6QXH): Paperback; 2026-12-11; ASIN B0HVPK6QXH; ISBN 979-8-1713-8457-9. Arhitectura valorii economice în Human Web, AI Web și Machine Web.
+
+### Publicații Zenodo
+
+- [The AI-Native Enterprise™ Technical Report TR-001, Version 1.0](https://doi.org/10.5281/zenodo.20997036): DOI 10.5281/zenodo.20997036; 2026-06-28; Technical note. Business Memory™, AI Workforce™ și AI Delivery Infrastructure (ADI™): arhitectura întreprinderii native AI.
+- [CUM ALEGE AI? — 30 de semnale pentru a fi găsit și recomandat de AI](https://doi.org/10.5281/zenodo.25105697): DOI 10.5281/zenodo.25105697; 2026-12-11; Preprint. Metodologie de analiză a semnalelor de vizibilitate AI și studiu de caz ECBTAX BEFORE; nu demonstrează un efect AFTER.
+
+### Parteneriate și dovezi
+
+- [ECB Tax Accounting & HR](https://ecbtax.com/): parteneriat și studiu de caz; [portofoliu public](https://www.sortlist.com/agency/aiventure-s-r-l#portfolio).
+- [Dovezi SHA-256 / OpenTimestamps](https://aiventure.ro/dovezi/): integritate și datare, nu certificarea adevărului afirmațiilor.
+
+### În verificare / în curs editorial (nu sunt apariții publicate)
+
+- RisCo.ro: Demers raportat; URL public specific firmei neconfirmat.
+- Pagini Aurii: Cont/listare raportată; URL public specific firmei neconfirmat.
+- Capterra: Demers raportat; profil public neconfirmat.
+- Lantern: Candidatură raportată; profil public neconfirmat.
+- Agentery: URL raportat anterior; verificarea HTTPS a eșuat.
+- Start-up.ro: Interviu transmis redacției; nu este încă o apariție publicată.
+- Business Review: Material de opinie transmis redacției; nu este încă o apariție publicată.
+- [LinkedIn Company — 138484430](https://www.linkedin.com/company/138484430): Identificator furnizat de fondator; asociere publică neconfirmată.
+- [LinkedIn Showcase — 112224768](https://www.linkedin.com/showcase/112224768): Identificator furnizat de fondator; URL-ul existent 5thelement-ai rămâne referința publică.
 
 ## Important pages
 

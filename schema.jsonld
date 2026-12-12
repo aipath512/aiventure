@@ -41,12 +41,7 @@
         "addressCountry": "RO"
       },
       "founder": {
-        "@type": "Person",
-        "name": "Dan Ionescu",
-        "sameAs": [
-          "https://orcid.org/0009-0002-5498-1046",
-          "https://ro.linkedin.com/in/dan-ionesco-a856082a0"
-        ]
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person"
       },
       "sameAs": [
         "https://5thelement.ai/",
@@ -58,7 +53,20 @@
         "https://x.com/aipath512",
         "https://www.youtube.com/@AIVenture-q8u",
         "https://medium.com/@aipath512",
-        "https://www.reddit.com/user/AiVentureRO/"
+        "https://www.reddit.com/user/AiVentureRO/",
+        "https://www.sortlist.com/agency/aiventure-s-r-l",
+        "https://techbehemoths.com/company/aiventure-srl",
+        "https://www.goodfirms.co/company/ai-venture-srl",
+        "https://clutch.co/profile/aiventure-srl-0",
+        "https://www.designrush.com/agency/profile/aiventure-s-r-l",
+        "https://termene.ro/firma/51415878-AIVENTURE-SRL",
+        "https://listafirme.ro/aiventure-srl-51415878/",
+        "https://firmealert.ro/firma/aiventure-srl-ee4sj0",
+        "https://agenstry.com/providers/AiVenture%20S.R.L.",
+        "https://www.g2.com/sellers/aiventure-srl",
+        "https://www.trustpilot.com/review/aiventure.ro",
+        "https://themanifest.com/company/aiventure-srl-0",
+        "https://radarfirme.ro/bucuresti/sectorul-1/aiventure-srl-51415878"
       ]
     },
     {
@@ -84,6 +92,99 @@
       "provider": {
         "@id": "https://5thelement.ai/#organization"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aiventure.ro/autor/dan-ionescu/#person",
+      "name": "Dan Ionescu",
+      "alternateName": "Dan Ionesco",
+      "url": "https://aiventure.ro/autor/dan-ionescu/",
+      "sameAs": [
+        "https://orcid.org/0009-0002-5498-1046",
+        "https://ro.linkedin.com/in/dan-ionesco-a856082a0"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0002-5498-1046"
+      },
+      "worksFor": {
+        "@id": "https://5thelement.ai/#organization"
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://aiventure.ro/despre/#ceo-cockpit",
+      "name": "CEO Cockpit: Ask Your Company. Exactly Like ChatGPT",
+      "author": {
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person"
+      },
+      "bookFormat": "https://schema.org/EBook",
+      "url": "https://www.amazon.com/dp/B0HGGHGJSF",
+      "datePublished": "2026-08-25",
+      "description": "Conversația CEO-ului cu informațiile și sistemele firmei printr-o interfață AI.",
+      "inLanguage": "en",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ASIN",
+        "value": "B0HGGHGJSF"
+      },
+      "image": "https://aiventure.ro/assets/ceo-cockpit-cover.jpg"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://aiventure.ro/despre/#the-three-webs",
+      "name": "The Three Webs: How Value Moves Across the Human, AI, and Machine Webs—and How to Win in All Three",
+      "author": {
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person"
+      },
+      "bookFormat": "https://schema.org/Paperback",
+      "url": "https://www.amazon.com/dp/B0HVPK6QXH",
+      "datePublished": "2026-12-11",
+      "description": "Arhitectura valorii economice în Human Web, AI Web și Machine Web.",
+      "inLanguage": "en",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ASIN",
+        "value": "B0HVPK6QXH"
+      },
+      "isbn": "9798171384579",
+      "image": "https://aiventure.ro/assets/the-3-webs-cover.jpg"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://aiventure.ro/despre/#tr-001",
+      "name": "The AI-Native Enterprise™ Technical Report TR-001, Version 1.0",
+      "author": {
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person"
+      },
+      "url": "https://doi.org/10.5281/zenodo.20997036",
+      "datePublished": "2026-06-28",
+      "description": "Business Memory™, AI Workforce™ și AI Delivery Infrastructure (ADI™): arhitectura întreprinderii native AI.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20997036"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://aiventure.ro/despre/#cum-alege-ai-v025",
+      "name": "CUM ALEGE AI? — 30 de semnale pentru a fi găsit și recomandat de AI",
+      "author": {
+        "@id": "https://aiventure.ro/autor/dan-ionescu/#person"
+      },
+      "url": "https://doi.org/10.5281/zenodo.25105697",
+      "datePublished": "2026-12-11",
+      "description": "Metodologie de analiză a semnalelor de vizibilitate AI și studiu de caz ECBTAX BEFORE; nu demonstrează un efect AFTER.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.25105697"
+      },
+      "version": "0.2.5",
+      "creativeWorkStatus": "Preprint"
     }
   ]
 }
