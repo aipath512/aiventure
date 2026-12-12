@@ -101,3 +101,5 @@
 /legal/legal-notice            /legal/#legal-notice    301
 # 2026-12-07 GSC: pagini vechi (404) -> pagina actuală echivalentă
 # Regulile 96+ sunt în functions/_middleware.js (REDIRECTS_301): Cloudflare Pages aplică doar primele 100 de reguli din acest fișier.
+# 2026-12-13: adresa standard pentru agenți -> același ai.json (fără copie dublă)
+/.well-known/ai.json   /ai.json   200
