@@ -2,6 +2,7 @@
 // v1.33 (2026-12-13): meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/).
 // v1.32 (2026-12-13): /confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301.
 // v1.31 (2026-12-13): curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301.
+// v1.31 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
 // v1.30 (2026-12-12): registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe.
 // v1.29 (2026-12-09): sameAs al firmei include automat toate directoarele „live” din masterul aiventure-identity (referinte.directoare).
 // v1.13 · 2026-11-30
@@ -602,7 +603,7 @@ function orgNode(I) {
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email, telephone: (I.contact || {}).telefon || "+40 737 123 540",
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
