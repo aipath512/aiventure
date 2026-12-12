@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.33 (2026-12-13): meniul global FII GĂSIT → GEO · AI Search: link nou „Barometrul GEO” (/servicii-geo/barometrul-geo/).
 // v1.32 (2026-12-13): /confidentialitate/ și /termeni/ (legate din subsolul barometrului) -> 301.
 // v1.31 (2026-12-13): curățenie indexare Google — adrese vechi WordPress (articol RAG, wp-*, feed, category, tag, author, certificat Gemini) -> 301.
 // v1.30 (2026-12-12): registrul Trust & Authority v1.20; G2 seller sameAs și link global către dosarul de referințe.
@@ -487,7 +488,7 @@ body.aiv-nav-locked{overflow:hidden}
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
     {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["Educativ","/seo/"],["Servicii SEO","/seo/"]]},
-    {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"]]},
+    {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
     {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["Educativ","/aio/"],["Servicii AIO","/aio/"]]},
