@@ -1,0 +1,6 @@
+3df587834df2145031a3d17a4df6eb1d9b3b9c6790cd3b864ed6ee886ba577e9  /dovezi/OBS-002/OBS-002_aiventure-vizibilitate-AI_v1.0_2026-12-13.md
+5859826c75bd7b1a8ccf415b5d6d8e08241640a556549e0ca53077896ed517a2  /dovezi/OBS-002/index.html
+4bec5aac87d35b969ff0fee6e885b285a5a14b2382ddf7183776a65578ee0dc0  /en/evidence/OBS-002/OBS-002_aiventure-AI-visibility_v1.0_2026-12-13_EN.md
+fd48262ead8cf08893f214757fc925f4bf09b3cd6f09d81b4efe3f6da91f0093  /en/evidence/OBS-002/index.html
+37426b790ea7c770e7160fb77245c953f140388cfe4e6681669d0bf85b2aa33c  /fr/preuves/OBS-002/OBS-002_aiventure-visibilite-IA_v1.0_2026-12-13_FR.md
+cb48dcc43c9deeaba9ceea6bf248e2f1e667d2a0f4ef9d82fd3c60a60c7f4ecb  /fr/preuves/OBS-002/index.html
