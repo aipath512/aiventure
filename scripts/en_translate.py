@@ -116,6 +116,9 @@ def build(ro, en):
                  ("'Închide meniul'", "'Close the menu'"),
                  ("'Deschide meniul'", "'Open the menu'"), ("'Versiunea în această limbă este în pregătire. Disponibil acum: română.'", "'This language version is in preparation. Available now: English and Romanian.'")):
         html_out = html_out.replace(a, b)
+    # const x=document.querySelector('#id');x.addEventListener(…) → cu verificare, pentru elementele de antet înlocuite de middleware
+    html_out = re.sub(r"const (\w+)=document\.querySelector\('(#[\w-]+)'\);\1\.addEventListener\(",
+                      r"const \1=document.querySelector('\2');if(\1)\1.addEventListener(", html_out)
     out.write_text('<!DOCTYPE html>\n' + html_out)
     # pagina RO: legătura hreflang spre EN
     if f'hreflang="en" href="{en_url}"' not in src:
