@@ -103,3 +103,9 @@
 # Regulile 96+ sunt în functions/_middleware.js (REDIRECTS_301): Cloudflare Pages aplică doar primele 100 de reguli din acest fișier.
 # 2026-12-13: adresa standard pentru agenți -> același ai.json (fără copie dublă)
 /.well-known/ai.json   /ai.json   200
+
+# 2026-12-13 — paginile de întrebări despre agenți AI au adresa canonică sub /intrebari/agenti-ai-si-vanzarea-de-servicii/
+/intrebari/ce-este-agentic-commerce/                           /intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/                           301
+/intrebari/ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii/  /intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii/  301
+/intrebari/ce-inseamna-agent-to-agent-pentru-servicii-b2b/     /intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-agent-to-agent-pentru-servicii-b2b/     301
+/intrebari/agenti-ai-si-vanzarea-de-servicii/                  /intrebari/?c=agenti                                                                            302
