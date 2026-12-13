@@ -71,7 +71,9 @@
           if (x._q.some((v) => v === w)) { s += 3 * k; inQ++; } else if (w.length > 4 && x._q.some((v) => v.length > 4 && v.slice(0, 5) === w.slice(0, 5))) { s += 2 * k; inQ++; }
           if (x._a.some((v) => v === w)) s += k;
         }
-        return [inQ ? s / Math.sqrt(t.length) : 0, x];
+        const nq = norm(q).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+        if (nq.length > 5 && norm(x.q).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').includes(nq)) s += 10;   // întrebarea scrisă se regăsește întocmai
+        return [inQ ? s / Math.sqrt(t.length) + 1 / (1 + x._q.length) : 0, x];   // la egalitate: întrebarea mai scurtă, mai precisă
       }).filter(([s]) => s >= 3).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, x]) => x);
     };
     const sendForm = (q) => {
