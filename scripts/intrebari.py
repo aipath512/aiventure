@@ -41,7 +41,7 @@ CSS = """<style>
 #gc{display:none}
 @media(max-width:820px){.qa{grid-template-columns:1fr}.qa-side{display:none}.qa-main{padding-bottom:110px}
 .gc-bar{display:flex;position:fixed;left:84px;right:84px;bottom:14px;z-index:50;min-height:52px;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#111;border:0;border-radius:26px;font:600 15px var(--sans);box-shadow:0 6px 24px #0008}
-#gc.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:#0b0b0b}
+#gc.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:5000;background:#0b0b0b}
 body.gc-on{overflow:hidden}}
 .gc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #222;font:600 16px var(--sans);color:#fff}
 .gc-head small{display:block;color:var(--gold);font:500 12px var(--mono)}
