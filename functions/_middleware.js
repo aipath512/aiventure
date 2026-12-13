@@ -539,7 +539,7 @@ window.addEventListener('resize',sync);
 if(h){
 const theme=h.querySelector('.aiv-gh-theme');theme.addEventListener('click',()=>{const light=document.body.classList.toggle('light');theme.textContent=light?'☾':'☀';theme.setAttribute('aria-label',light?'Activează modul întunecat':'Activează modul luminos')});
 const lang=h.querySelector('select');const p=location.pathname;lang.value=p.startsWith('/en/')?'en':p.startsWith('/fr/')?'fr':'ro';
-lang.addEventListener('change',()=>{location.assign(lang.value==='ro'?'/':'/'+lang.value+'/')});
+lang.addEventListener('change',()=>{const alt=document.querySelector('link[rel=alternate][hreflang="'+lang.value+'"]');location.assign(alt?alt.href:(lang.value==='ro'?'/':'/'+lang.value+'/'))});
 }
 })();</script>`;
 const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/presa/#profiluri">Trust &amp; Authority</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;

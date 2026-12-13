@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v1.2 · 2026-12-13). v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
+"""Generator ghid întrebări AiVenture (v1.3 · 2026-12-13). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
   /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
@@ -72,10 +72,10 @@ def para(a):
 def plain(a):
     return re.sub(r';;\s*', ' ', a).strip()
 
-def head(title, desc, url, robots, ld, kw=None):
+def head(title, desc, url, robots, ld, kw=None, lang='ro', alt=None):
     kwtag = f'\n<meta name="keywords" content="{e(", ".join(kw))}">' if kw else ""
     return f"""<!DOCTYPE html>
-<html lang="ro">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,8 +83,8 @@ def head(title, desc, url, robots, ld, kw=None):
 <meta name="robots" content="{robots}">
 <meta name="author" content="Dan Ionescu">
 <meta name="description" content="{e(desc)}">{kwtag}
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="AiVenture"><meta property="og:locale" content="ro_RO">
+<link rel="canonical" href="{url}">{hreflang(lang, url, alt)}
+<meta property="og:type" content="article"><meta property="og:site_name" content="AiVenture"><meta property="og:locale" content="{'en_GB' if lang == 'en' else 'ro_RO'}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="https://aiventure.ro/assets/og/aiventure-a2a-1200x630.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@aipath512">
@@ -96,6 +96,12 @@ def head(title, desc, url, robots, ld, kw=None):
 </head>
 <body>
 """
+
+def hreflang(lang, url, alt):
+    if not alt:
+        return ''
+    ro, en = (url, alt) if lang == 'ro' else (alt, url)
+    return f'\n<link rel="alternate" hreflang="ro" href="{ro}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{ro}">'
 
 def crumbs(items):
     parts = []
@@ -120,14 +126,21 @@ def side(dom, caps, qs, cur=None):
     out.append('</aside>')
     return ''.join(out)
 
-def chat(dom, auto):
+def chat(dom, auto, lang='ro'):
     label = REG['_meta']['domenii'][dom]
+    if lang == 'en':
+        return (f'<button type="button" class="gc-bar gc-open">💬 Ask the guide</button>'
+                f'<section id="gc" data-lang="en" data-base="/en/questions/{dom}/" data-dom="{dom}" data-label="{e(label)}" data-send="/api/intrebare-vizitator" data-auto="{1 if auto else 0}" aria-label="{e(label)} guide chat">'
+                f'<div class="gc-head"><div>{e(label)} guide · AiVenture<small>Answers written by Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Close">×</button></div>'
+                '<div class="gc-log" aria-live="polite"></div>'
+                '<form class="gc-form"><button type="button" class="gc-mic" aria-label="Speak your question" hidden>🎤</button><input class="gc-in" type="text" placeholder="Type or speak your question…" aria-label="Your question" maxlength="300"><button class="gc-go" aria-label="Send">➤</button></form></section>'
+                '<script src="/assets/ghid-chat.js?v=1.3" defer></script>')
     return (f'<button type="button" class="gc-bar gc-open">💬 Întrebați ghidul</button>'
             f'<section id="gc" data-dom="{dom}" data-label="{e(label)}" data-send="/api/intrebare-vizitator" data-auto="{1 if auto else 0}" aria-label="Chat ghid {e(label)}">'
             f'<div class="gc-head"><div>Ghid {e(label)} · AiVenture<small>Răspunsuri scrise de Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Închide">×</button></div>'
             '<div class="gc-log" aria-live="polite"></div>'
             '<form class="gc-form"><button type="button" class="gc-mic" aria-label="Vorbiți întrebarea" hidden>🎤</button><input class="gc-in" type="text" placeholder="Scrieți sau vorbiți întrebarea…" aria-label="Întrebarea" maxlength="300"><button class="gc-go" aria-label="Trimite">➤</button></form></section>'
-            '<script src="/assets/ghid-chat.js" defer></script>')
+            '<script src="/assets/ghid-chat.js?v=1.3" defer></script>')
 
 SCRIPT = ""
 
@@ -174,7 +187,8 @@ def build(dom):
         p.parent.mkdir(parents=True, exist_ok=True)
         if q.get('cuvinte_cheie'):
             ld['@graph'][0]['keywords'] = ', '.join(q['cuvinte_cheie'])
-        p.write_text(head(f'{q.get("titlu_seo") or q["q"]} | Ghid {label} AiVenture', desc, url, robots, ld, q.get('cuvinte_cheie')) + body)
+        alt = f'{SITE}/en/questions/{dom}/{q["en"]["slug"]}/' if q.get('en') and q.get('publicat') else None
+        p.write_text(head(f'{q.get("titlu_seo") or q["q"]} | Ghid {label} AiVenture', desc, url, robots, ld, q.get('cuvinte_cheie'), 'ro', alt) + body)
         written.append(p)
     # cuprinsul domeniului
     url = f'{SITE}/intrebari/{dom}/'
@@ -194,9 +208,121 @@ def build(dom):
         f'<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p></div>' + \
         (f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="/intrebari/{dom}/{qs[0]["slug"]}/">Începeți cu prima întrebare ›</a></div>' if qs else '') + '</main>'
     body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs) + intro + '</div>' + chat(dom, True) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
-    (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, robots, ld) + body)
+    (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, robots, ld, None, 'ro', f'{SITE}/en/questions/{dom}/' if any(q.get('en') for q in qs) else None) + body)
     (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in caps.items()], 'intrebari': [
         {'slug': q['slug'], 'q': q['q'], 'a': q['a'], 'c': q['capitol']} for q in qs if q.get('publicat')]}, ensure_ascii=False))
+    written.append(base / 'index.html')
+    return written
+
+# ---------------------------------------------------------------- versiunea engleză (v1.3)
+CURS = json.loads((ROOT / 'servicii-geo.json').read_text()).get('curs_afisare_eur', 5.2)
+EN_HEADER = """<header><div class="wrap">
+  <a class="logo" href="/en/">Ai<em>Venture</em></a>
+  <button class="navtoggle" aria-expanded="false" aria-label="Menu">☰</button>
+  <nav>
+    <a href="/en/">Home</a>
+    <a href="/en/geo-services/">GEO services</a>
+    <a href="/en/questions/geo/" aria-current="page">GEO guide</a>
+    <a href="/en/case-studies/">Case studies</a>
+    <a href="/en/blog/">Journal</a>
+    <a href="/en/contact/">Contact</a>
+    <select class="langsel" aria-label="Language">
+      <option value="ro">RO</option>
+      <option value="en" selected>EN</option>
+      <option value="fr">FR</option>
+    </select>
+    <a class="btn btn-primary btn-sm" href="/en/geo-services/#check">CHECK YOUR COMPANY</a>
+  </nav>
+</div></header>"""
+EN_FOOTER = """<footer><div class="wrap">
+  <p class="footquote">You do not need to become an AI company. You need to make your company ready for a world in which AI can discover, understand, recommend and use it.</p>
+  <div class="footgrid"><div><h4>GEO</h4><a href="/en/geo-services/">GEO services and prices</a><a href="/en/questions/geo/">GEO guide: questions and answers</a><a href="/en/case-studies/">Case studies</a></div><div><h4>AiVenture</h4><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="/en/blog/">Journal</a><a href="/legal/">Legal &amp; GDPR (Romanian)</a></div><div><h4>Contact</h4><a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a><a href="https://wa.me/40737123540">WhatsApp +40 737 123 540</a><span>AiVenture S.R.L. · Bucharest, Romania</span></div></div>
+  <div class="footbottom"><span>© 2026 AiVenture S.R.L. · VAT RO51415878</span></div>
+</div></footer>"""
+
+def eur(lei):
+    v = lei / CURS
+    return f'€{v:,.2f}'
+
+def build_en(dom):
+    caps = dict(sorted(REG['_meta']['capitole_en'][dom].items()))
+    label = REG['_meta'].get('domenii_en', {}).get(dom) or REG['_meta']['domenii'][dom]
+    qs = sorted([q for q in REG['intrebari'] if q['domeniu'] == dom and q.get('en') and q.get('publicat')], key=lambda q: q['capitol'])
+    if not qs:
+        return []
+    base = ROOT / 'en' / 'questions' / dom
+    burl = f'/en/questions/{dom}/'
+    written = []
+    def side_en(cur=None):
+        out = [f'<aside class="qa-side" id="qa-side" aria-label="{e(label)} contents">',
+               f'<input class="qa-filter" type="search" placeholder="Search {len(qs)} questions…" aria-label="Search the contents">']
+        for code, name in caps.items():
+            out.append(f'<h2>{code} · {e(name)}</h2>')
+            sub = [q for q in qs if q['capitol'] == code]
+            if not sub:
+                out.append('<div class="gol">In progress</div>')
+            for q in sub:
+                ac = ' aria-current="page"' if cur is q else ''
+                out.append(f'<a href="{burl}{q["en"]["slug"]}/"{ac}>{e(q["en"]["q"])}</a>')
+        out.append('</aside>')
+        return ''.join(out)
+    for i, q in enumerate(qs):
+        E = q['en']
+        url = f'{SITE}{burl}{E["slug"]}/'
+        ro_url = f'{SITE}/intrebari/{dom}/{q["slug"]}/'
+        s = SERV.get(q.get('serviciu', 'GEO-01'), SERV['GEO-01'])
+        crumb = [('Home', '/en/'), ('GEO guide', burl), (E['q'], f'{burl}{E["slug"]}/')]
+        pa = plain(E['a'])
+        desc = pa[:155].rsplit(' ', 1)[0] + '…' if len(pa) > 158 else pa
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": E['q'], "inLanguage": "en",
+             "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
+             "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
+             "datePublished": q.get('data'), "dateModified": q.get('data'), "isAccessibleForFree": True,
+             "translationOfWork": {"@id": ro_url + '#webpage'}},
+            {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": E['q'],
+             "acceptedAnswer": {"@type": "Answer", "text": pa}}]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(crumb)]}]}
+        prev = qs[i - 1] if i > 0 else None
+        nxt = qs[i + 1] if i < len(qs) - 1 else None
+        nav = '<div class="qa-nav">' + (f'<a class="btn qa-prev" href="{burl}{prev["en"]["slug"]}/">‹ Previous</a>' if prev else '<span></span>') + \
+              (f'<a class="btn btn-primary" href="{burl}{nxt["en"]["slug"]}/">Next ›</a>' if nxt else '') + '</div>'
+        src = q.get('sursa', '')
+        srcline = ''
+        if src.startswith('https://aiventure.ro/blog/'):
+            srcline = f'<p class="qa-src">Details in the full article (Romanian): <a href="{e(src)}" hreflang="ro">{e(src.replace("https://", ""))}</a></p>'
+        elif src and not src.startswith('https://aiventure.ro/'):
+            srcline = f'<p class="qa-src">Source: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
+        body = EN_HEADER + crumbs(crumb) + '<div class="qa">' + side_en(q) + \
+            f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · question {i + 1} of {len(qs)}</div>' + \
+            f'<h1>{e(E["q"])}</h1>' + nav + f'<div class="qa-ans">{para(E["a"])}</div>' + srcline + \
+            f'<p class="qa-src">Also in Romanian: <a href="{ro_url}" hreflang="ro" lang="ro">{e(q["q"])}</a></p>' + nav + \
+            '<div class="qa-cta"><div>Would you like to know whether AI recommends your company?</div>' + \
+            f'<a class="btn btn-primary" href="/en/geo-services/?service={s["id"][-2:]}&amp;utm_source=questions&amp;utm_medium=guide&amp;utm_campaign={dom}-en#request">Professional GEO check · {eur(s.get("pret_lei") or 49)}*</a></div>' + \
+            f'<p class="qa-vat">* Prices exclude VAT. Prices are set in Romanian lei; euro amounts are shown at the fixed rate €1 = {str(CURS)} lei.</p></main></div>' + chat(dom, False, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
+        pth = base / E['slug'] / 'index.html'
+        pth.parent.mkdir(parents=True, exist_ok=True)
+        pth.write_text(head(f'{E["q"]} | AiVenture {label} guide', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', ro_url) + body)
+        written.append(pth)
+    url = f'{SITE}{burl}'
+    crumb = [('Home', '/en/'), ('GEO guide', burl)]
+    title = f'{label}: {len(qs)} questions and answers on being found by AI'
+    desc = f'The AiVenture {label} guide: {len(qs)} questions and answers on how a company is found, cited and recommended by ChatGPT, Gemini, Perplexity and Google AI.'
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + '#webpage', "url": url, "name": title, "inLanguage": "en",
+         "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(qs), "itemListElement": [
+             {"@type": "ListItem", "position": k + 1, "name": q['en']['q'], "url": f'{SITE}{burl}{q["en"]["slug"]}/'} for k, q in enumerate(qs)]}},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(crumb)]}]}
+    intro = f'<main class="qa-main"><div class="eyebrow">{e(label.upper())} GUIDE</div><h1>{e(title)}</h1>' + \
+        '<div class="qa-ans"><p>Choose a question from the contents. Each answer has its own page, written by Dan Ionescu and published by AiVenture S.R.L., with a reference to the article or source it comes from. New questions are added every day.</p>' + \
+        '<p>On your phone, the guide is a chat: type or speak your question 🎤, and listen to the answer 🔊.</p>' + \
+        '<p>Your question is not here? Message us on <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) and we will add it to the guide.</p></div>' + \
+        f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="{burl}{qs[0]["en"]["slug"]}/">Start with the first question ›</a></div></main>'
+    body = EN_HEADER + crumbs(crumb) + '<div class="qa">' + side_en() + intro + '</div>' + chat(dom, True, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
+    (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', f'{SITE}/intrebari/{dom}/') + body)
+    (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in caps.items()], 'intrebari': [
+        {'slug': q['en']['slug'], 'q': q['en']['q'], 'a': q['en']['a'], 'c': q['capitol']} for q in qs]}, ensure_ascii=False))
     written.append(base / 'index.html')
     return written
 
@@ -204,4 +330,6 @@ if __name__ == '__main__':
     n = 0
     for dom in REG['_meta']['domenii']:
         n += len(build(dom))
+        if REG['_meta'].get('capitole_en', {}).get(dom):
+            n += len(build_en(dom))
     print(n, 'pagini generate')

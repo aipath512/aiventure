@@ -3,7 +3,7 @@
 name: intrebari
 on:
   push:
-    paths: ['data/intrebari.json', 'scripts/intrebari.py']
+    paths: ['data/intrebari.json', 'scripts/intrebari.py', 'scripts/en_pages.py', 'servicii-geo.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,9 +16,10 @@ jobs:
         id: gen
         run: |
           python3 scripts/intrebari.py
+          python3 scripts/en_pages.py
           python3 scripts/sitemap.py
-          git add intrebari sitemap.xml
-          CHANGED=$(git diff --cached --name-only --diff-filter=AM -- 'intrebari/*.html' | sed -E 's#index\.html$##' | sed 's#^#https://aiventure.ro/#')
+          git add intrebari en sitemap.xml
+          CHANGED=$(git diff --cached --name-only --diff-filter=AM -- 'intrebari/*.html' 'en/*.html' | sed -E 's#index\.html$##' | sed 's#^#https://aiventure.ro/#')
           printf '%s\n' "$CHANGED" > /tmp/urls.txt
           if ! git diff --cached --quiet; then
             git config user.name "intrebari-bot"
