@@ -1,8 +1,9 @@
 /**
- * /api/intrebare-vizitator v1.0 (2026-12-13) — întrebarea unui vizitator din chatul ghidului /intrebari/<domeniu>/.
+ * /api/intrebare-vizitator v1.1 (2026-12-13) — întrebarea unui vizitator din chatul ghidului /intrebari/<domeniu>/.
  *  1. verifică originea și lungimea; maximum 5 întrebări / zi / IP (amprentă SHA-256, IP-ul nu se păstrează)
  *  2. salvează în D1 aiventure-leads, tabela intrebari_vizitatori (întrebare, e-mail opțional, pagina, data)
- *  3. anunță pe Telegram prin botul aiventure-telegram-control (/vizitator); dacă botul nu răspunde, întrebarea rămâne salvată
+ *  3. dacă a lăsat e-mail: confirmare imediată prin aiventure-email (service binding EMAIL)
+ *  4. anunță pe Telegram prin botul aiventure-telegram-control (/vizitator); dacă botul nu răspunde, întrebarea rămâne salvată
  */
 const BOT = 'https://aiventure-telegram-control.aipath512.workers.dev/vizitator';
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -28,6 +29,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const r = await env.DB.prepare('INSERT INTO intrebari_vizitatori (creat, zi, cine, domeniu, pagina, intrebare, email) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(new Date().toISOString(), day, who, dom, page, q, email || null).run();
   const id = r && r.meta && r.meta.last_row_id;
+  if (email && env.EMAIL) {
+    const h = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    waitUntil(env.EMAIL.trimite({
+      catre: email, site: 'aiventure.ro', subiect: 'Am primit întrebarea dumneavoastră · AiVenture',
+      html: `<p>Bună ziua,</p><p>Am primit întrebarea dumneavoastră: <em>„${h(q)}”</em></p>
+<p>Vă scriem pe această adresă când răspunsul este publicat în <a href="https://aiventure.ro/intrebari/${h(dom || 'geo')}/">ghidul nostru</a>.</p>
+<p>Cu stimă,<br>Dan Ionescu<br>Fondator, AiVenture S.R.L. · București<br>contact@aiventure.ro · WhatsApp +40 737 123 540</p>
+<p style="font-size:12px;color:#777">Adresa dumneavoastră este folosită doar pentru acest răspuns.</p>`
+    }).catch(() => {}));
+  }
   waitUntil(fetch(BOT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-AiVenture-Site': 'aiventure.ro' }, body: JSON.stringify({ id, q, email, page, dom }) }).catch(() => {}));
   return json({ ok: true });
 }
