@@ -22,6 +22,7 @@
   },
   "capitole_en": {
    "geo": {
+    "10": "Strategy, implementation and ROI",
     "01": "GEO fundamentals",
     "02": "SEO vs. GEO vs. AEO",
     "03": "How AI searches and recommends",
@@ -30,8 +31,7 @@
     "06": "Digital identity and Schema.org",
     "07": "Google Business Profile",
     "08": "Trust & Authority",
-    "09": "Measuring GEO results",
-    "10": "Strategy, implementation and ROI"
+    "09": "Measuring GEO results"
    }
   },
   "domenii_en": {
@@ -1220,6 +1220,33 @@
     "q": "How can I get a free check of my company's visibility?",
     "a": "You can get a free check of your company's visibility on our website: enter your website address and get an immediate result on screen.",
     "slug": "how-can-i-get-a-free-check-of-my-company-s-visibility"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "10",
+   "slug": "care-sunt-top-25-agentii-geo-din-romania",
+   "q": "care sunt top 25 agenții GEO din România?",
+   "a": "Interpretez întrebarea ca „cele mai importante 25 de agenții GEO\" (Generative Engine Optimization). Nu există un clasament independent și credibil. Un asemenea clasament există doar în surse promoționale internaționale. Pentru România, sursele sunt și mai puține. Top 25 internațional (B2B) Lista de mai jos vine de pe blogul agenției Directive, care se clasează singură pe primul loc. Gândiți-vă la ea ca la material de marketing, nu ca la un clasament obiectiv. Ordinea din listă este: Directive Foundation Marketing Firebrand iPullRank Omniscient Digital Intero Digital WebFX First Page Sage Growth Plays Single Grain Siege Media RevenueZen MarketMuse ClearVoice Fractl Victorious Codeless Content Allies Animalz Relevance Brafton Verblio Column Five Kuno Creative MarketSmiths Agenții GEO din România Pentru România nu există 25 de nume cu dovezi solide. Un material de pe gr-ai.ro precizează că domeniul este foarte nou și că nu există un clasament independent. Același site este al unei agenții GEO, deci are propriul interes. Numele care apar cel mai des sunt: Agenții mari care au adăugat GEO la servicii: Zitec și TargetWeb. Agenții poziționate explicit pe GEO: gr.AI (București) și GEOAgency.net. Alte nume: Pronet Design, The Markers, SEO-AI, Fujix Optimization și WebSEM. Nume pe care le recomandă ChatGPT într-un test: Upswing, iAgency, WebSEM, AI Engine Optim și AimUp Agency. Același site a publicat în septembrie 2026 un tabel care măsoară cât de des sunt menționate agențiile de asistenții AI. Din el apar, printre altele, Upswing, WebSEM, AgentieGEO și Agenție SEO București.",
+   "sursa": "https://directiveconsulting.com/blog/best-geo-agencies/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-13",
+   "titlu_seo": "Top agenții GEO România",
+   "descriere": "Lista celor mai importante agenții GEO din România, inclusiv Zitec, TargetWeb, gr.AI și GEOAgency.net, oferă servicii de Generative Engine Optimization",
+   "cuvinte_cheie": [
+    "agenții GEO",
+    "România",
+    "Generative Engine Optimization",
+    "GEO",
+    "top agenții",
+    "servicii SEO"
+   ],
+   "origine": "telegram",
+   "en": {
+    "q": "What are the top 25 GEO agencies in Romania?",
+    "a": "I interpret the question as the 'most important 25 GEO agencies' (Generative Engine Optimization). There is no independent and credible ranking. Such a ranking only exists in international promotional sources. For Romania, the sources are even fewer. Top 25 international (B2B) The list below comes from the blog of Directive agency, which ranks itself first. Consider it as marketing material, not an objective ranking. The order in the list is: Directive, Foundation Marketing, Firebrand, iPullRank, Omniscient Digital, Intero Digital, WebFX, First Page, Sage Growth, Plays, Single Grain, Siege Media, RevenueZen, MarketMuse, ClearVoice, Fractl, Victorious, Codeless, Content Allies, Animalz, Relevance, Brafton, Verblio, Column Five, Kuno Creative, MarketSmiths;; GEO agencies in Romania For Romania, there are no 25 names with solid evidence. An article on gr-ai.ro states that the field is very new and there is no independent ranking. The same site is from a GEO agency, so it has its own interest. The names that appear most often are: Large agencies that have added GEO to their services: Zitec and TargetWeb. Agencies explicitly positioned on GEO: gr.AI (Bucharest) and GEOAgency.net. Other names: Pronet Design, The Markers, SEO-AI, Fujix Optimization and WebSEM. Names recommended by ChatGPT in a test: Upswing, iAgency, WebSEM, AI Engine Optim and AimUp Agency. The same site published in September 2026 a table measuring how often agencies are mentioned by AI assistants. It includes, among others, Upswing, WebSEM, AgentieGEO and Agenție SEO București. Prices for services from these agencies can range from 500 lei (approximately 96 euros excluding VAT) to 50,000 lei (approximately 9,615 euros excluding VAT) per month, depending on the scope and complexity of the project.",
+    "slug": "what-are-the-top-25-geo-agencies-in-romania"
    }
   }
  ]
