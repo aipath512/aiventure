@@ -139,6 +139,8 @@ def build(ro, en):
     can['href'] = en_url
     for lang, url in (('ro', ro_url), ('en', en_url), ('x-default', ro_url)):
         l = s.new_tag('link', rel='alternate', hreflang=lang, href=url); can.insert_after(l)
+    if not ro:  # prima pagină are și versiunea franceză
+        l = s.new_tag('link', rel='alternate', hreflang='fr', href=f'{SITE}/fr/'); can.insert_after(l)
     for sc in s.find_all('script', type='application/ld+json'):
         sc.decompose()
     title = norm(s.title.string) if s.title and s.title.string else 'AiVenture'
