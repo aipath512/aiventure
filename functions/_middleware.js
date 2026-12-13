@@ -217,6 +217,21 @@ const ASSISTANT = `
 })();
 </script>`;
 
+// 13.12.2026: aceleași componente, în engleză, pe paginile /en/
+const ASSISTANT_EN = ASSISTANT
+  .replace('aria-label="Ajutor AiVenture"', 'aria-label="AiVenture help"')
+  .replace('<h2>Cum te putem ajuta?</h2>', '<h2>How can we help?</h2>')
+  .replace('<p>Alege ce vrei să faci pentru firma ta.</p>', '<p>Choose what you want to do for your company.</p>')
+  .replace('<a href="/audit/">Verifică dacă firma este găsită</a>', '<a href="/en/geo-services/?service=00#request">Check whether your company is found</a>')
+  .replace('<a href="https://firmsfinder.eu/">Găsește potențiali clienți</a>', '<a href="https://firmsfinder.eu/">Find potential customers</a>')
+  .replace('<a href="/contact/">Discută cu AiVenture</a>', '<a href="/en/contact/">Talk to AiVenture</a>')
+  .replace('<small>Panou de ajutor. Chatul AI conversațional nu este conectat în această interfață.</small>', '<small>Help panel. The conversational AI chat is not connected in this interface.</small>')
+  .split("'Deschide ajutorul AiVenture'").join("'Open AiVenture help'").split("'Închide ajutorul AiVenture'").join("'Close AiVenture help'")
+  .replace('aria-label="Deschide ajutorul AiVenture"', 'aria-label="Open AiVenture help"');
+const TRUST_LINK = (en) => en
+  ? '<p class="aiv-trust-reference" style="text-align:center;margin:10px auto;padding:0 12px;font-size:13px"><a href="https://aiventure.ro/en/press/#profiluri">Trust &amp; Authority — external references, books and DOIs</a></p>'
+  : '<p class="aiv-trust-reference" style="text-align:center;margin:10px auto;padding:0 12px;font-size:13px"><a href="https://aiventure.ro/presa/#profiluri">Trust &amp; Authority — referințe externe, cărți și DOI</a></p>';
+
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 async function loadIdentity() {
@@ -988,7 +1003,7 @@ export async function onRequest(context) {
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
-        .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + ASSISTANT + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
+        .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : ASSISTANT) + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } })
         .on("div.crumb", { element(el) { if (!crumbDone) { el.replace(crumb, { html: true }); crumbDone = true; } } })
         .on("h1", { element(el) { if (!h1Done) { h1Done = true; if (!crumbDone) { el.before(crumb, { html: true }); crumbDone = true; } el.after(by + toc, { html: true }); } } })
         .on("main h2", { element(el) { n++; if (!el.getAttribute("id")) el.setAttribute("id", "s" + n); } })
@@ -1030,7 +1045,7 @@ export async function onRequest(context) {
       } })
       .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
   } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
-  rw = rw.on("footer", { element(el) { el.append('<p class="aiv-trust-reference" style="text-align:center;margin:10px auto;padding:0 12px;font-size:13px"><a href="https://aiventure.ro/presa/#profiluri">Trust &amp; Authority — referințe externe, cărți și DOI</a></p>', { html: true }); } }).on("body", { element(el) { el.append(WIDGET + CURRENCY + ASSISTANT + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } });
+  rw = rw.on("footer", { element(el) { el.append(TRUST_LINK(path.startsWith("/en/")), { html: true }); } }).on("body", { element(el) { el.append(WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : ASSISTANT) + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js"></script>', { html: true }); } });
   try {
     if (path === AUTHOR_PATH) {
       const [I, all] = await Promise.all([loadIdentity(), loadArticles(context)]);

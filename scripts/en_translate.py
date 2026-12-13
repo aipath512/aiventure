@@ -151,7 +151,7 @@ def build(ro, en):
                  ("panel.querySelectorAll('a').forEach(", "if(panel)panel.querySelectorAll('a').forEach("),
                  ("if(e.key==='Escape'){panel.classList", "if(e.key==='Escape'&&panel){panel.classList"),
                  ("'Închide meniul'", "'Close the menu'"),
-                 ("'Deschide meniul'", "'Open the menu'"), ("'Versiunea în această limbă este în pregătire. Disponibil acum: română.'", "'This language version is in preparation. Available now: English and Romanian.'")):
+                 ("'Deschide meniul'", "'Open the menu'"), ("'Mod întunecat'", "'Dark mode'"), ("'Mod luminos'", "'Light mode'"), ("'Versiunea în această limbă este în pregătire. Disponibil acum: română.'", "'This language version is in preparation. Available now: English and Romanian.'")):
         html_out = html_out.replace(a, b)
     # const x=document.querySelector('#id');x.addEventListener(…) → cu verificare, pentru elementele de antet înlocuite de middleware
     html_out = re.sub(r"const (\w+)=document\.querySelector\('(#[\w-]+)'\);\1\.addEventListener\(",
