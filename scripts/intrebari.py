@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v1.1 · 2026-12-13). v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
+"""Generator ghid întrebări AiVenture (v1.2 · 2026-12-13). v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
   /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
@@ -19,7 +19,7 @@ ORG = 'https://5thelement.ai/#organization'
 e = lambda s: html.escape(str(s), quote=True)
 
 CSS = """<style>
-.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;max-width:var(--max);margin:0 auto;border-top:1px solid #222}
+.qa{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,3fr);gap:0;max-width:1640px;margin:0 auto;border-top:1px solid #222}
 .qa-side{border-right:1px solid #222;padding:22px 0;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
 .qa-side h2{font:600 12px/1.3 var(--mono);color:var(--gold);margin:20px 22px 6px;letter-spacing:.02em}
 .qa-side a{display:block;padding:8px 22px;font-size:15px;line-height:1.35;color:#cfcfcf;text-decoration:none;border-left:3px solid transparent}
@@ -29,16 +29,37 @@ CSS = """<style>
 .qa-main{padding:30px clamp(16px,4vw,54px) 60px}
 .qa-main .eyebrow{margin-bottom:8px}
 .qa-main h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 20px}
-.qa-ans p{font-size:17px;line-height:1.65;margin:0 0 16px;max-width:68ch}
+.qa-ans p{font-size:18px;line-height:1.65;margin:0 0 16px;max-width:80ch}
 .qa-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0}
 .qa-nav a{min-height:44px;display:inline-flex;align-items:center}
 .qa-nav a.qa-prev{border:1px solid var(--gold);color:#fff;background:transparent}
-.qa-toggle{background:#161616;color:#fff;border:1px solid var(--gold);width:calc(100% - 32px)}
 .qa-src{font-size:14px;color:#9a9a9a;margin-top:18px}
 .qa-cta{border:1px solid var(--gold);padding:20px;margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .qa-vat{font-size:13px;color:#9a9a9a;margin-top:8px}
-.qa-toggle{display:none}
-@media(max-width:820px){.qa{grid-template-columns:1fr}.qa-side{position:static;max-height:none;border-right:0;border-bottom:1px solid #222;display:none}.qa-side.open{display:block}.qa-toggle{display:block;margin:14px 16px 0;min-height:44px}}
+.qa-filter{display:block;width:calc(100% - 44px);margin:4px 22px 8px;padding:10px 12px;font:16px var(--sans);background:#111;color:#fff;border:1px solid #333;border-radius:8px}
+.gc-bar{display:none}
+#gc{display:none}
+@media(max-width:820px){.qa{grid-template-columns:1fr}.qa-side{display:none}.qa-main{padding-bottom:110px}
+.gc-bar{display:flex;position:fixed;left:84px;right:84px;bottom:14px;z-index:50;min-height:52px;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#111;border:0;border-radius:26px;font:600 15px var(--sans);box-shadow:0 6px 24px #0008}
+#gc.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:#0b0b0b}
+body.gc-on{overflow:hidden}}
+.gc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #222;font:600 16px var(--sans);color:#fff}
+.gc-head small{display:block;color:var(--gold);font:500 12px var(--mono)}
+.gc-close{background:none;border:1px solid #333;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px}
+.gc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.gc-msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:16px;line-height:1.5;color:#eee;background:#181818}
+.gc-msg a{color:var(--gold)}
+.gc-me{align-self:flex-end;background:#2a2410;color:#fff}
+.gc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gc-chip{text-align:left;background:#0b0b0b;color:#fff;border:1px solid var(--gold);border-radius:18px;padding:9px 13px;font:15px/1.3 var(--sans);min-height:44px}
+.gc-link{background:none;border:0;color:#aaa;text-decoration:underline;padding:8px 0;font:14px var(--sans)}
+.gc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #222;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.gc-in{flex:1;font:16px var(--sans);padding:12px 14px;border-radius:24px;border:1px solid #333;background:#111;color:#fff}
+.gc-go{min-width:52px;border-radius:24px;border:0;background:var(--gold);color:#111;font:600 16px var(--sans)}
+.gc-send{display:grid;gap:8px;margin-top:10px}
+.gc-send textarea,.gc-send input{font:16px var(--sans);padding:10px;border-radius:10px;border:1px solid #333;background:#0b0b0b;color:#fff}
+.gc-send button{min-height:46px;border:0;border-radius:23px;background:var(--gold);color:#111;font:600 16px var(--sans)}
+.gc-send small{color:#888}
 </style>"""
 
 def para(a):
@@ -82,8 +103,8 @@ def bc_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 def side(dom, caps, qs, cur=None):
-    out = [f'<button class="btn qa-toggle" aria-expanded="false" aria-controls="qa-side">☰ Întrebări ({len(qs)})</button>',
-           f'<aside class="qa-side" id="qa-side" aria-label="Cuprins {e(REG["_meta"]["domenii"][dom])}">']
+    out = [f'<aside class="qa-side" id="qa-side" aria-label="Cuprins {e(REG["_meta"]["domenii"][dom])}">',
+           f'<input class="qa-filter" type="search" placeholder="Caută în {len(qs)} întrebări…" aria-label="Caută în cuprins">']
     for code, name in caps.items():
         out.append(f'<h2>{code} · {e(name)}</h2>')
         sub = [q for q in qs if q['capitol'] == code]
@@ -95,10 +116,19 @@ def side(dom, caps, qs, cur=None):
     out.append('</aside>')
     return ''.join(out)
 
-SCRIPT = """<script>{const b=document.querySelector('.qa-toggle'),s=document.getElementById('qa-side');if(b&&s)b.addEventListener('click',()=>{const o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});}</script>"""
+def chat(dom, auto):
+    label = REG['_meta']['domenii'][dom]
+    return (f'<button type="button" class="gc-bar gc-open">💬 Întrebați ghidul</button>'
+            f'<section id="gc" data-dom="{dom}" data-label="{e(label)}" data-send="/api/intrebare-vizitator" data-auto="{1 if auto else 0}" aria-label="Chat ghid {e(label)}">'
+            f'<div class="gc-head"><div>Ghid {e(label)} · AiVenture<small>Răspunsuri scrise de Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Închide">×</button></div>'
+            '<div class="gc-log" aria-live="polite"></div>'
+            '<form class="gc-form"><input class="gc-in" type="text" placeholder="Scrieți întrebarea…" aria-label="Întrebarea" maxlength="300"><button class="gc-go" aria-label="Trimite">➤</button></form></section>'
+            '<script src="/assets/ghid-chat.js" defer></script>')
+
+SCRIPT = ""
 
 def build(dom):
-    caps = REG['_meta']['capitole'][dom]
+    caps = dict(sorted(REG['_meta']['capitole'][dom].items()))
     label = REG['_meta']['domenii'][dom]
     qs = sorted([q for q in REG['intrebari'] if q['domeniu'] == dom], key=lambda q: q['capitol'])
     base = ROOT / 'intrebari' / dom
@@ -135,7 +165,7 @@ def build(dom):
             f'<h1>{e(q["q"])}</h1>' + nav + f'<div class="qa-ans">{para(q["a"])}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
-            '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
+            '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
         p = base / q['slug'] / 'index.html'
         p.parent.mkdir(parents=True, exist_ok=True)
         if q.get('cuvinte_cheie'):
@@ -159,8 +189,10 @@ def build(dom):
         f'<div class="qa-ans"><p>Alegeți o întrebare din cuprins. Fiecare răspuns are pagina lui, scris de Dan Ionescu și publicat de AiVenture S.R.L., cu trimitere la articolul sau la sursa din care provine.</p>' + \
         f'<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p></div>' + \
         (f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="/intrebari/{dom}/{qs[0]["slug"]}/">Începeți cu prima întrebare ›</a></div>' if qs else '') + '</main>'
-    body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs) + intro + '</div>' + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
+    body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs) + intro + '</div>' + chat(dom, True) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
     (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, robots, ld) + body)
+    (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in caps.items()], 'intrebari': [
+        {'slug': q['slug'], 'q': q['q'], 'a': q['a'], 'c': q['capitol']} for q in qs if q.get('publicat')]}, ensure_ascii=False))
     written.append(base / 'index.html')
     return written
 
