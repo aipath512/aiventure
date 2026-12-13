@@ -8,6 +8,7 @@
   },
   "capitole": {
    "geo": {
+    "10": "Strategie, implementare și ROI",
     "01": "Fundamentele GEO",
     "02": "SEO vs. GEO vs. AEO",
     "03": "Cum caută și recomandă AI",
@@ -16,8 +17,7 @@
     "06": "Identitate digitală și Schema.org",
     "07": "Google Business Profile",
     "08": "Trust & Authority",
-    "09": "Măsurarea rezultatelor GEO",
-    "10": "Strategie, implementare și ROI"
+    "09": "Măsurarea rezultatelor GEO"
    }
   }
  },
@@ -670,6 +670,27 @@
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13"
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "01",
+   "slug": "cat-costa-o-verificare-geo-in-bucuresti",
+   "q": "Cât costă o verificare GEO în București?",
+   "a": "La AiVenture, verificarea profesională GEO costă 49 lei fără TVA și testează până la 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity, cu raport în 48 de ore.",
+   "sursa": "",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-13",
+   "titlu_seo": "Verificare GEO București",
+   "descriere": "Verificarea profesională GEO la AiVenture costă 49 lei fără TVA și testează 20 de întrebări în 48 de ore",
+   "cuvinte_cheie": [
+    "verificare GEO",
+    "cost verificare GEO",
+    "București",
+    "AiVenture",
+    "preț verificare"
+   ],
+   "origine": "telegram"
   }
  ]
 }
