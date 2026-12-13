@@ -848,7 +848,7 @@ try{if(localStorage.getItem('theme')==='light')document.body.classList.add('ligh
 var tg=document.getElementById('themeToggle');
 function ti(){tg.firstChild.textContent=document.body.classList.contains('light-mode')?'☾':'☀'}ti();
 tg.onclick=function(){document.body.classList.toggle('light-mode');ti();try{localStorage.setItem('theme',document.body.classList.contains('light-mode')?'light':'dark')}catch(e){}};
-document.getElementById('lang').onchange=function(){if(this.value!=='ro'){alert('Versiunea în această limbă este în pregătire. Disponibil acum: română.');this.value='ro'}};
+(document.getElementById('lang')||{}).onchange=function(){if(this.value!=='ro'){alert('Versiunea în această limbă este în pregătire. Disponibil acum: română.');this.value='ro'}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function money(l){if(l==null)return'—';if(l===0)return'Gratuit';return cur==='lei'?l.toLocaleString('ro-RO')+' lei':Math.round(l/R).toLocaleString('ro-RO')+' €'}
 function cards(){var h='';P.forEach(function(p){
