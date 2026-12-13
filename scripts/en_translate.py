@@ -108,7 +108,12 @@ def build(ro, en):
     j = s.new_tag('script', type='application/ld+json'); j.string = json.dumps(ld, ensure_ascii=False); s.head.append(j)
     out = ROOT / en / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text('<!DOCTYPE html>\n' + str(s).replace('<!DOCTYPE html>', '', 1).lstrip())
+    html_out = str(s).replace('<!DOCTYPE html>', '', 1).lstrip()
+    # scripturi inline: textele vizibile și un meniu care poate lipsi pe paginile EN (antetul e pus de middleware)
+    for a, b in (("menu.addEventListener('click'", "if(menu)menu.addEventListener('click'"), ("'Închide meniul'", "'Close the menu'"),
+                 ("'Deschide meniul'", "'Open the menu'"), ("'Versiunea în această limbă este în pregătire. Disponibil acum: română.'", "'This language version is in preparation. Available now: English and Romanian.'")):
+        html_out = html_out.replace(a, b)
+    out.write_text('<!DOCTYPE html>\n' + html_out)
     # pagina RO: legătura hreflang spre EN
     if f'hreflang="en" href="{en_url}"' not in src:
         src2 = re.sub(r'<link[^>]+hreflang="(ro|en|x-default)"[^>]*>\s*', '', src)
