@@ -1,4 +1,4 @@
-/* Ghid întrebări AiVenture — chat pe telefon + filtru pe desktop. v1.1 · 2026-12-13
+/* Ghid întrebări AiVenture — chat pe telefon + filtru pe desktop. v1.2 · 2026-12-13 (v1.2: 🎤 vorbiți întrebarea, 🔊 ascultați răspunsul — vocea telefonului, fără cost)
    Datele: /intrebari/<domeniu>/index.json (generat de scripts/intrebari.py). Căutarea rulează în browser, fără AI, fără cost.
    Întrebările negăsite se trimit la botul Telegram (/vizitator), cu limită pe zi. */
 {
@@ -20,6 +20,35 @@
       idf = (w) => Math.log(1 + data.length / (1 + (df[w] || 0)));
       return data;
     };
+    // ---- voce: citire cu voce (speechSynthesis) și dictare (SpeechRecognition), ambele ale telefonului ----
+    const TTS = 'speechSynthesis' in window;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let speaking = null;
+    const speak = (text, btn) => {
+      if (!TTS) return;
+      speechSynthesis.cancel();
+      if (speaking === btn) { speaking = null; btn.textContent = '🔊 Ascultați'; return; }
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ro-RO'; u.rate = 1;
+      const v = speechSynthesis.getVoices().find((x) => /^ro/i.test(x.lang)); if (v) u.voice = v;
+      u.onend = u.onerror = () => { if (speaking === btn) { speaking = null; btn.textContent = '🔊 Ascultați'; } };
+      speaking = btn; btn.textContent = '⏹ Opriți'; speechSynthesis.speak(u);
+    };
+    const mic = root.querySelector('.gc-mic');
+    if (mic && SR) {
+      mic.hidden = false;
+      let rec = null;
+      mic.addEventListener('click', () => {
+        if (rec) { rec.stop(); return; }
+        try {
+          rec = new SR(); rec.lang = 'ro-RO'; rec.interimResults = true; rec.maxAlternatives = 1;
+          mic.classList.add('on'); mic.setAttribute('aria-label', 'Opriți dictarea');
+          rec.onresult = (e) => { input.value = [...e.results].map((r) => r[0].transcript).join(' '); };
+          rec.onend = () => { mic.classList.remove('on'); mic.setAttribute('aria-label', 'Vorbiți întrebarea'); const go = input.value.trim(); rec = null; if (go) form.requestSubmit(); };
+          rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') say('Microfonul nu este permis în acest browser. Scrieți întrebarea mai jos.'); };
+          rec.start();
+        } catch (_) { rec = null; mic.classList.remove('on'); }
+      });
+    }
     const say = (html, who = 'bot') => {
       const d = document.createElement('div'); d.className = 'gc-msg gc-' + who; d.innerHTML = html;
       log.appendChild(d); d.scrollIntoView({ block: who === 'me' ? 'end' : 'start', behavior: 'smooth' }); return d;
@@ -29,7 +58,9 @@
     const answer = (x) => {
       const first = x.a.split(';;')[0];
       const short = first.length > 420 ? first.slice(0, 410).replace(/\s+\S*$/, '') + '…' : first;
-      say(`<b>${esc(x.q)}</b><br>${esc(short)}<br><a href="/intrebari/${dom}/${x.slug}/">Pagina completă →</a>` + chips([['menu', 'Alt subiect']]));
+      const d = say(`<b>${esc(x.q)}</b><br>${esc(short)}<br><a href="/intrebari/${dom}/${x.slug}/">Pagina completă →</a>` + (TTS ? ' <button type="button" class="gc-say" aria-label="Ascultați răspunsul">🔊 Ascultați</button>' : '') + chips([['menu', 'Alt subiect']]));
+      const sb = d.querySelector('.gc-say');
+      if (sb) sb.addEventListener('click', () => speak(x.q + '. ' + x.a.replace(/;;/g, ' '), sb));
     };
     const search = (q) => {
       const t = toks(q); if (!t.length) return [];
@@ -87,7 +118,7 @@
       log.lastElementChild.querySelector('.gc-link').addEventListener('click', () => sendForm(q));
     });
     const open = () => { root.classList.add('open'); document.body.classList.add('gc-on'); if (!log.children.length) { load().then(() => { say(`Bună ziua! Sunt ghidul ${esc(label)} AiVenture. Ce vreți să aflați?`); menu(); }); } setTimeout(() => input.focus({ preventScroll: true }), 50); };
-    const close = () => { root.classList.remove('open'); document.body.classList.remove('gc-on'); };
+    const close = () => { if (TTS) speechSynthesis.cancel(); root.classList.remove('open'); document.body.classList.remove('gc-on'); };
     document.querySelectorAll('.gc-open').forEach((b) => b.addEventListener('click', open));
     root.querySelector('.gc-close').addEventListener('click', close);
     if (root.dataset.auto === '1' && matchMedia('(max-width:820px)').matches) open();

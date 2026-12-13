@@ -57,3 +57,9 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# 2026-12-13 — ghidul de întrebări: microfonul permis DOAR aici (butonul 🎤 „vorbiți întrebarea” din chat).
+# „! Permissions-Policy” scoate antetul din blocul comun, ca să nu fie lipit „*, *” (regula de mai sus).
+/intrebari/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()

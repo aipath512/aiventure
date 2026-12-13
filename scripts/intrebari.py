@@ -55,6 +55,10 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .gc-link{background:none;border:0;color:#aaa;text-decoration:underline;padding:8px 0;font:14px var(--sans)}
 .gc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #222;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .gc-in{flex:1;font:16px var(--sans);padding:12px 14px;border-radius:24px;border:1px solid #333;background:#111;color:#fff}
+.gc-mic{min-width:48px;border-radius:24px;border:1px solid var(--gold);background:#111;color:#fff;font-size:20px}
+.gc-mic.on{background:#b3261e;border-color:#b3261e;animation:gcp 1s infinite}
+@keyframes gcp{50%{opacity:.6}}
+.gc-say{margin-top:8px;background:none;border:1px solid #444;color:#fff;border-radius:16px;padding:6px 12px;font:14px var(--sans);min-height:36px}
 .gc-go{min-width:52px;border-radius:24px;border:0;background:var(--gold);color:#111;font:600 16px var(--sans)}
 .gc-send{display:grid;gap:8px;margin-top:10px}
 .gc-send textarea,.gc-send input{font:16px var(--sans);padding:10px;border-radius:10px;border:1px solid #333;background:#0b0b0b;color:#fff}
@@ -122,7 +126,7 @@ def chat(dom, auto):
             f'<section id="gc" data-dom="{dom}" data-label="{e(label)}" data-send="/api/intrebare-vizitator" data-auto="{1 if auto else 0}" aria-label="Chat ghid {e(label)}">'
             f'<div class="gc-head"><div>Ghid {e(label)} · AiVenture<small>Răspunsuri scrise de Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Închide">×</button></div>'
             '<div class="gc-log" aria-live="polite"></div>'
-            '<form class="gc-form"><input class="gc-in" type="text" placeholder="Scrieți întrebarea…" aria-label="Întrebarea" maxlength="300"><button class="gc-go" aria-label="Trimite">➤</button></form></section>'
+            '<form class="gc-form"><button type="button" class="gc-mic" aria-label="Vorbiți întrebarea" hidden>🎤</button><input class="gc-in" type="text" placeholder="Scrieți sau vorbiți întrebarea…" aria-label="Întrebarea" maxlength="300"><button class="gc-go" aria-label="Trimite">➤</button></form></section>'
             '<script src="/assets/ghid-chat.js" defer></script>')
 
 SCRIPT = ""
