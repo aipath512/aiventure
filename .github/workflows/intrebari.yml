@@ -3,7 +3,7 @@
 name: intrebari
 on:
   push:
-    paths: ['data/intrebari.json', 'scripts/intrebari.py', 'scripts/en_pages.py', 'servicii-geo.json']
+    paths: ['data/intrebari.json', 'scripts/intrebari.py', 'scripts/en_pages.py', 'scripts/en_translate.py', 'data/en-pages.json', 'servicii-geo.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 scripts/intrebari.py
           python3 scripts/en_pages.py
+          pip install -q beautifulsoup4 lxml && python3 scripts/en_translate.py
           python3 scripts/sitemap.py
           git add intrebari en sitemap.xml
           CHANGED=$(git diff --cached --name-only --diff-filter=AM -- 'intrebari/*.html' 'en/*.html' | sed -E 's#index\.html$##' | sed 's#^#https://aiventure.ro/#')

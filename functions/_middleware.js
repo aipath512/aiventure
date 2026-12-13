@@ -513,7 +513,7 @@ const GLOBAL_RESOURCES = [
   ["/intentii/","Intenții și cuvinte-cheie"],["/blog/","Blog"],["/contact/","Contact"]
 ];
 // 2026-12-13: meniu propriu pentru paginile în engleză (doar pagini EN existente)
-const EN_MENU = [["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română (site principal)","/"]];
+const EN_MENU = [["What is GEO?","/en/geo/"],["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Solutions: the AI maturity ladder","/en/solutions/"],["Products","/en/products/"],["SEO · AEO · AIO","/en/aio/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română (site principal)","/"]];
 const renderMenu = (lang="ro") => lang==="en" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-en"><div class="aiv-nav-resources"><strong>AiVenture · English</strong><div>${EN_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
 <section class="aiv-nav-branch aiv-nav-${g.id}">
 <div class="aiv-nav-heading"><a href="${g.href}">${g.title}</a><button type="button" aria-expanded="false" aria-label="Extinde ${g.title}" aria-controls="aiv-sub-${g.id}" data-aiv-expand="aiv-sub-${g.id}">⌄</button></div>
