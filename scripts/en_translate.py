@@ -17,8 +17,17 @@ PAGES = {  # pagina RO → pagina EN
     'produse/company-intelligence': 'en/products/company-intelligence', 'produse/eu-ai-act-ready': 'en/products/eu-ai-act-ready',
     'solutii': 'en/solutions', 'solutii/a2a': 'en/solutions/a2a', 'solutii/agent-ready': 'en/solutions/agent-ready',
     'solutii/ai-audit': 'en/solutions/ai-audit', 'solutii/ai-edge': 'en/solutions/ai-edge', 'solutii/ai-lens': 'en/solutions/ai-lens',
+    # tranșa 3 (13.12.2026)
+    '': 'en', 'wao': 'en/wao', 'strategie': 'en/strategy', 'viziune': 'en/vision', 'three-webs': 'en/three-webs', 'tehnologie': 'en/technology',
+    'niveluri': 'en/levels', 'rezultate': 'en/results', 'servicii-geo/barometrul-geo': 'en/geo-services/geo-barometer',
+    'rapoarte': 'en/reports', 'rapoarte/ecbtax-3webobs-2026-11-23': 'en/reports/ecbtax-3webobs-2026-11-23',
+    'rapoarte/ecbtax-ai-lens-2026-09-10': 'en/reports/ecbtax-ai-lens-2026-09-10', 'rapoarte/ecbtax-verificare-tehnica-ai-2026-11-23': 'en/reports/ecbtax-ai-technical-check-2026-11-23',
+    'exemple': 'en/examples', 'exemple/ecbtax-inainte': 'en/examples/ecbtax-before', 'exemple/instalatii-apa-calda': 'en/examples/plumbing-no-hot-water',
+    'exemple/service-auto': 'en/examples/car-service', 'exemple/unde-pierd-clienti-google': 'en/examples/where-companies-lose-customers-on-google',
+    'cum': 'en/how', 'cum/a2a': 'en/how/a2a', 'cum/actiune': 'en/how/action', 'cum/descoperire': 'en/how/discovery', 'cum/intelegere': 'en/how/understanding',
+    'de-ce-ai': 'en/why-ai', 'de-ce-acum': 'en/why-now',
 }
-LINKS = {'/' + k + '/': '/' + v + '/' for k, v in PAGES.items()}
+LINKS = {('/' + k + '/' if k else '/'): '/' + v + '/' for k, v in PAGES.items()}
 LINKS.update({'/': '/en/', '/servicii-geo/': '/en/geo-services/', '/contact/': '/en/contact/', '/despre/': '/en/about/',
               '/intrebari/geo/': '/en/questions/geo/', '/intrebari/': '/en/questions/geo/', '/studii-de-caz/': '/en/case-studies/',
               '/audit/': '/en/geo-services/', '/blog/': '/en/blog/'})
@@ -43,7 +52,7 @@ def link(h):
         return h
     path, _, frag = h.partition('#')
     path, _, q = path.partition('?')
-    if path in ('/', '/audit/') and frag in ('verifica', 'cerere', '') and (frag or path == '/audit/'):
+    if path in ('/', '/audit/') and frag in ('verifica', 'cerere', 'audit', '') and (frag or path == '/audit/'):
         return CHECK
     if path in LINKS:
         return LINKS[path] + (('?' + q) if q else '') + (('#' + frag) if frag else '')
@@ -51,9 +60,10 @@ def link(h):
 
 
 def build(ro, en):
-    src = (ROOT / ro / 'index.html').read_text()
+    rofile = ROOT / ro / 'index.html' if ro else ROOT / 'index.html'
+    src = rofile.read_text()
     s = BeautifulSoup(src, 'lxml')
-    ro_url, en_url = f'{SITE}/{ro}/', f'{SITE}/{en}/'
+    ro_url, en_url = (f'{SITE}/{ro}/' if ro else f'{SITE}/'), f'{SITE}/{en}/'
     for el in s.find_all(string=True):
         if isinstance(el, Comment) or el.parent.name in ('script', 'style', 'noscript'):
             continue
@@ -69,6 +79,11 @@ def build(ro, en):
             tag['content'] = D[norm(tag['content'])]
         if tag.name == 'a' and tag.get('href'):
             tag['href'] = link(tag['href'])
+    # pe paginile EN prețurile sunt deja în euro: scoatem comutatorul LEI / EURO și legătura prețurilor cu el
+    for v in s.select('#valuta'):
+        v.decompose()
+    for t in s.select('[data-lei]'):
+        del t['data-lei']
     s.html['lang'] = 'en'
     for l in s.find_all('link', rel='alternate'):
         if l.get('hreflang'):
@@ -98,7 +113,7 @@ def build(ro, en):
     if f'hreflang="en" href="{en_url}"' not in src:
         src2 = re.sub(r'<link[^>]+hreflang="(ro|en|x-default)"[^>]*>\s*', '', src)
         tag = f'<link rel="alternate" hreflang="ro" href="{ro_url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{ro_url}">'
-        (ROOT / ro / 'index.html').write_text(src2.replace('</head>', tag + '\n</head>', 1))
+        rofile.write_text(src2.replace('</head>', tag + '\n</head>', 1))
     left = [norm(x) for x in s.body.find_all(string=True) if not isinstance(x, Comment) and x.parent.name not in ('script', 'style')
             and re.search(r'[ăâîșțĂÂÎȘȚ]', x)]
     return left

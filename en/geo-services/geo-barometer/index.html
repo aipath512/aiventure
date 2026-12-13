@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Romania GEO Barometer · Edition 01 · December 2026 | AiVenture</title>
+<meta content="Who offers GEO services (SEO for AI and ChatGPT) in Romania, what they offer and what it costs: 12 providers compared with sources, 29 identified. Open data in HTML, JSON, CSV. Edition 01, December 2026." name="description"/>
+<link href="https://aiventure.ro/en/geo-services/geo-barometer/" rel="canonical"/><link href="https://aiventure.ro/servicii-geo/barometrul-geo/" hreflang="x-default" rel="alternate"/><link href="https://aiventure.ro/en/geo-services/geo-barometer/" hreflang="en" rel="alternate"/><link href="https://aiventure.ro/servicii-geo/barometrul-geo/" hreflang="ro" rel="alternate"/>
+<meta content="index, follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="The Romania GEO Barometer · Edition 01" property="og:title"/>
+<meta content="Providers, features, AI engines covered and public prices of GEO services in Romania. Verifiable data, monthly update." property="og:description"/>
+<meta content="https://aiventure.ro/en/geo-services/geo-barometer/" property="og:url"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="2026-12-13" property="article:published_time"/>
+<meta content="2026-12-13" property="article:modified_time"/>
+<link href="https://aiventure.ro/servicii-geo/barometrul-geo/data.json" rel="alternate" type="application/json"/>
+<link href="https://aiventure.ro/servicii-geo/barometrul-geo/data.csv" rel="alternate" type="text/csv"/>
+
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--line:#2a2a2a;--txt:#ffffff;--mut:#b5b5b5;--or:#ff6b00;--or2:#ff8a33;--ok:#22c55e;--no:#6b7280}
+body.light-mode{--bg:#ffffff;--card:#f6f6f6;--line:#dddddd;--txt:#0a0a0a;--mut:#3a3a3a}
+body.light-mode *{color:#0a0a0a}
+body.light-mode .or,body.light-mode .tag-or,body.light-mode a.btn-or{color:#b34700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--or)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;color:var(--txt);text-decoration:none}.logo span{color:var(--or)}
+select.lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
+#themeToggle{position:fixed;top:68px;left:12px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#000;cursor:pointer;font-size:16px;z-index:50}
+body.light-mode #themeToggle{background:#000}body.light-mode #themeToggle *{color:#fff}
+.crumbs{font-size:13px;color:var(--mut);padding:18px 0 0}.crumbs a{color:var(--mut)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:700;margin-top:26px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:10px 0 14px;font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;font-weight:800}
+h2 .n{color:var(--or);margin-right:8px}
+h3{font-size:18px;margin-bottom:6px}
+.lead{font-size:19px;color:var(--mut);max-width:780px}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mut);margin-bottom:22px;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:34px;color:var(--or);line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.answer{background:var(--card);border-left:4px solid var(--or);border-radius:10px;padding:18px 20px;margin-top:26px}
+.answer p+p{margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--or);border-color:var(--or);color:#000;font-weight:700}
+body.light-mode .chip.on{color:#000}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .meta{font-size:13px;color:var(--mut)}
+.card .price{font-size:15px}.card .price b{color:var(--or);font-size:18px}
+.card .small{font-size:13px;color:var(--mut)}
+.card a.src{font-size:13px;margin-top:auto}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin:2px 3px 0 0;color:var(--mut)}
+.tag-or{border-color:var(--or);color:var(--or)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);position:sticky;top:0}
+td.c{text-align:center}
+.y{color:var(--ok);font-weight:800}.q{color:var(--no)}
+.chart .row{display:grid;grid-template-columns:170px 1fr 120px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.chart .track{background:var(--card);border:1px solid var(--line);border-radius:6px;height:22px;overflow:hidden}
+.chart .fill{height:100%;background:var(--or)}
+.chart .fill.self{background:repeating-linear-gradient(45deg,var(--or),var(--or) 6px,var(--or2) 6px,var(--or2) 12px)}
+.chart .v{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box ul{padding-left:18px}.box li{margin:4px 0}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.dl a,.dl div{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--txt)}
+.dl b{display:block}.dl span{font-size:13px;color:var(--mut)}
+.ident{columns:3;column-gap:24px;font-size:14px}.ident li{break-inside:avoid;margin:3px 0;list-style:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}details p{margin-top:8px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--txt)}
+.btn-or{background:var(--or);border-color:var(--or);color:#000!important}
+.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.cur button{background:transparent;border:0;color:var(--txt);padding:6px 12px;cursor:pointer;font-size:13px}
+.cur button.on{background:var(--or);color:#000;font-weight:700}
+footer{padding:36px 0 60px;font-size:14px;color:var(--mut)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+footer a{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.ident{columns:1}.chart .row{grid-template-columns:110px 1fr 86px;font-size:13px}footer .cols{grid-template-columns:1fr}}
+</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://aiventure.ro/en/geo-services/geo-barometer/#webpage", "url": "https://aiventure.ro/en/geo-services/geo-barometer/", "name": "The Romania GEO Barometer · Edition 01 · December 2026 | AiVenture", "description": "Who offers GEO services (SEO for AI and ChatGPT) in Romania, what they offer and what it costs: 12 providers compared with sources, 29 identified. Open data in HTML, JSON, CSV. Edition 01, December 2026.", "inLanguage": "en", "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": "https://5thelement.ai/#organization"}, "translationOfWork": {"@id": "https://aiventure.ro/servicii-geo/barometrul-geo/#webpage"}}</script></head>
+<body>
+<button aria-label="Switch light or dark mode" id="themeToggle"><span>☀</span></button>
+<header class="top">
+<a class="logo" href="https://aiventure.ro/">Ai<span>Venture</span></a>
+<select aria-label="Page language" class="lang" id="lang"><option selected="" value="ro">RO · Romanian</option><option value="bg">BG · Български</option><option value="cs">CS · Čeština</option><option value="da">DA · Dansk</option><option value="de">DE · Deutsch</option><option value="el">EL · Ελληνικά</option><option value="en">EN · English</option><option value="es">ES · Español</option><option value="et">ET · Eesti</option><option value="fi">FI · Suomi</option><option value="fr">FR · Français</option><option value="ga">GA · Gaeilge</option><option value="hr">HR · Hrvatski</option><option value="hu">HU · Magyar</option><option value="it">IT · Italiano</option><option value="lt">LT · Lietuvių</option><option value="lv">LV · Latviešu</option><option value="mt">MT · Malti</option><option value="nl">NL · Nederlands</option><option value="pl">PL · Polski</option><option value="pt">PT · Português</option><option value="sk">SK · Slovenčina</option><option value="sl">SL · Slovenščina</option><option value="sv">SV · Svenska</option></select>
+</header>
+<main class="wrap">
+<nav aria-label="breadcrumb" class="crumbs"><a href="https://aiventure.ro/">Home</a> / <a href="https://aiventure.ro/servicii-geo/">GEO services</a> / GEO Barometer</nav>
+<div class="kicker">Market intelligence · Open data · Edition 01 · December 2026</div>
+<h1>The Romania GEO Barometer</h1>
+<p class="lead">Who offers GEO services in Romania, what they offer and what it costs. An inventory of providers of optimisation for AI engines (ChatGPT, Gemini, Claude, Perplexity, Google AI), with the source of every piece of information and the date it was collected.</p>
+<div class="stats">
+<div class="stat"><b>29</b><span>providers identified</span></div>
+<div class="stat"><b>12</b><span>providers profiled with sources</span></div>
+<div class="stat"><b>7 + 1</b><span>channels tracked: 7 AI + Google Search</span></div>
+<div class="stat"><b>Monthly</b><span>update · next: January 2027</span></div>
+</div>
+<div class="answer">
+<p><strong>In short, at 13 December 2026:</strong> of the 12 providers profiled, 9 publish at least one price. The entry check or audit costs from free to about 2,100 lei, and published subscriptions start at 49 lei a month and reach €4,000 a month and more, for large online shops.</p>
+<p>ChatGPT and Perplexity are covered by all 12 providers profiled. Google AI Mode and Microsoft Copilot are the least covered. No provider can guarantee recommendation by AI: the selection of sources belongs to the platforms.</p>
+</div>
+<!-- 1 -->
+<section id="furnizori">
+<h2><span class="n">1</span>The GEO providers profiled</h2>
+<p class="sub">Each profile links to the page the information was taken from. Prices are the publicly declared starting prices, without confirmation through a request for a quote.</p>
+<div class="bar" id="filters">
+<button class="chip on" data-f="toti">All (12)</button>
+<button class="chip" data-f="pret">With a public price</button>
+<button class="chip" data-f="Servicii">Service agencies</button>
+<button class="chip" data-f="Software">Software platforms</button>
+<div aria-label="Currency" class="cur" role="group"><button class="on" data-c="lei">LEI</button><button data-c="eur">EUR</button></div>
+</div>
+<div class="cards" id="cards"><article class="card"><div><span class="tag tag-or">Services</span><span class="tag">RO · Bucharest</span><span class="tag tag-or">author of the barometer</span></div><h3>AiVenture</h3><div class="meta">AiVenture S.R.L. · VAT RO51415878 · since 2025 · 11 services</div><div class="price">Entry: <b>49 lei</b> <span class="small">GEO check: 49 lei*</span></div><div class="small"><strong>Subscription:</strong> Monitoring 49 lei/month*; management 299 lei/month*; SEO+GEO 399 lei/month*</div><div class="small"><strong>Audit:</strong> Full GEO audit 149 lei* (up to 40 pages, 20 questions)</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Claude, Perplexity</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> excl. VAT</div><div class="small">Author of the barometer. Free preliminary check (/audit/). Prices approved on 4.12.2026.</div><a class="src" href="https://aiventure.ro/servicii-geo/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Bucharest</span></div><h3>gr.AI</h3><div class="meta">AGENȚIA GR.AI S.R.L. · company no. 55296940 · since 2026 · 15 services</div><div class="price">Entry: <b>990 lei</b> <span class="small">AI Mystery Shopper (48 h test): from 990 lei</span></div><div class="small"><strong>Subscription:</strong> GEO MONITOR, monthly subscription: from 390 lei/month</div><div class="small"><strong>Audit:</strong> GEO SCAN (GEO audit, 15+ prompts on 4 platforms, 5–7 days): from 2,500 lei. Other starting prices: AI TRAFFIC 1,900 lei, ENTITY 2,000 lei, AI BLUEPRINT 4,000 lei, AI MIRROR 4,000 lei, SCHEMA FORGE 4,500 lei, START GEO 9,000 lei, NIȘA X-RAY 9,999.99 lei</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Claude, Perplexity</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> excl. VAT (declared)</div><div class="small">Publishes measured scores and named clients; a scan of 493 dental practices (Aug. 2026).</div><a class="src" href="https://gr-ai.ro/servicii/audit-reputatie-ai" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Bucharest</span></div><h3>Websem</h3><div class="meta">since 2013</div><div class="price">Entry: <b>Free</b> <span class="small">Free GEO audit</span></div><div class="small"><strong>Subscription:</strong> Essentials from €250/month + €1,000 set-up; Growth from €750/month + €1,500 set-up; Enterprise from €1,250/month + €2,500 set-up</div><div class="small"><strong>Audit:</strong> Free GEO audit (real prompts on 5–10 engines)</div><div class="small"><strong>AI engines:</strong> ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, DeepSeek, Qwen, Kimi, GLM, Google AI Overviews, Google AI Mode</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> excl. VAT</div><div class="small">Scaling by a public formula: +€75/month per additional AI engine, +€100/month per 10 prompts. Stops without penalties if there is no movement after 6 months. Publishes 5 studies with DOIs on Zenodo and raw data under CC BY 4.0; has its own matrix of 11 AEO agencies (25.08.2026).</div><a class="src" href="https://websem.ro/servicii/aeo" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Constanța</span></div><h3>Arteum</h3><div class="meta"> · 3 services</div><div class="price">Entry: <b>2.080 lei</b> <span class="small">AI visibility audit: from €400</span></div><div class="small"><strong>Subscription:</strong> Monthly optimisation from €400/month, minimum 6 months</div><div class="small"><strong>Audit:</strong> Audit from €400, delivered in 7 working days; 50% is deducted if you continue within 30 days. Implementation from €600</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Perplexity, Google AI Overviews</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> not declared in the source read</div><div class="small">Branding and marketing agency; publishes its own case study in Google AI Overview.</div><a class="src" href="https://arteum.ro/blog/cat-costa-optimizare-geo-aeo/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO</span></div><h3>One Top Solution</h3><div class="meta"> · 4 services</div><div class="price">Entry: <b>2.080 lei</b> <span class="small">Initial audit: €400 (free with a contract of at least 6 months)</span></div><div class="small"><strong>Subscription:</strong> Start €450, Growth €700, Scale €1,000, Custom from €1,500 a month; engines beyond ChatGPT + AI Overviews: Perplexity +€250, Gemini and Copilot +€550, all (including Claude and Grok) +€1,050 a month</div><div class="small"><strong>Audit:</strong> Audit €400, one-off; 10, 25, 50 or 100 prompts tracked monthly, depending on the package</div><div class="small"><strong>AI engines:</strong> ChatGPT, Google AI Overviews, Perplexity, Gemini, Copilot, Claude, Grok</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> excl. VAT</div><div class="small">The basic package covers only ChatGPT and Google AI Overviews; the other engines cost extra. Page updated on 24.11.2026.</div><a class="src" href="https://www.onetopsolution.ro/optimizare-aeo-geo/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO</span></div><h3>RZS IT</h3><div class="meta"> · 2 services</div><div class="price">Entry: <b>2.028 lei</b> <span class="small">Audit from €390, one-off</span></div><div class="small"><strong>Subscription:</strong> Monitoring and repairs from €149/month, minimum 3 months (includes 2 hours of repairs; extra hour €30)</div><div class="small"><strong>Audit:</strong> 40–60 questions × 5 sources × 3 runs (600–900 answers), delivered in 5 working days</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews, Google AI Mode</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> excl. VAT</div><div class="small">Independent specialist: measures, then repairs the website and external profiles himself.</div><a class="src" href="https://rzs-it.ro/optimizare-geo" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Iași</span></div><h3>Invent Evolution</h3><div class="meta">INVENT EVOLUTION S.R.L. · · 3 services</div><div class="price">Entry: <b>400 lei</b> <span class="small">Full audit: 400 lei (launch price until 31.12.2026, then 500 lei); free automatic check</span></div><div class="small"><strong>Subscription:</strong> Does not sell a GEO subscription; the CICI assistant on the website: 69–99 lei/month</div><div class="small"><strong>Audit:</strong> 10 questions in ChatGPT, Perplexity and Gemini; written report in 3 working days + a 20-minute call. Remediation from 1,390 lei (standard from 1,990 lei)</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Perplexity</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> final price (company not VAT-registered)</div><div class="small">A company from Iași. Launch prices are valid until 31.12.2026.</div><a class="src" href="https://inventevolution.com/audit-vizibilitate-chatgpt" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO</span></div><h3>TargetWeb</h3><div class="meta"></div><div class="price">Entry: <b>Free</b> <span class="small">Free audit (call, technical, content and AI visibility audit)</span></div><div class="small"><strong>Subscription:</strong> €800–1,500/month (local); €2,000–3,500/month (national); €4,000+/month (large e-commerce)</div><div class="small"><strong>Audit:</strong> Checks ChatGPT, Perplexity and AI Overviews on the client's queries</div><div class="small"><strong>AI engines:</strong> ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews, Google AI Mode</div><div class="small"><strong>Public price:</strong> Range · <strong>VAT:</strong> not declared in the source read</div><div class="small">Classic SEO and AI optimisation sold together, as a tiered monthly subscription; written monthly report.</div><a class="src" href="https://www.targetweb.ro/optimizare-seo-cu-ai-ce-inseamna-aeo-geo-preturi-seo/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Bucharest</span></div><h3>Digital Craft</h3><div class="meta">since 2017</div><div class="price">Entry: <b></b> <span class="small">Price not published in the sources read</span></div><div class="small"><strong>Subscription:</strong> Not published in the sources read</div><div class="small"><strong>Audit:</strong> Standard audit: 100 answers, 20 on each of 5 platforms; GEO score in 5 weighted components</div><div class="small"><strong>AI engines:</strong> ChatGPT, Perplexity, Google AI Overviews</div><div class="small"><strong>Public price:</strong> To be verified · <strong>VAT:</strong> —</div><div class="small">An internal GEO audit tool; tracks traffic from AI in Google Analytics. Its article on costs gives the market range (€300–2,500 excl. VAT), not its own price.</div><a class="src" href="https://digitalcraft.ro/servicii/geo-aeo/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO · Bucharest</span></div><h3>Trifu Media</h3><div class="meta"></div><div class="price">Entry: <b></b> <span class="small">Price not published in the sources read</span></div><div class="small"><strong>Subscription:</strong> Not published in the sources read</div><div class="small"><strong>Audit:</strong> 20–30 real questions on 5 engines, with a capture for each</div><div class="small"><strong>AI engines:</strong> ChatGPT, Perplexity, Gemini, Copilot, Google AI Overviews</div><div class="small"><strong>Public price:</strong> To be verified · <strong>VAT:</strong> —</div><div class="small">External mentions in rankings, directories and articles cited by AI.</div><a class="src" href="https://trifumedia.com/servicii/optimizare-geo" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Services</span><span class="tag">RO</span></div><h3>Limitless</h3><div class="meta"></div><div class="price">Entry: <b></b> <span class="small">Price not published in the sources read</span></div><div class="small"><strong>Subscription:</strong> Not published in the sources read</div><div class="small"><strong>Audit:</strong> AI presence audit and brand analysis in LLMs</div><div class="small"><strong>AI engines:</strong> ChatGPT, Gemini, Claude, Perplexity, Copilot</div><div class="small"><strong>Public price:</strong> To be verified · <strong>VAT:</strong> —</div><div class="small">GEO offer integrated into classic SEO. The source page was last updated on 15.10.2025.</div><a class="src" href="https://limitless.ro/servicii/geo-optimizare-chatgpt-llm-ai/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article><article class="card"><div><span class="tag">Software</span><span class="tag">International</span></div><h3>ARPAI GEO</h3><div class="meta"></div><div class="price">Entry: <b></b> <span class="small">USD 12 per monitoring run (minimum USD 25)</span></div><div class="small"><strong>Subscription:</strong> No subscription: pay per use</div><div class="small"><strong>Audit:</strong> GEO audit with 123 checks; articles USD 6, strategies and audits USD 3–5; free AI traffic pixel</div><div class="small"><strong>AI engines:</strong> ChatGPT, Perplexity, Gemini, Google AI Overviews, Google AI Mode, Grok, Copilot, You.com</div><div class="small"><strong>Public price:</strong> Yes · <strong>VAT:</strong> —</div><div class="small">Self-service platform, 72 countries, 44 languages. Prices in USD, not converted into lei.</div><a class="src" href="https://arpai-geo.com/" rel="nofollow noopener" target="_blank">Source · read on 2026-12-13 ↗</a></article></div>
+</section>
+<!-- 2 -->
+<section id="matrice">
+<h2><span class="n">2</span>The functional matrix</h2>
+<p class="sub"><span class="y">●</span> = declared explicitly in the source read · <span class="q">–</span> = not declared in the sources read (it does not mean the service is missing).</p>
+<div class="tbl"><table id="matrix"><thead><tr><th>Feature</th><th>AiVenture</th><th>gr.AI</th><th>Websem</th><th>Arteum</th><th>One Top Solution</th><th>RZS IT</th><th>Invent Evolution</th><th>TargetWeb</th><th>Digital Craft</th><th>Trifu Media</th><th>Limitless</th><th>ARPAI GEO</th></tr></thead><tbody><tr><td>Audit / check</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td></tr><tr><td>Monitoring</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td></tr><tr><td>Competitor analysis</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td></tr><tr><td>Technical implementation</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td></tr><tr><td>Content</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td></tr><tr><td>External sources / entity</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td></tr><tr><td>Strategy</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c y" title="declared">●</td></tr><tr><td>Measuring traffic from AI</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td><td class="c q" title="not declared">–</td><td class="c q" title="not declared">–</td><td class="c y" title="declared">●</td></tr><tr><td>Public price</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Range</td><td class="c">To be verified</td><td class="c">To be verified</td><td class="c">To be verified</td><td class="c">Yes</td></tr></tbody></table></div>
+</section>
+<!-- 3 -->
+<section id="motoare">
+<h2><span class="n">3</span>Coverage of the 7 + 1 AI channels</h2>
+<p class="sub">How many of the 12 providers profiled declare that they test or optimise for each channel. The eighth channel, classic Google Search, is not shown in the chart: almost all providers cover it, through SEO.</p>
+<div class="chart" id="engines"><div class="row"><span>ChatGPT</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">12 / 12</span></div><div class="row"><span>Gemini</span><div class="track"><div class="fill" style="width:91.7%"></div></div><span class="v">11 / 12</span></div><div class="row"><span>Perplexity</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">12 / 12</span></div><div class="row"><span>Claude</span><div class="track"><div class="fill" style="width:58.3%"></div></div><span class="v">7 / 12</span></div><div class="row"><span>Google AI Overviews</span><div class="track"><div class="fill" style="width:66.7%"></div></div><span class="v">8 / 12</span></div><div class="row"><span>Copilot</span><div class="track"><div class="fill" style="width:41.7%"></div></div><span class="v">5 / 12</span></div><div class="row"><span>Google AI Mode</span><div class="track"><div class="fill" style="width:33.3%"></div></div><span class="v">4 / 12</span></div></div>
+<p class="note">Some providers also cover other engines: Grok (Websem, One Top Solution, ARPAI), DeepSeek, Qwen, Kimi, GLM (Websem), You.com (ARPAI).</p>
+</section>
+<!-- 4 -->
+<section id="preturi">
+<h2><span class="n">4</span>Comparison of public prices</h2>
+<p class="sub">Published prices only. The lei equivalent uses the fixed rate €1 = 5.2 lei, to compare the same unit; USD prices are not converted.</p>
+<div class="grid2">
+<div class="box"><h3>Entry: check or audit</h3><div class="chart" id="pIn"><div class="row"><span>Websem</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">Free</span></div><div class="row"><span>TargetWeb</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">Free</span></div><div class="row"><span>AiVenture</span><div class="track"><div class="fill self" style="width:2.4%"></div></div><span class="v">49 lei</span></div><div class="row"><span>Invent Evolution</span><div class="track"><div class="fill" style="width:19.2%"></div></div><span class="v">400 lei</span></div><div class="row"><span>gr.AI</span><div class="track"><div class="fill" style="width:47.6%"></div></div><span class="v">990 lei</span></div><div class="row"><span>RZS IT</span><div class="track"><div class="fill" style="width:97.5%"></div></div><span class="v">2.028 lei</span></div><div class="row"><span>Arteum</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">2.080 lei</span></div><div class="row"><span>One Top Solution</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">2.080 lei</span></div></div></div>
+<div class="box"><h3>The minimum published monthly subscription</h3><div class="chart" id="pMo"><div class="row"><span>AiVenture</span><div class="track"><div class="fill self" style="width:1.5%"></div></div><span class="v">49 lei/month</span></div><div class="row"><span>gr.AI</span><div class="track"><div class="fill" style="width:9.4%"></div></div><span class="v">390 lei/month</span></div><div class="row"><span>RZS IT</span><div class="track"><div class="fill" style="width:18.6%"></div></div><span class="v">775 lei/month</span></div><div class="row"><span>Websem</span><div class="track"><div class="fill" style="width:31.2%"></div></div><span class="v">1,300 lei/month</span></div><div class="row"><span>Arteum</span><div class="track"><div class="fill" style="width:50.0%"></div></div><span class="v">2,080 lei/month</span></div><div class="row"><span>One Top Solution</span><div class="track"><div class="fill" style="width:56.2%"></div></div><span class="v">2,340 lei/month</span></div><div class="row"><span>TargetWeb</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">4,160 lei/month</span></div></div></div>
+</div>
+<p class="note">The hatched bars are AiVenture's, the author of the barometer. The services are not identical: a 20-question “check” is not a full audit of 100 answers. The declared volume is in each provider's profile.</p>
+</section>
+<!-- 5 -->
+<section id="observatii">
+<h2><span class="n">5</span>What we observe in edition 01</h2>
+<div class="grid2">
+<div class="box"><h3>The market</h3><ul>
+<li>Most agencies sell GEO together with SEO or AEO, not as a separate service.</li>
+<li>The dominant model is a one-off audit, then implementation, then a monthly subscription, often with a 6-month minimum.</li>
+<li>3 of the 12 providers profiled publish no price in the sources read.</li>
+<li>“48-hour test” offers and free audits used as a commercial entry point are appearing.</li>
+</ul></div>
+<div class="box"><h3>The evidence</h3><ul>
+<li>Few providers publish BEFORE / AFTER measurements or downloadable raw data.</li>
+<li>Websem publishes studies with DOIs on Zenodo; gr.AI publishes scores and named clients.</li>
+<li>The “Share of Voice in AI” metric (how often a brand is mentioned for a fixed set of questions) is becoming the reporting standard.</li>
+<li>Serious providers state that recommendation by AI cannot be guaranteed.</li>
+</ul></div>
+</div>
+</section>
+<!-- 6 -->
+<section id="economie">
+<h2><span class="n">6</span>Economic analysis of the providers</h2>
+<p class="sub">Who the providers are as companies: company number, CAEN code, age, turnover, profit, employees. The data comes from FirmsFinder (the Trade Register and Ministry of Finance data).</p>
+<div class="tbl"><table>
+<thead><tr><th>Provider</th><th>Company</th><th>Company no.</th><th>Founded</th><th>CAEN · turnover · profit · employees</th></tr></thead>
+<tbody id="econ"><tr><td>AiVenture</td><td>AiVenture S.R.L.</td><td>51415878</td><td>2025</td><td>being collected (FirmsFinder)</td></tr><tr><td>gr.AI</td><td>AGENȚIA GR.AI S.R.L.</td><td>55296940</td><td>2026</td><td>being collected (FirmsFinder)</td></tr><tr><td>Websem</td><td>to be identified</td><td>—</td><td>2013</td><td>being collected (FirmsFinder)</td></tr><tr><td>Arteum</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>One Top Solution</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>RZS IT</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>Invent Evolution</td><td>INVENT EVOLUTION S.R.L.</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>TargetWeb</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>Digital Craft</td><td>to be identified</td><td>—</td><td>2017</td><td>being collected (FirmsFinder)</td></tr><tr><td>Trifu Media</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>Limitless</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr><tr><td>ARPAI GEO</td><td>to be identified</td><td>—</td><td>—</td><td>being collected (FirmsFinder)</td></tr></tbody>
+</table></div>
+<p class="note">The AiVenture prices quoted here are those in the <a href="https://aiventure.ro/pricing-catalog.json">canonical price list</a> (approved on 4.12.2026). Status: company number identified for 2 providers of 12. Enrichment through FirmsFinder is done in edition 02; until then we show no unverified economic figures.</p>
+</section>
+<!-- 7 -->
+<section id="identificati">
+<h2><span class="n">7</span>17 other providers identified</h2>
+<p class="sub">They have public pages dedicated to GEO, AEO or optimisation for AI. They will be profiled with the same protocol in the next editions.</p>
+<ul class="ident" id="ident"><li>• <a href="https://upswing.ro/geo/" rel="nofollow noopener" target="_blank">Upswing</a></li><li>• <a href="https://spacemedia.ro/servicii/geo" rel="nofollow noopener" target="_blank">Space Media</a></li><li>• <a href="https://seo365.ro/servicii/geo-aeo/" rel="nofollow noopener" target="_blank">SEO 365</a></li><li>• <a href="https://www.raullazar.ro/servicii-geo/" rel="nofollow noopener" target="_blank">Raul Lazăr</a></li><li>• <a href="https://digitalgoal.ro/servicii/geo/" rel="nofollow noopener" target="_blank">DigitalGoal</a></li><li>• <a href="https://ajaxmasters.com/servicii/seo-digital-marketing/" rel="nofollow noopener" target="_blank">Ajax Masters</a></li><li>• <a href="https://agentieseobucuresti.ro/optimizare-pentru-ai/" rel="nofollow noopener" target="_blank">SEO agency Bucharest</a></li><li>• <a href="https://transilvaniamarketing.ro/optimizare-seo" rel="nofollow noopener" target="_blank">Transilvania Marketing</a></li><li>• <a href="https://web2print.ro/optimizare-seo/" rel="nofollow noopener" target="_blank">Web2Print</a></li><li>• <a href="https://dotkoda.com/servicii/vizibilitate-ai" rel="nofollow noopener" target="_blank">dotKoda</a></li><li>• <a href="https://extensivegen.ro/audit-geo/" rel="nofollow noopener" target="_blank">ExtensiveGen</a></li><li>• <a href="https://startweb.ro/servicii/optimizare-ai-chatgpt/" rel="nofollow noopener" target="_blank">StartWeb</a></li><li>• <a href="https://infora.ro/geo-optimizare-ai/" rel="nofollow noopener" target="_blank">Infora</a></li><li>• <a href="https://optimpro.ro/blog/seo-geo-generative-engine-optimization/" rel="nofollow noopener" target="_blank">Optimpro</a></li><li>• <a href="https://seo-ai.ro/geo-generative-engine-optimization-in-romania/" rel="nofollow noopener" target="_blank">SEO AI</a></li><li>• <a href="https://seoalive.com/ro/geo" rel="nofollow noopener" target="_blank">SEO Alive</a></li><li>• <a href="https://agentie.marketing/servicii-seo/" rel="nofollow noopener" target="_blank">agentie.marketing</a></li></ul>
+</section>
+<!-- 8 -->
+<section id="date">
+<h2><span class="n">8</span>Open data</h2>
+<p class="sub">CC BY 4.0 licence: you may reuse the data citing the source “The Romania GEO Barometer, AiVenture, edition 01, December 2026”.</p>
+<div class="dl">
+<a href="/servicii-geo/barometrul-geo/data.json"><b>data.json</b><span>The full, machine-readable register</span></a>
+<a href="/servicii-geo/barometrul-geo/data.csv"><b>data.csv</b><span>A table for Excel and Google Sheets</span></a>
+<div><b>PDF report</b><span>Being prepared for edition 01</span></div>
+<div><b>DOI Zenodo</b><span>Being prepared</span></div>
+<div><b>SHA-256 + OpenTimestamps</b><span>Fingerprint of the edition's files, being prepared</span></div>
+</div>
+</section>
+<!-- 9 -->
+<section id="metodologie">
+<h2><span class="n">9</span>Methodology and transparency</h2>
+<div class="grid2">
+<div class="box"><h3>How we collected</h3><ul>
+<li>Discovery: Romanian-language web searches for “servicii GEO”, “optimizare ChatGPT”, “audit GEO preț”.</li>
+<li>Collection: the providers' public pages, read on 12 December and re-read in full on 13 December 2026.</li>
+<li>The same criteria for all: 8 features, 8 AI channels, the entry price, the subscription.</li>
+<li>A piece of information enters the barometer only if it has the source URL.</li>
+</ul></div>
+<div class="box"><h3>The limits of edition 01</h3><ul>
+<li>We did not request quotes: real prices may differ from the starting prices.</li>
+<li>All 12 source pages were re-read in full on 13.12.2026; for 3 providers we found no published price.</li>
+<li>Not all providers state VAT.</li>
+<li><strong>Conflict of interest:</strong> AiVenture is the author of the study and a provider in the same market. That is why we publish the sources and the raw data.</li>
+</ul></div>
+</div>
+<p class="note">Corrections: any provider can correct its profile by sending the public source to <a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a>. Corrections appear in the next edition, with the date.</p>
+</section>
+<!-- 10 -->
+<section id="faq">
+<h2><span class="n">10</span>Frequently asked questions</h2>
+<details><summary>What is the Romania GEO Barometer?</summary><p>A public inventory, updated monthly, of the companies offering GEO services (optimisation for AI engines) in Romania: which services they offer, which AI engines they work on and which prices they publish. Every piece of information has the source link and the collection date.</p></details><details><summary>What does GEO mean?</summary><p>GEO (Generative Engine Optimization) means optimising a company so that it is found, understood and cited in the answers generated by ChatGPT, Gemini, Claude, Perplexity, Copilot and Google AI. The market also calls it SEO for AI, AEO or AI SEO.</p></details><details><summary>How much does a GEO audit cost in Romania?</summary><p>In December 2026, public entry prices range from free (Websem, TargetWeb) and 49 lei (the AiVenture check) to 400 lei (Invent Evolution), 990 lei (the gr.AI test) and about €400 (Arteum, One Top Solution, RZS IT from €390). A full GEO audit at gr.AI starts at 2,500 lei. The volume varies a lot: from 10 questions to 900 answers analysed.</p></details><details><summary>How much does a monthly GEO subscription cost?</summary><p>Published subscriptions start at 49 lei a month for monitoring (AiVenture), 390 lei a month (gr.AI) and €149 a month (RZS IT), then €250–1,250 a month plus set-up (Websem), €400–1,500 a month (Arteum, One Top Solution) and €800–4,000 and more a month (TargetWeb).</p></details><details><summary>Why are prices not directly comparable?</summary><p>Because the unit differs: number of questions, number of AI engines, pages worked on, minimum contract length and whether VAT is included. The barometer shows the declared volume next to each price, so you can compare equivalent services.</p></details><details><summary>Which AI engines do the providers work on?</summary><p>All 12 providers profiled test ChatGPT and Perplexity, and 11 test Gemini. Google AI Overviews (8), Claude (7), Microsoft Copilot (5) and Google AI Mode (4) are covered by fewer providers.</p></details><details><summary>Can a provider guarantee that ChatGPT will recommend my company?</summary><p>No. AI engines choose the sources they cite themselves, and answers vary from one run to the next. A serious provider promises measurement before and after, not a guaranteed position.</p></details><details><summary>How is the data collected?</summary><p>From the providers' public pages, with the same criteria for all: 8 features, 8 AI channels, the entry price and the subscription. We did not request quotes, so the prices are the publicly declared starting prices.</p></details><details><summary>Why does AiVenture publish a barometer in which it is also a competitor?</summary><p>Because the market needs comparable data, and AiVenture publishes its own prices. The conflict of interest is declared, all sources are linked and the raw data can be downloaded and checked by anyone.</p></details><details><summary>How do I correct or add my company in the barometer?</summary><p>Send the public page with the offer and prices to contact@aiventure.ro. The correction or addition appears in the next edition, with the date of the change.</p></details>
+</section>
+<!-- 11 -->
+<section id="istoric">
+<h2><span class="n">11</span>Edition history</h2>
+<div class="tbl"><table><thead><tr><th>Edition</th><th>Date</th><th>Providers profiled</th><th>Archive</th></tr></thead>
+<tbody><tr><td>01 · December 2026</td><td>13.12.2026</td><td>12 of 29</td><td><a href="/servicii-geo/barometrul-geo/2026-12/">/servicii-geo/barometrul-geo/2026-12/</a></td></tr>
+<tr><td colspan="4"><strong>Corrections 13.12.2026, after re-reading the sources in full:</strong> gr.AI (prices of all services, subscription from 390 lei/month), Websem (prices confirmed excl. VAT), One Top Solution (4 packages, AI engine surcharges), RZS IT (subscription from €149/month), Invent Evolution (launch price until 31.12.2026, then 500 lei), TargetWeb (free audit, 6 AI channels), Trifu Media (monthly monitoring).</td></tr>
+<tr><td>02 · January 2027</td><td>planned</td><td>target: 20</td><td>—</td></tr></tbody></table></div>
+<div class="cta">
+<a class="btn btn-or" href="https://aiventure.ro/audit/">Check for free where your company appears in AI</a>
+<a class="btn" href="https://aiventure.ro/servicii-geo/">See the AiVenture GEO services</a>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<div class="cols">
+<div><strong>AiVenture S.R.L.</strong> · company no. 51415878 · VAT RO51415878 · J2025016406000<br/>Drumul Pădurea Pustnicu 141C, Corp A, Floor 2, Apt. 5, Bucharest, 014044<br/>
+<a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a> · <a href="https://wa.me/40737123540">WhatsApp 40737123540</a></div>
+<div><a href="https://aiventure.ro/servicii-geo/">GEO services</a><br/><a href="https://aiventure.ro/geo/">What is GEO</a><br/><a href="https://aiventure.ro/audit/">Free check</a></div>
+<div><a href="https://aiventure.ro/legal/#privacy">Privacy</a><br/><a href="https://aiventure.ro/legal/#cookies">Cookies</a><br/><a href="https://aiventure.ro/termeni-si-conditii/">Terms</a></div>
+</div>
+<p class="note">* AiVenture prices exclude VAT. Other providers' prices are quoted as they appear in their sources. Economy First. Reader First. Evidence First. © 2026 AiVenture S.R.L.</p>
+</footer>
+<script id="data" type="application/json">{
+  "titlu": "Barometrul GEO România",
+  "editia": "01",
+  "luna": "2026-12",
+  "data_publicarii": "2026-12-13",
+  "autor": "AiVenture S.R.L.",
+  "licenta": "CC BY 4.0",
+  "curs_conversie": "1 EUR = 5,2 lei (curs fix AiVenture, doar pentru comparație)",
+  "conflict_interese": "AiVenture este autorul studiului și furnizor pe piața analizată.",
+  "verificare": "Toate cele 12 pagini sursă recitite integral la 13.12.2026; 7 fișe corectate față de prima versiune.",
+  "metodologie": "Date colectate din paginile publice ale furnizorilor la data indicată. Prețurile sunt cele de pornire declarate public, neconfirmate prin cerere de ofertă. null = informație nedeclarată în sursele citite, nu absență confirmată.",
+  "furnizori_profilati": [
+    {
+      "id": "aiventure",
+      "brand": "AiVenture",
+      "firma": "AiVenture S.R.L.",
+      "cui": "51415878",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "2025",
+      "url": "https://aiventure.ro/servicii-geo/",
+      "servicii": 11,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": 49,
+      "intrare_txt": "Verificare GEO: 49 lei*",
+      "lunar_lei": 49,
+      "lunar_txt": "Monitorizare 49 lei/lună*; administrare 299 lei/lună*; SEO+GEO 399 lei/lună*",
+      "audit_txt": "Audit complet GEO 149 lei* (până la 40 de pagini, 20 de întrebări)",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 4.12.2026.",
+      "dovada": "11 servicii cu prețuri publice; verificarea profesională 49 lei; monitorizare 49 lei/lună.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "grai",
+      "brand": "gr.AI",
+      "firma": "AGENȚIA GR.AI S.R.L.",
+      "cui": "55296940",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "2026",
+      "url": "https://gr-ai.ro/servicii/audit-reputatie-ai",
+      "servicii": 15,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": 990,
+      "intrare_txt": "AI Mystery Shopper (test 48 h): de la 990 lei",
+      "lunar_lei": 390,
+      "lunar_txt": "GEO MONITOR, abonament lunar: de la 390 lei/lună",
+      "audit_txt": "GEO SCAN (audit GEO, 15+ prompturi pe 4 platforme, 5–7 zile): de la 2.500 lei. Alte prețuri de pornire: AI TRAFFIC 1.900 lei, ENTITY 2.000 lei, AI BLUEPRINT 4.000 lei, AI MIRROR 4.000 lei, SCHEMA FORGE 4.500 lei, START GEO 9.000 lei, NIȘA X-RAY 9.999,99 lei",
+      "pret_public": "Da",
+      "tva": "fără TVA (declarat)",
+      "nota": "Publică scoruri măsurate și clienți numiți; scanare pe 493 de cabinete stomatologice (aug. 2026).",
+      "dovada": "Lista prețurilor de pornire, publicată pe fiecare pagină de serviciu (verificat 13.12.2026).",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "websem",
+      "brand": "Websem",
+      "firma": "",
+      "cui": "",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "2013",
+      "url": "https://websem.ro/servicii/aeo",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Perplexity",
+        "Copilot",
+        "Grok",
+        "DeepSeek",
+        "Qwen",
+        "Kimi",
+        "GLM",
+        "Google AI Overviews",
+        "Google AI Mode"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit GEO gratuit",
+      "lunar_lei": 1300,
+      "lunar_txt": "Essentials de la 250 €/lună + setup 1.000 €; Growth de la 750 €/lună + setup 1.500 €; Enterprise de la 1.250 €/lună + setup 2.500 €",
+      "audit_txt": "Audit GEO gratuit (prompturi reale pe 5–10 motoare)",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Scalare pe formulă publică: +75 €/lună per motor AI suplimentar, +100 €/lună per 10 prompturi. Oprește fără penalități dacă după 6 luni nu există nicio mișcare. Publică 5 studii cu DOI pe Zenodo și date brute CC BY 4.0; are propria matrice a 11 agenții AEO (25.08.2026).",
+      "dovada": "Pachete AEO + GEO comune, prețuri publicate pe pagina serviciului.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "arteum",
+      "brand": "Arteum",
+      "firma": "",
+      "cui": "",
+      "oras": "Constanța",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://arteum.ro/blog/cat-costa-optimizare-geo-aeo/",
+      "servicii": 3,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 2080,
+      "intrare_txt": "Audit vizibilitate AI: de la 400 €",
+      "lunar_lei": 2080,
+      "lunar_txt": "Optimizare lunară de la 400 €/lună, minimum 6 luni",
+      "audit_txt": "Audit de la 400 €, livrare 7 zile lucrătoare; 50% se scade dacă continui în 30 de zile. Implementare de la 600 €",
+      "pret_public": "Da",
+      "tva": "nedeclarat în sursa citită",
+      "nota": "Agenție de branding și marketing; publică un studiu de caz propriu în Google AI Overview.",
+      "dovada": "Tabel public de prețuri, actualizat la 6.12.2026.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "onetop",
+      "brand": "One Top Solution",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://www.onetopsolution.ro/optimizare-aeo-geo/",
+      "servicii": 4,
+      "motoare": [
+        "ChatGPT",
+        "Google AI Overviews",
+        "Perplexity",
+        "Gemini",
+        "Copilot",
+        "Claude",
+        "Grok"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 2080,
+      "intrare_txt": "Audit inițial: 400 € (gratuit la contract de minimum 6 luni)",
+      "lunar_lei": 2340,
+      "lunar_txt": "Start 450 €, Creștere 700 €, Scalare 1.000 €, Personalizat de la 1.500 € pe lună; motoare peste ChatGPT + AI Overviews: Perplexity +250 €, Gemini și Copilot +550 €, toate (inclusiv Claude și Grok) +1.050 € pe lună",
+      "audit_txt": "Audit 400 €, o dată; 10, 25, 50 sau 100 de prompturi urmărite lunar, după pachet",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Pachetul de bază acoperă doar ChatGPT și Google AI Overviews; restul motoarelor costă în plus. Pagină actualizată la 24.11.2026.",
+      "dovada": "Pagina serviciului AEO și GEO, cu tabel de prețuri și calculator.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "rzsit",
+      "brand": "RZS IT",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://rzs-it.ro/optimizare-geo",
+      "servicii": 2,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Perplexity",
+        "Claude",
+        "Google AI Overviews",
+        "Google AI Mode"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 2028,
+      "intrare_txt": "Audit de la 390 €, o dată",
+      "lunar_lei": 775,
+      "lunar_txt": "Monitorizare și reparații de la 149 €/lună, minimum 3 luni (include 2 ore de reparații; ora suplimentară 30 €)",
+      "audit_txt": "40–60 de întrebări × 5 surse × 3 rulări (600–900 de răspunsuri), livrare în 5 zile lucrătoare",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Specialist independent: măsoară, apoi repară el însuși site-ul și profilurile externe.",
+      "dovada": "Pagina serviciului, secțiunea „Cât costă”.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "inventevolution",
+      "brand": "Invent Evolution",
+      "firma": "INVENT EVOLUTION S.R.L.",
+      "cui": "",
+      "oras": "Iași",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://inventevolution.com/audit-vizibilitate-chatgpt",
+      "servicii": 3,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Perplexity"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": null,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 400,
+      "intrare_txt": "Audit complet: 400 lei (preț de lansare până la 31.12.2026, apoi 500 lei); verificare automată gratuită",
+      "lunar_lei": null,
+      "lunar_txt": "Nu vinde abonament GEO; asistentul CICI pe site: 69–99 lei/lună",
+      "audit_txt": "10 întrebări în ChatGPT, Perplexity și Gemini; raport scris în 3 zile lucrătoare + discuție de 20 de minute. Remediere de la 1.390 lei (standard de la 1.990 lei)",
+      "pret_public": "Da",
+      "tva": "preț final (firmă neplătitoare de TVA)",
+      "nota": "Firmă din Iași. Prețurile de lansare sunt valabile până la 31.12.2026.",
+      "dovada": "Pagina serviciului, secțiunile „Cum funcționează” și FAQ.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "targetweb",
+      "brand": "TargetWeb",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://www.targetweb.ro/optimizare-seo-cu-ai-ce-inseamna-aeo-geo-preturi-seo/",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Claude",
+        "Google AI Overviews",
+        "Google AI Mode"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit gratuit (discuție, audit tehnic, de conținut și de vizibilitate AI)",
+      "lunar_lei": 4160,
+      "lunar_txt": "800–1.500 €/lună (local); 2.000–3.500 €/lună (național); 4.000+ €/lună (e-commerce mare)",
+      "audit_txt": "Verifică în ChatGPT, Perplexity și AI Overviews pe interogările clientului",
+      "pret_public": "Interval",
+      "tva": "nedeclarat în sursa citită",
+      "nota": "SEO clasic și optimizare AI vândute împreună, ca abonament lunar pe niveluri; raport lunar scris.",
+      "dovada": "Pagina serviciului, secțiunea de prețuri.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "digitalcraft",
+      "brand": "Digital Craft",
+      "firma": "",
+      "cui": "",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "2017",
+      "url": "https://digitalcraft.ro/servicii/geo-aeo/",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": null,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": null,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": 1
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursele citite",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursele citite",
+      "audit_txt": "Audit standard: 100 de răspunsuri, câte 20 pe 5 platforme; scor GEO în 5 componente ponderate",
+      "pret_public": "De verificat",
+      "tva": "—",
+      "nota": "Instrument intern de audit GEO; urmărește traficul din AI în Google Analytics. Articolul său despre costuri dă intervalul pieței (300–2.500 € fără TVA), nu prețul propriu.",
+      "dovada": "Pagina serviciului GEO + AEO.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "trifumedia",
+      "brand": "Trifu Media",
+      "firma": "",
+      "cui": "",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://trifumedia.com/servicii/optimizare-geo",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Copilot",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": null,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursele citite",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursele citite",
+      "audit_txt": "20–30 de întrebări reale pe 5 motoare, cu captură pentru fiecare",
+      "pret_public": "De verificat",
+      "tva": "—",
+      "nota": "Mențiuni externe în clasamente, directoare și articole citate de AI.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "limitless",
+      "brand": "Limitless",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
+      "url": "https://limitless.ro/servicii/geo-optimizare-chatgpt-llm-ai/",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity",
+        "Copilot"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": null,
+        "entitate": null,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursele citite",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursele citite",
+      "audit_txt": "Audit de prezență AI și analiza brandului în LLM-uri",
+      "pret_public": "De verificat",
+      "tva": "—",
+      "nota": "Ofertă GEO integrată în SEO clasic. Pagina sursă a fost actualizată ultima dată la 15.10.2025.",
+      "dovada": "Pagina serviciului (fragment).",
+      "data_colectarii": "2026-12-13"
+    },
+    {
+      "id": "arpai",
+      "brand": "ARPAI GEO",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "Internațional",
+      "tip": "Software",
+      "fondat": "",
+      "url": "https://arpai-geo.com/",
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Google AI Overviews",
+        "Google AI Mode",
+        "Grok",
+        "Copilot",
+        "You.com"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": null,
+        "continut": 1,
+        "entitate": null,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": null,
+      "intrare_txt": "12 USD per rulare de monitorizare (minim 25 USD)",
+      "lunar_lei": null,
+      "lunar_txt": "Fără abonament: plată per utilizare",
+      "audit_txt": "Audit GEO cu 123 de verificări; articole 6 USD, strategii și audituri 3–5 USD; pixel de trafic AI gratuit",
+      "pret_public": "Da",
+      "tva": "—",
+      "nota": "Platformă self-service, 72 de țări, 44 de limbi. Prețuri în USD, neconvertite în lei.",
+      "dovada": "Pagina principală, secțiunea de prețuri și FAQ.",
+      "data_colectarii": "2026-12-13"
+    }
+  ],
+  "furnizori_identificati": [
+    {
+      "brand": "Upswing",
+      "url": "https://upswing.ro/geo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Space Media",
+      "url": "https://spacemedia.ro/servicii/geo",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "SEO 365",
+      "url": "https://seo365.ro/servicii/geo-aeo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Raul Lazăr",
+      "url": "https://www.raullazar.ro/servicii-geo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "DigitalGoal",
+      "url": "https://digitalgoal.ro/servicii/geo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Ajax Masters",
+      "url": "https://ajaxmasters.com/servicii/seo-digital-marketing/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Agenție SEO București",
+      "url": "https://agentieseobucuresti.ro/optimizare-pentru-ai/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Transilvania Marketing",
+      "url": "https://transilvaniamarketing.ro/optimizare-seo",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Web2Print",
+      "url": "https://web2print.ro/optimizare-seo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "dotKoda",
+      "url": "https://dotkoda.com/servicii/vizibilitate-ai",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "ExtensiveGen",
+      "url": "https://extensivegen.ro/audit-geo/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "StartWeb",
+      "url": "https://startweb.ro/servicii/optimizare-ai-chatgpt/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Infora",
+      "url": "https://infora.ro/geo-optimizare-ai/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "Optimpro",
+      "url": "https://optimpro.ro/blog/seo-geo-generative-engine-optimization/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "SEO AI",
+      "url": "https://seo-ai.ro/geo-generative-engine-optimization-in-romania/",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "SEO Alive",
+      "url": "https://seoalive.com/ro/geo",
+      "stare": "identificat, neprofilat"
+    },
+    {
+      "brand": "agentie.marketing",
+      "url": "https://agentie.marketing/servicii-seo/",
+      "stare": "identificat, neprofilat"
+    }
+  ]
+}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent),P=D.furnizori_profilati,R=5.2,cur='lei',flt='toti';
+try{if(localStorage.getItem('theme')==='light')document.body.classList.add('light-mode')}catch(e){}
+var tg=document.getElementById('themeToggle');
+function ti(){tg.firstChild.textContent=document.body.classList.contains('light-mode')?'☾':'☀'}ti();
+tg.onclick=function(){document.body.classList.toggle('light-mode');ti();try{localStorage.setItem('theme',document.body.classList.contains('light-mode')?'light':'dark')}catch(e){}};
+document.getElementById('lang').onchange=function(){if(this.value!=='ro'){alert('Versiunea în această limbă este în pregătire. Disponibil acum: română.');this.value='ro'}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(l){if(l==null)return'—';if(l===0)return'Gratuit';return cur==='lei'?l.toLocaleString('ro-RO')+' lei':Math.round(l/R).toLocaleString('ro-RO')+' €'}
+function cards(){var h='';P.forEach(function(p){
+ if(flt==='pret'&&!(p.pret_public==='Da'||p.pret_public==='Parțial'||p.pret_public==='Interval'))return;
+ if((flt==='Servicii'||flt==='Software')&&p.tip!==flt)return;
+ var self=p.id==='aiventure';
+ h+='<article class="card"><div><span class="tag'+(self?' tag-or':'')+'">'+esc(p.tip)+'</span><span class="tag">'+esc(p.tara)+(p.oras?' · '+esc(p.oras):'')+'</span>'+(self?'<span class="tag tag-or">autorul barometrului</span>':'')+'</div>'
+ +'<h3>'+esc(p.brand)+'</h3><div class="meta">'+(p.firma?esc(p.firma)+' · ':'')+(p.cui?'CUI '+esc(p.cui)+' · ':'')+(p.fondat?'din '+esc(p.fondat):'')+(p.servicii?' · '+p.servicii+' servicii':'')+'</div>'
+ +'<div class="price">Intrare: <b>'+(p.intrare_lei!=null?money(p.intrare_lei):'')+'</b> <span class="small">'+esc(p.intrare_txt)+'</span></div>'
+ +'<div class="small"><strong>Abonament:</strong> '+esc(p.lunar_txt)+'</div>'
+ +'<div class="small"><strong>Audit:</strong> '+esc(p.audit_txt)+'</div>'
+ +'<div class="small"><strong>Motoare AI:</strong> '+p.motoare.map(esc).join(', ')+'</div>'
+ +'<div class="small"><strong>Preț public:</strong> '+esc(p.pret_public)+' · <strong>TVA:</strong> '+esc(p.tva)+'</div>'
+ +'<div class="small">'+esc(p.nota)+'</div>'
+ +'<a class="src" href="'+esc(p.url)+'" rel="nofollow noopener" target="_blank">Sursa · citită la '+esc(p.data_colectarii)+' ↗</a></article>'});
+ document.getElementById('cards').innerHTML=h}
+var FL=[['audit','Audit / verificare'],['monitorizare','Monitorizare'],['concurenta','Analiză concurență'],['tehnic','Implementare tehnică'],['continut','Conținut'],['entitate','Surse externe / entitate'],['strategie','Strategie'],['trafic_ai','Măsurare trafic din AI']];
+function matrix(){var h='<thead><tr><th>Funcționalitate</th>'+P.map(function(p){return'<th>'+esc(p.brand)+'</th>'}).join('')+'</tr></thead><tbody>';
+ FL.forEach(function(f){h+='<tr><td>'+f[1]+'</td>'+P.map(function(p){return p.f[f[0]]?'<td class="c y">●</td>':'<td class="c q">–</td>'}).join('')+'</tr>'});
+ h+='<tr><td>Preț public</td>'+P.map(function(p){return'<td class="c">'+esc(p.pret_public)+'</td>'}).join('')+'</tr></tbody>';
+ document.getElementById('matrix').innerHTML=h}
+function bars(el,rows,max,fmt){document.getElementById(el).innerHTML=rows.map(function(r){var w=max?Math.max(r.v/max*100,r.v>0?1.5:0):0;return'<div class="row"><span>'+esc(r.k)+'</span><div class="track"><div class="fill'+(r.self?' self':'')+'" style="width:'+w+'%"></div></div><span class="v">'+fmt(r.v)+'</span></div>'}).join('')}
+function engines(){var E=['ChatGPT','Gemini','Perplexity','Claude','Google AI Overviews','Copilot','Google AI Mode'];
+ var rows=E.map(function(e){return{k:e,v:P.filter(function(p){return p.motoare.indexOf(e)>-1}).length}});
+ bars('engines',rows,P.length,function(v){return v+' / '+P.length})}
+function prices(){var a=P.filter(function(p){return p.intrare_lei!=null}).map(function(p){return{k:p.brand,v:p.intrare_lei,self:p.id==='aiventure'}}).sort(function(x,y){return x.v-y.v});
+ var b=P.filter(function(p){return p.lunar_lei!=null}).map(function(p){return{k:p.brand,v:p.lunar_lei,self:p.id==='aiventure'}}).sort(function(x,y){return x.v-y.v});
+ bars('pIn',a,Math.max.apply(null,a.map(function(r){return r.v})),money);
+ bars('pMo',b,Math.max.apply(null,b.map(function(r){return r.v})),function(v){return money(v)+'/lună'})}
+function econ(){document.getElementById('econ').innerHTML=P.map(function(p){return'<tr><td>'+esc(p.brand)+'</td><td>'+(esc(p.firma)||'de identificat')+'</td><td>'+(esc(p.cui)||'—')+'</td><td>'+(esc(p.fondat)||'—')+'</td><td>în colectare (FirmsFinder)</td></tr>'}).join('')}
+function ident(){document.getElementById('ident').innerHTML=D.furnizori_identificati.map(function(i){return'<li>• <a href="'+esc(i.url)+'" rel="nofollow noopener" target="_blank">'+esc(i.brand)+'</a></li>'}).join('')}
+document.querySelectorAll('#filters .chip').forEach(function(b){b.onclick=function(){document.querySelectorAll('#filters .chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');flt=b.dataset.f;cards()}});
+document.querySelectorAll('.cur button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.cur button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cur=b.dataset.c;cards();prices()}});
+/* conținutul este deja în HTML static; JS re-randează doar la filtre și monedă */
+})();
+</script>
+</body>
+</html>
