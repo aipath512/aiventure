@@ -241,8 +241,8 @@ EN_FOOTER = """<footer><div class="wrap">
 </div></footer>"""
 
 def eur(lei):
-    v = lei / CURS
-    return f'€{v:,.2f}'
+    # 13.12.2026: prețurile EN sunt în euro întregi (pret_eur din servicii-geo.json), nu conversii cu zecimale
+    return f'€{round(lei / CURS)}'
 
 def build_en(dom):
     caps = dict(sorted(REG['_meta']['capitole_en'][dom].items()))
@@ -299,7 +299,7 @@ def build_en(dom):
             f'<p class="qa-src">Also in Romanian: <a href="{ro_url}" hreflang="ro" lang="ro">{e(q["q"])}</a></p>' + nav + \
             '<div class="qa-cta"><div>Would you like to know whether AI recommends your company?</div>' + \
             f'<a class="btn btn-primary" href="/en/geo-services/?service={s["id"][-2:]}&amp;utm_source=questions&amp;utm_medium=guide&amp;utm_campaign={dom}-en#request">Professional GEO check · {eur(s.get("pret_lei") or 49)}*</a></div>' + \
-            f'<p class="qa-vat">* Prices exclude VAT. Prices are set in Romanian lei; euro amounts are shown at the fixed rate €1 = {str(CURS)} lei.</p></main></div>' + chat(dom, False, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
+            '<p class="qa-vat">* Prices exclude VAT.</p></main></div>' + chat(dom, False, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
         pth = base / E['slug'] / 'index.html'
         pth.parent.mkdir(parents=True, exist_ok=True)
         pth.write_text(head(f'{E["q"]} | AiVenture {label} guide', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', ro_url) + body)

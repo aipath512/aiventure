@@ -30,14 +30,14 @@ EN = {
  'GEO-11': ('Integrated SEO + GEO optimisation', 'Everything in the monthly GEO service, plus SEO: Google Search Console with authorised access, analysis of Google searches and an integrated Google + AI strategy.', 'integrated SEO–GEO plan and actions, re-measurement of results'),
 }
 PHASES = {'F0': 'Check for free', 'F1': 'Measure', 'F2': 'Diagnose', 'F3': 'Plan', 'F4': 'Optimise', 'F5': 'Re-measure', 'F6': 'Fine-tune continuously'}
-VAT = f'* Prices exclude VAT. Prices are set in Romanian lei; euro amounts are shown at the fixed rate €1 = {G.CURS} lei.'
+VAT = '* Prices exclude VAT.'
 
 
 def price(s):
     lei = s.get('pret_lei') or 0
     if not lei:
         return 'Free'
-    return G.eur(lei) + '*' + (' / month' if s.get('recurenta') == 'lunar' else '')
+    return f'€{s.get("pret_eur") or round(lei / G.CURS)}*' + (' / month' if s.get('recurenta') == 'lunar' else '')
 
 
 def page(path, title, desc, ro_path, ld, main, extra_css=''):
@@ -125,7 +125,7 @@ def services():
         cards.append(f'<div class="en-card" id="{anchor}"><div class="ph">{s["id"]} · {e(PHASES.get(s.get("faza"), ""))}</div><h3>{e(name)}</h3>'
                      f'<div class="pr">{price(s)}</div><p>{e(what)}</p><small>You receive: {e(out)}.</small>'
                      f'<a class="btn btn-primary" href="?service={s["id"][-2:]}#request">Request this</a></div>')
-    offers = [{"@type": "Offer", "name": EN[s['id']][0], "sku": s['id'], "price": f'{(s.get("pret_lei") or 0) / G.CURS:.2f}', "priceCurrency": "EUR",
+    offers = [{"@type": "Offer", "name": EN[s['id']][0], "sku": s['id'], "price": str(s.get("pret_eur") or 0), "priceCurrency": "EUR",
                "valueAddedTaxIncluded": False, "url": f'{SITE}/en/geo-services/#{s.get("card") or "check"}'} for s in SERV]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": f'{SITE}/en/geo-services/#webpage', "url": f'{SITE}/en/geo-services/', "name": 'GEO services and prices', "inLanguage": "en", "publisher": {"@id": ORG}},
@@ -148,7 +148,7 @@ def services():
 {form('services')}
 </main>"""
     return page('/en/geo-services/', 'GEO services and prices — be found and recommended by AI | AiVenture',
-                'GEO services from AiVenture: AI visibility check from €9.42*, full GEO audit, competitor analysis, website optimisation and monthly monitoring. Prices exclude VAT.',
+                'GEO services from AiVenture: AI visibility check from €9*, full GEO audit, competitor analysis, website optimisation and monthly monitoring. Prices exclude VAT.',
                 '/servicii-geo/', ld, main)
 
 
