@@ -691,6 +691,28 @@
     "preț verificare"
    ],
    "origine": "telegram"
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "02",
+   "slug": "cum-functioneaza-optimizarea-geo-in-general-2",
+   "q": "Cum funcționează optimizarea GEO în general?/",
+   "a": "GEO (Generative Engine Optimization) înseamnă să faci brandul și conținutul tău ușor de găsit, de înțeles și de citat în răspunsurile generate de ChatGPT, Perplexity, Gemini, Google AI Mode sau Claude. Nu poți modifica modelul, deci influențezi ce citește el în fiecare etapă a construirii unui răspuns. Cum construiește un motor AI răspunsul Majoritatea motoarelor care citează surse folosesc RAG (retrieval-augmented generation). Modelul scrie pe baza unor pasaje pe care tocmai le-a extras, nu doar din memorie. Etapele sunt cinci: Motorul decide dacă face o căutare. Transformă întrebarea în una sau mai multe căutări. Extrage paginile relevante. Alege pasajele care susțin fiecare afirmație și le verifică față de alte surse. Scrie răspunsul și atașează citările. O pagină poate cădea din proces la oricare etapă. De exemplu, pasajul poate fi vag, fără susținere sau contrazis de alte surse. Potrivirea semantică, structura clară pentru extragere și încrederea în sursă decid ce este extras și citat. Ce se face în practică Conținut ușor de extras. Folosești subtitluri clare, afirmații de fapt și secțiuni de sine stătătoare, pe care AI-ul le poate cita. Fapte verificabile. Susții afirmațiile cu cifre, surse numite și citate, cu link către sursa originală. Datele proprii, publicate ca studii, sunt o tactică frecventă. Claritate de entitate. Numele brandului și subiectul trebuie să fie clare, iar faptele trebuie să fie consistente pe tot web-ul. Mențiuni externe. Majoritatea citărilor AI vin de pe alte site-uri, nu de pe al tău. Contează deci articolele „best of”, platformele de recenzii, digital PR și comunitățile. Formate preferate. Ghidurile how-to, paginile „X vs Y”, studiile de date și listele „best of” aduc cel mai mult trafic de la AI. Bază tehnică. Accesul pentru crawlere, datele structurate și calitatea conținutului contează și pentru GEO. Măsurare. Urmărești la ce prompturi apare brandul tău, cât de des e menționat și cât de des e citat. GEO față de SEO Cele două se suprapun mult. SEO-ul bun este materia primă pe care lucrează GEO, deci de obicei adaugi GEO peste o bază SEO existentă, în loc să o iei de la zero. Termenii GEO, AEO, LLMO și AIO desemnează în mare același lucru. Google susține că SEO și GEO nu sunt discipline distincte",
+   "sursa": "",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-13",
+   "titlu_seo": "Optimizarea GEO: Cum funcționează",
+   "descriere": "GEO înseamnă să faci brandul și conținutul tău ușor de găsit și de citat în răspunsurile generate de AI. Învață cum să influențezi ce citește motorul AI în fiec",
+   "cuvinte_cheie": [
+    "GEO",
+    "Optimizare",
+    "Motor AI",
+    "Conținut",
+    "Brand",
+    "Răspunsuri generate"
+   ],
+   "origine": "telegram"
   }
  ]
 }
