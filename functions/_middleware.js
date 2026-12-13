@@ -878,6 +878,31 @@ async function legalAiActPage(url) {
   } catch (_) { return null; }
 }
 
+// v1.22 (2026-12-13): contor de vizite fără cookie-uri și fără date personale — doar zi, pagină, tip (om / robot AI / motor de căutare / alt robot).
+// Tabelul vizite din D1 aiventure-leads; raportul apare pe Telegram (botul aiventure-telegram-control, comanda /vizite).
+const AI_BOTS = /GPTBot|ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Google-Extended|GoogleOther|Gemini|CCBot|Bytespider|Amazonbot|meta-externalagent|Applebot|MistralAI|cohere-ai|YouBot|DuckAssistBot/i;
+const SEARCH_BOTS = /Googlebot|bingbot|YandexBot|DuckDuckBot|Baiduspider|Slurp|SeznamBot|Qwantbot|PetalBot/i;
+const OTHER_BOTS = /bot|crawl|spider|slurp|curl|wget|python|httpx|node-fetch|axios|Go-http|java\/|HeadlessChrome|Lighthouse|monitor|preview|facebookexternalhit|WhatsApp|TelegramBot|LinkedInBot|Twitterbot|Slackbot/i;
+function tipVizitator(ua) {
+  if (!ua) return "alt-robot";
+  if (AI_BOTS.test(ua)) return "robot-ai";
+  if (SEARCH_BOTS.test(ua)) return "motor-cautare";
+  if (OTHER_BOTS.test(ua)) return "alt-robot";
+  return "om";
+}
+async function numaraVizita(env, pagina, ua) {
+  if (!env || !env.DB) return;
+  const zi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(new Date());
+  const tip = tipVizitator(ua);
+  const sql = "INSERT INTO vizite (zi, pagina, tip, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(zi, pagina, tip) DO UPDATE SET n = n + 1";
+  try { await env.DB.prepare(sql).bind(zi, pagina, tip).run(); }
+  catch (e) {
+    if (!/no such table/i.test(String(e && e.message))) return;
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS vizite (zi TEXT NOT NULL, pagina TEXT NOT NULL, tip TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (zi, pagina, tip))").run();
+    await env.DB.prepare(sql).bind(zi, pagina, tip).run();
+  }
+}
+
 export async function onRequest(context) {
   const u0 = new URL(context.request.url);
   // 2026-12-08: explicit legacy URL cleanup; never block actual /assets/* files.
@@ -914,6 +939,9 @@ export async function onRequest(context) {
 
   const url = new URL(context.request.url);
   const path = url.pathname;
+  if (context.request.method === "GET" && response.status === 200 && context.waitUntil) {
+    context.waitUntil(numaraVizita(context.env, path.replace(/index\.html$/, ""), context.request.headers.get("user-agent") || "").catch(() => {}));
+  }
   // pagini șterse definitiv: 410 Gone, ca Google și AI să le scoată din index
   if (/^\/tools(\/|\/index\.html)?$/.test(path)) {
     return new Response('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Pagină ștearsă | AiVenture</title></head><body style="font-family:sans-serif;padding:40px"><h1>Pagina nu mai există</h1><p><a href="/">aiventure.ro</a></p></body></html>',
