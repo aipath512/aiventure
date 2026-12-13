@@ -1,0 +1,26 @@
+# Ghidul de întrebări se regenerează singur când se schimbă registrul data/intrebari.json
+# (de ex. o întrebare nouă trimisă prin Telegram). Apoi se regenerează și sitemap-ul.
+name: intrebari
+on:
+  push:
+    paths: ['data/intrebari.json', 'scripts/intrebari.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generează paginile /intrebari/<domeniu>/
+        run: |
+          python3 scripts/intrebari.py
+          python3 scripts/sitemap.py
+          git add intrebari sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "intrebari-bot"
+            git config user.email "contact@5thelement.ai"
+            git commit -m "Ghid întrebări regenerat automat"
+            git pull --rebase -q || true
+            git push
+          fi
