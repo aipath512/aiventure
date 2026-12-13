@@ -110,7 +110,10 @@ def build(ro, en):
     out.parent.mkdir(parents=True, exist_ok=True)
     html_out = str(s).replace('<!DOCTYPE html>', '', 1).lstrip()
     # scripturi inline: textele vizibile și un meniu care poate lipsi pe paginile EN (antetul e pus de middleware)
-    for a, b in (("menu.addEventListener('click'", "if(menu)menu.addEventListener('click'"), ("'Închide meniul'", "'Close the menu'"),
+    for a, b in (("menu.addEventListener('click'", "if(menu)menu.addEventListener('click'"),
+                 ("panel.querySelectorAll('a').forEach(", "if(panel)panel.querySelectorAll('a').forEach("),
+                 ("if(e.key==='Escape'){panel.classList", "if(e.key==='Escape'&&panel){panel.classList"),
+                 ("'Închide meniul'", "'Close the menu'"),
                  ("'Deschide meniul'", "'Open the menu'"), ("'Versiunea în această limbă este în pregătire. Disponibil acum: română.'", "'This language version is in preparation. Available now: English and Romanian.'")):
         html_out = html_out.replace(a, b)
     out.write_text('<!DOCTYPE html>\n' + html_out)
