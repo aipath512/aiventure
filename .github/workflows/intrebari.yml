@@ -1,5 +1,5 @@
 # Ghidul de întrebări se regenerează singur când se schimbă registrul data/intrebari.json
-# (de ex. o întrebare nouă trimisă prin Telegram). Apoi se regenerează și sitemap-ul.
+# (de ex. o întrebare nouă trimisă prin Telegram cu /adaug). Apoi: sitemap regenerat + IndexNow pentru paginile noi/modificate.
 name: intrebari
 on:
   push:
@@ -12,11 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generează paginile /intrebari/<domeniu>/
+      - name: Generează paginile /intrebari/<domeniu>/ și sitemap-ul
+        id: gen
         run: |
           python3 scripts/intrebari.py
           python3 scripts/sitemap.py
           git add intrebari sitemap.xml
+          CHANGED=$(git diff --cached --name-only --diff-filter=AM -- 'intrebari/*.html' | sed -E 's#index\.html$##' | sed 's#^#https://aiventure.ro/#')
+          printf '%s\n' "$CHANGED" > /tmp/urls.txt
           if ! git diff --cached --quiet; then
             git config user.name "intrebari-bot"
             git config user.email "contact@5thelement.ai"
@@ -24,3 +27,13 @@ jobs:
             git pull --rebase -q || true
             git push
           fi
+      - name: Anunță paginile prin IndexNow
+        run: |
+          KEY=7a359604319b9e8555c8fe3074d402c7
+          URLS=$(grep -v '^$' /tmp/urls.txt | head -10000)
+          if [ -z "$URLS" ]; then echo "Nicio pagină nouă."; exit 0; fi
+          sleep 90   # Cloudflare Pages publică noul commit în ~1 minut
+          echo "$URLS"
+          JSON=$(printf '%s\n' "$URLS" | python3 -c 'import json,sys;u=[l.strip() for l in sys.stdin if l.strip()];print(json.dumps({"host":"aiventure.ro","key":"'"$KEY"'","keyLocation":"https://aiventure.ro/'"$KEY"'.txt","urlList":u}))')
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/IndexNow -H 'Content-Type: application/json; charset=utf-8' -d "$JSON")
+          echo "IndexNow răspuns: $CODE"

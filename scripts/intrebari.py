@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v0.1 · 2026-12-13).
+"""Generator ghid întrebări AiVenture (v1.1 · 2026-12-13). v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
   /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
@@ -47,7 +47,8 @@ def para(a):
 def plain(a):
     return re.sub(r';;\s*', ' ', a).strip()
 
-def head(title, desc, url, robots, ld):
+def head(title, desc, url, robots, ld, kw=None):
+    kwtag = f'\n<meta name="keywords" content="{e(", ".join(kw))}">' if kw else ""
     return f"""<!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -56,7 +57,7 @@ def head(title, desc, url, robots, ld):
 <title>{e(title)}</title>
 <meta name="robots" content="{robots}">
 <meta name="author" content="Dan Ionescu">
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(desc)}">{kwtag}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="AiVenture"><meta property="og:locale" content="ro_RO">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
@@ -110,7 +111,7 @@ def build(dom):
         price = s.get('pret_lei')
         sname = s.get('alternate') or s['nume']
         crumb = [('Acasă', '/'), ('Întrebări', '/intrebari/'), (label, f'/intrebari/{dom}/'), (q['q'], f'/intrebari/{dom}/{q["slug"]}/')]
-        desc = plain(q['a'])[:155].rsplit(' ', 1)[0] + '…' if len(plain(q['a'])) > 158 else plain(q['a'])
+        desc = q.get('descriere') or (plain(q['a'])[:155].rsplit(' ', 1)[0] + '…' if len(plain(q['a'])) > 158 else plain(q['a']))
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": q['q'], "inLanguage": "ro-RO",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
@@ -137,7 +138,9 @@ def build(dom):
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
         p = base / q['slug'] / 'index.html'
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(head(f'{q["q"]} | Ghid {label} AiVenture', desc, url, robots, ld) + body)
+        if q.get('cuvinte_cheie'):
+            ld['@graph'][0]['keywords'] = ', '.join(q['cuvinte_cheie'])
+        p.write_text(head(f'{q.get("titlu_seo") or q["q"]} | Ghid {label} AiVenture', desc, url, robots, ld, q.get('cuvinte_cheie')) + body)
         written.append(p)
     # cuprinsul domeniului
     url = f'{SITE}/intrebari/{dom}/'
