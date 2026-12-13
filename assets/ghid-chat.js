@@ -1,4 +1,4 @@
-/* Ghid întrebări AiVenture — chat pe telefon + filtru pe desktop. v1.0 · 2026-12-13
+/* Ghid întrebări AiVenture — chat pe telefon + filtru pe desktop. v1.1 · 2026-12-13
    Datele: /intrebari/<domeniu>/index.json (generat de scripts/intrebari.py). Căutarea rulează în browser, fără AI, fără cost.
    Întrebările negăsite se trimit la botul Telegram (/vizitator), cu limită pe zi. */
 {
@@ -47,14 +47,15 @@
       const d = say(`Nu am găsit încă un răspuns potrivit. Trimiteți întrebarea și o adăugăm în ghid.
 <form class="gc-send"><textarea maxlength="500" rows="3" aria-label="Întrebarea">${esc(q)}</textarea>
 <input type="email" placeholder="E-mail (opțional, ca să vă anunțăm)" aria-label="E-mail" maxlength="120">
+<input type="tel" placeholder="Telefon WhatsApp (opțional)" aria-label="Telefon WhatsApp" maxlength="20" inputmode="tel">
 <button type="submit">Trimiteți întrebarea</button>
-<small>Folosim e-mailul doar ca să vă răspundem. <a href="/legal/">Confidențialitate</a></small></form>`);
+<small>Folosim e-mailul și telefonul doar ca să vă răspundem. <a href="/legal/">Confidențialitate</a></small></form>`);
       d.querySelector('form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const f = e.currentTarget, b = f.querySelector('button');
         b.disabled = true; b.textContent = 'Se trimite…';
         try {
-          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ q: f.querySelector('textarea').value, email: f.querySelector('input').value, page: location.pathname, dom }) });
+          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ q: f.querySelector('textarea').value, email: f.querySelector('input[type=email]').value, tel: f.querySelector('input[type=tel]').value, page: location.pathname, dom }) });
           const j = await r.json().catch(() => ({}));
           f.outerHTML = j.ok ? '<p>✅ Mulțumim! Am primit întrebarea.</p>' : `<p>${esc(j.error || 'Nu s-a putut trimite. Scrieți-ne pe WhatsApp: +40 737 123 540.')}</p>`;
         } catch (_) { b.disabled = false; b.textContent = 'Trimiteți întrebarea'; }
