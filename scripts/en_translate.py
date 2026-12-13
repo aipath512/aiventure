@@ -119,6 +119,8 @@ def build(ro, en):
     # const x=document.querySelector('#id');x.addEventListener(…) → cu verificare, pentru elementele de antet înlocuite de middleware
     html_out = re.sub(r"const (\w+)=document\.querySelector\('(#[\w-]+)'\);\1\.addEventListener\(",
                       r"const \1=document.querySelector('\2');if(\1)\1.addEventListener(", html_out)
+    html_out = re.sub(r"document\.querySelector\('(#[\w-]+)'\)\.addEventListener\(",
+                      r"(document.querySelector('\1')||{addEventListener(){}}).addEventListener(", html_out)
     out.write_text('<!DOCTYPE html>\n' + html_out)
     # pagina RO: legătura hreflang spre EN
     if f'hreflang="en" href="{en_url}"' not in src:
