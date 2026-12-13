@@ -81,6 +81,7 @@ def page(path, title, desc, ro_path, ld, main, extra_css=''):
 .en-form input,.en-form select,.en-form textarea{{font:16px var(--sans);padding:12px;border-radius:8px;border:1px solid #333;background:#111;color:#fff}}
 .en-form button{{min-height:48px;border:0;border-radius:24px;background:var(--gold);color:#111;font:600 16px var(--sans);cursor:pointer}}
 .en-hp{{position:absolute;left:-9999px}}
+.en-main a.qa-prev{{border:1px solid var(--gold);color:#fff;background:transparent;min-height:44px;display:inline-flex;align-items:center}}
 {extra_css}
 </style>
 </head>
