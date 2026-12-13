@@ -882,7 +882,7 @@ async function legalAiActPage(url) {
 // Tabelul vizite din D1 aiventure-leads; raportul apare pe Telegram (botul aiventure-telegram-control, comanda /vizite).
 const AI_BOTS = /GPTBot|ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Google-Extended|GoogleOther|Gemini|CCBot|Bytespider|Amazonbot|meta-externalagent|Applebot|MistralAI|cohere-ai|YouBot|DuckAssistBot/i;
 const SEARCH_BOTS = /Googlebot|bingbot|YandexBot|DuckDuckBot|Baiduspider|Slurp|SeznamBot|Qwantbot|PetalBot/i;
-const OTHER_BOTS = /bot|crawl|spider|slurp|curl|wget|python|httpx|node-fetch|axios|Go-http|java\/|HeadlessChrome|Lighthouse|monitor|preview|facebookexternalhit|WhatsApp|TelegramBot|LinkedInBot|Twitterbot|Slackbot/i;
+const OTHER_BOTS = /bot|crawl|spider|slurp|audit|AiVenture|urllib|okhttp|Go-http|scrapy|curl|wget|python|httpx|node-fetch|axios|Go-http|java\/|HeadlessChrome|Lighthouse|monitor|preview|facebookexternalhit|WhatsApp|TelegramBot|LinkedInBot|Twitterbot|Slackbot/i;
 function tipVizitator(ua) {
   if (!ua) return "alt-robot";
   if (AI_BOTS.test(ua)) return "robot-ai";
