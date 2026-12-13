@@ -3,7 +3,7 @@
 name: intrebari
 on:
   push:
-    paths: ['data/intrebari.json', 'scripts/intrebari.py', 'scripts/en_pages.py', 'scripts/en_translate.py', 'data/en-pages.json', 'servicii-geo.json']
+    paths: ['data/intrebari.json', 'scripts/intrebari.py', 'scripts/en_pages.py', 'scripts/en_translate.py', 'data/en-pages.json', 'data/en-descriptions-short.json', 'servicii-geo.json']
   workflow_dispatch:
 permissions:
   contents: write

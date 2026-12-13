@@ -148,7 +148,7 @@ def services():
 {form('services')}
 </main>"""
     return page('/en/geo-services/', 'GEO services and prices — be found and recommended by AI | AiVenture',
-                'GEO services from AiVenture: AI visibility check from €9*, full GEO audit, competitor analysis, website optimisation and monthly monitoring. Prices exclude VAT.',
+                'GEO services from AiVenture: AI visibility check from €9*, full GEO audit, competitor analysis, website optimisation and monitoring. Prices excl. VAT.',
                 '/servicii-geo/', ld, main)
 
 

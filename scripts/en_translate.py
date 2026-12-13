@@ -10,6 +10,8 @@ from bs4 import BeautifulSoup, Comment
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://aiventure.ro'
 D = json.loads((ROOT / 'data/en-pages.json').read_text())
+# descrieri scurtate (≤ 158 caractere) pentru meta description / og / twitter, când traducerea completă e prea lungă
+SHORT = json.loads((ROOT / 'data/en-descriptions-short.json').read_text())
 PAGES = {  # pagina RO → pagina EN
     'geo': 'en/geo', 'seo': 'en/seo', 'aeo': 'en/aeo', 'aio': 'en/aio',
     'produse': 'en/products', 'produse/3webobs': 'en/products/3webobs', 'produse/ai-lens': 'en/products/ai-lens',
@@ -114,6 +116,8 @@ def build(ro, en):
                 tag[a] = D[norm(v)]
         if tag.name == 'meta' and tag.get('content') and norm(tag['content']) in D:
             tag['content'] = D[norm(tag['content'])]
+        if tag.name == 'meta' and tag.get('content') in SHORT and (tag.get('name') in ('description', 'twitter:description') or tag.get('property') == 'og:description'):
+            tag['content'] = SHORT[tag['content']]
         if tag.name == 'a' and tag.get('href'):
             tag['href'] = link(tag['href'])
     # pe paginile EN prețurile sunt deja în euro: scoatem comutatorul LEI / EURO și legătura prețurilor cu el
