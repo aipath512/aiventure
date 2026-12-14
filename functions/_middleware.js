@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.38 (2026-12-14) · sesiunea 0008H: Person (Founder & CEO, domenii, ORCID, LinkedIn) + Book (CEO Cockpit, The Three Webs) + Report/ScholarlyArticle (Zenodo) pe fiecare pagină, cu relații bidirecționale author ↔ @reverse.author; Organization.sameAs + LinkedIn 138484430 și showcase 112224768.
 // v1.37 (2026-12-14): meniul RO — „SEO Educativ”, „AEO Educativ”, „AIO Educativ” (înainte trei linkuri diferite cu aceeași etichetă „Educativ”).
 // v1.36 (2026-12-13): coordonatele sediului (firma.sediu.geo din masterul aiventure-identity v1.22) în Organization.geo.
 // v1.35 (2026-12-13): fișa Google Business (profiluri.google_business din masterul aiventure-identity v1.21) în sameAs + hasMap.
@@ -258,7 +259,7 @@ async function loadCatalog(context) {
 function commonGraph(I, cat) {
   // 1 dec 2026: nodul complet al firmei revine aici (sursa unică = middleware-ul site-ului, din masterul aiventure-identity);
   // aiventure-legal-worker a fost scos de pe aiventure.ro.
-  const graph = [orgNode(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
+  const graph = [orgNode(I), personNode(I), ...worksNodes(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   if (cat) {
@@ -609,13 +610,41 @@ function metaFamily(A, cur, url, title) {
 }
 
 function personNode(I) {
-  const f = I.firma || {}, p = I.profiluri || {}, fo = f.fondator || {};
-  return { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME, alternateName: "Dan Ionesco", url: SITE + AUTHOR_PATH,
-    jobTitle: "Fondator AiVenture S.R.L. · Arhitect de sisteme informatice",
+  const f = I.firma || {}, p = I.profiluri || {}, fo = f.fondator || {}, R = I.referinte || {}, FA = R.fondator_autor || {};
+  const works = worksNodes(I).map((w) => ({ "@id": w["@id"] }));
+  return { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME, alternateName: FA.nume_fr || "Dan Ionesco", url: SITE + AUTHOR_PATH,
+    jobTitle: FA.rol || "Founder & CEO — AiVenture S.R.L.",
+    description: (FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"]).join(" • "),
+    knowsAbout: FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"],
     identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0002-5498-1046" },
     worksFor: { "@id": ORG_ID }, knowsLanguage: ["ro", "fr", "en"],
     workLocation: { "@type": "Place", name: "București, România", address: { "@type": "PostalAddress", addressLocality: "București", addressCountry: "RO" } },
-    sameAs: [fo.orcid || "https://orcid.org/0009-0002-5498-1046", p.linkedin_personal || "https://ro.linkedin.com/in/dan-ionesco-a856082a0"] };
+    sameAs: [...new Set([FA.orcid || fo.orcid || "https://orcid.org/0009-0002-5498-1046", FA.linkedin || p.linkedin_personal || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", FA.amazon_autor].filter(Boolean))],
+    ...(works.length ? { "@reverse": { author: works } } : {}) };
+}
+// 14 dec 2026 · sesiunea 0008H: cărțile și publicațiile autorului, din masterul de identitate (referinte.carti / referinte.publicatii).
+// Relație bidirecțională: fiecare lucrare are author → Person, iar Person are @reverse.author → lucrările.
+function worksNodes(I) {
+  const R = I.referinte || {}, out = [];
+  for (const c of R.carti || []) {
+    if (!c || !c.url || c.stare !== "live") continue;
+    out.push({ "@type": "Book", "@id": c.url + "#book", name: c.titlu, alternateName: c.titlu_scurt || undefined, url: c.url,
+      author: { "@id": PERSON_ID }, publisher: { "@type": "Organization", name: c.editor || "Amazon KDP" }, inLanguage: "en",
+      bookFormat: /paperback/i.test(c.format || "") ? "https://schema.org/Paperback" : "https://schema.org/EBook",
+      isbn: c.isbn || undefined, datePublished: c.data || undefined, description: c.descriere || undefined,
+      identifier: c.asin ? { "@type": "PropertyValue", propertyID: "ASIN", value: c.asin } : undefined,
+      sameAs: c.site_carte ? [c.site_carte] : undefined, copyrightHolder: { "@id": PERSON_ID } });
+  }
+  for (const x of R.publicatii || []) {
+    if (!x || !x.url || x.stare !== "live") continue;
+    out.push({ "@type": /preprint/i.test(x.tip || "") ? "ScholarlyArticle" : "Report", "@id": x.url, name: x.titlu, url: x.url,
+      author: { "@id": PERSON_ID }, publisher: { "@type": "Organization", name: x.editor || "Zenodo" },
+      datePublished: x.data || undefined, version: x.versiune || undefined, description: x.descriere || undefined,
+      license: /CC BY 4\.0/i.test(x.licenta || "") ? "https://creativecommons.org/licenses/by/4.0/" : undefined,
+      identifier: x.doi ? { "@type": "PropertyValue", propertyID: "DOI", value: x.doi } : undefined, sourceOrganization: { "@id": ORG_ID } });
+  }
+  for (const o of out) for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k];
+  return out;
 }
 function orgNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
@@ -630,7 +659,7 @@ function orgNode(I) {
     founder: { "@id": PERSON_ID },
     geo: { "@type": "GeoCoordinates", latitude: (s.geo || {}).latitudine || 44.531287, longitude: (s.geo || {}).longitudine || 26.101059 },
     hasMap: p.google_business || GBP_URL,
-    sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.google_business || GBP_URL, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
+    sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.linkedin_firma_2, p.linkedin_showcase, p.linkedin_showcase_2, p.google_business || GBP_URL, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
       ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url_firma || d.url),
       "https://5thelement.ai/", SITE + "/"].filter(Boolean))] };
 }
@@ -640,7 +669,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
-    personNode(I), // firma și site-ul vin din blocul comun (commonGraph)
+    // Person + lucrările vin din blocul comun (commonGraph), o singură dată pe pagină — sesiunea 0008H
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
     { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: A.desc || undefined, inLanguage: "ro-RO", isPartOf: { "@id": WEBSITE_ID },
       breadcrumb: { "@id": url + "#breadcrumb" }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }, datePublished: pub, dateModified: cur && cur.updated_at || pub },
