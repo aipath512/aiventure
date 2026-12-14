@@ -1,0 +1,1329 @@
+{
+ "experiment": "EXP-GEO-0001",
+ "etapa": "PREP-BEFORE-SITE-aiventure.ro",
+ "url": "https://aiventure.ro/",
+ "firma": "AiVenture S.R.L.",
+ "caen": "6210",
+ "lista": "4-AI GEO Tech Signals v1.4",
+ "sesiune": "0008H",
+ "sha256_reguli": "3fb794f3f1660cb6915f3d82d9d795f75c569fb2ababd1349258a3db4fbd1f2a",
+ "sha256_document_lista": "5652ccb13c874cfcae0a4d0a566d500a608afaca79b24944abb1706da47ad882",
+ "inceput": "2026-12-14T14:44:25+02:00",
+ "sfarsit": "2026-12-14T14:44:37+02:00",
+ "scor_GEO": {
+  "verificat": 63.346398924396894,
+  "posibil": 74.83867847561953,
+  "acoperire": 88.50772044877736
+ },
+ "piloni": {
+  "P-GOOGLE": {
+   "verificat": 61.880711880711885,
+   "posibil": 74.987974987975
+  },
+  "P-MICROSOFT": {
+   "verificat": 63.75,
+   "posibil": 73.75
+  },
+  "P-AI": {
+   "verificat": 65.1661146241092,
+   "posibil": 75.00250928435212
+  }
+ },
+ "canale": {
+  "GS": {
+   "verificat": 62.33766233766234,
+   "posibil": 74.02597402597402,
+   "acoperire": 88.31168831168831,
+   "pondere_aplicabila": 77
+  },
+  "AIO": {
+   "verificat": 60.49382716049383,
+   "posibil": 75.30864197530865,
+   "acoperire": 85.18518518518519,
+   "pondere_aplicabila": 81
+  },
+  "AIM": {
+   "verificat": 60.49382716049383,
+   "posibil": 75.30864197530865,
+   "acoperire": 85.18518518518519,
+   "pondere_aplicabila": 81
+  },
+  "GEM": {
+   "verificat": 64.19753086419753,
+   "posibil": 75.30864197530865,
+   "acoperire": 88.88888888888889,
+   "pondere_aplicabila": 81
+  },
+  "CGPT": {
+   "verificat": 65.4320987654321,
+   "posibil": 75.30864197530865,
+   "acoperire": 90.12345679012346,
+   "pondere_aplicabila": 81
+  },
+  "CLA": {
+   "verificat": 65.4320987654321,
+   "posibil": 75.30864197530865,
+   "acoperire": 90.12345679012346,
+   "pondere_aplicabila": 81
+  },
+  "PPX": {
+   "verificat": 64.63414634146342,
+   "posibil": 74.39024390243902,
+   "acoperire": 90.2439024390244,
+   "pondere_aplicabila": 82
+  },
+  "COP": {
+   "verificat": 63.75,
+   "posibil": 73.75,
+   "acoperire": 90.0,
+   "pondere_aplicabila": 80
+  }
+ },
+ "no_go": {
+  "GS": [],
+  "AIO": [
+   "A08 (temporar)"
+  ],
+  "AIM": [
+   "A08 (temporar)"
+  ],
+  "GEM": [],
+  "CGPT": [],
+  "CLA": [],
+  "PPX": [],
+  "COP": []
+ },
+ "acceptare": false,
+ "a2a": {
+  "scor": 100.0,
+  "no_go": [],
+  "verdict": "trece"
+ },
+ "urma_de_audit": [
+  {
+   "id": "A01",
+   "nume": "Pagina răspunde, e indexabilă și sigură",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "HTTP 200 pe https://aiventure.ro/; noindex=False; conținut mixt=0; certificat: notAfter=Jan 10 01:20:48 2027 GMT",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:25+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A02",
+   "nume": "Același conținut pentru oameni și roboți",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "similaritate text față de browser: Googlebot 1.0, Bingbot 1.0, OAI-SearchBot 1.0, Claude-SearchBot 1.0, PerplexityBot 1.0; varianta după IP nu se vede din afară",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A03",
+   "nume": "Googlebot permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Googlebot permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A04",
+   "nume": "Bingbot permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "bingbot permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A05",
+   "nume": "OAI-SearchBot permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "OAI-SearchBot permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A06",
+   "nume": "Claude-SearchBot permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Claude-SearchBot permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A07",
+   "nume": "PerplexityBot permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "PerplexityBot permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A08",
+   "nume": "Site inclus în funcțiile AI Google (GSC)",
+   "tip": "MANUAL",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "setarea „Search generative AI” din Search Console nu se vede din exterior; NO-GO temporar până la captura proprietarului (termen 14 zile)",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "—"
+  },
+  {
+   "id": "A09",
+   "nume": "Fragmentele permise",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "nosnippet/max-snippet:0=False, data-nosnippet=0",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A10",
+   "nume": "Conținutul principal e în HTML",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "2505 cuvinte în HTML-ul primit, fără JavaScript",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A11",
+   "nume": "Sitemap XML valid",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "https://aiventure.ro/sitemap.xml HTTP 200; pagina în sitemap=True; lastmod=True",
+   "url": "https://aiventure.ro/sitemap.xml",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A12",
+   "nume": "Adresă canonică unică",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "canonical=['https://aiventure.ro/']",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A13",
+   "nume": "IndexNow activ",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "fișierul cheie IndexNow răspunde și conține cheia",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:30+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A15",
+   "nume": "Google-Extended permis",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Google-Extended permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A16",
+   "nume": "Agenții la cererea utilizatorului permiși",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "ChatGPT-User, Claude-User, Perplexity-User permis în robots.txt pentru https://aiventure.ro/",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A17",
+   "nume": "Acces efectiv, nu doar declarat",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "răspuns cu agentul fiecărui robot: Googlebot OK, Bingbot OK, OAI-SearchBot OK, Claude-SearchBot OK, PerplexityBot OK, ChatGPT-User OK, Claude-User OK, Perplexity-User OK (test din afară, cu agentul declarat)",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A18",
+   "nume": "Redirecționări directe",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "http:// → https://aiventure.ro/ în 1 pași; www → https://aiventure.ro/ în 1 pași",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:26+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A19",
+   "nume": "robots.txt accesibil și valid",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "/robots.txt HTTP 200; linii nerecunoscute: []",
+   "url": "https://aiventure.ro/robots.txt",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "A20",
+   "nume": "Dovada accesului din jurnale",
+   "tip": "MANUAL",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "jurnalele Cloudflare / Clarity Bot Activity nu sunt atașate",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "—"
+  },
+  {
+   "id": "A21",
+   "nume": "llms.txt prezent și coerent",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "/llms.txt HTTP 200; titlu Markdown=True; 126 adrese ale site-ului; date coerente (AiVenture + CUI/oraș)=True",
+   "url": "https://aiventure.ro/llms.txt",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B01",
+   "nume": "Datele legale ale firmei pe pagină",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "FAIL",
+   "dovada": "în textul vizibil: CUI=True, adresa=False, telefonul=False",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B02",
+   "nume": "Schema Organization completă",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Organization: complet",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B03",
+   "nume": "Graf de entități legat prin @id",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "17 noduri cu @id, 81 trimiteri prin @id",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B04",
+   "nume": "sameAs spre profiluri externe",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "27 profiluri în sameAs (aparținerea fiecăruia se confirmă uman)",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B05",
+   "nume": "Nume, adresă, telefon identice extern",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "NAP diferit în surse externe: Sortlist are adresa incompletă (Pustnicu 141, fără 141C/corp/etaj/ap./cod); Clutch afișează și codul 014042; Crunchbase are site-ul 5thelement.ai și e-mailul contact@5thelement.ai",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44 (constatari-externe.json)"
+  },
+  {
+   "id": "B06",
+   "nume": "Brand descris la fel peste tot",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "descriere și date diferite: Crunchbase „L1-L6 Sacred Architecture”, 11–50 angajați; Sortlist „167 criteria”, 6 persoane; Clutch 2–9 (2–5 la locație), $50–99/oră; DesignRush sub 49, $25/oră; TechBehemoths 2–9, sub $30/oră",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44"
+  },
+  {
+   "id": "B07",
+   "nume": "Fișa Google a firmei (GBP)",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "fișa Google nu a putut fi verificată de auditor; există doar declarația proprietarului (1–2 dec 2026); de confirmat cu captură",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "declarație fără captură — nu se punctează"
+  },
+  {
+   "id": "B08",
+   "nume": "Pagina LinkedIn a firmei",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "pagina LinkedIn a firmei nu a putut fi verificată de auditor (cere autentificare); există doar declarația proprietarului (1 dec 2026); de confirmat cu captură",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "declarație fără captură — nu se punctează"
+  },
+  {
+   "id": "B09",
+   "nume": "Profil Crunchbase",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "profilul Crunchbase există, dar site-ul e 5thelement.ai, nu aiventure.ro; e-mail contact@5thelement.ai; descriere diferită de site",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "verificare live a auditorului, 14.12.2026 14:44"
+  },
+  {
+   "id": "B10",
+   "nume": "Intrare Wikidata / Wikipedia",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "NA",
+   "dovada": "NA: decizia proprietarului din 18 nov 2026",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "decizie proprietar"
+  },
+  {
+   "id": "B11",
+   "nume": "Autor identificabil",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "Person cu sameAs=True; site cu articole (/blog/)=True",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B12",
+   "nume": "Zona deservită declarată",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "areaServed=True; „București” în text=True",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B13",
+   "nume": "Versiuni de limbă legate",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "hreflang=['ro', 'en', 'fr', 'x-default']",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B14",
+   "nume": "Text vizibil și cod coerente",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "FAIL",
+   "dovada": "text ↔ cod: {'telefon': False, 'cui': True, 'data': False}; dateModified=['2026-12-14'], data vizibilă=Ultima actualizare: 29.11.2026",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "B15",
+   "nume": "Ofertă clară și unică",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "31 servicii/produse declarate în JSON-LD, 3 cu același nume în textul paginii; exemple fără corespondent: ['FirmsFinder — căutare', 'FirmsFinder — export și monitorizare lunar', 'FirmsFinder — export și monitorizare anual']",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C01",
+   "nume": "Răspuns direct la început",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "primul paragraf după H1: 42 cuvinte — „AiVenture S.R.L. este o firmă din București care face firmele vizibile în Google și în ChatGPT, Gemi”",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C02",
+   "nume": "Statistici cu sursă",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "16 cifre concrete, 6 mențiuni de sursă",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C03",
+   "nume": "Surse primare citate",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "linkuri spre surse primare: ['https://doi.org']",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C04",
+   "nume": "Citate de experți atribuite",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "0 citate atribuite găsite",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C05",
+   "nume": "Structură ușor de extras",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "12 titluri H2, 9 liste/tabele",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C06",
+   "nume": "Date originale publicate",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "Dataset legat în JSON-LD=True",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C07",
+   "nume": "Prospețime",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "dateModified cel mai recent=['2026-12-14'], data vizibilă=Ultima actualizare: 29.11.2026, coincid=False",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C08",
+   "nume": "Entități numite explicit",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "„AiVenture” ×8, „noi/nostru” ×4",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C09",
+   "nume": "Întrebările clienților acoperite",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "FAQPage=True, 13 titluri-întrebare",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C10",
+   "nume": "Afirmații verificabile",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "promisiuni de garanție: []",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C11",
+   "nume": "Fără umplere cu cuvinte-cheie",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "termenul cel mai frecvent „google” = 1.4% (semnal, nu verdict)",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "C12",
+   "nume": "Definiții clare",
+   "tip": "AUTO euristic",
+   "certitudine": "euristic",
+   "status": "PASS",
+   "dovada": "2 definiții scurte găsite",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "E01",
+   "nume": "Articol independent despre firmă",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "nicio publicație independentă despre firmă cunoscută la data auditului",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "audit 14 dec 2026 + declarația proprietarului (oct 2026)"
+  },
+  {
+   "id": "E02",
+   "nume": "Recenzii reale ale clienților",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "0 recenzii în Clutch, Sortlist, DesignRush și TechBehemoths; recenziile de pe fișa Google nu au fost verificate",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44"
+  },
+  {
+   "id": "E03",
+   "nume": "Autorat semnat în publicații terțe",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "verificare externă neconfirmată",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "—"
+  },
+  {
+   "id": "E04",
+   "nume": "Directoare și registre de industrie",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "FAIL",
+   "dovada": "profiluri active în Clutch, Sortlist, DesignRush, TechBehemoths, Crunchbase, dar datele nu sunt coerente (vezi B05, B06); TechBehemoths are și eticheta noindex, domeniu neverificat",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44 (corectează PASS-ul din BEFORE v1.4, dat pe declarație)"
+  },
+  {
+   "id": "E05",
+   "nume": "Reputație publică curată",
+   "tip": "EXTERN",
+   "certitudine": "euristic",
+   "status": "UNKNOWN",
+   "dovada": "verificare externă neconfirmată",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "confirmare": "—"
+  },
+  {
+   "id": "F01",
+   "nume": "Open Graph complet",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Open Graph: {'title': True, 'description': True, 'image': True, 'url': True, 'image:alt': True}",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "F02",
+   "nume": "Twitter Card complet",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "Twitter Card: {'card': True, 'title': True, 'image': True, 'image:alt': True}",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  },
+  {
+   "id": "F03",
+   "nume": "Imaginea de previzualizare validă",
+   "tip": "AUTO",
+   "certitudine": "sigur",
+   "status": "PASS",
+   "dovada": "og:image=['https://aiventure.ro/assets/og/aiventure-google-ai-1200x630.jpg'], HTTP 200, dimensiuni=(1200, 630), număr etichete=1",
+   "url": "https://aiventure.ro/",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "confirmare": "program"
+  }
+ ],
+ "pregatire_masurare": {
+  "M01": {
+   "status": "PASS",
+   "dovada": "Search Console activ (alerte primite pe contul Google al proprietarului, 3–14 dec 2026); acces la Bing Webmaster Tools declarat",
+   "confirmare": "e-mailuri Search Console + declarația proprietarului, 14 dec 2026"
+  },
+  "M02": {
+   "status": "UNKNOWN",
+   "dovada": "neconfirmat",
+   "confirmare": "—"
+  },
+  "M03": {
+   "status": "PASS",
+   "dovada": "contul Google al proprietarului proprietar principal al fișei Google din 2 dec 2026",
+   "confirmare": "declarația proprietarului, 2 dec 2026"
+  }
+ },
+ "puncte_a2a": {
+  "X01": {
+   "status": "PASS",
+   "dovada": "/.well-known/agent-card.json HTTP 200; JSON valid=True",
+   "url": "https://aiventure.ro/.well-known/agent-card.json",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "confirmare": "program"
+  },
+  "X02": {
+   "status": "PASS",
+   "dovada": "/ai.json HTTP 200; JSON valid=True",
+   "url": "https://aiventure.ro/ai.json",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "confirmare": "program"
+  },
+  "X03": {
+   "status": "PASS",
+   "dovada": "/intents.json HTTP 200; JSON valid=True",
+   "url": "https://aiventure.ro/intents.json",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "confirmare": "program"
+  },
+  "X04": {
+   "status": "PASS",
+   "dovada": "/entities.json HTTP 200; JSON valid=True",
+   "url": "https://aiventure.ro/entities.json",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "confirmare": "program"
+  },
+  "X05": {
+   "status": "PASS",
+   "dovada": "/proof.json HTTP 200; JSON valid=True; .ots referit=True",
+   "url": "https://aiventure.ro/proof.json",
+   "ora": "2026-12-14T14:44:36+02:00",
+   "confirmare": "program"
+  },
+  "X07": {
+   "status": "PASS",
+   "dovada": "/governance.json HTTP 200; JSON valid=True; /policy.json HTTP 200; /ai.txt HTTP 200",
+   "url": "https://aiventure.ro/governance.json",
+   "ora": "2026-12-14T14:44:36+02:00",
+   "confirmare": "program"
+  },
+  "X08": {
+   "status": "PASS",
+   "dovada": "/changelog.json HTTP 200; JSON valid=True",
+   "url": "https://aiventure.ro/changelog.json",
+   "ora": "2026-12-14T14:44:37+02:00",
+   "confirmare": "program"
+  }
+ },
+ "plan_de_actiuni": [
+  {
+   "id": "A08",
+   "nume": "Site inclus în funcțiile AI Google (GSC)",
+   "status": "UNKNOWN",
+   "actiune": "Search Console → Settings → Search generative AI → Include; proprietarul trimite captura",
+   "cine": "asistat (cod + decizia proprietarului)",
+   "efort": "S",
+   "prioritate": 0,
+   "castig": 6,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [
+    "Google AI Overviews",
+    "Google AI Mode"
+   ],
+   "ordine": 1
+  },
+  {
+   "id": "E01",
+   "nume": "Articol independent despre firmă",
+   "status": "FAIL",
+   "actiune": "Presă, conferințe, publicații de specialitate; niciodată mențiuni cumpărate",
+   "cine": "proprietarul sau terți",
+   "efort": "L",
+   "prioritate": 1,
+   "castig": 24,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 2
+  },
+  {
+   "id": "A20",
+   "nume": "Dovada accesului din jurnale",
+   "status": "UNKNOWN",
+   "actiune": "Exportă jurnalele / captura Clarity și atașează-le la audit",
+   "cine": "asistat (cod + decizia proprietarului)",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 3
+  },
+  {
+   "id": "B01",
+   "nume": "Datele legale ale firmei pe pagină",
+   "status": "FAIL",
+   "actiune": "Afișează datele legale în subsol",
+   "cine": "asistat (cod + decizia proprietarului)",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 4
+  },
+  {
+   "id": "B14",
+   "nume": "Text vizibil și cod coerente",
+   "status": "FAIL",
+   "actiune": "Generează textul și codul din aceeași sursă (masterul de identitate)",
+   "cine": "automat (cod, fișiere)",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 5
+  },
+  {
+   "id": "C03",
+   "nume": "Surse primare citate",
+   "status": "FAIL",
+   "actiune": "Link spre sursa primară la fiecare afirmație importantă",
+   "cine": "asistat (cod + decizia proprietarului)",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "FAIL euristic: un om confirmă înainte de acțiune",
+   "blocheaza": [],
+   "ordine": 6
+  },
+  {
+   "id": "B05",
+   "nume": "Nume, adresă, telefon identice extern",
+   "status": "FAIL",
+   "actiune": "Aliniază NAP pe fiecare profil",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 7
+  },
+  {
+   "id": "B06",
+   "nume": "Brand descris la fel peste tot",
+   "status": "FAIL",
+   "actiune": "Un paragraf standard, identic peste tot",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 8
+  },
+  {
+   "id": "C04",
+   "nume": "Citate de experți atribuite",
+   "status": "FAIL",
+   "actiune": "Adaugă citate reale, cu acordul persoanei",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "FAIL euristic: un om confirmă înainte de acțiune",
+   "blocheaza": [],
+   "ordine": 9
+  },
+  {
+   "id": "E02",
+   "nume": "Recenzii reale ale clienților",
+   "status": "UNKNOWN",
+   "actiune": "Cere recenzii clienților reali; niciodată inventate",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 10
+  },
+  {
+   "id": "E04",
+   "nume": "Directoare și registre de industrie",
+   "status": "FAIL",
+   "actiune": "Profiluri complete în directoarele relevante",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 16,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 11
+  },
+  {
+   "id": "B07",
+   "nume": "Fișa Google a firmei (GBP)",
+   "status": "UNKNOWN",
+   "actiune": "Completează și aliniază fișa Google",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 12,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 12
+  },
+  {
+   "id": "C07",
+   "nume": "Prospețime",
+   "status": "FAIL",
+   "actiune": "Actualizează conținutul și data la fiecare modificare reală",
+   "cine": "automat (cod, fișiere)",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 10,
+   "nota": "FAIL euristic: un om confirmă înainte de acțiune",
+   "blocheaza": [],
+   "ordine": 13
+  },
+  {
+   "id": "B08",
+   "nume": "Pagina LinkedIn a firmei",
+   "status": "UNKNOWN",
+   "actiune": "Aliniază pagina LinkedIn",
+   "cine": "proprietarul sau terți",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 8,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 14
+  },
+  {
+   "id": "B09",
+   "nume": "Profil Crunchbase",
+   "status": "FAIL",
+   "actiune": "Creează sau completează profilul",
+   "cine": "proprietarul sau terți",
+   "efort": "S",
+   "prioritate": 1,
+   "castig": 8,
+   "nota": "",
+   "blocheaza": [],
+   "ordine": 15
+  },
+  {
+   "id": "B15",
+   "nume": "Ofertă clară și unică",
+   "status": "FAIL",
+   "actiune": "Unifică denumirile serviciilor",
+   "cine": "asistat (cod + decizia proprietarului)",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 8,
+   "nota": "FAIL euristic: un om confirmă înainte de acțiune",
+   "blocheaza": [],
+   "ordine": 16
+  },
+  {
+   "id": "E03",
+   "nume": "Autorat semnat în publicații terțe",
+   "status": "UNKNOWN",
+   "actiune": "Articole invitate, interviuri, conferințe",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 8,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 17
+  },
+  {
+   "id": "E05",
+   "nume": "Reputație publică curată",
+   "status": "UNKNOWN",
+   "actiune": "Răspunde public și corectează discrepanțele",
+   "cine": "proprietarul sau terți",
+   "efort": "M",
+   "prioritate": 1,
+   "castig": 8,
+   "nota": "lipsește dovada: confirmare de la proprietar",
+   "blocheaza": [],
+   "ordine": 18
+  }
+ ],
+ "capturi": [
+  {
+   "fisier": "pagina_browser.html",
+   "url": "https://aiventure.ro/",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:25+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "redirect_http.html",
+   "url": "http://aiventure.ro/",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:26+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "redirect_www.html",
+   "url": "https://www.aiventure.ro/",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:27+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "pagina_Googlebot.html",
+   "url": "https://aiventure.ro/",
+   "agent": "Googlebot",
+   "ora": "2026-12-14T14:44:27+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "pagina_Bingbot.html",
+   "url": "https://aiventure.ro/",
+   "agent": "Bingbot",
+   "ora": "2026-12-14T14:44:28+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "pagina_OAI-SearchBot.html",
+   "url": "https://aiventure.ro/",
+   "agent": "OAI-SearchBot",
+   "ora": "2026-12-14T14:44:28+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "pagina_Claude-SearchBot.html",
+   "url": "https://aiventure.ro/",
+   "agent": "Claude-SearchBot",
+   "ora": "2026-12-14T14:44:28+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "pagina_PerplexityBot.html",
+   "url": "https://aiventure.ro/",
+   "agent": "PerplexityBot",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "status": 200,
+   "sha256": "3c4d45d072a67e664b63200a26e58dd3422c6069e3745198c0e1ef9efc0cbd88"
+  },
+  {
+   "fisier": "robots.txt",
+   "url": "https://aiventure.ro/robots.txt",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "status": 200,
+   "sha256": "dbdaf579f757436d2dd4b59edf685517617ac699a4b03b9aa73a23555952bd5b"
+  },
+  {
+   "fisier": "sitemap.xml",
+   "url": "https://aiventure.ro/sitemap.xml",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:29+02:00",
+   "status": 200,
+   "sha256": "503361c545901901cd82c0ead6d46e3f0900e2d11c5576c13f8a6b4723704466"
+  },
+  {
+   "fisier": "indexnow_7a359604.txt",
+   "url": "https://aiventure.ro/7a359604319b9e8555c8fe3074d402c7.txt",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:30+02:00",
+   "status": 200,
+   "sha256": "7e0c2f68630c398d33eb1bcc187b4c039500ef50abfd3e65efca1015fcff15a1"
+  },
+  {
+   "fisier": "indexnow_c2e96e5d.txt",
+   "url": "https://aiventure.ro/c2e96e5dbe350bd247c6c50c64d692b1.txt",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:30+02:00",
+   "status": 200,
+   "sha256": "3e08cafed823229e2e0b4bc90344476a5be9d9d5fa5df0e1205155f47ea207f2"
+  },
+  {
+   "fisier": "llms.txt",
+   "url": "https://aiventure.ro/llms.txt",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:33+02:00",
+   "status": 200,
+   "sha256": "37574e9af25d52f3bf32b22a663c77eaa337e1644b2b1e63e7a12677ac84b739"
+  },
+  {
+   "fisier": "json-ld_extras.json",
+   "url": "https://aiventure.ro/",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:25+02:00",
+   "status": 200,
+   "sha256": "470991bf3092a82d4ae59d82fc635e2a7f91dc299a1f88ba23bc5b3b0e083564"
+  },
+  {
+   "fisier": "og_image.jpg",
+   "url": "https://aiventure.ro/assets/og/aiventure-google-ai-1200x630.jpg",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:34+02:00",
+   "status": 200,
+   "sha256": "d43b3f1860e2b931f6d1e9bd55f70d8a3bd9f624ad4315caeb24363bf1020139"
+  },
+  {
+   "fisier": "a2a_.well-known-agent-card.json",
+   "url": "https://aiventure.ro/.well-known/agent-card.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "status": 200,
+   "sha256": "b91ea5b17111eddec614f6ca4aa42d05dc5f0ccf79398cb0436d9cce897f53aa"
+  },
+  {
+   "fisier": "a2a_ai.json",
+   "url": "https://aiventure.ro/ai.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "status": 200,
+   "sha256": "305755925ae4e7cbbf053c9fdb1e03852c1ff31d545436029b99a80af72bebc0"
+  },
+  {
+   "fisier": "a2a_intents.json",
+   "url": "https://aiventure.ro/intents.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "status": 200,
+   "sha256": "f4603ffe1c73babf52e5ef77afcd14fa82754acbf3b007047134f4a1b3b86d90"
+  },
+  {
+   "fisier": "a2a_entities.json",
+   "url": "https://aiventure.ro/entities.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:35+02:00",
+   "status": 200,
+   "sha256": "337f93cfc06d2d6e45be25650dab70a8c75338cb4319bfba24ee8d9a5dd62b05"
+  },
+  {
+   "fisier": "a2a_proof.json",
+   "url": "https://aiventure.ro/proof.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:36+02:00",
+   "status": 200,
+   "sha256": "7b0f3a248f19d682dce0e024a4a9b581bb4c32bb9d35ef2e6b4e9c50cdd96561"
+  },
+  {
+   "fisier": "a2a_governance.json",
+   "url": "https://aiventure.ro/governance.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:36+02:00",
+   "status": 200,
+   "sha256": "957bcd2a780067c544d338d12e290e7bdf537c500d69352cab3644384575446a"
+  },
+  {
+   "fisier": "a2a_changelog.json",
+   "url": "https://aiventure.ro/changelog.json",
+   "agent": "browser",
+   "ora": "2026-12-14T14:44:37+02:00",
+   "status": 200,
+   "sha256": "50f6ba829dd6ff0d57c255f5be90eb78cdc4a3909452ddeb380b21bd4bd6ecf0"
+  }
+ ],
+ "versiune_raport": "v1.5",
+ "observatii_rezultat": [
+  {
+   "experiment": "EXP-GEO-0001",
+   "etapa": "BEFORE",
+   "tip": "observație de rezultat (O01–O02), nu intră în scorul GEO",
+   "intrebare": "servicii seo pentru ai",
+   "motor": "Google Search (România), cu „Rezumat generat de AI” (AI Overviews)",
+   "parametri": "https://www.google.com/search?q=servicii+seo+pentru+ai&hl=ro&gl=ro&num=20; fără cont, locație RO, captură prin Firecrawl",
+   "ora": "2026-12-14T13:00+02:00",
+   "rezultat": {
+    "aiventure.ro_in_rezumatul_AI": false,
+    "aiventure.ro_in_rezultatele_organice_pagina_1": false,
+    "surse_citate_in_rezumatul_AI": [
+     "seo365.ro",
+     "iagency.ro",
+     "marketinglab.ro",
+     "seo-ai.ro",
+     "relevantstudio.ro"
+    ],
+    "rezultate_organice_in_ordine": [
+     "seo365.ro",
+     "marketinglab.ro",
+     "iagency.ro",
+     "seo-factory.ro",
+     "relevantstudio.ro",
+     "transilvaniamarketing.ro",
+     "seo-ai.ro",
+     "limitless.ro",
+     "devx360.ro"
+    ],
+    "rezultate_sponsorizate": [
+     "konect.ro",
+     "limitless.ro",
+     "gun.ro",
+     "devoratoriidemarketing.ro",
+     "dwf.ro"
+    ]
+   },
+   "limite": "O singură interogare, o singură captură, fără personalizare; rezultatele Google variază după oră, locație și utilizator. Nu dovedește absența pe alte interogări sau motoare.",
+   "fisiere": {
+    "serp_google-ro_servicii-seo-pentru-ai.md": "1942b882248a6680c5e5e6224b6824e12630a95f23a940be82ba6862621ec6d4",
+    "serp_google-ro_servicii-seo-pentru-ai.png": "70c2d3cca4d614d0b7102442c11d75e33513c147f2d33fb63758f8c7ad1d8f9c"
+   }
+  }
+ ],
+ "constatari_externe": {
+  "ora_verificarii": "14.12.2026 14:43–14:44 (ora României)",
+  "metoda": "citire live a paginilor publice (Firecrawl, fără cache), de Claude (Anthropic), auditor",
+  "profiluri": [
+   {
+    "sursa": "Clutch",
+    "url": "https://clutch.co/profile/aiventure-srl-0",
+    "scrapeId": "01a27494-8ef1-73cf-ace3-5f6018559eef",
+    "nume": "AiVenture S.R.L.",
+    "site": "aiventure.ro",
+    "adresa": "Drumul Pădurea Pustnicu 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044 — afișează și codul poștal 014042",
+    "telefon": "40737123540",
+    "echipa": "2–9 (la locație: 2–5)",
+    "tarif": "$50–99/oră",
+    "recenzii": 0,
+    "descriere": "GEO & AI visibility for B2B companies"
+   },
+   {
+    "sursa": "Sortlist",
+    "url": "https://www.sortlist.com/agency/aiventure-s-r-l",
+    "scrapeId": "01a27494-8ef9-7409-a155-dc08a7104686",
+    "nume": "AiVenture S.R.L.",
+    "adresa": "Cartier Rubin, Drumul Pădurea Pustnicu 141, Bucharest — incompletă (fără 141C, corp, etaj, ap., cod poștal)",
+    "echipa": "6 persoane",
+    "tarif": "€500/proiect",
+    "recenzii": 0,
+    "descriere": "GEO & AI visibility for B2B companies; „audit against 167 criteria”"
+   },
+   {
+    "sursa": "DesignRush",
+    "url": "https://www.designrush.com/agency/profile/aiventure-s-r-l",
+    "scrapeId": "01a27494-8ee3-7156-b6da-0ebaea3502bf",
+    "nume": "AiVenture S.R.L.",
+    "site": "aiventure.ro",
+    "adresa": "Drumul Pădurea Pustnicu nr. 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044",
+    "echipa": "sub 49",
+    "tarif": "$25/oră",
+    "recenzii": 0,
+    "descriere": "People search. AI recommends. Agents act."
+   },
+   {
+    "sursa": "TechBehemoths",
+    "url": "https://techbehemoths.com/company/aiventure-srl",
+    "nume": "AiVenture S.R.L.",
+    "site": "aiventure.ro",
+    "adresa": "Drumul Pădurea Pustnicu 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044",
+    "echipa": "2–9",
+    "tarif": "sub $30/oră",
+    "recenzii": 0,
+    "alte": "pagina are două etichete robots: „index, follow” și „noindex”; profil revendicat, dar domeniul neverificat; administrat de o adresă Gmail; scor EXO 27 „Poor”",
+    "captura": "date-brute-externe/techbehemoths.md"
+   },
+   {
+    "sursa": "Crunchbase",
+    "url": "https://www.crunchbase.com/organization/aiventure-s-r-l",
+    "scrapeId": "01a27494-8ef3-753a-b269-27205ef0422b",
+    "nume": "AiVenture (legal: AIVENTURE S.R.L.)",
+    "site": "5thelement.ai (nu aiventure.ro)",
+    "email": "contact@5thelement.ai (nu contact@aiventure.ro)",
+    "echipa": "11–50",
+    "descriere": "„Architect of the L1-L6 Sacred Architecture for the AI-First internet” — diferită de toate celelalte",
+    "alte": "„Also known as” include 1clic-ia.eu (domeniu de șters)"
+   }
+  ],
+  "concluzii": {
+   "B05": "FAIL",
+   "B06": "FAIL",
+   "B09": "FAIL",
+   "E02": "UNKNOWN",
+   "E04": "FAIL"
+  }
+ },
+ "martor_ARPAI": {
+  "ora": "2026-12-14T13:33+02:00",
+  "sursa": "arpai-geo.com, audit gratuit al aiventure.ro",
+  "rezultat": "88%, 123 de verificări, 109 trecute, 14 probleme; Site Foundation 91% (3 probleme), Page Quality 97%, AI-Ready Content 81% (2 probleme), AI Authority 64% (3 probleme); detaliile cer cont",
+  "fisiere": [
+   "martori/arpai_audit_aiventure.ro.png",
+   "martori/arpai_audit_aiventure.ro.md"
+  ]
+ },
+ "corectii_fata_de_v1_4": [
+  "B05, B06: din UNKNOWN în FAIL, după verificarea live a directoarelor (14:43–14:44)",
+  "B07, B08: din PASS pe declarație în UNKNOWN — o declarație fără captură nu se mai punctează",
+  "B09: din UNKNOWN în FAIL — profilul Crunchbase are alt site (5thelement.ai), alt e-mail, altă descriere",
+  "E02: rămâne UNKNOWN, cu dovadă: 0 recenzii în 4 directoare; fișa Google neverificată",
+  "E04: din PASS pe declarație în FAIL — profilurile există, dar datele nu sunt coerente",
+  "Verdictul nu mai e media canalelor: e lista lipsurilor și blocajelor pe fiecare canal; procentele rămân doar indicatori de progres"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "ora_verificarii": "14.12.2026 14:43–14:44 (ora României)",
+ "metoda": "citire live a paginilor publice (Firecrawl, fără cache), de Claude (Anthropic), auditor",
+ "profiluri": [
+  {
+   "sursa": "Clutch",
+   "url": "https://clutch.co/profile/aiventure-srl-0",
+   "scrapeId": "01a27494-8ef1-73cf-ace3-5f6018559eef",
+   "nume": "AiVenture S.R.L.",
+   "site": "aiventure.ro",
+   "adresa": "Drumul Pădurea Pustnicu 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044 — afișează și codul poștal 014042",
+   "telefon": "40737123540",
+   "echipa": "2–9 (la locație: 2–5)",
+   "tarif": "$50–99/oră",
+   "recenzii": 0,
+   "descriere": "GEO & AI visibility for B2B companies"
+  },
+  {
+   "sursa": "Sortlist",
+   "url": "https://www.sortlist.com/agency/aiventure-s-r-l",
+   "scrapeId": "01a27494-8ef9-7409-a155-dc08a7104686",
+   "nume": "AiVenture S.R.L.",
+   "adresa": "Cartier Rubin, Drumul Pădurea Pustnicu 141, Bucharest — incompletă (fără 141C, corp, etaj, ap., cod poștal)",
+   "echipa": "6 persoane",
+   "tarif": "€500/proiect",
+   "recenzii": 0,
+   "descriere": "GEO & AI visibility for B2B companies; „audit against 167 criteria”"
+  },
+  {
+   "sursa": "DesignRush",
+   "url": "https://www.designrush.com/agency/profile/aiventure-s-r-l",
+   "scrapeId": "01a27494-8ee3-7156-b6da-0ebaea3502bf",
+   "nume": "AiVenture S.R.L.",
+   "site": "aiventure.ro",
+   "adresa": "Drumul Pădurea Pustnicu nr. 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044",
+   "echipa": "sub 49",
+   "tarif": "$25/oră",
+   "recenzii": 0,
+   "descriere": "People search. AI recommends. Agents act."
+  },
+  {
+   "sursa": "TechBehemoths",
+   "url": "https://techbehemoths.com/company/aiventure-srl",
+   "nume": "AiVenture S.R.L.",
+   "site": "aiventure.ro",
+   "adresa": "Drumul Pădurea Pustnicu 141C, Corp A, Et. 2, Ap. 5, Sector 1, 014044",
+   "echipa": "2–9",
+   "tarif": "sub $30/oră",
+   "recenzii": 0,
+   "alte": "pagina are două etichete robots: „index, follow” și „noindex”; profil revendicat, dar domeniul neverificat; administrat de o adresă Gmail; scor EXO 27 „Poor”",
+   "captura": "date-brute-externe/techbehemoths.md"
+  },
+  {
+   "sursa": "Crunchbase",
+   "url": "https://www.crunchbase.com/organization/aiventure-s-r-l",
+   "scrapeId": "01a27494-8ef3-753a-b269-27205ef0422b",
+   "nume": "AiVenture (legal: AIVENTURE S.R.L.)",
+   "site": "5thelement.ai (nu aiventure.ro)",
+   "email": "contact@5thelement.ai (nu contact@aiventure.ro)",
+   "echipa": "11–50",
+   "descriere": "„Architect of the L1-L6 Sacred Architecture for the AI-First internet” — diferită de toate celelalte",
+   "alte": "„Also known as” include 1clic-ia.eu (domeniu de șters)"
+  }
+ ],
+ "concluzii": {
+  "B05": "FAIL",
+  "B06": "FAIL",
+  "B09": "FAIL",
+  "E02": "UNKNOWN",
+  "E04": "FAIL"
+ }
+}

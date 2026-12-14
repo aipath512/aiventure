@@ -1,0 +1,56 @@
+{
+ "indexnow_chei": [
+  "7a359604319b9e8555c8fe3074d402c7",
+  "c2e96e5dbe350bd247c6c50c64d692b1"
+ ],
+ "B07": {
+  "status": "UNKNOWN",
+  "dovada": "fișa Google nu a putut fi verificată de auditor; există doar declarația proprietarului (1–2 dec 2026); de confirmat cu captură",
+  "confirmare": "declarație fără captură — nu se punctează"
+ },
+ "B08": {
+  "status": "UNKNOWN",
+  "dovada": "pagina LinkedIn a firmei nu a putut fi verificată de auditor (cere autentificare); există doar declarația proprietarului (1 dec 2026); de confirmat cu captură",
+  "confirmare": "declarație fără captură — nu se punctează"
+ },
+ "E01": {
+  "status": "FAIL",
+  "dovada": "nicio publicație independentă despre firmă cunoscută la data auditului",
+  "confirmare": "audit 14 dec 2026 + declarația proprietarului (oct 2026)"
+ },
+ "E04": {
+  "status": "FAIL",
+  "dovada": "profiluri active în Clutch, Sortlist, DesignRush, TechBehemoths, Crunchbase, dar datele nu sunt coerente (vezi B05, B06); TechBehemoths are și eticheta noindex, domeniu neverificat",
+  "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44 (corectează PASS-ul din BEFORE v1.4, dat pe declarație)"
+ },
+ "M01": {
+  "status": "PASS",
+  "dovada": "Search Console activ (alerte primite pe contul Google al proprietarului, 3–14 dec 2026); acces la Bing Webmaster Tools declarat",
+  "confirmare": "e-mailuri Search Console + declarația proprietarului, 14 dec 2026"
+ },
+ "M03": {
+  "status": "PASS",
+  "dovada": "contul Google al proprietarului proprietar principal al fișei Google din 2 dec 2026",
+  "confirmare": "declarația proprietarului, 2 dec 2026"
+ },
+ "B05": {
+  "status": "FAIL",
+  "dovada": "NAP diferit în surse externe: Sortlist are adresa incompletă (Pustnicu 141, fără 141C/corp/etaj/ap./cod); Clutch afișează și codul 014042; Crunchbase are site-ul 5thelement.ai și e-mailul contact@5thelement.ai",
+  "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44 (constatari-externe.json)"
+ },
+ "B06": {
+  "status": "FAIL",
+  "dovada": "descriere și date diferite: Crunchbase „L1-L6 Sacred Architecture”, 11–50 angajați; Sortlist „167 criteria”, 6 persoane; Clutch 2–9 (2–5 la locație), $50–99/oră; DesignRush sub 49, $25/oră; TechBehemoths 2–9, sub $30/oră",
+  "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44"
+ },
+ "B09": {
+  "status": "FAIL",
+  "dovada": "profilul Crunchbase există, dar site-ul e 5thelement.ai, nu aiventure.ro; e-mail contact@5thelement.ai; descriere diferită de site",
+  "confirmare": "verificare live a auditorului, 14.12.2026 14:44"
+ },
+ "E02": {
+  "status": "UNKNOWN",
+  "dovada": "0 recenzii în Clutch, Sortlist, DesignRush și TechBehemoths; recenziile de pe fișa Google nu au fost verificate",
+  "confirmare": "verificare live a auditorului, 14.12.2026 14:43–14:44"
+ }
+}
