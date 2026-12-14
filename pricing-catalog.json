@@ -618,7 +618,7 @@
       "item": {
         "@type": "Offer",
         "sku": "GEO-01",
-        "name": "Verificarea vizibilității Google și AI",
+        "name": "Verificare profesională GEO",
         "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
         "url": "https://aiventure.ro/servicii-geo/#s1",
         "seller": {
@@ -627,7 +627,7 @@
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Service",
-          "name": "Verificarea vizibilității Google și AI",
+          "name": "Verificare profesională GEO",
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
           "provider": {
