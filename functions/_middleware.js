@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.39 (2026-12-14) · sesiunea 0008H: un singur catalog de ofertă — nodul vechi „#offercatalog” scris de mână în pagini e scos, trimiterile spre el duc la pricing-catalog.json#catalog.
 // v1.38 (2026-12-14) · sesiunea 0008H: Person (Founder & CEO, domenii, ORCID, LinkedIn) + Book (CEO Cockpit, The Three Webs) + Report/ScholarlyArticle (Zenodo) pe fiecare pagină, cu relații bidirecționale author ↔ @reverse.author; Organization.sameAs + LinkedIn 138484430 și showcase 112224768.
 // v1.37 (2026-12-14): meniul RO — „SEO Educativ”, „AEO Educativ”, „AIO Educativ” (înainte trei linkuri diferite cu aceeași etichetă „Educativ”).
 // v1.36 (2026-12-13): coordonatele sediului (firma.sediu.geo din masterul aiventure-identity v1.22) în Organization.geo.
@@ -87,6 +88,7 @@ const WEBSITE_ID = SITE + "/#website";
 const BLOG_ID = SITE + "/blog/#blog";
 const OG_IMAGE = SITE + "/assets/og/aiventure-a2a-1200x630.png";
 const CATALOG_ID = SITE + "/pricing-catalog.json#catalog";
+const OLD_CATALOG_ID = SITE + "/#offercatalog"; // v1.39: catalogul vechi scris de mână în pagini — scos, trimiterile duc la CATALOG_ID
 // Oferte scrise de mână cu alt @id decât cel din catalog -> @id-ul din catalog (aceeași ofertă).
 const OFFER_ALIAS = {
   "https://aiventure.ro/contabili/#offer-plan-anual": "https://aiventure.ro/contabili/#offer-site-asistent-ai-anual",
@@ -302,6 +304,7 @@ function cleanLd(text, ids) {
     if (Array.isArray(n)) { const a = n.map(walk).filter((x) => x !== null); a.forEach((x, i) => { if (x && x["@type"] === "ListItem" && x.position != null) x.position = i + 1; }); return a; }
     if (!n || typeof n !== "object") return n;
     const id = n["@id"];
+    if (id === OLD_CATALOG_ID) return Object.keys(n).length > 1 ? null : { "@id": CATALOG_ID }; // v1.39: un singur catalog (pricing-catalog.json#catalog)
     if ((id === ORG_ID || id === WEBSITE_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
     if (isOffer(n["@type"])) {
       let ref = OFFER_ALIAS[id] || id;
