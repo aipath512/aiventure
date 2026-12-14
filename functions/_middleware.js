@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.37 (2026-12-14): meniul RO — „SEO Educativ”, „AEO Educativ”, „AIO Educativ” (înainte trei linkuri diferite cu aceeași etichetă „Educativ”).
 // v1.36 (2026-12-13): coordonatele sediului (firma.sediu.geo din masterul aiventure-identity v1.22) în Organization.geo.
 // v1.35 (2026-12-13): fișa Google Business (profiluri.google_business din masterul aiventure-identity v1.21) în sameAs + hasMap.
 // v1.34 (2026-12-13): telefonul firmei (contact.telefon din masterul aiventure-identity) în nodul Organization.
@@ -506,11 +507,11 @@ body.aiv-nav-locked{overflow:hidden}
 // Sursa unică de navigație pentru ambele prezentări: mega-menu și drawer.
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
-    {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["Educativ","/seo/"],["Servicii SEO","/seo/"]]},
+    {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["SEO Educativ","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
-    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
+    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["AEO Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
-    {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["Educativ","/aio/"],["Servicii AIO","/aio/"]]},
+    {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["AIO Educativ","/aio/"],["Servicii AIO","/aio/"]]},
     {title:"ON-SITE",href:"/seo/#faq",group:"Optimizare & autoritate"},
     {title:"ON-PAGE",href:"/seo/#faq",group:"Optimizare & autoritate"},
     {title:"OFF-PAGE",href:"/seo/#faq",group:"Optimizare & autoritate"}
