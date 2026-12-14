@@ -1,0 +1,8154 @@
+{
+ "nume": "4-AI GEO Tech Signals",
+ "versiune": "1.4",
+ "sesiune": "0008H",
+ "data_sesiune": "2026-12-14",
+ "stare_sesiune": "H = înghețată",
+ "definitie": "GEO tehnic complet, multi-AI, multi-pilon = ansamblul verificabil al condițiilor tehnice aflate sub controlul sau influența firmei care îi permit să fie găsită, înțeleasă corect, citată și recomandată de motoarele de căutare și de răspuns generativ, pe patru piloni: Google (Google Search, AI Overviews, AI Mode, Gemini), Microsoft (Bing, Copilot), AI (ChatGPT, Claude, Perplexity) și A2A (agenți care descoperă, interoghează și tranzacționează cu firma de la mașină la mașină). Se măsoară separat pe fiecare pilon, cu puncte blocante (NO-GO), dovezi datate și referințe active bidirecționale entitate → relație → entitate. Scopul: vizibilitatea firmei. Pregătirea tehnică se garantează; rezultatul (menționare → citare → recomandare) se măsoară, nu se promite.",
+ "reguli": {
+  "scor_pe_canal": "suma ponderilor PASS / suma ponderilor aplicabile × 100",
+  "pilon": "Google = canalele Google Search, AI Overviews, AI Mode, Gemini; Microsoft = Copilot; AI = ChatGPT, Claude, Perplexity; scorul fiecărui pilon = media canalelor lui (folosit pentru pragul minim)",
+  "scor_GEO": "media celor 8 canale, egale între ele (varianta A, decizia din 14 dec 2026): Google cântărește 4/8, AI 3/8, Microsoft 1/8",
+  "acceptare": "scor GEO ≥ 90% ȘI fiecare pilon ≥ 80% ȘI fiecare canal ≥ 80% ȘI zero NO-GO",
+  "A2A": "pilonul A2A are verdict propriu (≥ 80%, zero NO-GO) pe axa ADI și NU se adună niciodată cu scorul GEO (decizia din 24 aug 2026, reconfirmată la 14 dec 2026)",
+  "trei_numere": "scor verificat (UNKNOWN = FAIL), scor posibil (UNKNOWN = PASS), acoperire",
+  "comparatie": "BEFORE și AFTER doar în aceeași sesiune (același SHA-256)",
+  "acoperire": "pondere verificată (PASS sau FAIL cu dovadă) ÷ pondere aplicabilă × 100, pe canal și pe total",
+  "puncte_manuale": "un punct MANUAL blocant fără confirmare = NO-GO temporar, cu termen de 14 zile; se acceptă dovezi alternative (captură datată, jurnal de server, test sintetic cu agentul robotului)",
+  "certitudine": "fiecare rezultat e marcat „sigur” sau „euristic”; un FAIL euristic se confirmă de un om înainte să intre în planul de acțiuni",
+  "masurare": "secțiunea M (pregătire de măsurare) și rezultatele O01–O04 nu intră în scorul GEO",
+  "urma_de_audit": "fiecare punct verificat are: URL, ora, status, dovadă (fragment sau fișier), certitudine, confirmare",
+  "sectiuni": "A acces și indexare · B entitate și identitate · C conținut citabil · D rezervată (fișierele AI au trecut în pilonul A2A, llms.txt în A21) · E încredere externă · F previzualizare · M pregătire de măsurare · O rezultate observate · X pilonul A2A",
+  "exemple": "exemplele sunt din cazul pilot aiventure.ro; la alte firme se înlocuiesc cu datele lor"
+ },
+ "canale": {
+  "GS": "Google Search",
+  "AIO": "Google AI Overviews",
+  "AIM": "Google AI Mode",
+  "GEM": "Google Gemini",
+  "CGPT": "ChatGPT (OpenAI)",
+  "CLA": "Claude (Anthropic)",
+  "PPX": "Perplexity",
+  "COP": "Microsoft Copilot (Bing)"
+ },
+ "piloni": {
+  "P-GOOGLE": {
+   "nume": "Pilonul Google",
+   "canale": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM"
+   ]
+  },
+  "P-MICROSOFT": {
+   "nume": "Pilonul Microsoft",
+   "canale": [
+    "COP"
+   ]
+  },
+  "P-AI": {
+   "nume": "Pilonul AI",
+   "canale": [
+    "CGPT",
+    "CLA",
+    "PPX"
+   ]
+  },
+  "P-A2A": {
+   "nume": "Pilonul A2A (agent către agent)",
+   "canale": []
+  }
+ },
+ "puncte_GEO": [
+  {
+   "id": "A01",
+   "nume": "Pagina răspunde, e indexabilă și sigură",
+   "verifica": "HTTP 200 pe HTTPS, certificat TLS valid, fără conținut mixt, fără noindex (meta sau X-Robots-Tag)",
+   "tip": "AUTO",
+   "actiune": "Repară statusul, certificatul și noindex",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 3
+   },
+   "no_go": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM",
+    "CGPT",
+    "CLA",
+    "PPX",
+    "COP"
+   ],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "SEO · HTTPS, Index Coverage",
+   "termeni": [
+    "T-NOINDEX",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · serverul / pagina",
+   "exemple": [
+    "https://aiventure.ro/ răspunde 200 pe HTTPS, fără noindex",
+    "Certificatul TLS e valid și nu expiră în următoarele 30 de zile",
+    "Antetul X-Robots-Tag nu conține „noindex” pe paginile de servicii"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A02",
+   "nume": "Același conținut pentru oameni și roboți",
+   "verifica": "Textul principal servit cu agentul fiecărui robot de căutare (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) coincide cu cel servit unui browser; varianta servită după IP nu se poate detecta din afară",
+   "tip": "AUTO euristic",
+   "actiune": "Elimină orice variantă servită doar roboților; JSON-LD descrie doar conținutul vizibil",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 3
+   },
+   "no_go": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM",
+    "CGPT",
+    "CLA",
+    "PPX",
+    "COP"
+   ],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "Google spam policies (cloaking)",
+   "termeni": [
+    "T-CLOAK",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · pagina servită roboților",
+   "exemple": [
+    "Googlebot și un browser primesc același text principal",
+    "Nu există o versiune „pentru AI” ascunsă oamenilor",
+    "JSON-LD descrie doar serviciile scrise și pe pagină"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A03",
+   "nume": "Googlebot permis",
+   "verifica": "robots.txt nu blochează Googlebot",
+   "tip": "AUTO",
+   "actiune": "Permite Googlebot în robots.txt",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 0
+   },
+   "no_go": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-17",
+   "termeni": [
+    "T-ROBOT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Google · robots.txt",
+   "exemple": [
+    "Nu există „User-agent: Googlebot / Disallow: /”",
+    "Regula „User-agent: *” nu blochează paginile de servicii",
+    "/api/ poate fi blocat, paginile publice nu"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A04",
+   "nume": "Bingbot permis",
+   "verifica": "robots.txt nu blochează Bingbot",
+   "tip": "AUTO",
+   "actiune": "Permite Bingbot în robots.txt",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 3
+   },
+   "no_go": [
+    "COP"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-17",
+   "termeni": [
+    "T-ROBOT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Microsoft · robots.txt",
+   "exemple": [
+    "Bingbot nu e blocat de o regulă generică",
+    "Paginile de servicii sunt permise lui Bingbot",
+    "Testul robots.txt din Bing Webmaster Tools arată „Allowed”"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A05",
+   "nume": "OAI-SearchBot permis",
+   "verifica": "robots.txt nu blochează OAI-SearchBot (căutarea ChatGPT)",
+   "tip": "AUTO",
+   "actiune": "User-agent: OAI-SearchBot / Allow: /",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 3,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 0
+   },
+   "no_go": [
+    "CGPT"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-17",
+   "termeni": [
+    "T-ROBOT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "AI (ChatGPT) · robots.txt",
+   "exemple": [
+    "„User-agent: OAI-SearchBot / Allow: /”",
+    "GPTBot poate fi blocat separat, fără a afecta căutarea ChatGPT",
+    "După modificare, ChatGPT o aplică în circa 24 de ore (sursa: documentația OpenAI despre roboți)"
+   ],
+   "sursa_exemplu": "https://developers.openai.com/api/docs/bots",
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A06",
+   "nume": "Claude-SearchBot permis",
+   "verifica": "robots.txt nu blochează Claude-SearchBot (indexarea pentru căutarea Claude)",
+   "tip": "AUTO",
+   "actiune": "User-agent: Claude-SearchBot / Allow: /",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 0,
+    "CLA": 3,
+    "PPX": 0,
+    "COP": 0
+   },
+   "no_go": [
+    "CLA"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-17",
+   "termeni": [
+    "T-ROBOT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "AI (Claude) · robots.txt",
+   "exemple": [
+    "„User-agent: Claude-SearchBot / Allow: /”",
+    "ClaudeBot (antrenare) e o decizie separată",
+    "Nicio regulă „Disallow: /” sub „User-agent: *” care să-l prindă"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A07",
+   "nume": "PerplexityBot permis",
+   "verifica": "robots.txt nu blochează PerplexityBot",
+   "tip": "AUTO",
+   "actiune": "User-agent: PerplexityBot / Allow: /",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 3,
+    "COP": 0
+   },
+   "no_go": [
+    "PPX"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-17",
+   "termeni": [
+    "T-ROBOT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "AI (Perplexity) · robots.txt",
+   "exemple": [
+    "„User-agent: PerplexityBot / Allow: /”",
+    "IP-urile PerplexityBot nu sunt blocate în firewall",
+    "Paginile cu prețuri sunt permise"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A08",
+   "nume": "Site inclus în funcțiile AI Google (GSC)",
+   "verifica": "Setarea Search Console „Search generative AI” nu e „Exclude” (implicit: inclus); fără confirmare: NO-GO temporar (vezi regula punctelor manuale)",
+   "tip": "MANUAL",
+   "actiune": "Search Console → Settings → Search generative AI → Include; proprietarul trimite captura",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 0,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 0
+   },
+   "no_go": [
+    "AIO",
+    "AIM"
+   ],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "Search Console · Search generative AI",
+   "termeni": [
+    "T-GSC",
+    "T-GENAI",
+    "T-TEMP",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Google · Search Console → Settings",
+   "exemple": [
+    "Setarea „Search generative AI” = Include",
+    "Proprietatea de domeniu aiventure.ro nu are suprascriere „Exclude”",
+    "Captură de ecran salvată ca dovadă, cu dată"
+   ],
+   "depinde_de": [
+    "M01"
+   ],
+   "justificare": "Setarea din Search Console privește doar AI Overviews și AI Mode; Excludere = absență totală acolo, deci NO-GO.",
+   "certitudine": "euristic"
+  },
+  {
+   "id": "A09",
+   "nume": "Fragmentele permise",
+   "verifica": "Fără nosnippet / max-snippet:0 și fără data-nosnippet pe conținutul principal",
+   "tip": "AUTO",
+   "actiune": "Scoate restricțiile de fragment de pe conținutul de citat",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 3
+   },
+   "no_go": [
+    "AIO",
+    "AIM",
+    "GEM",
+    "COP"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "Robots meta",
+   "termeni": [
+    "T-NOSNIP",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Google, Microsoft · meta robots din <head>",
+   "exemple": [
+    "Fără <meta name=\"robots\" content=\"nosnippet\">",
+    "Fără max-snippet:0",
+    "data-nosnippet doar pe zone private, nu pe ofertă"
+   ],
+   "justificare": "AI Overviews, AI Mode, Gemini și Copilot afișează direct fragmente din pagină: nosnippet le blochează complet, deci NO-GO. ChatGPT, Claude și Perplexity citează și pe baza propriei preluări a paginii, deci acolo contează (pondere 2), dar nu blochează.",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A10",
+   "nume": "Conținutul principal e în HTML",
+   "verifica": "Textul principal există în HTML-ul primit, fără rulare JavaScript",
+   "tip": "AUTO",
+   "actiune": "Randare pe server sau HTML static",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "AIO · Content Indexability by LLMs",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · HTML-ul paginii",
+   "exemple": [
+    "Textul ofertei apare în sursa paginii (Ctrl+U)",
+    "Prețurile nu se încarcă doar prin JavaScript",
+    "Întrebările frecvente sunt în HTML, nu doar într-un widget"
+   ],
+   "justificare": "Roboții ChatGPT, Claude și Perplexity nu rulează JavaScript în mod constant: textul încărcat doar prin JavaScript le rămâne invizibil (pondere 3). Googlebot și Bingbot randează JavaScript (pondere 2).",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A11",
+   "nume": "Sitemap XML valid",
+   "verifica": "sitemap.xml declarat în robots.txt, valid, conține pagina, cu lastmod",
+   "tip": "AUTO",
+   "actiune": "Generează sitemap.xml cu lastmod și declară-l",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "SEO · XML Sitemap Quality",
+   "termeni": [
+    "T-SITEMAP",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · /sitemap.xml",
+   "exemple": [
+    "Sitemap declarat în robots.txt",
+    "Fiecare pagină are <lastmod> real",
+    "Paginile noindex nu apar în sitemap"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A12",
+   "nume": "Adresă canonică unică",
+   "verifica": "Un singur rel=canonical, absolut, auto-referențial, identic cu sitemap",
+   "tip": "AUTO",
+   "actiune": "Corectează canonical și redirecționările",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-27",
+   "termeni": [
+    "T-CANON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · <head>",
+   "exemple": [
+    "<link rel=\"canonical\" href=\"https://aiventure.ro/\">",
+    "Varianta fără „/” final redirecționează 301",
+    "Adresa din sitemap = adresa canonică"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A13",
+   "nume": "IndexNow activ",
+   "verifica": "Fișierul cheie IndexNow accesibil la rădăcină",
+   "tip": "AUTO",
+   "actiune": "Publică cheia și trimite URL-urile la fiecare modificare",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "Bing Webmaster Guidelines",
+   "termeni": [
+    "T-INDEXNOW",
+    "T-BWT",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Microsoft · fișierul cheie la rădăcină",
+   "exemple": [
+    "Fișierul <cheie>.txt accesibil la rădăcina site-ului",
+    "La fiecare pagină nouă, URL-ul e trimis prin IndexNow",
+    "Raportul IndexNow din Bing Webmaster Tools arată trimiterile"
+   ],
+   "justificare": "IndexNow grăbește indexarea Bing (deci Copilot), nu e criteriu de vizibilitate în sine: pondere 1.",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A15",
+   "nume": "Google-Extended permis",
+   "verifica": "robots.txt nu blochează Google-Extended (controlează antrenarea Gemini și sursele din Gemini Apps și Vertex AI)",
+   "tip": "AUTO",
+   "actiune": "Permite Google-Extended; blocarea scoate site-ul din sursele Gemini",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 3,
+    "CGPT": 0,
+    "CLA": 0,
+    "PPX": 0,
+    "COP": 0
+   },
+   "no_go": [
+    "GEM"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "Google-Extended documentation (NOU)",
+   "termeni": [
+    "T-GEXT",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Google (Gemini) · robots.txt",
+   "exemple": [
+    "Nu există „User-agent: Google-Extended / Disallow: /”",
+    "Pluginurile „block AI” nu l-au adăugat pe ascuns",
+    "Decizia e documentată: Gemini poate folosi site-ul ca sursă"
+   ],
+   "justificare": "Google-Extended privește doar Gemini (antrenare și surse în Gemini Apps / Vertex AI). Nu are niciun efect asupra Google Search, AI Overviews și AI Mode, care depind de Googlebot (A03).",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A16",
+   "nume": "Agenții la cererea utilizatorului permiși",
+   "verifica": "robots.txt nu blochează ChatGPT-User, Claude-User, Perplexity-User",
+   "tip": "AUTO",
+   "actiune": "Permite agenții care deschid pagina la cererea unui utilizator",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 0
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "OpenAI · Anthropic · Perplexity docs (NOU)",
+   "termeni": [
+    "T-USERAG",
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "AI · robots.txt",
+   "exemple": [
+    "ChatGPT-User nu e blocat",
+    "Claude-User nu e blocat",
+    "Perplexity-User nu e blocat în firewall"
+   ],
+   "justificare": "Agenții la cerere deschid pagina doar când un utilizator cere asta; contează pentru ChatGPT, Claude, Perplexity (pondere 2), dar nu decid indexarea.",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A17",
+   "nume": "Acces efectiv, nu doar declarat",
+   "verifica": "Cu agentul fiecărui robot de căutare (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) și al fiecărui agent la cerere (ChatGPT-User, Claude-User, Perplexity-User), pagina răspunde 200, fără pagină de verificare umană, 403 sau 429",
+   "tip": "AUTO",
+   "actiune": "Excepții în firewall / Bot Fight Mode pentru roboții verificați",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 3
+   },
+   "no_go": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM",
+    "CGPT",
+    "CLA",
+    "PPX",
+    "COP"
+   ],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "Cloudflare · ChatGPT, Gemini (NOU)",
+   "termeni": [
+    "T-WAF",
+    "T-CLARITY",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · CDN / firewall",
+   "exemple": [
+    "Bot Fight Mode are excepții pentru roboții verificați",
+    "Niciun robot de căutare nu primește 403 sau 429",
+    "Clarity Bot Activity arată accesări reușite de la OAI-SearchBot"
+   ],
+   "justificare": "Testul cu agentul declarat dovedește că CDN-ul nu blochează după nume. Blocarea după IP se vede doar în jurnale (A20).",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A18",
+   "nume": "Redirecționări directe",
+   "verifica": "Cel mult o redirecționare, 301, direct spre adresa canonică (lanțul mai lung e problemă de igienă, nu blocaj)",
+   "tip": "AUTO",
+   "actiune": "Înlocuiește lanțurile cu o singură redirecționare 301",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "SEO · HTTPS Redirect Chain (NOU v1.4, din A01)",
+   "termeni": [
+    "T-CANON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · serverul / CDN",
+   "exemple": [
+    "http://aiventure.ro → https://aiventure.ro/ într-un singur pas 301",
+    "O pagină mutată redirecționează direct, nu prin 3 adrese",
+    "Varianta fără „/” final ajunge la canonică printr-un singur 301"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "A19",
+   "nume": "robots.txt accesibil și valid",
+   "verifica": "/robots.txt răspunde 200 (sau 404 = totul permis), nu 5xx; sintaxă validă; grupurile User-agent se citesc fără erori",
+   "tip": "AUTO",
+   "actiune": "Repară fișierul robots.txt și răspunsul serverului",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 3
+   },
+   "no_go": [
+    "GS",
+    "AIO",
+    "AIM",
+    "GEM",
+    "CGPT",
+    "CLA",
+    "PPX",
+    "COP"
+   ],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "RFC 9309 · Google robots.txt (NOU v1.4)",
+   "termeni": [
+    "T-ROBOTS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · /robots.txt",
+   "justificare": "Un robots.txt care răspunde cu eroare de server (5xx) e tratat de Google ca interdicție totală; A03–A07 depind de el.",
+   "exemple": [
+    "https://aiventure.ro/robots.txt răspunde 200",
+    "Fiecare grup începe cu „User-agent:”",
+    "Linia „Sitemap:” are adresă absolută"
+   ],
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "A20",
+   "nume": "Dovada accesului din jurnale",
+   "verifica": "Microsoft Clarity Bot Activity sau jurnalele Cloudflare arată accesări reușite (200) de la roboții de căutare în ultimele 30 de zile",
+   "tip": "MANUAL",
+   "actiune": "Exportă jurnalele / captura Clarity și atașează-le la audit",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "Cloudflare · Microsoft Clarity (NOU v1.4, din A17)",
+   "termeni": [
+    "T-WAF",
+    "T-CLARITY",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · CDN / Clarity",
+   "justificare": "Singura dovadă că roboții reali, de pe IP-urile lor, nu sunt blocați. Nu blochează scorul: lipsa jurnalelor nu înseamnă blocaj.",
+   "exemple": [
+    "Clarity → AI Visibility → Bot Activity arată OAI-SearchBot cu 200",
+    "Jurnalul Cloudflare: Bingbot fără 403 în ultimele 30 de zile",
+    "Captură datată, atașată la pachetul BEFORE"
+   ],
+   "certitudine": "euristic",
+   "depinde_de": []
+  },
+  {
+   "id": "A21",
+   "nume": "llms.txt prezent și coerent",
+   "verifica": "/llms.txt răspunde 200, e text Markdown, rezumă firma și trimite spre paginile importante, coerent cu site-ul",
+   "tip": "AUTO euristic",
+   "actiune": "Publică llms.txt din masterul de identitate",
+   "ponderi": {
+    "GS": 0,
+    "AIO": 0,
+    "AIM": 0,
+    "GEM": 0,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 0
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-29 · llmstxt.org (mutat din AIO și din A2A, decizia din 14 dec 2026)",
+   "termeni": [
+    "T-LLMS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "AI · /llms.txt",
+   "justificare": "Semnal GEO emergent: Google declară că îl ignoră (pondere 0 pe Google), Microsoft nu l-a documentat (0 pe Copilot); pe ChatGPT, Claude și Perplexity pondere 1, efect nedovedit încă.",
+   "exemple": [
+    "https://aiventure.ro/llms.txt cu rezumatul firmei",
+    "Lista paginilor de servicii cu adresele lor",
+    "Aceleași date (CUI, adresă, servicii) ca pe site"
+   ],
+   "certitudine": "euristic",
+   "depinde_de": []
+  },
+  {
+   "id": "B01",
+   "nume": "Datele legale ale firmei pe pagină",
+   "verifica": "Denumire legală, CUI, adresă, telefon vizibile în text",
+   "tip": "AUTO",
+   "actiune": "Afișează datele legale în subsol",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "Regula AiVenture · GEO-24",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii (subsol)",
+   "exemple": [
+    "„AiVenture S.R.L. · CUI 51415878” vizibil",
+    "Adresa: Drumul Pădurea Pustnicu 141C, București",
+    "Telefonul +40 737 123 540 vizibil"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B02",
+   "nume": "Schema Organization completă",
+   "verifica": "legalName, vatID/taxID, address, telephone, email, logo, founder, sameAs",
+   "tip": "AUTO",
+   "actiune": "Completează nodul Organization unic",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-24",
+   "termeni": [
+    "T-SCHEMA",
+    "T-JSONLD",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · JSON-LD Organization",
+   "exemple": [
+    "legalName, vatID, address completate",
+    "logo și founder completate",
+    "sameAs spre profilurile reale"
+   ],
+   "justificare": "Google spune că datele structurate nu sunt cerute pentru funcțiile AI (pondere 1 pe Google); pentru ceilalți ele ajută identificarea firmei (pondere 2).",
+   "certitudine": "sigur",
+   "depinde_de": []
+  },
+  {
+   "id": "B03",
+   "nume": "Graf de entități legat prin @id",
+   "verifica": "Organization, WebSite, WebPage, Service, Person legate prin @id",
+   "tip": "AUTO",
+   "actiune": "Unifică JSON-LD într-un singur @graph",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-21",
+   "termeni": [
+    "T-JSONLD",
+    "T-ID",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · JSON-LD @graph",
+   "exemple": [
+    "Organization ↔ WebSite ↔ WebPage legate prin @id",
+    "Service are provider = @id-ul firmei",
+    "Person are worksFor = @id-ul firmei"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B04",
+   "nume": "sameAs spre profiluri externe",
+   "verifica": "Profiluri externe în sameAs care răspund și aparțin firmei (numărul minim e convenție)",
+   "tip": "AUTO euristic",
+   "actiune": "Adaugă doar profilurile reale ale firmei",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-04",
+   "termeni": [
+    "T-SAMEAS",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · JSON-LD sameAs",
+   "exemple": [
+    "LinkedIn al firmei",
+    "Crunchbase",
+    "Fișa Google Business Profile"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B05",
+   "nume": "Nume, adresă, telefon identice extern",
+   "verifica": "NAP identic pe site, fișa Google, LinkedIn, directoare",
+   "tip": "EXTERN",
+   "actiune": "Aliniază NAP pe fiecare profil",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "GEO-15",
+   "termeni": [
+    "T-NAP",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · profiluri externe",
+   "exemple": [
+    "Aceeași adresă pe Clutch și pe fișa Google",
+    "Același telefon pe LinkedIn și pe site",
+    "Aceeași denumire „AiVenture S.R.L.” în toate directoarele"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B06",
+   "nume": "Brand descris la fel peste tot",
+   "verifica": "Același nume, grafie și descriere scurtă pe site și pe profiluri",
+   "tip": "EXTERN",
+   "actiune": "Un paragraf standard, identic peste tot",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "GEO-26",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · site + profiluri",
+   "exemple": [
+    "Aceeași descriere scurtă pe site, LinkedIn, Crunchbase",
+    "Aceeași grafie „AiVenture”",
+    "Același logo peste tot"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B07",
+   "nume": "Fișa Google a firmei (GBP)",
+   "verifica": "Fișă verificată, categorie corectă, site canonic, produse aliniate cu site-ul; NA doar pentru firmele fără sediu sau zonă de deservire eligibilă pentru fișa Google",
+   "tip": "EXTERN",
+   "actiune": "Completează și aliniază fișa Google",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "GEO-19",
+   "termeni": [
+    "T-GBP",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Google · fișa Google Business Profile",
+   "exemple": [
+    "Fișă verificată, categoria corectă",
+    "Site-ul din fișă = aiventure.ro",
+    "Produsele și prețurile din fișă = cele de pe site"
+   ],
+   "justificare": "Fișa Google alimentează direct Google Search, AI Overviews, AI Mode și Gemini (pondere 2); ceilalți o văd doar indirect (pondere 1).",
+   "certitudine": "euristic",
+   "depinde_de": []
+  },
+  {
+   "id": "B08",
+   "nume": "Pagina LinkedIn a firmei",
+   "verifica": "Pagină cu site-ul canonic și descriere coerentă",
+   "tip": "EXTERN",
+   "actiune": "Aliniază pagina LinkedIn",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "C",
+   "referinta": "GEO-22",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · LinkedIn",
+   "exemple": [
+    "Pagina firmei are site-ul aiventure.ro",
+    "Descrierea coincide cu site-ul",
+    "Fondatorul e legat de pagina firmei"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B09",
+   "nume": "Profil Crunchbase",
+   "verifica": "Profil cu site canonic, sediu, fondatori; NA pentru firmele din afara zonei tehnologie / startup",
+   "tip": "EXTERN",
+   "actiune": "Creează sau completează profilul",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "C",
+   "referinta": "GEO-02",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · Crunchbase",
+   "exemple": [
+    "Profil cu site canonic",
+    "Sediu în București",
+    "Fondator menționat"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B10",
+   "nume": "Intrare Wikidata / Wikipedia",
+   "verifica": "Doar pentru firme cu notabilitate reală; NA pentru AiVenture (decizie 18 nov 2026)",
+   "tip": "EXTERN",
+   "actiune": "La alte firme, doar cu notabilitate reală",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "L",
+   "clasa": "C",
+   "referinta": "GEO-01",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · Wikidata",
+   "exemple": [
+    "NA la AiVenture (decizie 18 nov 2026)",
+    "La o firmă notabilă: item cu site oficial",
+    "Q-id adăugat în sameAs"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B11",
+   "nume": "Autor identificabil",
+   "verifica": "Pagină de autor, Person cu sameAs, byline datat; credibilitatea se confirmă uman; NA pe paginile fără autor și la nivel de site când site-ul nu publică articole",
+   "tip": "AUTO euristic",
+   "actiune": "Creează pagina autorului și leag-o de articole",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "GEO-18",
+   "termeni": [
+    "T-EEAT",
+    "T-SCHEMA",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · pagina de autor + articole",
+   "exemple": [
+    "Pagina /autor/dan-ionescu/",
+    "Person cu ORCID și LinkedIn în sameAs",
+    "Fiecare articol are autor și dată"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B12",
+   "nume": "Zona deservită declarată",
+   "verifica": "areaServed în JSON-LD și zona scrisă în text",
+   "tip": "AUTO",
+   "actiune": "Declară zona în text și în JSON-LD",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-12",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · text + JSON-LD",
+   "exemple": [
+    "areaServed = România / București",
+    "Textul spune „București și toată țara”",
+    "Fișa Google are aceeași zonă"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B13",
+   "nume": "Versiuni de limbă legate",
+   "verifica": "hreflang reciproc + x-default; NA la o singură limbă",
+   "tip": "AUTO",
+   "actiune": "Adaugă hreflang reciproc",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-06",
+   "termeni": [
+    "T-HREFLANG",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · <head>",
+   "exemple": [
+    "/ ↔ /en/ ↔ /fr/ cu hreflang reciproc",
+    "x-default spre versiunea română",
+    "Fiecare versiune se referă la toate celelalte"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B14",
+   "nume": "Text vizibil și cod coerente",
+   "verifica": "Nume, adresă, telefon, CUI și datele (actualizare) identice în text și în JSON-LD / meta",
+   "tip": "AUTO",
+   "actiune": "Generează textul și codul din aceeași sursă (masterul de identitate)",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "Gemini · audit 14 dec (NOU)",
+   "termeni": [
+    "T-JSONLD",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · text vs. cod",
+   "exemple": [
+    "Data vizibilă „Actualizat” = dateModified din cod",
+    "Telefonul din subsol = telephone din JSON-LD",
+    "CUI-ul din text = taxID din JSON-LD"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "B15",
+   "nume": "Ofertă clară și unică",
+   "verifica": "Fiecare serviciu are aceeași denumire în meniu, titlu și schema Service",
+   "tip": "AUTO euristic",
+   "actiune": "Unifică denumirile serviciilor",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "Gemini (NOU)",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · meniu, titluri, schema Service",
+   "exemple": [
+    "„Verificare GEO” are același nume în meniu și pe pagină",
+    "Serviciul din schema are același nume",
+    "Fără două nume pentru același serviciu"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C01",
+   "nume": "Răspuns direct la început",
+   "verifica": "Primul paragraf după H1 răspunde la întrebarea principală, scurt",
+   "tip": "AUTO euristic",
+   "actiune": "Răspunsul întâi, detaliile după",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "AEO · Answer-First",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · primul paragraf după titlu",
+   "exemple": [
+    "„AiVenture face firmele vizibile în Google și ChatGPT.” în prima frază",
+    "Prețul de pornire în primul paragraf al paginii de servicii",
+    "Definiția GEO în 1–2 propoziții sub titlu"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C02",
+   "nume": "Statistici cu sursă",
+   "verifica": "Cifre concrete cu sursa și data lor; realitatea cifrei se confirmă uman",
+   "tip": "AUTO euristic",
+   "actiune": "Adaugă date reale cu sursa lor; niciodată cifre inventate",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "AIO · Fact Density · Princeton",
+   "termeni": [
+    "T-PRINCETON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "„circa 1,3 milioane de firme active (ONRC, 2 sep 2026)”",
+    "Rezultatele unui audit, cu data și metoda",
+    "Prețuri exacte, cu „fără TVA”"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C03",
+   "nume": "Surse primare citate",
+   "verifica": "Linkuri spre surse primare (registre, legi, studii); autoritatea se confirmă uman",
+   "tip": "AUTO euristic",
+   "actiune": "Link spre sursa primară la fiecare afirmație importantă",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "GEO-09 · Princeton",
+   "termeni": [
+    "T-PRINCETON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · linkuri din text",
+   "exemple": [
+    "Link spre setul de date ONRC pe data.gov.ro",
+    "Link spre textul AI Act pe EUR-Lex",
+    "Link spre studiul Princeton pe arXiv"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C04",
+   "nume": "Citate de experți atribuite",
+   "verifica": "Citat cu nume, funcție și sursă; realitatea și acordul se confirmă uman",
+   "tip": "AUTO euristic",
+   "actiune": "Adaugă citate reale, cu acordul persoanei",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "GEO-28 · Princeton",
+   "termeni": [
+    "T-PRINCETON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "Citat de la un client real, cu nume, funcție și acord",
+    "Citat dintr-un interviu publicat, cu sursa",
+    "Declarație a unui partener, cu data"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C05",
+   "nume": "Structură ușor de extras",
+   "verifica": "H2/H3 clare, liste, tabele, paragrafe scurte",
+   "tip": "AUTO",
+   "actiune": "Restructurează pe secțiuni cu titluri",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "AIO · Table / List Extractability",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · structura paginii",
+   "exemple": [
+    "Titluri H2 care sunt întrebări reale",
+    "Tabel cu serviciile și prețurile",
+    "Paragrafe scurte, o idee pe paragraf"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C06",
+   "nume": "Date originale publicate",
+   "verifica": "Date proprii cu metodologie; Dataset în JSON-LD; originalitatea se confirmă uman",
+   "tip": "AUTO euristic",
+   "actiune": "Publică un set de date propriu cu metodologia lui",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "L",
+   "clasa": "C",
+   "referinta": "GEO-13 · AIO Unique Data",
+   "termeni": [
+    "T-DATASET",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · pagini de date + JSON-LD Dataset",
+   "exemple": [
+    "Barometrul AI publicat cu metodologie",
+    "Dataset cu câmpul license completat",
+    "Fișier CSV descărcabil"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C07",
+   "nume": "Prospețime",
+   "verifica": "Dată vizibilă de actualizare și dateModified recente (pragul de 90 de zile e convenție)",
+   "tip": "AUTO euristic",
+   "actiune": "Actualizează conținutul și data la fiecare modificare reală",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "AIO · Content Freshness · GEO-07",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii (mai ales Perplexity, Copilot) · pagină + cod",
+   "exemple": [
+    "„Actualizat: 14.12.2026” vizibil",
+    "dateModified actualizat la modificare reală",
+    "Paginile-cheie revizuite la cel mult 90 de zile"
+   ],
+   "justificare": "Perplexity și Copilot favorizează vizibil sursele recente (pondere 2); la ceilalți prospețimea contează mai puțin (pondere 1).",
+   "certitudine": "euristic",
+   "depinde_de": []
+  },
+  {
+   "id": "C08",
+   "nume": "Entități numite explicit",
+   "verifica": "Firma, locurile, legile numite explicit, nu prin pronume",
+   "tip": "AUTO euristic",
+   "actiune": "Înlocuiește formulările vagi cu nume",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "GEO-23",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "„AiVenture S.R.L. din București”, nu „noi”",
+    "„AI Act (Regulamentul UE 2024/1689)”",
+    "Numele orașelor și ale clienților scrise explicit"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C09",
+   "nume": "Întrebările clienților acoperite",
+   "verifica": "Întrebările reale de cumpărare au răspuns pe site (FAQ vizibil)",
+   "tip": "AUTO euristic",
+   "actiune": "Adaugă întrebările clienților cu răspunsuri directe",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "B",
+   "referinta": "AEO · Conversational Query Coverage",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · FAQ vizibil + FAQPage",
+   "exemple": [
+    "„Cât costă o verificare GEO?” cu răspuns direct",
+    "„Garantați primul loc în ChatGPT?” → „Nu”, cu explicație",
+    "Întrebările luate din cererile reale ale clienților"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C10",
+   "nume": "Afirmații verificabile",
+   "verifica": "Fără promisiuni de tip „garantat pe primul loc”; limitele declarate; judecată editorială",
+   "tip": "AUTO euristic",
+   "actiune": "Înlocuiește promisiunile cu fapte verificabile",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "Claim fidelity · doctrina AiVenture",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "Fără „garantat pe primul loc”",
+    "Limitele măsurării sunt declarate",
+    "Fiecare promisiune are o dovadă sau o condiție"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C11",
+   "nume": "Fără umplere cu cuvinte-cheie",
+   "verifica": "Frecvența termenilor (pragul de 3% e semnal, nu verdict)",
+   "tip": "AUTO euristic",
+   "actiune": "Rescrie natural textul încărcat",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "Princeton (efect negativ)",
+   "termeni": [
+    "T-PRINCETON",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "„GEO” nu e repetat în fiecare propoziție",
+    "Sinonime naturale: „vizibilitate în AI”, „recomandat de ChatGPT”",
+    "Niciun termen peste circa 3% din text (semnal, nu verdict)"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "C12",
+   "nume": "Definiții clare",
+   "verifica": "Conceptele-cheie au definiții de 1–2 propoziții",
+   "tip": "AUTO euristic",
+   "actiune": "Adaugă definiția sub titlul conceptului",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "B",
+   "referinta": "AEO · Definition Blocks (NOU)",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · textul paginii",
+   "exemple": [
+    "„GEO înseamnă …” în 1–2 propoziții",
+    "„NAP = nume, adresă, telefon”",
+    "Definiție scurtă sub fiecare concept nou"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "E01",
+   "nume": "Articol independent despre firmă",
+   "verifica": "Articol scris de o publicație independentă despre firmă (nu comunicat, nu opinie proprie)",
+   "tip": "EXTERN",
+   "actiune": "Presă, conferințe, publicații de specialitate; niciodată mențiuni cumpărate",
+   "ponderi": {
+    "GS": 3,
+    "AIO": 3,
+    "AIM": 3,
+    "GEM": 3,
+    "CGPT": 3,
+    "CLA": 3,
+    "PPX": 3,
+    "COP": 3
+   },
+   "no_go": [],
+   "efort": "L",
+   "clasa": "C",
+   "referinta": "GEO-11 · ChatGPT (3 niveluri)",
+   "termeni": [
+    "T-EEAT",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · presă și publicații terțe",
+   "exemple": [
+    "Articol despre firmă într-o publicație de business",
+    "Studiu de caz publicat de un partener",
+    "Raport de industrie care citează firma"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "E02",
+   "nume": "Recenzii reale ale clienților",
+   "verifica": "Recenzii verificabile pe fișa Google sau în directoare",
+   "tip": "EXTERN",
+   "actiune": "Cere recenzii clienților reali; niciodată inventate",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "AEO · Review / Rating",
+   "termeni": [
+    "T-GBP",
+    "T-EEAT",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii (mai ales Google) · fișa Google, directoare",
+   "exemple": [
+    "Recenzie reală de la un client, pe fișa Google",
+    "Recenzie verificată pe Clutch",
+    "Răspuns public al firmei la fiecare recenzie"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "E03",
+   "nume": "Autorat semnat în publicații terțe",
+   "verifica": "Opinie, articol invitat, podcast sau webinar al fondatorului în surse terțe; comunicatul republicat nu contează",
+   "tip": "EXTERN",
+   "actiune": "Articole invitate, interviuri, conferințe",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "ChatGPT · Gemini (NOU)",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · surse terțe",
+   "exemple": [
+    "Articol invitat semnat de fondator",
+    "Podcast sau webinar cu fondatorul",
+    "Prezentare la o conferință, cu înregistrare publică"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "E04",
+   "nume": "Directoare și registre de industrie",
+   "verifica": "Profiluri active în directoare de specialitate și registre, cu date coerente",
+   "tip": "EXTERN",
+   "actiune": "Profiluri complete în directoarele relevante",
+   "ponderi": {
+    "GS": 2,
+    "AIO": 2,
+    "AIM": 2,
+    "GEM": 2,
+    "CGPT": 2,
+    "CLA": 2,
+    "PPX": 2,
+    "COP": 2
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "Gemini (NOU)",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · directoare de industrie",
+   "exemple": [
+    "Profil complet pe Clutch",
+    "Profil pe DesignRush sau Sortlist",
+    "Fișe în registrele românești (Termene, ListaFirme)"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "E05",
+   "nume": "Reputație publică curată",
+   "verifica": "Fără semnale negative majore sau discrepanțe grave în rezultatele despre firmă",
+   "tip": "EXTERN",
+   "actiune": "Răspunde public și corectează discrepanțele",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "M",
+   "clasa": "C",
+   "referinta": "Gemini (NOU)",
+   "termeni": [
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · rezultate publice",
+   "exemple": [
+    "Fără reclamații nerezolvate în rezultatele despre firmă",
+    "Fără date contradictorii despre adresă sau activitate",
+    "Fișele vechi sau duplicate ale firmei închise"
+   ],
+   "certitudine": "euristic",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "F01",
+   "nume": "Open Graph complet",
+   "verifica": "og:title, og:description, og:image cu alt, og:url = canonical",
+   "tip": "AUTO",
+   "actiune": "Completează Open Graph",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-25",
+   "termeni": [
+    "T-OG",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · <head>",
+   "exemple": [
+    "og:title și og:description specifice paginii",
+    "og:image cu og:image:alt",
+    "og:url = adresa canonică"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "F02",
+   "nume": "Twitter Card complet",
+   "verifica": "twitter:card, twitter:title, twitter:image cu alt",
+   "tip": "AUTO",
+   "actiune": "Completează Twitter Card",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "GEO-20",
+   "termeni": [
+    "T-TW",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · <head>",
+   "exemple": [
+    "twitter:card = summary_large_image",
+    "twitter:title prezent",
+    "twitter:image cu alt"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  },
+  {
+   "id": "F03",
+   "nume": "Imaginea de previzualizare validă",
+   "verifica": "og:image răspunde 200, format 1200×630, fără etichete og duplicate",
+   "tip": "AUTO",
+   "actiune": "Corectează imaginea și duplicatele",
+   "ponderi": {
+    "GS": 1,
+    "AIO": 1,
+    "AIM": 1,
+    "GEM": 1,
+    "CGPT": 1,
+    "CLA": 1,
+    "PPX": 1,
+    "COP": 1
+   },
+   "no_go": [],
+   "efort": "S",
+   "clasa": "A",
+   "referinta": "Gemini (NOU)",
+   "termeni": [
+    "T-OG",
+    "T-TIP",
+    "T-CLASA"
+   ],
+   "unde": "Toți pilonii · imaginea de previzualizare",
+   "exemple": [
+    "og:image răspunde 200",
+    "Format 1200×630",
+    "Un singur og:image, fără duplicate"
+   ],
+   "certitudine": "sigur",
+   "justificare": "",
+   "depinde_de": []
+  }
+ ],
+ "pregatire_masurare": [
+  {
+   "id": "M01",
+   "nume": "Site verificat în Google Search Console și Bing Webmaster Tools",
+   "verifica": "Meta de verificare prezentă sau captură de la proprietar",
+   "tip": "MANUAL",
+   "actiune": "Verifică site-ul în ambele console",
+   "unde": "Google, Microsoft · consolele de proprietar",
+   "exemple": [
+    "aiventure.ro verificat în Google Search Console",
+    "aiventure.ro verificat în Bing Webmaster Tools",
+    "Alertele ajung pe e-mailul proprietarului"
+   ],
+   "termeni": [
+    "T-GSC",
+    "T-BWT"
+   ],
+   "rol": "Fără el nu se pot verifica A08 și setările de indexare; nu e un semnal de vizibilitate (fost A14 până la v1.3)."
+  },
+  {
+   "id": "M02",
+   "nume": "Microsoft Clarity cu AI Visibility",
+   "verifica": "Clarity instalat; modulul AI Visibility (Bot Activity, Citations) activ",
+   "tip": "MANUAL",
+   "actiune": "Instalează Clarity și conectează jurnalele CDN",
+   "unde": "Microsoft Clarity",
+   "termeni": [
+    "T-CLARITY"
+   ],
+   "exemple": [
+    "Clarity pe aiventure.ro",
+    "Bot Activity alimentat din Cloudflare",
+    "Citările din Copilot vizibile"
+   ],
+   "rol": "Sursa dovezii A20 și a ratelor O01–O04."
+  },
+  {
+   "id": "M03",
+   "nume": "Statisticile fișei Google",
+   "verifica": "Acces la statisticile Google Business Profile (vizualizări, interacțiuni, recenzii)",
+   "tip": "MANUAL",
+   "actiune": "Acces de proprietar la fișă",
+   "unde": "Google Business Profile",
+   "termeni": [
+    "T-GBP"
+   ],
+   "exemple": [
+    "Proprietar principal confirmat",
+    "Statisticile lunare exportate",
+    "Recenziile urmărite"
+   ],
+   "rol": "Măsoară efectul punctelor B07 și E02."
+  }
+ ],
+ "rezultate_observate": [
+  {
+   "id": "O01",
+   "nume": "Rata de menționare",
+   "definitie": "întrebări în care AI numește firma / întrebări testate, pe motor"
+  },
+  {
+   "id": "O02",
+   "nume": "Rata de citare",
+   "definitie": "răspunsuri care citează domeniul firmei / întrebări testate, pe motor"
+  },
+  {
+   "id": "O03",
+   "nume": "Rata de link în text",
+   "definitie": "răspunsuri cu link direct spre firmă / întrebări testate"
+  },
+  {
+   "id": "O04",
+   "nume": "Rata de recomandare",
+   "definitie": "răspunsuri care recomandă explicit firma / întrebări testate, cu răspunsurile-sursă salvate"
+  }
+ ],
+ "puncte_A2A": [
+  {
+   "id": "X01",
+   "nume": "Agent Card publicat",
+   "verifica": "/.well-known/agent-card.json există, e JSON valid și descrie firma și capabilitățile",
+   "tip": "AUTO",
+   "actiune": "Publică Agent Card-ul",
+   "pondere": 3,
+   "no_go": true,
+   "termen": "T-AGCARD",
+   "unde": "A2A · /.well-known/agent-card.json",
+   "exemple": [
+    "Agent Card cu numele firmei și serviciile",
+    "Capabilitățile agentului declarate",
+    "URL-ul endpoint-ului agentului"
+   ],
+   "justificare": "Agent Card face parte din protocolul public A2A (Agent2Agent): fără el, un agent nu poate descoperi firma; blocant pe axa A2A."
+  },
+  {
+   "id": "X02",
+   "nume": "Manifest ai.json",
+   "verifica": "/ai.json valid: firmă, servicii, endpoint-uri",
+   "tip": "AUTO",
+   "actiune": "Publică ai.json din masterul de identitate",
+   "pondere": 3,
+   "no_go": false,
+   "termen": "T-ADI",
+   "unde": "A2A · /ai.json",
+   "exemple": [
+    "Firma, CUI, CAEN în manifest",
+    "Lista serviciilor cu URL-uri",
+    "Trimiteri spre intents.json și entities.json"
+   ],
+   "justificare": "ai.json e convenție AiVenture, fără dovadă publică că agenții terți îl citesc: punct normal, nu blocant."
+  },
+  {
+   "id": "X03",
+   "nume": "Intenții declarate",
+   "verifica": "/intents.json valid: intenții → răspunsuri → acțiuni",
+   "tip": "AUTO",
+   "actiune": "Publică intents.json",
+   "pondere": 2,
+   "no_go": false,
+   "termen": "T-ADI",
+   "unde": "A2A · /intents.json",
+   "exemple": [
+    "„Cât costă o verificare GEO” → pagina serviciului",
+    "„Vreau o ofertă” → formularul de contact",
+    "Fiecare intenție are acțiunea ei"
+   ]
+  },
+  {
+   "id": "X04",
+   "nume": "Registrul entităților",
+   "verifica": "/entities.json valid, cu @id stabile",
+   "tip": "AUTO",
+   "actiune": "Publică entities.json",
+   "pondere": 2,
+   "no_go": false,
+   "termen": "T-ID",
+   "unde": "A2A · /entities.json",
+   "exemple": [
+    "Firma cu @id stabil",
+    "Fondatorul cu ORCID",
+    "Fiecare serviciu cu @id propriu"
+   ]
+  },
+  {
+   "id": "X05",
+   "nume": "Dovezi de integritate",
+   "verifica": "/proof.json cu SHA-256 și fișier .ots verificabil",
+   "tip": "AUTO",
+   "actiune": "Publică proof.json și ancorarea OpenTimestamps",
+   "pondere": 2,
+   "no_go": false,
+   "termen": "T-SHA",
+   "unde": "A2A · /proof.json",
+   "exemple": [
+    "SHA-256 al paginii canonice",
+    "Fișier .ots descărcabil",
+    "Data ancorării în Bitcoin verificabilă"
+   ]
+  },
+  {
+   "id": "X07",
+   "nume": "Guvernanță și politici AI",
+   "verifica": "/governance.json, /policy.json, /ai.txt prezente",
+   "tip": "AUTO",
+   "actiune": "Publică fișierele de guvernanță",
+   "pondere": 1,
+   "no_go": false,
+   "termen": "T-ADI",
+   "unde": "A2A · /governance.json, /policy.json, /ai.txt",
+   "exemple": [
+    "Cine răspunde de date",
+    "Politica de folosire a conținutului de către AI",
+    "Contact pentru corecturi"
+   ]
+  },
+  {
+   "id": "X08",
+   "nume": "Istoric al modificărilor",
+   "verifica": "/changelog.json cu intrări datate",
+   "tip": "AUTO",
+   "actiune": "Publică changelog.json",
+   "pondere": 1,
+   "no_go": false,
+   "termen": "T-SES",
+   "unde": "A2A · /changelog.json",
+   "exemple": [
+    "Intrare datată la fiecare modificare",
+    "Modificările de preț consemnate",
+    "Paginile noi consemnate"
+   ]
+  }
+ ],
+ "glosar": [
+  {
+   "id": "T-GEO",
+   "termen": "GEO (Generative Engine Optimization)",
+   "ce_este": "Optimizarea unei firme ca să fie găsită, citată și recomandată de motoarele care răspund cu text generat de AI.",
+   "aici": "Numele întregului checklist: tot ce verificăm servește acestui scop.",
+   "in_industrie": "Generative Engine Optimization; termen introdus de studiul Princeton (KDD 2024).",
+   "sursa": "https://arxiv.org/abs/2311.09735"
+  },
+  {
+   "id": "T-PILON",
+   "termen": "Pilon",
+   "ce_este": "Un grup de canale care depind de aceeași infrastructură (același index, aceiași roboți).",
+   "aici": "Scorul GEO e media celor 8 canale (v1.4); pilonii dau praguri minime (≥ 80%).",
+   "in_industrie": "Termen AiVenture; în industrie „search ecosystem” sau „platform”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-CANAL",
+   "termen": "Canal",
+   "ce_este": "Un loc concret unde clientul primește un răspuns: Google Search, AI Overviews, ChatGPT etc.",
+   "aici": "Fiecare punct are o pondere separată pe fiecare canal.",
+   "in_industrie": "„Surface” sau „AI surface”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-ROBOT",
+   "termen": "Robot de căutare (crawler)",
+   "ce_este": "Programul care citește automat paginile site-ului pentru un motor de căutare sau un asistent AI.",
+   "aici": "Dacă robotul unui canal e blocat, firma lipsește din acel canal: de aceea e NO-GO.",
+   "in_industrie": "„Crawler”, „bot”, „user agent”.",
+   "sursa": "https://developers.openai.com/api/docs/bots"
+  },
+  {
+   "id": "T-ROBOTS",
+   "termen": "robots.txt",
+   "ce_este": "Fișierul text de la rădăcina site-ului care spune fiecărui robot ce are voie să citească.",
+   "aici": "Punctele A03–A07, A15, A16 îl citesc pentru fiecare robot; A19 verifică fișierul însuși.",
+   "in_industrie": "Robots Exclusion Protocol (RFC 9309).",
+   "sursa": "https://www.rfc-editor.org/rfc/rfc9309"
+  },
+  {
+   "id": "T-NOGO",
+   "termen": "NO-GO (punct blocant)",
+   "ce_este": "Un punct critic: dacă nu trece, canalul nu „decolează”, oricât de bun ar fi scorul.",
+   "aici": "Regula de decolare a auditului.",
+   "in_industrie": "„Blocker”, „hard fail”, „gating criterion”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-NA",
+   "termen": "NA (nu se aplică)",
+   "ce_este": "Punctul nu are sens pentru acel canal sau acel site și iese din calcul.",
+   "aici": "Ex.: hreflang pe un site într-o singură limbă.",
+   "in_industrie": "„Not applicable”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-UNKNOWN",
+   "termen": "UNKNOWN (dovadă lipsă)",
+   "ce_este": "Programul nu poate verifica singur; așteaptă confirmarea proprietarului.",
+   "aici": "Contează ca FAIL în scorul verificat și ca PASS în scorul posibil.",
+   "in_industrie": "„Unverified”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-PONDERE",
+   "termen": "Pondere",
+   "ce_este": "Cât contează un punct pe un canal: 3 critic, 2 important, 1 util.",
+   "aici": "Baza calculului de scor.",
+   "in_industrie": "„Weight”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-SCORV",
+   "termen": "Scor verificat",
+   "ce_este": "Procentul de pondere trecută, cu dovadă, din ponderea aplicabilă.",
+   "aici": "Starea reală la data auditului.",
+   "in_industrie": "„Verified score”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-SCORP",
+   "termen": "Scor posibil",
+   "ce_este": "Scorul dacă toate punctele UNKNOWN s-ar confirma.",
+   "aici": "Arată cât din blocaj e lipsă de confirmare, nu de implementare.",
+   "in_industrie": "„Potential score”, „upper bound”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-ACOP",
+   "termen": "Acoperire",
+   "ce_este": "Ce parte din ponderea aplicabilă a putut fi verificată efectiv (PASS sau FAIL cu dovadă).",
+   "aici": "Acoperire = pondere verificată ÷ pondere aplicabilă × 100, pe canal și pe total; UNKNOWN nu e verificat.",
+   "in_industrie": "„Coverage”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-SES",
+   "termen": "Sesiune (ex. 0008H)",
+   "ce_este": "Numărul care identifică o versiune înghețată a regulilor: 4 cifre + literă (H = înghețată, C = curentă, T = test).",
+   "aici": "0008H = regulile din 14.12.2026; un BEFORE și un AFTER se compară doar în aceeași sesiune.",
+   "in_industrie": "Convenție AiVenture (dicționarul ERE).",
+   "sursa": ""
+  },
+  {
+   "id": "T-SHA",
+   "termen": "SHA-256 (amprentă)",
+   "ce_este": "Un cod calculat din conținutul unui fișier; orice modificare îl schimbă.",
+   "aici": "Dovedește că regulile nu s-au schimbat între două audituri.",
+   "in_industrie": "Funcție hash criptografică standard (FIPS 180-4).",
+   "sursa": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  },
+  {
+   "id": "T-SCHEMA",
+   "termen": "schema.org (date structurate)",
+   "ce_este": "Vocabularul standard cu care o pagină descrie pentru mașini cine e firma, ce oferă, cine e autorul.",
+   "aici": "Punctele B02, B03, B04, B14 și nodurile Person, Book, Report.",
+   "in_industrie": "Schema.org, folosit de Google, Microsoft, Yahoo, Yandex.",
+   "sursa": "https://schema.org"
+  },
+  {
+   "id": "T-JSONLD",
+   "termen": "JSON-LD",
+   "ce_este": "Formatul în care se scriu datele schema.org în pagină, invizibil pentru om.",
+   "aici": "Programul îl citește pentru B02–B04, B12, B14.",
+   "in_industrie": "W3C JSON-LD 1.1.",
+   "sursa": "https://www.w3.org/TR/json-ld11/"
+  },
+  {
+   "id": "T-ID",
+   "termen": "@id",
+   "ce_este": "Identificatorul unic al unei entități în JSON-LD; leagă nodurile între ele.",
+   "aici": "Firma are același @id pe toate site-urile (decizia D10).",
+   "in_industrie": "„Node identifier”.",
+   "sursa": "https://www.w3.org/TR/json-ld11/"
+  },
+  {
+   "id": "T-SAMEAS",
+   "termen": "sameAs",
+   "ce_este": "Proprietatea care spune „aceasta este aceeași firmă / persoană ca profilul de la adresa X”.",
+   "aici": "B04: leagă firma de LinkedIn, Crunchbase, directoare.",
+   "in_industrie": "schema.org/sameAs.",
+   "sursa": "https://schema.org/sameAs"
+  },
+  {
+   "id": "T-REVERSE",
+   "termen": "Relație inversă (@reverse)",
+   "ce_este": "Scrierea unei relații din partea celuilalt capăt: „lucrările al căror autor este persoana”.",
+   "aici": "Referințele bidirecționale persoană ↔ cărți și publicații.",
+   "in_industrie": "JSON-LD reverse properties.",
+   "sursa": "https://www.w3.org/TR/json-ld11/#reverse-properties"
+  },
+  {
+   "id": "T-CANON",
+   "termen": "Adresă canonică (canonical)",
+   "ce_este": "Adresa oficială a unei pagini, când aceeași pagină se poate deschide pe mai multe adrese.",
+   "aici": "A12.",
+   "in_industrie": "rel=canonical.",
+   "sursa": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+  },
+  {
+   "id": "T-SITEMAP",
+   "termen": "Sitemap XML",
+   "ce_este": "Lista paginilor site-ului, pentru roboți, cu data ultimei modificări.",
+   "aici": "A11.",
+   "in_industrie": "sitemaps.org protocol.",
+   "sursa": "https://www.sitemaps.org/protocol.html"
+  },
+  {
+   "id": "T-NOINDEX",
+   "termen": "noindex",
+   "ce_este": "Instrucțiunea „nu pune această pagină în rezultate”.",
+   "aici": "A01: o pagină noindex e invizibilă pe toate canalele.",
+   "in_industrie": "Robots meta tag / X-Robots-Tag.",
+   "sursa": "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+  },
+  {
+   "id": "T-NOSNIP",
+   "termen": "nosnippet / fragment",
+   "ce_este": "Instrucțiunea care interzice afișarea unui fragment din pagină; răspunsurile AI sunt chiar fragmente.",
+   "aici": "A09, NO-GO pentru AI Overviews, AI Mode, Copilot.",
+   "in_industrie": "Robots meta: nosnippet, max-snippet, data-nosnippet.",
+   "sursa": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+  },
+  {
+   "id": "T-INDEXNOW",
+   "termen": "IndexNow",
+   "ce_este": "Protocol prin care site-ul anunță imediat motoarele (Bing) că o pagină s-a schimbat.",
+   "aici": "A13, pentru Copilot.",
+   "in_industrie": "IndexNow (Microsoft, Yandex, Naver).",
+   "sursa": "https://www.indexnow.org"
+  },
+  {
+   "id": "T-HREFLANG",
+   "termen": "hreflang",
+   "ce_este": "Eticheta care leagă versiunile unei pagini în limbi diferite.",
+   "aici": "B13.",
+   "in_industrie": "rel=alternate hreflang.",
+   "sursa": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+  },
+  {
+   "id": "T-OG",
+   "termen": "Open Graph",
+   "ce_este": "Etichetele care decid cum arată pagina când e distribuită (titlu, imagine).",
+   "aici": "F01, F03.",
+   "in_industrie": "Open Graph protocol (Meta).",
+   "sursa": "https://ogp.me"
+  },
+  {
+   "id": "T-TW",
+   "termen": "Twitter Card",
+   "ce_este": "Echivalentul Open Graph pentru X (Twitter).",
+   "aici": "F02.",
+   "in_industrie": "X Cards.",
+   "sursa": "https://developer.x.com/en/docs/x-for-websites/cards/overview/abouts-cards"
+  },
+  {
+   "id": "T-NAP",
+   "termen": "NAP",
+   "ce_este": "Nume, Adresă, Telefon: trebuie identice peste tot.",
+   "aici": "B05.",
+   "in_industrie": "Name, Address, Phone (local SEO).",
+   "sursa": ""
+  },
+  {
+   "id": "T-EEAT",
+   "termen": "E-E-A-T",
+   "ce_este": "Experiență, Expertiză, Autoritate, Încredere: criteriile prin care Google judecă credibilitatea.",
+   "aici": "B11, E01–E05.",
+   "in_industrie": "Google Search Quality Rater Guidelines.",
+   "sursa": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  },
+  {
+   "id": "T-CLOAK",
+   "termen": "Cloaking",
+   "ce_este": "Să arăți roboților alt conținut decât oamenilor; interzis.",
+   "aici": "A02, NO-GO pe toate canalele.",
+   "in_industrie": "Google spam policies.",
+   "sursa": "https://developers.google.com/search/docs/essentials/spam-policies"
+  },
+  {
+   "id": "T-WAF",
+   "termen": "Firewall / verificare umană",
+   "ce_este": "Protecția CDN care poate bloca roboții chiar dacă robots.txt îi permite (403, 429, „dovedește că ești om”).",
+   "aici": "A17 (test cu agenții, NO-GO), A20 (dovadă din jurnale).",
+   "in_industrie": "WAF, Bot Fight Mode, challenge page.",
+   "sursa": ""
+  },
+  {
+   "id": "T-GSC",
+   "termen": "Google Search Console",
+   "ce_este": "Consola gratuită Google pentru proprietarul site-ului: indexare, erori, raportul AI, setarea „Search generative AI”.",
+   "aici": "A08, M01.",
+   "in_industrie": "Google Search Console.",
+   "sursa": "https://search.google.com/search-console/about"
+  },
+  {
+   "id": "T-GENAI",
+   "termen": "Setarea „Search generative AI”",
+   "ce_este": "Comutatorul din Search Console care include sau exclude site-ul din AI Overviews și AI Mode (implicit: inclus).",
+   "aici": "A08, NO-GO pentru AI Overviews și AI Mode.",
+   "in_industrie": "Search generative AI control.",
+   "sursa": "https://support.google.com/webmasters/answer/16908024"
+  },
+  {
+   "id": "T-BWT",
+   "termen": "Bing Webmaster Tools",
+   "ce_este": "Consola Microsoft pentru proprietarul site-ului: indexare Bing, raportul AI Performance pentru Copilot.",
+   "aici": "A13, M01.",
+   "in_industrie": "Bing Webmaster Tools.",
+   "sursa": "https://www.bing.com/webmasters"
+  },
+  {
+   "id": "T-GBP",
+   "termen": "Google Business Profile (fișa Google)",
+   "ce_este": "Fișa firmei din Google Maps și Search: adresă, program, recenzii, produse.",
+   "aici": "B07, E02, M03.",
+   "in_industrie": "Google Business Profile.",
+   "sursa": "https://business.google.com"
+  },
+  {
+   "id": "T-CLARITY",
+   "termen": "Microsoft Clarity",
+   "ce_este": "Instrument gratuit de analiză a vizitelor; modulul AI Visibility arată roboții AI și citările.",
+   "aici": "A20 (dovadă), M02, O01–O04.",
+   "in_industrie": "Microsoft Clarity AI Visibility.",
+   "sursa": "https://clarity.microsoft.com"
+  },
+  {
+   "id": "T-GEXT",
+   "termen": "Google-Extended",
+   "ce_este": "Instrucțiune robots.txt care controlează folosirea conținutului pentru antrenarea Gemini și ca sursă în Gemini Apps.",
+   "aici": "A15, NO-GO pentru Gemini.",
+   "in_industrie": "Google-Extended product token.",
+   "sursa": "https://developers.google.com/crawling/docs/google-extended"
+  },
+  {
+   "id": "T-USERAG",
+   "termen": "Agent la cererea utilizatorului",
+   "ce_este": "Robotul care deschide o pagină doar când un utilizator îi cere asistentului (ChatGPT-User, Claude-User, Perplexity-User).",
+   "aici": "A16.",
+   "in_industrie": "„User-initiated fetcher”.",
+   "sursa": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web"
+  },
+  {
+   "id": "T-TRAIN",
+   "termen": "Robot de antrenare",
+   "ce_este": "Robotul care adună conținut pentru antrenarea modelelor (GPTBot, ClaudeBot); nu decide apariția în căutare.",
+   "aici": "Decizie a proprietarului, în afara scorului (nu e punct în listă).",
+   "in_industrie": "„Training crawler”.",
+   "sursa": "https://developers.openai.com/api/docs/bots"
+  },
+  {
+   "id": "T-LLMS",
+   "termen": "llms.txt",
+   "ce_este": "Fișier text propus pentru a rezuma site-ul pentru modele AI; Google declară că îl ignoră.",
+   "aici": "A21, semnal GEO (mutat din AIO și din pilonul A2A, decizia din 14 dec 2026); pondere doar pe ChatGPT, Claude, Perplexity.",
+   "in_industrie": "Propunere comunitară (llmstxt.org).",
+   "sursa": "https://llmstxt.org"
+  },
+  {
+   "id": "T-AGCARD",
+   "termen": "Agent Card",
+   "ce_este": "Fișierul /.well-known/agent-card.json care descrie un agent AI și ce poate face, pentru alți agenți.",
+   "aici": "Pilonul A2A.",
+   "in_industrie": "Protocolul A2A (Agent2Agent).",
+   "sursa": "https://a2a-protocol.org"
+  },
+  {
+   "id": "T-A2A",
+   "termen": "A2A (agent către agent)",
+   "ce_este": "Agenți software care descoperă, interoghează și tranzacționează cu firma direct, de la mașină la mașină.",
+   "aici": "Al patrulea pilon; scor separat, nu se adună cu GEO (decizia din 24 aug 2026).",
+   "in_industrie": "Agent2Agent protocol; „agentic web”.",
+   "sursa": "https://a2a-protocol.org"
+  },
+  {
+   "id": "T-ADI",
+   "termen": "ADI (AI Delivery Infrastructure)",
+   "ce_este": "Doctrina AiVenture: stratul care livrează la edge datele firmei citibile de mașini.",
+   "aici": "Pilonul A2A se raportează pe axa ADI.",
+   "in_industrie": "Termen AiVenture (Zenodo TR-001).",
+   "sursa": "https://doi.org/10.5281/zenodo.20997036"
+  },
+  {
+   "id": "T-PRINCETON",
+   "termen": "Studiul Princeton (KDD 2024)",
+   "ce_este": "Primul studiu academic GEO: statisticile, sursele citate și citatele de experți cresc vizibilitatea în răspunsurile AI.",
+   "aici": "Baza punctelor C02, C03, C04 și C11.",
+   "in_industrie": "Aggarwal et al., GEO: Generative Engine Optimization.",
+   "sursa": "https://arxiv.org/abs/2311.09735"
+  },
+  {
+   "id": "T-MENT",
+   "termen": "Menționare → Citare → Recomandare",
+   "ce_este": "Treptele rezultatului: AI numește firma, îi citează site-ul, o recomandă.",
+   "aici": "Rezultate observate O01–O04, măsurate separat, nu promise.",
+   "in_industrie": "„Brand mention, citation, recommendation”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-DATASET",
+   "termen": "Dataset (set de date)",
+   "ce_este": "Tipul schema.org pentru un set de date publicat; Google cere câmpuri precum „license”.",
+   "aici": "C06.",
+   "in_industrie": "schema.org/Dataset.",
+   "sursa": "https://developers.google.com/search/docs/appearance/structured-data/dataset"
+  },
+  {
+   "id": "T-BEFAFT",
+   "termen": "BEFORE / AFTER",
+   "ce_este": "Măsurarea înainte și după o intervenție, pe aceleași întrebări și aceleași motoare.",
+   "aici": "Bucla SCAN → REMEDIERE → RE-SCAN.",
+   "in_industrie": "„Pre/post measurement”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-CLASA",
+   "termen": "Clasa de remediere (A / B / C)",
+   "ce_este": "A = se repară automat (cod, fișiere); B = asistat (cod + decizie umană); C = depinde de oameni sau de terți (conținut real, presă, recenzii).",
+   "aici": "Coloana „clasa” a fiecărui punct.",
+   "in_industrie": "Termen AiVenture (AI Signals™).",
+   "sursa": ""
+  },
+  {
+   "id": "T-EFORT",
+   "termen": "Efort (S / M / L)",
+   "ce_este": "S = sub o oră; M = câteva ore până la o zi; L = mai multe zile sau dependent de terți.",
+   "aici": "Ordonează planul de acțiuni la câștig egal.",
+   "in_industrie": "„T-shirt sizing”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-TIP",
+   "termen": "Tip de verificare",
+   "ce_este": "AUTO = programul verifică singur, rezultat sigur; AUTO euristic = programul estimează, un om confirmă FAIL-ul înainte de acțiune; MANUAL = dovadă de la proprietar; EXTERN = verificare în surse din afara site-ului.",
+   "aici": "Coloana „tip” și câmpul „certitudine” (sigur / euristic).",
+   "in_industrie": "„Deterministic / heuristic check”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-TEMP",
+   "termen": "NO-GO temporar",
+   "ce_este": "Un punct manual blocant fără confirmare: canalul e blocat până la termen, nu primește verdict final.",
+   "aici": "A08; termen 14 zile; se acceptă și dovezi alternative (captură, jurnal, test sintetic).",
+   "in_industrie": "„Pending verification”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-MES",
+   "termen": "Pregătire de măsurare",
+   "ce_este": "Instrumentele fără de care rezultatul nu se poate măsura; nu sunt semnale de vizibilitate și nu intră în scor.",
+   "aici": "Secțiunea M (M01–M03).",
+   "in_industrie": "„Measurement readiness”.",
+   "sursa": ""
+  },
+  {
+   "id": "T-TRAIL",
+   "termen": "Urmă de audit",
+   "ce_este": "Pentru fiecare punct: adresa verificată, ora, statusul, dovada, cine a confirmat.",
+   "aici": "Fișierul de dovezi din pachetul BEFORE / AFTER; fără ea scorul nu e contestabil.",
+   "in_industrie": "„Audit trail”.",
+   "sursa": ""
+  }
+ ],
+ "entitati": [
+  {
+   "id": "P-GOOGLE",
+   "tip": "pilon",
+   "nume": "Pilonul Google"
+  },
+  {
+   "id": "P-MICROSOFT",
+   "tip": "pilon",
+   "nume": "Pilonul Microsoft"
+  },
+  {
+   "id": "P-AI",
+   "tip": "pilon",
+   "nume": "Pilonul AI"
+  },
+  {
+   "id": "P-A2A",
+   "tip": "pilon",
+   "nume": "Pilonul A2A (agent către agent)"
+  },
+  {
+   "id": "P-MES",
+   "tip": "secțiune",
+   "nume": "Pregătire de măsurare (nu intră în scor)"
+  },
+  {
+   "id": "P-OUT",
+   "tip": "secțiune",
+   "nume": "Rezultate observate (măsurate, nu promise)"
+  },
+  {
+   "id": "C-GS",
+   "tip": "canal",
+   "nume": "Google Search"
+  },
+  {
+   "id": "C-AIO",
+   "tip": "canal",
+   "nume": "Google AI Overviews"
+  },
+  {
+   "id": "C-AIM",
+   "tip": "canal",
+   "nume": "Google AI Mode"
+  },
+  {
+   "id": "C-GEM",
+   "tip": "canal",
+   "nume": "Google Gemini"
+  },
+  {
+   "id": "C-CGPT",
+   "tip": "canal",
+   "nume": "ChatGPT (OpenAI)"
+  },
+  {
+   "id": "C-CLA",
+   "tip": "canal",
+   "nume": "Claude (Anthropic)"
+  },
+  {
+   "id": "C-PPX",
+   "tip": "canal",
+   "nume": "Perplexity"
+  },
+  {
+   "id": "C-COP",
+   "tip": "canal",
+   "nume": "Microsoft Copilot (Bing)"
+  },
+  {
+   "id": "R-GOOGLEBOT",
+   "tip": "robot",
+   "nume": "Googlebot"
+  },
+  {
+   "id": "R-GEXT",
+   "tip": "robot",
+   "nume": "Google-Extended"
+  },
+  {
+   "id": "R-BINGBOT",
+   "tip": "robot",
+   "nume": "Bingbot"
+  },
+  {
+   "id": "R-OAISEARCH",
+   "tip": "robot",
+   "nume": "OAI-SearchBot"
+  },
+  {
+   "id": "R-CHATGPTUSER",
+   "tip": "robot",
+   "nume": "ChatGPT-User"
+  },
+  {
+   "id": "R-CLAUDESEARCH",
+   "tip": "robot",
+   "nume": "Claude-SearchBot"
+  },
+  {
+   "id": "R-CLAUDEUSER",
+   "tip": "robot",
+   "nume": "Claude-User"
+  },
+  {
+   "id": "R-PPXBOT",
+   "tip": "robot",
+   "nume": "PerplexityBot"
+  },
+  {
+   "id": "R-PPXUSER",
+   "tip": "robot",
+   "nume": "Perplexity-User"
+  },
+  {
+   "id": "A01",
+   "tip": "punct",
+   "nume": "Pagina răspunde, e indexabilă și sigură"
+  },
+  {
+   "id": "A02",
+   "tip": "punct",
+   "nume": "Același conținut pentru oameni și roboți"
+  },
+  {
+   "id": "A03",
+   "tip": "punct",
+   "nume": "Googlebot permis"
+  },
+  {
+   "id": "A04",
+   "tip": "punct",
+   "nume": "Bingbot permis"
+  },
+  {
+   "id": "A05",
+   "tip": "punct",
+   "nume": "OAI-SearchBot permis"
+  },
+  {
+   "id": "A06",
+   "tip": "punct",
+   "nume": "Claude-SearchBot permis"
+  },
+  {
+   "id": "A07",
+   "tip": "punct",
+   "nume": "PerplexityBot permis"
+  },
+  {
+   "id": "A08",
+   "tip": "punct",
+   "nume": "Site inclus în funcțiile AI Google (GSC)"
+  },
+  {
+   "id": "A09",
+   "tip": "punct",
+   "nume": "Fragmentele permise"
+  },
+  {
+   "id": "A10",
+   "tip": "punct",
+   "nume": "Conținutul principal e în HTML"
+  },
+  {
+   "id": "A11",
+   "tip": "punct",
+   "nume": "Sitemap XML valid"
+  },
+  {
+   "id": "A12",
+   "tip": "punct",
+   "nume": "Adresă canonică unică"
+  },
+  {
+   "id": "A13",
+   "tip": "punct",
+   "nume": "IndexNow activ"
+  },
+  {
+   "id": "A15",
+   "tip": "punct",
+   "nume": "Google-Extended permis"
+  },
+  {
+   "id": "A16",
+   "tip": "punct",
+   "nume": "Agenții la cererea utilizatorului permiși"
+  },
+  {
+   "id": "A17",
+   "tip": "punct",
+   "nume": "Acces efectiv, nu doar declarat"
+  },
+  {
+   "id": "A18",
+   "tip": "punct",
+   "nume": "Redirecționări directe"
+  },
+  {
+   "id": "A19",
+   "tip": "punct",
+   "nume": "robots.txt accesibil și valid"
+  },
+  {
+   "id": "A20",
+   "tip": "punct",
+   "nume": "Dovada accesului din jurnale"
+  },
+  {
+   "id": "A21",
+   "tip": "punct",
+   "nume": "llms.txt prezent și coerent"
+  },
+  {
+   "id": "B01",
+   "tip": "punct",
+   "nume": "Datele legale ale firmei pe pagină"
+  },
+  {
+   "id": "B02",
+   "tip": "punct",
+   "nume": "Schema Organization completă"
+  },
+  {
+   "id": "B03",
+   "tip": "punct",
+   "nume": "Graf de entități legat prin @id"
+  },
+  {
+   "id": "B04",
+   "tip": "punct",
+   "nume": "sameAs spre profiluri externe"
+  },
+  {
+   "id": "B05",
+   "tip": "punct",
+   "nume": "Nume, adresă, telefon identice extern"
+  },
+  {
+   "id": "B06",
+   "tip": "punct",
+   "nume": "Brand descris la fel peste tot"
+  },
+  {
+   "id": "B07",
+   "tip": "punct",
+   "nume": "Fișa Google a firmei (GBP)"
+  },
+  {
+   "id": "B08",
+   "tip": "punct",
+   "nume": "Pagina LinkedIn a firmei"
+  },
+  {
+   "id": "B09",
+   "tip": "punct",
+   "nume": "Profil Crunchbase"
+  },
+  {
+   "id": "B10",
+   "tip": "punct",
+   "nume": "Intrare Wikidata / Wikipedia"
+  },
+  {
+   "id": "B11",
+   "tip": "punct",
+   "nume": "Autor identificabil"
+  },
+  {
+   "id": "B12",
+   "tip": "punct",
+   "nume": "Zona deservită declarată"
+  },
+  {
+   "id": "B13",
+   "tip": "punct",
+   "nume": "Versiuni de limbă legate"
+  },
+  {
+   "id": "B14",
+   "tip": "punct",
+   "nume": "Text vizibil și cod coerente"
+  },
+  {
+   "id": "B15",
+   "tip": "punct",
+   "nume": "Ofertă clară și unică"
+  },
+  {
+   "id": "C01",
+   "tip": "punct",
+   "nume": "Răspuns direct la început"
+  },
+  {
+   "id": "C02",
+   "tip": "punct",
+   "nume": "Statistici cu sursă"
+  },
+  {
+   "id": "C03",
+   "tip": "punct",
+   "nume": "Surse primare citate"
+  },
+  {
+   "id": "C04",
+   "tip": "punct",
+   "nume": "Citate de experți atribuite"
+  },
+  {
+   "id": "C05",
+   "tip": "punct",
+   "nume": "Structură ușor de extras"
+  },
+  {
+   "id": "C06",
+   "tip": "punct",
+   "nume": "Date originale publicate"
+  },
+  {
+   "id": "C07",
+   "tip": "punct",
+   "nume": "Prospețime"
+  },
+  {
+   "id": "C08",
+   "tip": "punct",
+   "nume": "Entități numite explicit"
+  },
+  {
+   "id": "C09",
+   "tip": "punct",
+   "nume": "Întrebările clienților acoperite"
+  },
+  {
+   "id": "C10",
+   "tip": "punct",
+   "nume": "Afirmații verificabile"
+  },
+  {
+   "id": "C11",
+   "tip": "punct",
+   "nume": "Fără umplere cu cuvinte-cheie"
+  },
+  {
+   "id": "C12",
+   "tip": "punct",
+   "nume": "Definiții clare"
+  },
+  {
+   "id": "E01",
+   "tip": "punct",
+   "nume": "Articol independent despre firmă"
+  },
+  {
+   "id": "E02",
+   "tip": "punct",
+   "nume": "Recenzii reale ale clienților"
+  },
+  {
+   "id": "E03",
+   "tip": "punct",
+   "nume": "Autorat semnat în publicații terțe"
+  },
+  {
+   "id": "E04",
+   "tip": "punct",
+   "nume": "Directoare și registre de industrie"
+  },
+  {
+   "id": "E05",
+   "tip": "punct",
+   "nume": "Reputație publică curată"
+  },
+  {
+   "id": "F01",
+   "tip": "punct",
+   "nume": "Open Graph complet"
+  },
+  {
+   "id": "F02",
+   "tip": "punct",
+   "nume": "Twitter Card complet"
+  },
+  {
+   "id": "F03",
+   "tip": "punct",
+   "nume": "Imaginea de previzualizare validă"
+  },
+  {
+   "id": "M01",
+   "tip": "punct de măsurare",
+   "nume": "Site verificat în Google Search Console și Bing Webmaster Tools"
+  },
+  {
+   "id": "M02",
+   "tip": "punct de măsurare",
+   "nume": "Microsoft Clarity cu AI Visibility"
+  },
+  {
+   "id": "M03",
+   "tip": "punct de măsurare",
+   "nume": "Statisticile fișei Google"
+  },
+  {
+   "id": "O01",
+   "tip": "rezultat observat",
+   "nume": "Rata de menționare"
+  },
+  {
+   "id": "O02",
+   "tip": "rezultat observat",
+   "nume": "Rata de citare"
+  },
+  {
+   "id": "O03",
+   "tip": "rezultat observat",
+   "nume": "Rata de link în text"
+  },
+  {
+   "id": "O04",
+   "tip": "rezultat observat",
+   "nume": "Rata de recomandare"
+  },
+  {
+   "id": "X01",
+   "tip": "punct A2A",
+   "nume": "Agent Card publicat"
+  },
+  {
+   "id": "X02",
+   "tip": "punct A2A",
+   "nume": "Manifest ai.json"
+  },
+  {
+   "id": "X03",
+   "tip": "punct A2A",
+   "nume": "Intenții declarate"
+  },
+  {
+   "id": "X04",
+   "tip": "punct A2A",
+   "nume": "Registrul entităților"
+  },
+  {
+   "id": "X05",
+   "tip": "punct A2A",
+   "nume": "Dovezi de integritate"
+  },
+  {
+   "id": "X07",
+   "tip": "punct A2A",
+   "nume": "Guvernanță și politici AI"
+  },
+  {
+   "id": "X08",
+   "tip": "punct A2A",
+   "nume": "Istoric al modificărilor"
+  },
+  {
+   "id": "I-GSC",
+   "tip": "instrument",
+   "nume": "Google Search Console"
+  },
+  {
+   "id": "I-BWT",
+   "tip": "instrument",
+   "nume": "Bing Webmaster Tools"
+  },
+  {
+   "id": "I-GBP",
+   "tip": "instrument",
+   "nume": "Google Business Profile"
+  },
+  {
+   "id": "I-CLARITY",
+   "tip": "instrument",
+   "nume": "Microsoft Clarity"
+  },
+  {
+   "id": "T-GEO",
+   "tip": "termen",
+   "nume": "GEO (Generative Engine Optimization)"
+  },
+  {
+   "id": "T-PILON",
+   "tip": "termen",
+   "nume": "Pilon"
+  },
+  {
+   "id": "T-CANAL",
+   "tip": "termen",
+   "nume": "Canal"
+  },
+  {
+   "id": "T-ROBOT",
+   "tip": "termen",
+   "nume": "Robot de căutare (crawler)"
+  },
+  {
+   "id": "T-ROBOTS",
+   "tip": "termen",
+   "nume": "robots.txt"
+  },
+  {
+   "id": "T-NOGO",
+   "tip": "termen",
+   "nume": "NO-GO (punct blocant)"
+  },
+  {
+   "id": "T-NA",
+   "tip": "termen",
+   "nume": "NA (nu se aplică)"
+  },
+  {
+   "id": "T-UNKNOWN",
+   "tip": "termen",
+   "nume": "UNKNOWN (dovadă lipsă)"
+  },
+  {
+   "id": "T-PONDERE",
+   "tip": "termen",
+   "nume": "Pondere"
+  },
+  {
+   "id": "T-SCORV",
+   "tip": "termen",
+   "nume": "Scor verificat"
+  },
+  {
+   "id": "T-SCORP",
+   "tip": "termen",
+   "nume": "Scor posibil"
+  },
+  {
+   "id": "T-ACOP",
+   "tip": "termen",
+   "nume": "Acoperire"
+  },
+  {
+   "id": "T-SES",
+   "tip": "termen",
+   "nume": "Sesiune (ex. 0008H)"
+  },
+  {
+   "id": "T-SHA",
+   "tip": "termen",
+   "nume": "SHA-256 (amprentă)"
+  },
+  {
+   "id": "T-SCHEMA",
+   "tip": "termen",
+   "nume": "schema.org (date structurate)"
+  },
+  {
+   "id": "T-JSONLD",
+   "tip": "termen",
+   "nume": "JSON-LD"
+  },
+  {
+   "id": "T-ID",
+   "tip": "termen",
+   "nume": "@id"
+  },
+  {
+   "id": "T-SAMEAS",
+   "tip": "termen",
+   "nume": "sameAs"
+  },
+  {
+   "id": "T-REVERSE",
+   "tip": "termen",
+   "nume": "Relație inversă (@reverse)"
+  },
+  {
+   "id": "T-CANON",
+   "tip": "termen",
+   "nume": "Adresă canonică (canonical)"
+  },
+  {
+   "id": "T-SITEMAP",
+   "tip": "termen",
+   "nume": "Sitemap XML"
+  },
+  {
+   "id": "T-NOINDEX",
+   "tip": "termen",
+   "nume": "noindex"
+  },
+  {
+   "id": "T-NOSNIP",
+   "tip": "termen",
+   "nume": "nosnippet / fragment"
+  },
+  {
+   "id": "T-INDEXNOW",
+   "tip": "termen",
+   "nume": "IndexNow"
+  },
+  {
+   "id": "T-HREFLANG",
+   "tip": "termen",
+   "nume": "hreflang"
+  },
+  {
+   "id": "T-OG",
+   "tip": "termen",
+   "nume": "Open Graph"
+  },
+  {
+   "id": "T-TW",
+   "tip": "termen",
+   "nume": "Twitter Card"
+  },
+  {
+   "id": "T-NAP",
+   "tip": "termen",
+   "nume": "NAP"
+  },
+  {
+   "id": "T-EEAT",
+   "tip": "termen",
+   "nume": "E-E-A-T"
+  },
+  {
+   "id": "T-CLOAK",
+   "tip": "termen",
+   "nume": "Cloaking"
+  },
+  {
+   "id": "T-WAF",
+   "tip": "termen",
+   "nume": "Firewall / verificare umană"
+  },
+  {
+   "id": "T-GSC",
+   "tip": "termen",
+   "nume": "Google Search Console"
+  },
+  {
+   "id": "T-GENAI",
+   "tip": "termen",
+   "nume": "Setarea „Search generative AI”"
+  },
+  {
+   "id": "T-BWT",
+   "tip": "termen",
+   "nume": "Bing Webmaster Tools"
+  },
+  {
+   "id": "T-GBP",
+   "tip": "termen",
+   "nume": "Google Business Profile (fișa Google)"
+  },
+  {
+   "id": "T-CLARITY",
+   "tip": "termen",
+   "nume": "Microsoft Clarity"
+  },
+  {
+   "id": "T-GEXT",
+   "tip": "termen",
+   "nume": "Google-Extended"
+  },
+  {
+   "id": "T-USERAG",
+   "tip": "termen",
+   "nume": "Agent la cererea utilizatorului"
+  },
+  {
+   "id": "T-TRAIN",
+   "tip": "termen",
+   "nume": "Robot de antrenare"
+  },
+  {
+   "id": "T-LLMS",
+   "tip": "termen",
+   "nume": "llms.txt"
+  },
+  {
+   "id": "T-AGCARD",
+   "tip": "termen",
+   "nume": "Agent Card"
+  },
+  {
+   "id": "T-A2A",
+   "tip": "termen",
+   "nume": "A2A (agent către agent)"
+  },
+  {
+   "id": "T-ADI",
+   "tip": "termen",
+   "nume": "ADI (AI Delivery Infrastructure)"
+  },
+  {
+   "id": "T-PRINCETON",
+   "tip": "termen",
+   "nume": "Studiul Princeton (KDD 2024)"
+  },
+  {
+   "id": "T-MENT",
+   "tip": "termen",
+   "nume": "Menționare → Citare → Recomandare"
+  },
+  {
+   "id": "T-DATASET",
+   "tip": "termen",
+   "nume": "Dataset (set de date)"
+  },
+  {
+   "id": "T-BEFAFT",
+   "tip": "termen",
+   "nume": "BEFORE / AFTER"
+  },
+  {
+   "id": "T-CLASA",
+   "tip": "termen",
+   "nume": "Clasa de remediere (A / B / C)"
+  },
+  {
+   "id": "T-EFORT",
+   "tip": "termen",
+   "nume": "Efort (S / M / L)"
+  },
+  {
+   "id": "T-TIP",
+   "tip": "termen",
+   "nume": "Tip de verificare"
+  },
+  {
+   "id": "T-TEMP",
+   "tip": "termen",
+   "nume": "NO-GO temporar"
+  },
+  {
+   "id": "T-MES",
+   "tip": "termen",
+   "nume": "Pregătire de măsurare"
+  },
+  {
+   "id": "T-TRAIL",
+   "tip": "termen",
+   "nume": "Urmă de audit"
+  },
+  {
+   "id": "GEO-01",
+   "tip": "semnal din registru",
+   "nume": "GEO-01 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-02",
+   "tip": "semnal din registru",
+   "nume": "GEO-02 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-03",
+   "tip": "semnal din registru",
+   "nume": "GEO-03 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-04",
+   "tip": "semnal din registru",
+   "nume": "GEO-04 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-05",
+   "tip": "semnal din registru",
+   "nume": "GEO-05 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-06",
+   "tip": "semnal din registru",
+   "nume": "GEO-06 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-07",
+   "tip": "semnal din registru",
+   "nume": "GEO-07 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-08",
+   "tip": "semnal din registru",
+   "nume": "GEO-08 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-09",
+   "tip": "semnal din registru",
+   "nume": "GEO-09 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-10",
+   "tip": "semnal din registru",
+   "nume": "GEO-10 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-11",
+   "tip": "semnal din registru",
+   "nume": "GEO-11 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-12",
+   "tip": "semnal din registru",
+   "nume": "GEO-12 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-13",
+   "tip": "semnal din registru",
+   "nume": "GEO-13 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-14",
+   "tip": "semnal din registru",
+   "nume": "GEO-14 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-15",
+   "tip": "semnal din registru",
+   "nume": "GEO-15 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-16",
+   "tip": "semnal din registru",
+   "nume": "GEO-16 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-17",
+   "tip": "semnal din registru",
+   "nume": "GEO-17 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-18",
+   "tip": "semnal din registru",
+   "nume": "GEO-18 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-19",
+   "tip": "semnal din registru",
+   "nume": "GEO-19 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-20",
+   "tip": "semnal din registru",
+   "nume": "GEO-20 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-21",
+   "tip": "semnal din registru",
+   "nume": "GEO-21 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-22",
+   "tip": "semnal din registru",
+   "nume": "GEO-22 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-23",
+   "tip": "semnal din registru",
+   "nume": "GEO-23 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-24",
+   "tip": "semnal din registru",
+   "nume": "GEO-24 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-25",
+   "tip": "semnal din registru",
+   "nume": "GEO-25 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-26",
+   "tip": "semnal din registru",
+   "nume": "GEO-26 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-27",
+   "tip": "semnal din registru",
+   "nume": "GEO-27 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-28",
+   "tip": "semnal din registru",
+   "nume": "GEO-28 (AI Signals™ 156)"
+  },
+  {
+   "id": "GEO-29",
+   "tip": "semnal din registru",
+   "nume": "GEO-29 (AI Signals™ 156) · llms.txt"
+  },
+  {
+   "id": "S-2d65ff",
+   "tip": "sursă oficială",
+   "nume": "https://arxiv.org/abs/2311.09735"
+  },
+  {
+   "id": "S-78e49d",
+   "tip": "sursă oficială",
+   "nume": "https://developers.openai.com/api/docs/bots"
+  },
+  {
+   "id": "S-e99c76",
+   "tip": "sursă oficială",
+   "nume": "https://www.rfc-editor.org/rfc/rfc9309"
+  },
+  {
+   "id": "S-13648b",
+   "tip": "sursă oficială",
+   "nume": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  },
+  {
+   "id": "S-0dbf3b",
+   "tip": "sursă oficială",
+   "nume": "https://schema.org"
+  },
+  {
+   "id": "S-ccfd9f",
+   "tip": "sursă oficială",
+   "nume": "https://www.w3.org/TR/json-ld11/"
+  },
+  {
+   "id": "S-859c2d",
+   "tip": "sursă oficială",
+   "nume": "https://schema.org/sameAs"
+  },
+  {
+   "id": "S-a2683f",
+   "tip": "sursă oficială",
+   "nume": "https://www.w3.org/TR/json-ld11/#reverse-properties"
+  },
+  {
+   "id": "S-4343fa",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+  },
+  {
+   "id": "S-c2e910",
+   "tip": "sursă oficială",
+   "nume": "https://www.sitemaps.org/protocol.html"
+  },
+  {
+   "id": "S-ddb8d9",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+  },
+  {
+   "id": "S-54afce",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+  },
+  {
+   "id": "S-6b1cf2",
+   "tip": "sursă oficială",
+   "nume": "https://www.indexnow.org"
+  },
+  {
+   "id": "S-97946e",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+  },
+  {
+   "id": "S-929d3e",
+   "tip": "sursă oficială",
+   "nume": "https://ogp.me"
+  },
+  {
+   "id": "S-817246",
+   "tip": "sursă oficială",
+   "nume": "https://developer.x.com/en/docs/x-for-websites/cards/overview/abouts-cards"
+  },
+  {
+   "id": "S-08b4d4",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  },
+  {
+   "id": "S-fcb1f8",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/essentials/spam-policies"
+  },
+  {
+   "id": "S-34bb38",
+   "tip": "sursă oficială",
+   "nume": "https://search.google.com/search-console/about"
+  },
+  {
+   "id": "S-a9b8d4",
+   "tip": "sursă oficială",
+   "nume": "https://support.google.com/webmasters/answer/16908024"
+  },
+  {
+   "id": "S-d69b9e",
+   "tip": "sursă oficială",
+   "nume": "https://www.bing.com/webmasters"
+  },
+  {
+   "id": "S-0c8652",
+   "tip": "sursă oficială",
+   "nume": "https://business.google.com"
+  },
+  {
+   "id": "S-3530fa",
+   "tip": "sursă oficială",
+   "nume": "https://clarity.microsoft.com"
+  },
+  {
+   "id": "S-1c342c",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/crawling/docs/google-extended"
+  },
+  {
+   "id": "S-506ad6",
+   "tip": "sursă oficială",
+   "nume": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web"
+  },
+  {
+   "id": "S-49c1ce",
+   "tip": "sursă oficială",
+   "nume": "https://llmstxt.org"
+  },
+  {
+   "id": "S-dfa465",
+   "tip": "sursă oficială",
+   "nume": "https://a2a-protocol.org"
+  },
+  {
+   "id": "S-d99448",
+   "tip": "sursă oficială",
+   "nume": "https://doi.org/10.5281/zenodo.20997036"
+  },
+  {
+   "id": "S-7a1aa0",
+   "tip": "sursă oficială",
+   "nume": "https://developers.google.com/search/docs/appearance/structured-data/dataset"
+  }
+ ],
+ "relatii": [
+  {
+   "de_la": "P-GOOGLE",
+   "relatie": "conține",
+   "la": "C-GS",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-GOOGLE",
+   "relatie": "conține",
+   "la": "C-AIO",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-GOOGLE",
+   "relatie": "conține",
+   "la": "C-AIM",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-GOOGLE",
+   "relatie": "conține",
+   "la": "C-GEM",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-MICROSOFT",
+   "relatie": "conține",
+   "la": "C-COP",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-AI",
+   "relatie": "conține",
+   "la": "C-CGPT",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-AI",
+   "relatie": "conține",
+   "la": "C-CLA",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "P-AI",
+   "relatie": "conține",
+   "la": "C-PPX",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "C-GS",
+   "relatie": "citește prin",
+   "la": "R-GOOGLEBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "C-AIO",
+   "relatie": "citește prin",
+   "la": "R-GOOGLEBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "C-AIM",
+   "relatie": "citește prin",
+   "la": "R-GOOGLEBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "C-GEM",
+   "relatie": "citește prin",
+   "la": "R-GOOGLEBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "verifică",
+   "la": "R-GOOGLEBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "verifică",
+   "la": "R-GOOGLEBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-GOOGLEBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-GEM",
+   "relatie": "citește prin",
+   "la": "R-GEXT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "verifică",
+   "la": "R-GEXT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-COP",
+   "relatie": "citește prin",
+   "la": "R-BINGBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "verifică",
+   "la": "R-BINGBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "verifică",
+   "la": "R-BINGBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-BINGBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-CGPT",
+   "relatie": "citește prin",
+   "la": "R-OAISEARCH",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "verifică",
+   "la": "R-OAISEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "verifică",
+   "la": "R-OAISEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-OAISEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-CGPT",
+   "relatie": "citește prin",
+   "la": "R-CHATGPTUSER",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "verifică",
+   "la": "R-CHATGPTUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-CHATGPTUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-CLA",
+   "relatie": "citește prin",
+   "la": "R-CLAUDESEARCH",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "verifică",
+   "la": "R-CLAUDESEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "verifică",
+   "la": "R-CLAUDESEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-CLAUDESEARCH",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-CLA",
+   "relatie": "citește prin",
+   "la": "R-CLAUDEUSER",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "verifică",
+   "la": "R-CLAUDEUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-CLAUDEUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-PPX",
+   "relatie": "citește prin",
+   "la": "R-PPXBOT",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "verifică",
+   "la": "R-PPXBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "verifică",
+   "la": "R-PPXBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-PPXBOT",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "C-PPX",
+   "relatie": "citește prin",
+   "la": "R-PPXUSER",
+   "invers": "alimentează"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "verifică",
+   "la": "R-PPXUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "verifică",
+   "la": "R-PPXUSER",
+   "invers": "e verificat de"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GS",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CGPT",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CLA",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-PPX",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "folosește termenul",
+   "la": "T-NOINDEX",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A01",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GS",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CGPT",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CLA",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-PPX",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "folosește termenul",
+   "la": "T-CLOAK",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A02",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GS",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "acoperă",
+   "la": "GEO-17",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A03",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "acoperă",
+   "la": "GEO-17",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A04",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CGPT",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "acoperă",
+   "la": "GEO-17",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A05",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CLA",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "acoperă",
+   "la": "GEO-17",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A06",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-PPX",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "acoperă",
+   "la": "GEO-17",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A07",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "folosește termenul",
+   "la": "T-GSC",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "folosește termenul",
+   "la": "T-GENAI",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "folosește termenul",
+   "la": "T-TEMP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A08",
+   "relatie": "depinde de",
+   "la": "M01",
+   "invers": "e premisă pentru"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "folosește termenul",
+   "la": "T-NOSNIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A09",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A10",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "folosește termenul",
+   "la": "T-SITEMAP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A11",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "acoperă",
+   "la": "GEO-27",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "folosește termenul",
+   "la": "T-CANON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A12",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A13",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A13",
+   "relatie": "folosește termenul",
+   "la": "T-INDEXNOW",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A13",
+   "relatie": "folosește termenul",
+   "la": "T-BWT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A13",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A13",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "folosește termenul",
+   "la": "T-GEXT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A15",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "folosește termenul",
+   "la": "T-USERAG",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A16",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GS",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CGPT",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CLA",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-PPX",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "folosește termenul",
+   "la": "T-WAF",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "folosește termenul",
+   "la": "T-CLARITY",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A17",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "folosește termenul",
+   "la": "T-CANON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A18",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GS",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIO",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-AIM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-GEM",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CGPT",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-CLA",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-PPX",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "blochează (NO-GO)",
+   "la": "C-COP",
+   "invers": "are ca NO-GO"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "folosește termenul",
+   "la": "T-ROBOTS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A19",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "folosește termenul",
+   "la": "T-WAF",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "folosește termenul",
+   "la": "T-CLARITY",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A20",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "acoperă",
+   "la": "GEO-29",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "folosește termenul",
+   "la": "T-LLMS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "A21",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "acoperă",
+   "la": "GEO-24",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B01",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "acoperă",
+   "la": "GEO-24",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "folosește termenul",
+   "la": "T-SCHEMA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "folosește termenul",
+   "la": "T-JSONLD",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B02",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "acoperă",
+   "la": "GEO-21",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "folosește termenul",
+   "la": "T-JSONLD",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "folosește termenul",
+   "la": "T-ID",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B03",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "acoperă",
+   "la": "GEO-04",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "folosește termenul",
+   "la": "T-SAMEAS",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B04",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "acoperă",
+   "la": "GEO-15",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "folosește termenul",
+   "la": "T-NAP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B05",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "acoperă",
+   "la": "GEO-26",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B06",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "acoperă",
+   "la": "GEO-19",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "folosește termenul",
+   "la": "T-GBP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B07",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "acoperă",
+   "la": "GEO-22",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B08",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "acoperă",
+   "la": "GEO-02",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B09",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "acoperă",
+   "la": "GEO-01",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B10",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "acoperă",
+   "la": "GEO-18",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "folosește termenul",
+   "la": "T-EEAT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "folosește termenul",
+   "la": "T-SCHEMA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B11",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "acoperă",
+   "la": "GEO-12",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B12",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "acoperă",
+   "la": "GEO-06",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "folosește termenul",
+   "la": "T-HREFLANG",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B13",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "folosește termenul",
+   "la": "T-JSONLD",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B14",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "B15",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C01",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "folosește termenul",
+   "la": "T-PRINCETON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C02",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "acoperă",
+   "la": "GEO-09",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "folosește termenul",
+   "la": "T-PRINCETON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C03",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "acoperă",
+   "la": "GEO-28",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "folosește termenul",
+   "la": "T-PRINCETON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C04",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C05",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "acoperă",
+   "la": "GEO-13",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "folosește termenul",
+   "la": "T-DATASET",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C06",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "acoperă",
+   "la": "GEO-07",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C07",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "acoperă",
+   "la": "GEO-23",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C08",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C09",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C10",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "folosește termenul",
+   "la": "T-PRINCETON",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C11",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "C12",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "acoperă",
+   "la": "GEO-11",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "folosește termenul",
+   "la": "T-EEAT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E01",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "folosește termenul",
+   "la": "T-GBP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "folosește termenul",
+   "la": "T-EEAT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E02",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E03",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E04",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "E05",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "acoperă",
+   "la": "GEO-25",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "folosește termenul",
+   "la": "T-OG",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F01",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "acoperă",
+   "la": "GEO-20",
+   "invers": "e acoperit de"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "folosește termenul",
+   "la": "T-TW",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F02",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-GS",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-AIO",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-AIM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-GEM",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-CGPT",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-CLA",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-PPX",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "contează pe",
+   "la": "C-COP",
+   "invers": "are punctul"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "folosește termenul",
+   "la": "T-OG",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "folosește termenul",
+   "la": "T-TIP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "F03",
+   "relatie": "folosește termenul",
+   "la": "T-CLASA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-MES",
+   "relatie": "conține",
+   "la": "M01",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M01",
+   "relatie": "folosește termenul",
+   "la": "T-GSC",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "M01",
+   "relatie": "folosește termenul",
+   "la": "T-BWT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-MES",
+   "relatie": "conține",
+   "la": "M02",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M02",
+   "relatie": "folosește termenul",
+   "la": "T-CLARITY",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-MES",
+   "relatie": "conține",
+   "la": "M03",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M03",
+   "relatie": "folosește termenul",
+   "la": "T-GBP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-OUT",
+   "relatie": "conține",
+   "la": "O01",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M02",
+   "relatie": "măsoară",
+   "la": "O01",
+   "invers": "e măsurat de"
+  },
+  {
+   "de_la": "O01",
+   "relatie": "folosește termenul",
+   "la": "T-MENT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-OUT",
+   "relatie": "conține",
+   "la": "O02",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M02",
+   "relatie": "măsoară",
+   "la": "O02",
+   "invers": "e măsurat de"
+  },
+  {
+   "de_la": "O02",
+   "relatie": "folosește termenul",
+   "la": "T-MENT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-OUT",
+   "relatie": "conține",
+   "la": "O03",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M02",
+   "relatie": "măsoară",
+   "la": "O03",
+   "invers": "e măsurat de"
+  },
+  {
+   "de_la": "O03",
+   "relatie": "folosește termenul",
+   "la": "T-MENT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-OUT",
+   "relatie": "conține",
+   "la": "O04",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "M02",
+   "relatie": "măsoară",
+   "la": "O04",
+   "invers": "e măsurat de"
+  },
+  {
+   "de_la": "O04",
+   "relatie": "folosește termenul",
+   "la": "T-MENT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X01",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X01",
+   "relatie": "folosește termenul",
+   "la": "T-AGCARD",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X02",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X02",
+   "relatie": "folosește termenul",
+   "la": "T-ADI",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X03",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X03",
+   "relatie": "folosește termenul",
+   "la": "T-ADI",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X04",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X04",
+   "relatie": "folosește termenul",
+   "la": "T-ID",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X05",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X05",
+   "relatie": "folosește termenul",
+   "la": "T-SHA",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X07",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X07",
+   "relatie": "folosește termenul",
+   "la": "T-ADI",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "P-A2A",
+   "relatie": "conține",
+   "la": "X08",
+   "invers": "aparține de"
+  },
+  {
+   "de_la": "X08",
+   "relatie": "folosește termenul",
+   "la": "T-SES",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "I-GSC",
+   "relatie": "dovedește",
+   "la": "A08",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-GSC",
+   "relatie": "dovedește",
+   "la": "M01",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-GSC",
+   "relatie": "folosește termenul",
+   "la": "T-GSC",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "I-BWT",
+   "relatie": "dovedește",
+   "la": "A13",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-BWT",
+   "relatie": "dovedește",
+   "la": "M01",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-BWT",
+   "relatie": "folosește termenul",
+   "la": "T-BWT",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "I-GBP",
+   "relatie": "dovedește",
+   "la": "B07",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-GBP",
+   "relatie": "dovedește",
+   "la": "E02",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-GBP",
+   "relatie": "dovedește",
+   "la": "M03",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-GBP",
+   "relatie": "folosește termenul",
+   "la": "T-GBP",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "I-CLARITY",
+   "relatie": "dovedește",
+   "la": "A20",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-CLARITY",
+   "relatie": "dovedește",
+   "la": "M02",
+   "invers": "se dovedește cu"
+  },
+  {
+   "de_la": "I-CLARITY",
+   "relatie": "folosește termenul",
+   "la": "T-CLARITY",
+   "invers": "e folosit de"
+  },
+  {
+   "de_la": "T-GEO",
+   "relatie": "definit de",
+   "la": "S-2d65ff",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-ROBOT",
+   "relatie": "definit de",
+   "la": "S-78e49d",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-ROBOTS",
+   "relatie": "definit de",
+   "la": "S-e99c76",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-SHA",
+   "relatie": "definit de",
+   "la": "S-13648b",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-SCHEMA",
+   "relatie": "definit de",
+   "la": "S-0dbf3b",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-JSONLD",
+   "relatie": "definit de",
+   "la": "S-ccfd9f",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-ID",
+   "relatie": "definit de",
+   "la": "S-ccfd9f",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-SAMEAS",
+   "relatie": "definit de",
+   "la": "S-859c2d",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-REVERSE",
+   "relatie": "definit de",
+   "la": "S-a2683f",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-CANON",
+   "relatie": "definit de",
+   "la": "S-4343fa",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-SITEMAP",
+   "relatie": "definit de",
+   "la": "S-c2e910",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-NOINDEX",
+   "relatie": "definit de",
+   "la": "S-ddb8d9",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-NOSNIP",
+   "relatie": "definit de",
+   "la": "S-54afce",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-INDEXNOW",
+   "relatie": "definit de",
+   "la": "S-6b1cf2",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-HREFLANG",
+   "relatie": "definit de",
+   "la": "S-97946e",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-OG",
+   "relatie": "definit de",
+   "la": "S-929d3e",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-TW",
+   "relatie": "definit de",
+   "la": "S-817246",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-EEAT",
+   "relatie": "definit de",
+   "la": "S-08b4d4",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-CLOAK",
+   "relatie": "definit de",
+   "la": "S-fcb1f8",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-GSC",
+   "relatie": "definit de",
+   "la": "S-34bb38",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-GENAI",
+   "relatie": "definit de",
+   "la": "S-a9b8d4",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-BWT",
+   "relatie": "definit de",
+   "la": "S-d69b9e",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-GBP",
+   "relatie": "definit de",
+   "la": "S-0c8652",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-CLARITY",
+   "relatie": "definit de",
+   "la": "S-3530fa",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-GEXT",
+   "relatie": "definit de",
+   "la": "S-1c342c",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-USERAG",
+   "relatie": "definit de",
+   "la": "S-506ad6",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-TRAIN",
+   "relatie": "definit de",
+   "la": "S-78e49d",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-LLMS",
+   "relatie": "definit de",
+   "la": "S-49c1ce",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-AGCARD",
+   "relatie": "definit de",
+   "la": "S-dfa465",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-A2A",
+   "relatie": "definit de",
+   "la": "S-dfa465",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-ADI",
+   "relatie": "definit de",
+   "la": "S-d99448",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-PRINCETON",
+   "relatie": "definit de",
+   "la": "S-2d65ff",
+   "invers": "definește"
+  },
+  {
+   "de_la": "T-DATASET",
+   "relatie": "definit de",
+   "la": "S-7a1aa0",
+   "invers": "definește"
+  }
+ ],
+ "modificari_fata_de_1_3": [
+  "Scorul GEO = media celor 8 canale (varianta A); pragurile pe pilon și pe canal rămân ≥ 80%",
+  "A01 împărțit: A01 indexabilitate și securitate (NO-GO) + A18 redirecționări (pondere 2)",
+  "A02 verificat pe toți cei 5 roboți de căutare, marcat AUTO euristic",
+  "A14 scos din scor → M01 (pregătire de măsurare); A08 depinde de M01",
+  "A17 împărțit: A17 test automat cu fiecare robot și agent (NO-GO) + A20 dovadă din jurnale (pondere 2, MANUAL)",
+  "A19 nou: robots.txt accesibil și valid (NO-GO)",
+  "A21 nou: llms.txt în GEO (GEO-29), scos din AIO și din pilonul A2A (X06 eliminat)",
+  "A10 pondere 3 pe ChatGPT, Claude, Perplexity; A13 IndexNow pondere 1",
+  "X02 ai.json nu mai e blocant",
+  "Reguli noi: NO-GO temporar pentru punctele manuale, certitudine sigur / euristic, formula acoperirii, urma de audit",
+  "NA explicit: B07, B09, B11 la nivel de site",
+  "Justificări scrise pentru ponderile diferite pe canale; secțiunea D declarată rezervată",
+  "Definiția: „sub controlul sau influența firmei”; glosar +6 termeni, fără trimiteri moarte",
+  "Exemplele marcate drept caz pilot aiventure.ro; adresa veche scoasă din exemple"
+ ],
+ "sha256_reguli": "3fb794f3f1660cb6915f3d82d9d795f75c569fb2ababd1349258a3db4fbd1f2a",
+ "data_ora_sesiune": "14.12.2026 13:00 (ora României)",
+ "sha256_document": "5652ccb13c874cfcae0a4d0a566d500a608afaca79b24944abb1706da47ad882"
+}

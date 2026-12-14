@@ -1,0 +1,43 @@
+{
+ "experiment": "EXP-GEO-0001",
+ "etapa": "BEFORE",
+ "tip": "observație de rezultat (O01–O02), nu intră în scorul GEO",
+ "intrebare": "servicii seo pentru ai",
+ "motor": "Google Search (România), cu „Rezumat generat de AI” (AI Overviews)",
+ "parametri": "https://www.google.com/search?q=servicii+seo+pentru+ai&hl=ro&gl=ro&num=20; fără cont, locație RO, captură prin Firecrawl",
+ "ora": "2026-12-14T13:00+02:00",
+ "rezultat": {
+  "aiventure.ro_in_rezumatul_AI": false,
+  "aiventure.ro_in_rezultatele_organice_pagina_1": false,
+  "surse_citate_in_rezumatul_AI": [
+   "seo365.ro",
+   "iagency.ro",
+   "marketinglab.ro",
+   "seo-ai.ro",
+   "relevantstudio.ro"
+  ],
+  "rezultate_organice_in_ordine": [
+   "seo365.ro",
+   "marketinglab.ro",
+   "iagency.ro",
+   "seo-factory.ro",
+   "relevantstudio.ro",
+   "transilvaniamarketing.ro",
+   "seo-ai.ro",
+   "limitless.ro",
+   "devx360.ro"
+  ],
+  "rezultate_sponsorizate": [
+   "konect.ro",
+   "limitless.ro",
+   "gun.ro",
+   "devoratoriidemarketing.ro",
+   "dwf.ro"
+  ]
+ },
+ "limite": "O singură interogare, o singură captură, fără personalizare; rezultatele Google variază după oră, locație și utilizator. Nu dovedește absența pe alte interogări sau motoare.",
+ "fisiere": {
+  "serp_google-ro_servicii-seo-pentru-ai.md": "1942b882248a6680c5e5e6224b6824e12630a95f23a940be82ba6862621ec6d4",
+  "serp_google-ro_servicii-seo-pentru-ai.png": "70c2d3cca4d614d0b7102442c11d75e33513c147f2d33fb63758f8c7ad1d8f9c"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "indexnow_chei": ["7a359604319b9e8555c8fe3074d402c7", "c2e96e5dbe350bd247c6c50c64d692b1"],
+ "B07": {"status": "PASS", "dovada": "fișa Google la Drumul Pădurea Pustnicu 141C, site aiventure.ro (schimbat de proprietar la 1 dec 2026), proprietar principal contul Google al proprietarului din 2 dec 2026; alinierea produselor cu site-ul nu a fost verificată în acest audit", "confirmare": "declarația proprietarului, 1–2 dec 2026"},
+ "B08": {"status": "PASS", "dovada": "pagina LinkedIn a firmei (company/107338970) are site-ul aiventure.ro, corectat de proprietar la 1 dec 2026", "confirmare": "declarația proprietarului, 1 dec 2026"},
+ "E01": {"status": "FAIL", "dovada": "nicio publicație independentă despre firmă cunoscută la data auditului", "confirmare": "audit 14 dec 2026 + declarația proprietarului (oct 2026)"},
+ "E04": {"status": "PASS", "dovada": "profiluri finalizate în Clutch, DesignRush, Sortlist și TechBehemoths", "confirmare": "declarația proprietarului, 8 dec 2026"},
+ "M01": {"status": "PASS", "dovada": "Search Console activ (alerte primite pe contul Google al proprietarului, 3–14 dec 2026); acces la Bing Webmaster Tools declarat", "confirmare": "e-mailuri Search Console + declarația proprietarului, 14 dec 2026"},
+ "M03": {"status": "PASS", "dovada": "contul Google al proprietarului proprietar principal al fișei Google din 2 dec 2026", "confirmare": "declarația proprietarului, 2 dec 2026"}
+}
