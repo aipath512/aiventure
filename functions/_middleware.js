@@ -525,7 +525,7 @@ const GLOBAL_MENU = [
   ]}
 ];
 const GLOBAL_RESOURCES = [
-  ["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/studii-de-caz/","Studii de caz"],["/dovezi/","Dovezi"],
+  ["/echipa/","Echipa"],["/eu-ai-act-ready/","EU AI Act"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/studii-de-caz/","Studii de caz"],["/dovezi/","Dovezi"],
   ["/viziune/","Viziune"],["/despre/","Despre"],["/presa/","Presă"],["/faq/","FAQ"],["/legal/","Legale"],
   ["/intentii/","Intenții și cuvinte-cheie"],["/blog/","Blog"],["/contact/","Contact"]
 ];
