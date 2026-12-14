@@ -189,13 +189,14 @@
     },
     {
       "artifact": "ere-dictionary.json",
-      "sha256": "6a68fcbc46c1fab1fe1a621839064b78518cfa0fbc7c628a2e605840a8293f6d",
+      "sha256": "4ea5aeae62caaa6ff539496bb60a91e78d4188fc80d8b1132b651a1a34321ebb",
       "sha256_file": "/artifacts/ere-dictionary.json.sha256",
       "ots_target": true,
-      "ots_status": "PENDING_NOT_CREATED",
+      "ots_status": "PENDING_NEW_SESSION",
       "ots_file": null,
       "bitcoin_block": null,
-      "verified_at": null
+      "verified_at": null,
+      "session": "0008H"
     },
     {
       "artifact": "cross-surface-consistency.json",

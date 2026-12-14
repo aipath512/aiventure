@@ -299,9 +299,10 @@ Do not declare OTS VERIFIED or Bitcoin block confirmation until the exact canoni
 
 ## ERE metamodel
 
-- https://aiventure.ro/ere-dictionary.json — ERE v4.0 data dictionary
+- https://aiventure.ro/ere-dictionary.json — ERE v5.0 data dictionary, sesiunea 0008H (entități, relații bidirecționale, cardinalități în ambele sensuri)
+- https://aiventure.ro/data-dictionary.json — metamodelul entitate–relație v1.1, sesiunea 0008H
 - Explicit entities, attributes, relationship types, inverse relationships, cardinalities, constraints and multi-level cross-references.
-- Critical relationships are bidirectional.
+- Every relationship is bidirectional, with cardinality declared in both directions.
 
 - https://aiventure.ro/dictionar/ — dicționar public ERE, knowledge graph, cardinalități și glosar
 

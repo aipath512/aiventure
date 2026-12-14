@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "id": "aiventure-data-dictionary-v1.0",
+  "id": "aiventure-data-dictionary-v1.1",
   "name": "AiVenture Semantic Data Dictionary",
-  "version": "1.0",
+  "version": "1.1",
   "canonical_url": "https://aiventure.ro/data-dictionary.json",
   "owner": "AiVenture S.R.L.",
   "purpose": "Canonical semantic metamodel for AiVenture entities, concepts, objects and bidirectional relationships.",
@@ -203,6 +203,118 @@
         "Web-AI",
         "Web-A2A"
       ]
+    },
+    "Brand": {
+      "description": "Public brand identity",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "Website": {
+      "description": "Canonical public web surface",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "Framework": {
+      "description": "Conceptual/operational framework",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "GovernanceGate": {
+      "description": "Runtime/publish decision gate",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "IntentModel": {
+      "description": "Demand/question model",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "SignalCatalog": {
+      "description": "Signal definitions",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "DigitalDNA": {
+      "description": "Cross-surface semantic graph",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "EvidenceRegistry": {
+      "description": "Decision/action evidence",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "ProofRegistry": {
+      "description": "Integrity/timestamp proofs",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "DigitalArtifact": {
+      "description": "Versionable machine-readable artifact",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "ExternalEntity": {
+      "description": "Third-party corroborating entity",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "WebResource": {
+      "description": "Any linkable web resource",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "Authority": {
+      "description": "Permission/approval source",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
+    },
+    "HumanRole": {
+      "description": "Human escalation/approval role",
+      "required": [
+        "id",
+        "name"
+      ],
+      "source": "ere-dictionary.json"
     }
   },
   "relationship_types": {
@@ -461,6 +573,642 @@
       ],
       "source_cardinality": "0..*",
       "target_cardinality": "0..*"
+    },
+    "HAS_BRAND": {
+      "inverse": "BRAND_OF",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Brand"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "BRAND_OF": {
+      "inverse": "HAS_BRAND",
+      "domain": [
+        "Brand"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "OWNS_WEBSITE": {
+      "inverse": "OWNED_BY",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Website"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "OWNED_BY": {
+      "inverse": "OWNS_WEBSITE",
+      "domain": [
+        "Website"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "PROVIDES": {
+      "inverse": "PROVIDED_BY",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Service"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "PROVIDED_BY": {
+      "inverse": "PROVIDES",
+      "domain": [
+        "Service"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "DEVELOPS": {
+      "inverse": "DEVELOPED_BY",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Product"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "DEVELOPED_BY": {
+      "inverse": "DEVELOPS",
+      "domain": [
+        "Product"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "PUBLISHES": {
+      "inverse": "PUBLISHED_BY",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "DigitalArtifact"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "PUBLISHED_BY": {
+      "inverse": "PUBLISHES",
+      "domain": [
+        "DigitalArtifact"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "FOUNDED_BY": {
+      "inverse": "FOUNDER_OF",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Person"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "FOUNDER_OF": {
+      "inverse": "FOUNDED_BY",
+      "domain": [
+        "Person"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "DEFINED_BY": {
+      "inverse": "DEFINES_SERVICE",
+      "domain": [
+        "Service"
+      ],
+      "range": [
+        "ServiceOfferContract"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "DEFINES_SERVICE": {
+      "inverse": "DEFINED_BY",
+      "domain": [
+        "ServiceOfferContract"
+      ],
+      "range": [
+        "Service"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "CONTROLLED_BY": {
+      "inverse": "CONTROLS",
+      "domain": [
+        "Service"
+      ],
+      "range": [
+        "GovernanceGate"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "CONTROLS": {
+      "inverse": "CONTROLLED_BY",
+      "domain": [
+        "GovernanceGate"
+      ],
+      "range": [
+        "Service"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "HAS_INTENT_MODEL": {
+      "inverse": "INTENTS_FOR",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "IntentModel"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "INTENTS_FOR": {
+      "inverse": "HAS_INTENT_MODEL",
+      "domain": [
+        "IntentModel"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "HAS_SIGNAL_CATALOG": {
+      "inverse": "SIGNALS_FOR",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "SignalCatalog"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "SIGNALS_FOR": {
+      "inverse": "HAS_SIGNAL_CATALOG",
+      "domain": [
+        "SignalCatalog"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "HAS_DIGITAL_DNA": {
+      "inverse": "DNA_OF",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "DigitalDNA"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "DNA_OF": {
+      "inverse": "HAS_DIGITAL_DNA",
+      "domain": [
+        "DigitalDNA"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "OPERATES_AGENT": {
+      "inverse": "OPERATED_BY",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "OPERATED_BY": {
+      "inverse": "OPERATES_AGENT",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "REPRESENTS": {
+      "inverse": "REPRESENTED_BY_AGENT",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "REPRESENTED_BY_AGENT": {
+      "inverse": "REPRESENTS",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "DISCOVERS": {
+      "inverse": "DISCOVERED_BY",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Service"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "DISCOVERED_BY": {
+      "inverse": "DISCOVERS",
+      "domain": [
+        "Service"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "SUBJECT_TO": {
+      "inverse": "APPLIES_TO",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "GovernanceGate"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "APPLIES_TO": {
+      "inverse": "SUBJECT_TO",
+      "domain": [
+        "GovernanceGate"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "AUTHORIZED_BY": {
+      "inverse": "AUTHORIZES",
+      "domain": [
+        "Action"
+      ],
+      "range": [
+        "Authority"
+      ],
+      "source_cardinality": "0..1",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "AUTHORIZES": {
+      "inverse": "AUTHORIZED_BY",
+      "domain": [
+        "Authority"
+      ],
+      "range": [
+        "Action"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..1",
+      "source": "ere-dictionary.json"
+    },
+    "ESCALATES_TO": {
+      "inverse": "RECEIVES_ESCALATION_FROM",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "HumanRole"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "RECEIVES_ESCALATION_FROM": {
+      "inverse": "ESCALATES_TO",
+      "domain": [
+        "HumanRole"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "RESPONSIBLE_FOR": {
+      "inverse": "UNDER_RESPONSIBILITY_OF",
+      "domain": [
+        "Person"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1",
+      "source": "ere-dictionary.json"
+    },
+    "UNDER_RESPONSIBILITY_OF": {
+      "inverse": "RESPONSIBLE_FOR",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Person"
+      ],
+      "source_cardinality": "1",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "USES_PRODUCT": {
+      "inverse": "USED_BY_AGENT",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Product"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "USED_BY_AGENT": {
+      "inverse": "USES_PRODUCT",
+      "domain": [
+        "Product"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "DELIVERS": {
+      "inverse": "DELIVERED_BY_AGENT",
+      "domain": [
+        "Agent"
+      ],
+      "range": [
+        "Service"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "DELIVERED_BY_AGENT": {
+      "inverse": "DELIVERS",
+      "domain": [
+        "Service"
+      ],
+      "range": [
+        "Agent"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "GENERATES_EVIDENCE": {
+      "inverse": "EVIDENCE_OF",
+      "domain": [
+        "Action"
+      ],
+      "range": [
+        "EvidenceRegistry"
+      ],
+      "source_cardinality": "1..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "EVIDENCE_OF": {
+      "inverse": "GENERATES_EVIDENCE",
+      "domain": [
+        "EvidenceRegistry"
+      ],
+      "range": [
+        "Action"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "1..*",
+      "source": "ere-dictionary.json"
+    },
+    "HAS_PROOF": {
+      "inverse": "PROOF_OF",
+      "domain": [
+        "EvidenceRecord"
+      ],
+      "range": [
+        "ProofRegistry"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "PROOF_OF": {
+      "inverse": "HAS_PROOF",
+      "domain": [
+        "ProofRegistry"
+      ],
+      "range": [
+        "EvidenceRecord"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "HASHES": {
+      "inverse": "HASHED_BY",
+      "domain": [
+        "ProofRegistry"
+      ],
+      "range": [
+        "DigitalArtifact"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "HASHED_BY": {
+      "inverse": "HASHES",
+      "domain": [
+        "DigitalArtifact"
+      ],
+      "range": [
+        "ProofRegistry"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "TIMESTAMPS": {
+      "inverse": "TIMESTAMPED_BY",
+      "domain": [
+        "ProofRegistry"
+      ],
+      "range": [
+        "DigitalArtifact"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "TIMESTAMPED_BY": {
+      "inverse": "TIMESTAMPS",
+      "domain": [
+        "DigitalArtifact"
+      ],
+      "range": [
+        "ProofRegistry"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "CORROBORATES": {
+      "inverse": "CORROBORATED_BY",
+      "domain": [
+        "ExternalEntity"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "CORROBORATED_BY": {
+      "inverse": "CORROBORATES",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "ExternalEntity"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "PARTNERS_WITH": {
+      "inverse": "PARTNERS_WITH",
+      "domain": [
+        "Organization"
+      ],
+      "range": [
+        "Organization"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "REFERENCES": {
+      "inverse": "REFERENCED_BY",
+      "domain": [
+        "DigitalDNA"
+      ],
+      "range": [
+        "SignalCatalog"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
+    },
+    "REFERENCED_BY": {
+      "inverse": "REFERENCES",
+      "domain": [
+        "SignalCatalog"
+      ],
+      "range": [
+        "DigitalDNA"
+      ],
+      "source_cardinality": "0..*",
+      "target_cardinality": "0..*",
+      "source": "ere-dictionary.json"
     }
   },
   "canonical_identifier_policy": {
@@ -595,5 +1343,15 @@
     "authority.json",
     "policy.json",
     "evidence resources"
+  ],
+  "session": "0008H",
+  "generated_at": "2026-12-14T23:55:00+02:00",
+  "instance_dictionary": "https://aiventure.ro/ere-dictionary.json",
+  "primitives": [
+    "ENTITY",
+    "PROPERTY",
+    "RELATIONSHIP",
+    "VALUE",
+    "SESSION"
   ]
 }

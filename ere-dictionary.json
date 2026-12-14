@@ -1,8 +1,8 @@
 {
   "schema": "AIVENTURE_ERE_DATA_DICTIONARY",
-  "version": "4.0",
-  "session": "0003H",
-  "generated_at": "2026-09-14T06:11:00+03:00",
+  "version": "5.0",
+  "session": "0008H",
+  "generated_at": "2026-12-14T23:55:00+02:00",
   "canonical_url": "https://aiventure.ro/ere-dictionary.json",
   "language": "ro",
   "metamodel": {
@@ -23,7 +23,17 @@
       "Versioned artifacts have immutable historical identity.",
       "Capability != permission.",
       "Claim != Proof.",
-      "Machine graph must not contradict visible content."
+      "Machine graph must not contradict visible content.",
+      "Every relationship is bidirectional: each predicate has exactly one inverse.",
+      "Cardinality is declared in both directions (subject_to_object and object_to_subject)."
+    ],
+    "metamodel_url": "https://aiventure.ro/data-dictionary.json",
+    "primitives": [
+      "ENTITY",
+      "PROPERTY",
+      "RELATIONSHIP",
+      "VALUE",
+      "SESSION"
     ]
   },
   "entity_types": [
@@ -106,6 +116,10 @@
     {
       "type": "HumanRole",
       "role": "Human escalation/approval role"
+    },
+    {
+      "type": "Person",
+      "role": "Human actor: founder, responsible person"
     }
   ],
   "entities": [
@@ -175,7 +189,9 @@
           "multiplicity": "0..1",
           "description": "Descriptor de poziționare"
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_WEBSITE_AIVENTURE",
@@ -238,13 +254,15 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_SERVICE_AGENT_READY_B2B",
       "type": "Service",
       "name": "Agent-Ready B2B Services",
-      "canonical_uri": "https://aiventure.ro/servicii/agent-ready-b2b/#service",
+      "canonical_uri": "https://aiventure.ro/solutii/agent-ready/#service",
       "identity_keys": [
         "service_id",
         "canonical_uri"
@@ -351,7 +369,10 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H",
+      "previous_canonical_uri": "https://aiventure.ro/servicii/agent-ready-b2b/#service"
     },
     {
       "id": "E_SOC_AGENT_READY_B2B_V1_0",
@@ -425,7 +446,10 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "retired",
+      "session": "0008H",
+      "replaced_by_uri": "https://aiventure.ro/termeni-si-conditii/"
     },
     {
       "id": "E_RRVI",
@@ -492,7 +516,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_AGENT_AIVENTURE_BUYER",
@@ -546,7 +572,9 @@
           "multiplicity": "1..N",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_EVIDENCE_REGISTRY",
@@ -620,7 +648,9 @@
           "multiplicity": "0..1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_PROOF_REGISTRY",
@@ -678,7 +708,9 @@
           "multiplicity": "0..1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_INTENT_MODEL_V3",
@@ -735,7 +767,9 @@
             "ro"
           ]
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_AI_SIGNALS_19",
@@ -768,7 +802,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_DIGITAL_DNA",
@@ -807,7 +843,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_PRODUCT_AI_LENS",
@@ -832,7 +870,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_PRODUCT_3WEBOBS",
@@ -857,7 +897,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_PRODUCT_AI_READY_EDGE",
@@ -882,7 +924,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_PRODUCT_EU_AI_ACT_READY",
@@ -907,7 +951,9 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
     },
     {
       "id": "E_FRAMEWORK_MASTER_CONTEXT",
@@ -932,7 +978,10 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "retired",
+      "session": "0008H",
+      "replaced_by_uri": "https://aiventure.ro/servicii/"
     },
     {
       "id": "E_SERVICE_AGENT_FACTORY",
@@ -957,7 +1006,10 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "retired",
+      "session": "0008H",
+      "replaced_by_uri": "https://aiventure.ro/servicii/"
     },
     {
       "id": "E_SERVICE_AI_GOVERNANCE",
@@ -982,7 +1034,10 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "retired",
+      "session": "0008H",
+      "replaced_by_uri": "https://aiventure.ro/servicii/"
     },
     {
       "id": "E_PRODUCT_COMPANY_INTELLIGENCE",
@@ -1007,7 +1062,129 @@
           "multiplicity": "1",
           "description": ""
         }
-      ]
+      ],
+      "status": "active",
+      "session": "0008H"
+    },
+    {
+      "id": "E_PERSON_DAN_IONESCU",
+      "type": "Person",
+      "name": "Dan Ionescu",
+      "canonical_uri": "https://aiventure.ro/autor/dan-ionescu/#person",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Fondatorul AiVenture S.R.L. (Founder & CEO); răspunde de cei patru agenți AI."
+    },
+    {
+      "id": "E_AGENT_PAVEL",
+      "type": "Agent",
+      "name": "Pavel",
+      "canonical_uri": "https://aiventure.ro/echipa/#pavel",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Agentul AI AiVenture care caută clienți în FirmsFinder."
+    },
+    {
+      "id": "E_AGENT_DANIEL",
+      "type": "Agent",
+      "name": "Daniel",
+      "canonical_uri": "https://aiventure.ro/echipa/#daniel",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Agentul AI AiVenture care verifică vizibilitatea în Google și în asistenții AI."
+    },
+    {
+      "id": "E_AGENT_ILYA",
+      "type": "Agent",
+      "name": "Ilya",
+      "canonical_uri": "https://aiventure.ro/echipa/#ilya",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Agentul AI AiVenture care răspunde clienților pe site și pregătește cererile."
+    },
+    {
+      "id": "E_AGENT_PETRE",
+      "type": "Agent",
+      "name": "Petre",
+      "canonical_uri": "https://aiventure.ro/echipa/#petre",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Agentul AI AiVenture care păzește accesul roboților la site (BOT 96)."
+    },
+    {
+      "id": "E_PRODUCT_FIRMSFINDER",
+      "type": "Product",
+      "name": "FirmsFinder",
+      "canonical_uri": "https://firmsfinder.eu/",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Baza de date B2B a firmelor active din România (ONRC + Ministerul Finanțelor)."
+    },
+    {
+      "id": "E_PRODUCT_BOT96",
+      "type": "Product",
+      "name": "BOT 96",
+      "canonical_uri": "https://aiventure.ro/bot96/",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Controlul accesului roboților la site-ul firmei."
+    },
+    {
+      "id": "E_PRODUCT_SITE_ASISTENT_AI",
+      "type": "Product",
+      "name": "Site + Asistent AI",
+      "canonical_uri": "https://aiventure.ro/#oferta",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Site cu asistent AI care răspunde și pregătește cererile de ofertă."
+    },
+    {
+      "id": "E_SERVICE_GEO_00",
+      "type": "Service",
+      "name": "Verificare rapidă gratuită",
+      "canonical_uri": "https://aiventure.ro/audit/",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Etapa 1: verificare automată gratuită, un test pe zi pentru fiecare site."
+    },
+    {
+      "id": "E_SERVICE_GEO_01",
+      "type": "Service",
+      "name": "Verificare profesională GEO",
+      "canonical_uri": "https://aiventure.ro/servicii-geo/#s1",
+      "identity_keys": [
+        "canonical_uri"
+      ],
+      "status": "active",
+      "session": "0008H",
+      "description": "Etapa 2: până la 20 de întrebări reale testate în 4 AI-uri, raport în 48 de ore; 49 lei fără TVA."
     }
   ],
   "relationship_types": [
@@ -1018,7 +1195,7 @@
       "domain": "Organization",
       "range": "Brand",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L1_IDENTITY",
@@ -1033,7 +1210,7 @@
       "domain": "Organization",
       "range": "Website",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L1_IDENTITY",
@@ -1048,7 +1225,7 @@
       "domain": "Organization",
       "range": "Service",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L2_OFFER",
@@ -1063,7 +1240,7 @@
       "domain": "Organization",
       "range": "Product",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L2_OFFER",
@@ -1078,13 +1255,28 @@
       "domain": "Organization",
       "range": "DigitalArtifact",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L1_IDENTITY",
       "transitive": false,
       "symmetric": false,
       "description": ""
+    },
+    {
+      "id": "R006",
+      "name": "FOUNDED_BY",
+      "inverse": "FOUNDER_OF",
+      "domain": "Organization",
+      "range": "Person",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "0..*"
+      },
+      "level": "L1_IDENTITY",
+      "transitive": false,
+      "symmetric": false,
+      "description": "Organizația a fost fondată de persoană."
     },
     {
       "id": "R010",
@@ -1108,8 +1300,8 @@
       "domain": "Service",
       "range": "GovernanceGate",
       "cardinality": {
-        "subject_to_object": "1..N",
-        "object_to_subject": "1..N"
+        "subject_to_object": "1..*",
+        "object_to_subject": "1..*"
       },
       "level": "L3_GOVERNANCE",
       "transitive": false,
@@ -1138,7 +1330,7 @@
       "domain": "Organization",
       "range": "SignalCatalog",
       "cardinality": {
-        "subject_to_object": "1..N",
+        "subject_to_object": "1..*",
         "object_to_subject": "1"
       },
       "level": "L2_OFFER",
@@ -1162,13 +1354,28 @@
       "description": ""
     },
     {
+      "id": "R015",
+      "name": "REFERENCES",
+      "inverse": "REFERENCED_BY",
+      "domain": "DigitalDNA",
+      "range": "SignalCatalog",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "level": "L2_OFFER",
+      "transitive": false,
+      "symmetric": false,
+      "description": "ADN-ul digital trimite la catalogul de semnale."
+    },
+    {
       "id": "R020",
       "name": "OPERATES_AGENT",
       "inverse": "OPERATED_BY",
       "domain": "Organization",
       "range": "Agent",
       "cardinality": {
-        "subject_to_object": "0..N",
+        "subject_to_object": "0..*",
         "object_to_subject": "1"
       },
       "level": "L3_AGENT",
@@ -1184,7 +1391,7 @@
       "range": "Organization",
       "cardinality": {
         "subject_to_object": "1",
-        "object_to_subject": "0..N"
+        "object_to_subject": "0..*"
       },
       "level": "L3_AGENT",
       "transitive": false,
@@ -1198,8 +1405,8 @@
       "domain": "Agent",
       "range": "Service",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L3_AGENT",
       "transitive": false,
@@ -1213,8 +1420,8 @@
       "domain": "Agent",
       "range": "GovernanceGate",
       "cardinality": {
-        "subject_to_object": "1..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "1..*",
+        "object_to_subject": "0..*"
       },
       "level": "L3_GOVERNANCE",
       "transitive": false,
@@ -1229,7 +1436,7 @@
       "range": "Authority",
       "cardinality": {
         "subject_to_object": "0..1",
-        "object_to_subject": "0..N"
+        "object_to_subject": "0..*"
       },
       "level": "L3_GOVERNANCE",
       "transitive": false,
@@ -1243,13 +1450,58 @@
       "domain": "Agent",
       "range": "HumanRole",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L3_GOVERNANCE",
       "transitive": false,
       "symmetric": false,
       "description": ""
+    },
+    {
+      "id": "R026",
+      "name": "RESPONSIBLE_FOR",
+      "inverse": "UNDER_RESPONSIBILITY_OF",
+      "domain": "Person",
+      "range": "Agent",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "level": "L3_AGENT",
+      "transitive": false,
+      "symmetric": false,
+      "description": "Persoana răspunde de agentul AI."
+    },
+    {
+      "id": "R027",
+      "name": "USES_PRODUCT",
+      "inverse": "USED_BY_AGENT",
+      "domain": "Agent",
+      "range": "Product",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "level": "L3_AGENT",
+      "transitive": false,
+      "symmetric": false,
+      "description": "Agentul AI lucrează cu produsul."
+    },
+    {
+      "id": "R028",
+      "name": "DELIVERS",
+      "inverse": "DELIVERED_BY_AGENT",
+      "domain": "Agent",
+      "range": "Service",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "level": "L3_AGENT",
+      "transitive": false,
+      "symmetric": false,
+      "description": "Agentul AI execută serviciul."
     },
     {
       "id": "R030",
@@ -1258,8 +1510,8 @@
       "domain": "Action",
       "range": "EvidenceRegistry",
       "cardinality": {
-        "subject_to_object": "1..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "1..*",
+        "object_to_subject": "0..*"
       },
       "level": "L4_EVIDENCE",
       "transitive": false,
@@ -1273,8 +1525,8 @@
       "domain": "EvidenceRecord",
       "range": "ProofRegistry",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L4_EVIDENCE",
       "transitive": false,
@@ -1288,8 +1540,8 @@
       "domain": "ProofRegistry",
       "range": "DigitalArtifact",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L4_EVIDENCE",
       "transitive": false,
@@ -1303,8 +1555,8 @@
       "domain": "ProofRegistry",
       "range": "DigitalArtifact",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L4_EVIDENCE",
       "transitive": false,
@@ -1318,8 +1570,8 @@
       "domain": "ExternalEntity",
       "range": "Organization",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L5_EXTERNAL",
       "transitive": false,
@@ -1333,8 +1585,8 @@
       "domain": "WebResource",
       "range": "WebResource",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L5_EXTERNAL",
       "transitive": false,
@@ -1348,8 +1600,8 @@
       "domain": "Organization",
       "range": "Organization",
       "cardinality": {
-        "subject_to_object": "0..N",
-        "object_to_subject": "0..N"
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
       },
       "level": "L5_EXTERNAL",
       "transitive": false,
@@ -1363,132 +1615,513 @@
       "predicate": "OWNS_WEBSITE",
       "object": "E_WEBSITE_AIVENTURE",
       "inverse_predicate": "OWNED_BY",
-      "level": "L1_IDENTITY"
+      "level": "L1_IDENTITY",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "PROVIDES",
       "object": "E_SERVICE_AGENT_READY_B2B",
       "inverse_predicate": "PROVIDED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_SERVICE_AGENT_READY_B2B",
       "predicate": "DEFINED_BY",
       "object": "E_SOC_AGENT_READY_B2B_V1_0",
       "inverse_predicate": "DEFINES_SERVICE",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "retired"
     },
     {
       "subject": "E_SERVICE_AGENT_READY_B2B",
       "predicate": "CONTROLLED_BY",
       "object": "E_RRVI",
       "inverse_predicate": "CONTROLS",
-      "level": "L3_GOVERNANCE"
+      "level": "L3_GOVERNANCE",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1..*"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "HAS_INTENT_MODEL",
       "object": "E_INTENT_MODEL_V3",
       "inverse_predicate": "INTENTS_FOR",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "HAS_SIGNAL_CATALOG",
       "object": "E_AI_SIGNALS_19",
       "inverse_predicate": "SIGNALS_FOR",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "HAS_DIGITAL_DNA",
       "object": "E_DIGITAL_DNA",
       "inverse_predicate": "DNA_OF",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "OPERATES_AGENT",
       "object": "E_AGENT_AIVENTURE_BUYER",
       "inverse_predicate": "OPERATED_BY",
-      "level": "L3_AGENT"
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_AGENT_AIVENTURE_BUYER",
       "predicate": "REPRESENTS",
       "object": "E_ORG_AIVENTURE",
       "inverse_predicate": "REPRESENTED_BY_AGENT",
-      "level": "L3_AGENT"
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "1",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_AGENT_AIVENTURE_BUYER",
       "predicate": "DISCOVERS",
       "object": "E_SERVICE_AGENT_READY_B2B",
       "inverse_predicate": "DISCOVERED_BY",
-      "level": "L3_AGENT"
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_AGENT_AIVENTURE_BUYER",
       "predicate": "SUBJECT_TO",
       "object": "E_RRVI",
       "inverse_predicate": "APPLIES_TO",
-      "level": "L3_GOVERNANCE"
+      "level": "L3_GOVERNANCE",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "DEVELOPS",
       "object": "E_PRODUCT_AI_LENS",
       "inverse_predicate": "DEVELOPED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "DEVELOPS",
       "object": "E_PRODUCT_3WEBOBS",
       "inverse_predicate": "DEVELOPED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "DEVELOPS",
       "object": "E_PRODUCT_AI_READY_EDGE",
       "inverse_predicate": "DEVELOPED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "DEVELOPS",
       "object": "E_PRODUCT_EU_AI_ACT_READY",
       "inverse_predicate": "DEVELOPED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "DEVELOPS",
       "object": "E_PRODUCT_COMPANY_INTELLIGENCE",
       "inverse_predicate": "DEVELOPED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "PROVIDES",
       "object": "E_SERVICE_AGENT_FACTORY",
       "inverse_predicate": "PROVIDED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "retired"
     },
     {
       "subject": "E_ORG_AIVENTURE",
       "predicate": "PROVIDES",
       "object": "E_SERVICE_AI_GOVERNANCE",
       "inverse_predicate": "PROVIDED_BY",
-      "level": "L2_OFFER"
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "retired"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "FOUNDED_BY",
+      "object": "E_PERSON_DAN_IONESCU",
+      "inverse_predicate": "FOUNDER_OF",
+      "level": "L1_IDENTITY",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "OPERATES_AGENT",
+      "object": "E_AGENT_PAVEL",
+      "inverse_predicate": "OPERATED_BY",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_PERSON_DAN_IONESCU",
+      "predicate": "RESPONSIBLE_FOR",
+      "object": "E_AGENT_PAVEL",
+      "inverse_predicate": "UNDER_RESPONSIBILITY_OF",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "OPERATES_AGENT",
+      "object": "E_AGENT_DANIEL",
+      "inverse_predicate": "OPERATED_BY",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_PERSON_DAN_IONESCU",
+      "predicate": "RESPONSIBLE_FOR",
+      "object": "E_AGENT_DANIEL",
+      "inverse_predicate": "UNDER_RESPONSIBILITY_OF",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "OPERATES_AGENT",
+      "object": "E_AGENT_ILYA",
+      "inverse_predicate": "OPERATED_BY",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_PERSON_DAN_IONESCU",
+      "predicate": "RESPONSIBLE_FOR",
+      "object": "E_AGENT_ILYA",
+      "inverse_predicate": "UNDER_RESPONSIBILITY_OF",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "OPERATES_AGENT",
+      "object": "E_AGENT_PETRE",
+      "inverse_predicate": "OPERATED_BY",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_PERSON_DAN_IONESCU",
+      "predicate": "RESPONSIBLE_FOR",
+      "object": "E_AGENT_PETRE",
+      "inverse_predicate": "UNDER_RESPONSIBILITY_OF",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_PAVEL",
+      "predicate": "USES_PRODUCT",
+      "object": "E_PRODUCT_FIRMSFINDER",
+      "inverse_predicate": "USED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_DANIEL",
+      "predicate": "USES_PRODUCT",
+      "object": "E_PRODUCT_3WEBOBS",
+      "inverse_predicate": "USED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_DANIEL",
+      "predicate": "DELIVERS",
+      "object": "E_SERVICE_GEO_00",
+      "inverse_predicate": "DELIVERED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_DANIEL",
+      "predicate": "DELIVERS",
+      "object": "E_SERVICE_GEO_01",
+      "inverse_predicate": "DELIVERED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_ILYA",
+      "predicate": "USES_PRODUCT",
+      "object": "E_PRODUCT_SITE_ASISTENT_AI",
+      "inverse_predicate": "USED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_AGENT_PETRE",
+      "predicate": "USES_PRODUCT",
+      "object": "E_PRODUCT_BOT96",
+      "inverse_predicate": "USED_BY_AGENT",
+      "level": "L3_AGENT",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "DEVELOPS",
+      "object": "E_PRODUCT_FIRMSFINDER",
+      "inverse_predicate": "DEVELOPED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "DEVELOPS",
+      "object": "E_PRODUCT_BOT96",
+      "inverse_predicate": "DEVELOPED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "DEVELOPS",
+      "object": "E_PRODUCT_SITE_ASISTENT_AI",
+      "inverse_predicate": "DEVELOPED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "PROVIDES",
+      "object": "E_SERVICE_GEO_00",
+      "inverse_predicate": "PROVIDED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_ORG_AIVENTURE",
+      "predicate": "PROVIDES",
+      "object": "E_SERVICE_GEO_01",
+      "inverse_predicate": "PROVIDED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "1..*",
+        "object_to_subject": "1"
+      },
+      "session": "0008H",
+      "status": "active"
+    },
+    {
+      "subject": "E_DIGITAL_DNA",
+      "predicate": "REFERENCES",
+      "object": "E_AI_SIGNALS_19",
+      "inverse_predicate": "REFERENCED_BY",
+      "level": "L2_OFFER",
+      "cardinality": {
+        "subject_to_object": "0..*",
+        "object_to_subject": "0..*"
+      },
+      "session": "0008H",
+      "status": "active"
     }
   ],
   "multi_level_paths": [
     {
       "id": "P001",
-      "name": "Organization → Service → SOC → RRVI → Evidence → Proof",
+      "name": "Organization → Service → RRVI",
       "path": [
         {
           "entity": "E_ORG_AIVENTURE",
@@ -1496,25 +2129,14 @@
         },
         {
           "entity": "E_SERVICE_AGENT_READY_B2B",
-          "via": "DEFINED_BY"
+          "via": "CONTROLLED_BY"
         },
         {
-          "entity": "E_SOC_AGENT_READY_B2B_V1_0",
-          "via": "CHECKED_BY/CONTROLLED_BY"
-        },
-        {
-          "entity": "E_RRVI",
-          "via": "GENERATES_EVIDENCE"
-        },
-        {
-          "entity": "E_EVIDENCE_REGISTRY",
-          "via": "HAS_PROOF"
-        },
-        {
-          "entity": "E_PROOF_REGISTRY"
+          "entity": "E_RRVI"
         }
       ],
-      "purpose": "Trace commercial truth through governance to verifiable evidence."
+      "purpose": "Trace commercial truth to the governance gate; evidence is kept in E_EVIDENCE_REGISTRY and E_PROOF_REGISTRY.",
+      "session": "0008H"
     },
     {
       "id": "P002",
@@ -1536,11 +2158,12 @@
           "entity": "E_RRVI"
         }
       ],
-      "purpose": "Trace agent actionability and authorization boundary."
+      "purpose": "Trace agent actionability and authorization boundary.",
+      "session": "0008H"
     },
     {
       "id": "P003",
-      "name": "Organization → Digital DNA → AI Signals → Machine Surfaces",
+      "name": "Organization → Digital DNA → AI Signals",
       "path": [
         {
           "entity": "E_ORG_AIVENTURE",
@@ -1551,14 +2174,34 @@
           "via": "REFERENCES"
         },
         {
-          "entity": "E_AI_SIGNALS_19",
-          "via": "MAPS_TO"
-        },
-        {
-          "entity": "MACHINE_SURFACES"
+          "entity": "E_AI_SIGNALS_19"
         }
       ],
-      "purpose": "Trace semantic identity to machine-readable implementation."
+      "purpose": "Trace semantic identity to machine-readable signals.",
+      "session": "0008H"
+    },
+    {
+      "id": "P004",
+      "name": "Organization → Founder → Agent → Service",
+      "path": [
+        {
+          "entity": "E_ORG_AIVENTURE",
+          "via": "FOUNDED_BY"
+        },
+        {
+          "entity": "E_PERSON_DAN_IONESCU",
+          "via": "RESPONSIBLE_FOR"
+        },
+        {
+          "entity": "E_AGENT_DANIEL",
+          "via": "DELIVERS"
+        },
+        {
+          "entity": "E_SERVICE_GEO_01"
+        }
+      ],
+      "purpose": "Trace who answers for the agent that delivers a paid service.",
+      "session": "0008H"
     }
   ],
   "constraints": [
@@ -1673,6 +2316,43 @@
       "ai.json",
       "entities.json",
       "llms.txt"
+    ],
+    "E_PERSON_DAN_IONESCU": [
+      "echipa/index.html",
+      "autor/dan-ionescu/index.html"
+    ],
+    "E_AGENT_PAVEL": [
+      "echipa/index.html"
+    ],
+    "E_AGENT_DANIEL": [
+      "echipa/index.html"
+    ],
+    "E_AGENT_ILYA": [
+      "echipa/index.html"
+    ],
+    "E_AGENT_PETRE": [
+      "echipa/index.html"
+    ],
+    "E_PRODUCT_FIRMSFINDER": [
+      "index.html",
+      "echipa/index.html"
+    ],
+    "E_PRODUCT_BOT96": [
+      "bot96/index.html",
+      "echipa/index.html"
+    ],
+    "E_PRODUCT_SITE_ASISTENT_AI": [
+      "index.html"
+    ],
+    "E_SERVICE_GEO_00": [
+      "audit/index.html",
+      "servicii-geo/index.html"
+    ],
+    "E_SERVICE_GEO_01": [
+      "servicii-geo/index.html",
+      "audit/index.html",
+      "agentie-geo-romania/index.html",
+      "pricing-catalog.json"
     ]
   },
   "identity_resolution": {
@@ -1692,9 +2372,8 @@
   "cardinality_notation": {
     "1": "exactly one",
     "0..1": "zero or one",
-    "1..N": "one or many",
-    "0..N": "zero or many",
-    "19": "exactly nineteen"
+    "1..*": "one or many",
+    "0..*": "zero or many"
   },
   "inverse_relationship_policy": {
     "required_for": [
@@ -1714,5 +2393,6 @@
     "intent_to_entity": "Every intent MUST reference one canonical entity.",
     "service_to_soc": "Every Agent-Ready service SHOULD resolve to one active Service Offer Contract.",
     "action_to_governance": "Every sensitive action MUST resolve to RRVI/governance/authority."
-  }
+  },
+  "previous_session": "0003H"
 }
