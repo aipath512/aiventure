@@ -1,0 +1,32 @@
+name: Schema dates audit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit source HTML
+        run: python3 scripts/audit_schema_dates.py --output schema-dates-source.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schema-dates-source
+          path: schema-dates-source.json
+  live:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit published sitemap
+        run: python3 scripts/audit_schema_dates.py --live --output schema-dates-live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schema-dates-live
+          path: schema-dates-live.json
