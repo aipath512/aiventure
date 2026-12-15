@@ -6,7 +6,7 @@ Citește data/intrebari.json (registrul unic) și scrie:
 Antetul și subsolul se iau din /intrebari/index.html, ca să rămână identice cu restul site-ului.
 publicat=false → <meta robots noindex>; sitemap.py le exclude singur.
 Rulat automat de .github/workflows/intrebari.yml la orice modificare a registrului."""
-import json, re, html, pathlib, unicodedata
+import json, re, html, pathlib, unicodedata, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://aiventure.ro'
@@ -17,6 +17,22 @@ HEADER = SHELL[SHELL.find('<body>') + 6:SHELL.find('</header>') + 9]
 FOOTER = SHELL[SHELL.rfind('<footer'):SHELL.rfind('</body>')]
 ORG = 'https://5thelement.ai/#organization'
 e = lambda s: html.escape(str(s), quote=True)
+
+def valid_web_date(value):
+    """Preserve genuine ISO calendar dates for WebPage; omit unknown/invalid dates."""
+    if not isinstance(value, str):
+        return {}
+    try:
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+            datetime.date.fromisoformat(value)
+        elif re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})', value):
+            datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+        else:
+            return {}
+    except ValueError:
+        return {}
+    return {"datePublished": value, "dateModified": value}
+
 
 CSS = """<style>
 .qa{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,3fr);gap:0;max-width:1640px;margin:0 auto;border-top:1px solid #222}
@@ -163,7 +179,7 @@ def build(dom):
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": q['q'], "inLanguage": "ro-RO",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             "datePublished": q.get('data'), "dateModified": q.get('data'), "isAccessibleForFree": True},
+             **valid_web_date(q.get('data')), "isAccessibleForFree": True},
             {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": q['q'],
              "acceptedAnswer": {"@type": "Answer", "text": plain(q['a'])}}]},
             bc_ld(crumb)]}
@@ -278,7 +294,7 @@ def build_en(dom):
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": E['q'], "inLanguage": "en",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             "datePublished": q.get('data'), "dateModified": q.get('data'), "isAccessibleForFree": True,
+             **valid_web_date(q.get('data')), "isAccessibleForFree": True,
              "translationOfWork": {"@id": ro_url + '#webpage'}},
             {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": E['q'],
              "acceptedAnswer": {"@type": "Answer", "text": pa}}]},
