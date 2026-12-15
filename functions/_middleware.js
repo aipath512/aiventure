@@ -567,7 +567,16 @@ lang.addEventListener('change',()=>{const alt=document.querySelector('link[rel=a
 const footer = (I) => `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/presa/#profiluri">Trust &amp; Authority</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
-const iso = (d) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : d || undefined);
+// Preserve known calendar dates; publish DateTime only when the time and zone are known.
+const iso = (d) => {
+  if (typeof d !== "string") return undefined;
+  const m = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?$/.exec(d);
+  if (!m || !Number.isFinite(Date.parse(d)) || new Date(m[1]).toISOString().slice(0,10) !== m[1]) return undefined;
+  return d;
+};
+const isoDateTime = (d) => { const v = iso(d); return v && v.includes("T") ? v : undefined; };
+const publicationDate = (a) => a && (iso(a.published_at) || iso(a.published));
+const publicationTime = (a) => a && (isoDateTime(a.published_at) || isoDateTime(a.published));
 
 // Analizează HTML-ul articolului: titlu, subtitluri, FAQ, număr de cuvinte, ce meta există deja.
 function analyze(html) {
@@ -603,8 +612,8 @@ function metaFamily(A, cur, url, title) {
   add(/og:description/i, `<meta property="og:description" content="${d}">`);
   add(/og:url/i, `<meta property="og:url" content="${url}">`);
   add(/og:image/i, `<meta property="og:image" content="${OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AiVenture — Web-Om, Web-AI și Web-A2A">`);
-  add(/article:published_time/i, cur && (cur.published_at || cur.published) ? `<meta property="article:published_time" content="${esc(cur.published_at || cur.published)}">` : "");
-  add(/article:modified_time/i, cur && cur.updated_at ? `<meta property="article:modified_time" content="${esc(cur.updated_at)}">` : "");
+  add(/article:published_time/i, publicationTime(cur) ? `<meta property="article:published_time" content="${esc(publicationTime(cur))}">` : "");
+  add(/article:modified_time/i, cur && isoDateTime(cur.updated_at) ? `<meta property="article:modified_time" content="${esc(isoDateTime(cur.updated_at))}">` : "");
   add(/article:author/i, `<meta property="article:author" content="${SITE + AUTHOR_PATH}">`);
   add(/article:section/i, cur && cur.category ? `<meta property="article:section" content="${esc(cur.category)}">` : "");
   add(/twitter:card/i, `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@aipath512"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="${OG_IMAGE}">`);
@@ -668,17 +677,18 @@ function orgNode(I) {
 }
 
 function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
-  const pub = cur ? iso(cur.published_at || cur.published) : undefined;
+  const pub = publicationTime(cur) || undefined;
+  const modified = cur && isoDateTime(cur.updated_at) || undefined;
   const kws = (en.keywords && en.keywords.length ? en.keywords : (cur && cur.keywords) || []);
   const thing = (n) => ({ "@type": "Thing", name: n });
   const graph = [
     // Person + lucrările vin din blocul comun (commonGraph), o singură dată pe pagină — sesiunea 0008H
     { "@type": "Blog", "@id": BLOG_ID, url: SITE + "/blog/", name: "Blog AiVenture", inLanguage: "ro-RO", publisher: { "@id": ORG_ID }, isPartOf: { "@id": WEBSITE_ID } },
     { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: A.desc || undefined, inLanguage: "ro-RO", isPartOf: { "@id": WEBSITE_ID },
-      breadcrumb: { "@id": url + "#breadcrumb" }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }, datePublished: pub, dateModified: cur && cur.updated_at || pub },
+      breadcrumb: { "@id": url + "#breadcrumb" }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }, datePublished: pub, dateModified: modified },
     { "@type": "BlogPosting", "@id": url + "#article", headline: title, description: A.desc || undefined, inLanguage: "ro-RO", url, mainEntityOfPage: { "@id": url + "#webpage" },
       isPartOf: { "@id": BLOG_ID }, author: { "@id": PERSON_ID }, publisher: { "@id": ORG_ID }, image: OG_IMAGE,
-      datePublished: pub, dateModified: cur && cur.updated_at || pub, version: cur && cur.version || undefined, identifier: cur && cur.id || undefined,
+      datePublished: pub, dateModified: modified, version: cur && cur.version || undefined, identifier: cur && cur.id || undefined,
       articleSection: cur && cur.category || undefined, wordCount: A.words || undefined,
       abstract: A.desc || undefined, keywords: kws.length ? kws.join(", ") : undefined,
       about: en.about && en.about.length ? en.about.map(thing) : undefined,
@@ -699,7 +709,8 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
 }
 
 const fmtRo = (a) => {
-  const s = a && (a.published_at || a.published) || "";
+  const s = publicationDate(a);
+  if (!s) return "";
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s.split("-").reverse().join(".");
   try { return new Date(s).toLocaleString("ro-RO", { timeZone: "Europe/Bucharest", day: "2-digit", month: "2-digit", year: "numeric" }); } catch (_) { return s; }
 };
@@ -1026,7 +1037,7 @@ export async function onRequest(context) {
       const metaHasAuthor = /class="meta"[^>]*>[\s\S]{0,300}?Autor:/i.test(html);
       const by = metaHasAuthor ? `<p class="aiv-by"><button class="aiv-cp" type="button" data-url="${esc(pageUrl)}" title="${esc(pageUrl)}" onclick="var b=this,u=b.dataset.url,t=b.textContent;function d(){b.textContent='✓ Copiat';setTimeout(function(){b.textContent=t},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(d,function(){prompt('Copiați linkul:',u)})}else{prompt('Copiați linkul:',u)}">📋 Copiază linkul articolului</button></p>`
         + identityBlock(I)
-        : `<p class="aiv-by">de <a href="${AUTHOR_PATH}" rel="author">${AUTHOR_NAME}</a>${cur && (cur.published_at || cur.published) ? ` · <time datetime="${esc(cur.published_at || cur.published)}">${esc(fmtRo(cur))}</time>` : ""}${cur && cur.version ? ` · v${esc(cur.version)}` : ""} · <button class="aiv-cp" type="button" data-url="${esc(pageUrl)}" title="${esc(pageUrl)}" onclick="var b=this,u=b.dataset.url,t=b.textContent;function d(){b.textContent='✓ Copiat';setTimeout(function(){b.textContent=t},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(d,function(){prompt('Copiați linkul:',u)})}else{prompt('Copiați linkul:',u)}">📋 Copiază linkul articolului</button></p>`
+        : `<p class="aiv-by">de <a href="${AUTHOR_PATH}" rel="author">${AUTHOR_NAME}</a>${publicationDate(cur) ? ` · <time datetime="${esc(publicationDate(cur))}">${esc(fmtRo(cur))}</time>` : ""}${cur && cur.version ? ` · v${esc(cur.version)}` : ""} · <button class="aiv-cp" type="button" data-url="${esc(pageUrl)}" title="${esc(pageUrl)}" onclick="var b=this,u=b.dataset.url,t=b.textContent;function d(){b.textContent='✓ Copiat';setTimeout(function(){b.textContent=t},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(d,function(){prompt('Copiați linkul:',u)})}else{prompt('Copiați linkul:',u)}">📋 Copiază linkul articolului</button></p>`
         + identityBlock(I);
       const toc = A.h2s.length >= 3 ? `<nav class="aiv-toc" aria-label="Cuprins"><strong>Cuprins</strong><ol>${A.h2s.map((t, i) => `<li><a href="#s${i + 1}">${esc(t)}</a></li>`).join("")}</ol></nav>` : "";
       let n = 0, crumbDone = false, h1Done = false;
