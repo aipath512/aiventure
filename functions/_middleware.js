@@ -296,6 +296,25 @@ function commonGraph(I, cat) {
 }
 
 // JSON-LD scris de mână în pagină: fără dubluri și fără prețuri în afara catalogului.
+// Normalize temporal properties without fabricating historical timestamps.
+function normalizeLdDates(n) {
+  if (Array.isArray(n)) { n.forEach(normalizeLdDates); return n; }
+  if (!n || typeof n !== "object") return n;
+  const types = [].concat(n["@type"] || []);
+  const strict = types.some(t => /(?:^|\/|:)(?:ProfilePage|Article|BlogPosting|NewsArticle|TechArticle|ScholarlyArticle|Report|SocialMediaPosting|DiscussionForumPosting|VideoObject)$/.test(t));
+  for (const k of ["datePublished", "dateModified", "dateCreated", "uploadDate"]) {
+    if (!Object.prototype.hasOwnProperty.call(n, k)) continue;
+    const value = strict && (k !== "dateCreated" || types.includes("ProfilePage")) ? isoDateTime(n[k]) : iso(n[k]);
+    if (value) n[k] = value; else delete n[k];
+  }
+  Object.values(n).forEach(normalizeLdDates);
+  return n;
+}
+function normalizeLdText(text) {
+  try { return JSON.stringify(normalizeLdDates(JSON.parse(text))).replace(/</g, "\\u003c"); }
+  catch (_) { return text; }
+}
+
 function cleanLd(text, ids) {
   let data;
   try { data = JSON.parse(text); } catch (_) { return text; }
@@ -321,7 +340,7 @@ function cleanLd(text, ids) {
     return n;
   };
   if (data && data["@id"] === ORG_ID || data && data["@id"] === WEBSITE_ID) return "{}";
-  const out = walk(data);
+  const out = walk(normalizeLdDates(data));
   return out === null ? "{}" : JSON.stringify(out).replace(/</g, "\\u003c");
 }
 
@@ -1084,7 +1103,7 @@ export async function onRequest(context) {
     let buf = "";
     rw = rw.on('script[type="application/ld+json"]', { text(t) {
         buf += t.text;
-        if (t.lastInTextNode) { if (ids.size) t.replace(cleanLd(buf, ids), { html: true }); else t.replace(buf, { html: true }); buf = ""; }
+        if (t.lastInTextNode) { if (ids.size) t.replace(cleanLd(buf, ids), { html: true }); else t.replace(normalizeLdText(buf), { html: true }); buf = ""; }
         else t.remove();
       } })
       .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
