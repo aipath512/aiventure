@@ -7,7 +7,7 @@
   "licenta": "CC BY 4.0",
   "curs_conversie": "1 EUR = 5,2 lei (curs fix AiVenture, doar pentru comparație)",
   "conflict_interese": "AiVenture este autorul studiului și furnizor pe piața analizată.",
-  "verificare": "Toate cele 12 pagini sursă recitite integral la 13.12.2026; 7 fișe corectate față de prima versiune. 15.12.2026: fișa AiVenture actualizată după prețurile aprobate în aceeași zi; adăugat numărul de motoare AI per furnizor.",
+  "verificare": "Ediția 01, actualizată la 15.12.2026: toți cei 29 de furnizori identificați sunt profilați pe aceleași criterii; cele 12 fișe inițiale au fost recitite. Fișele noi (17) sunt extrase la 15.12.2026 din pagina citată și pot fi corectate de furnizori.",
   "metodologie": "Date colectate din paginile publice ale furnizorilor la data indicată. Prețurile sunt cele de pornire declarate public, neconfirmate prin cerere de ofertă. null = informație nedeclarată în sursele citite, nu absență confirmată.",
   "furnizori_profilati": [
     {
@@ -50,7 +50,34 @@
       "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 15.12.2026. Declară măsurare ÎNAINTE/DUPĂ pe 8 canale: ChatGPT, Claude, Perplexity și Gemini prin teste proprii; Google Search, AI Overviews, AI Mode și Copilot prin datele oficiale Google și Microsoft, cu acces autorizat de client.",
       "dovada": "11 servicii cu prețuri publice; verificarea profesională 290 lei; monitorizare 149 lei/lună; BEFORE/AFTER pe 8 canale.",
       "data_colectarii": "2026-12-15",
-      "nr_motoare": 7
+      "nr_motoare": 7,
+      "criterii": {
+        "c1_preturi_publice": 11,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "fără durată minimă; oprire în max. 30 de zile (stop@aiventure.ro)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": "SHA-256 + marcaj de timp",
+        "c7_date_oficiale_gsc_bing": "da (Search Console, Bing Webmaster Tools)",
+        "c8_edge_fara_cod": "da",
+        "c9_transparenta_automatizare": "da, pe fiecare serviciu",
+        "c10_rezultate_publicate": "da, inclusiv rezultate slabe (0/5)",
+        "c11_catalog_machine_readable": "da (pricing-catalog.json, servicii-geo.json)",
+        "c7_cele_8_ai": {
+          "numar": 8,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
     },
     {
       "id": "grai",
@@ -88,8 +115,31 @@
       "tva": "fără TVA (declarat)",
       "nota": "Publică scoruri măsurate și clienți numiți; scanare pe 493 de cabinete stomatologice (aug. 2026).",
       "dovada": "Lista prețurilor de pornire, publicată pe fiecare pagină de serviciu (verificat 13.12.2026).",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 4
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 4,
+      "criterii": {
+        "c1_preturi_publice": 15,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (scoruri, clienți numiți)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "websem",
@@ -135,8 +185,34 @@
       "tva": "fără TVA",
       "nota": "Scalare pe formulă publică: +75 €/lună per motor AI suplimentar, +100 €/lună per 10 prompturi. Oprește fără penalități dacă după 6 luni nu există nicio mișcare. Publică 5 studii cu DOI pe Zenodo și date brute CC BY 4.0; are propria matrice a 11 agenții AEO (25.08.2026).",
       "dovada": "Pachete AEO + GEO comune, prețuri publicate pe pagina serviciului.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 12
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 12,
+      "criterii": {
+        "c1_preturi_publice": 5,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată (oprește fără penalități dacă după 6 luni nu există mișcare)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": "DOI Zenodo + date brute",
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (studii cu DOI)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 7,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
     },
     {
       "id": "arteum",
@@ -174,8 +250,31 @@
       "tva": "nedeclarat în sursa citită",
       "nota": "Agenție de branding și marketing; publică un studiu de caz propriu în Google AI Overview.",
       "dovada": "Tabel public de prețuri, actualizat la 6.12.2026.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 4
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 4,
+      "criterii": {
+        "c1_preturi_publice": 3,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "6 luni (optimizare lunară)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (studiu de caz propriu)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "onetop",
@@ -216,8 +315,33 @@
       "tva": "fără TVA",
       "nota": "Pachetul de bază acoperă doar ChatGPT și Google AI Overviews; restul motoarelor costă în plus. Pagină actualizată la 24.11.2026.",
       "dovada": "Pagina serviciului AEO și GEO, cu tabel de prețuri și calculator.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 7
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 7,
+      "criterii": {
+        "c1_preturi_publice": 4,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "6 luni (condiție pentru auditul gratuit)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
     },
     {
       "id": "rzsit",
@@ -257,8 +381,34 @@
       "tva": "fără TVA",
       "nota": "Specialist independent: măsoară, apoi repară el însuși site-ul și profilurile externe.",
       "dovada": "Pagina serviciului, secțiunea „Cât costă”.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 6
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 6,
+      "criterii": {
+        "c1_preturi_publice": 2,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "3 luni (monitorizare)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console, Bing Webmaster Tools)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (defect găsit pe propriul site)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 7,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "inventevolution",
@@ -295,8 +445,30 @@
       "tva": "preț final (firmă neplătitoare de TVA)",
       "nota": "Firmă din Iași. Prețurile de lansare sunt valabile până la 31.12.2026.",
       "dovada": "Pagina serviciului, secțiunile „Cum funcționează” și FAQ.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 3
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 3,
+      "criterii": {
+        "c1_preturi_publice": 3,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "fără obligație",
+        "c5_inainte_dupa": "da (capturi înainte/după)",
+        "c6_dovezi_integritate": "capturi datate",
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 3,
+          "din": 8,
+          "care": [
+            "ChatGPT",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "targetweb",
@@ -336,8 +508,33 @@
       "tva": "nedeclarat în sursa citită",
       "nota": "SEO clasic și optimizare AI vândute împreună, ca abonament lunar pe niveluri; raport lunar scris.",
       "dovada": "Pagina serviciului, secțiunea de prețuri.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 6
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 6,
+      "criterii": {
+        "c1_preturi_publice": 1,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "digitalcraft",
@@ -352,8 +549,11 @@
       "servicii": null,
       "motoare": [
         "ChatGPT",
+        "Gemini",
+        "Claude",
         "Perplexity",
-        "Google AI Overviews"
+        "Google AI Overviews",
+        "Google AI Mode"
       ],
       "f": {
         "audit": 1,
@@ -374,8 +574,33 @@
       "tva": "—",
       "nota": "Instrument intern de audit GEO; urmărește traficul din AI în Google Analytics. Articolul său despre costuri dă intervalul pieței (300–2.500 € fără TVA), nu prețul propriu.",
       "dovada": "Pagina serviciului GEO + AEO.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 3
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 6,
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (studiu pe 55 de magazine online)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      }
     },
     {
       "id": "trifumedia",
@@ -414,8 +639,33 @@
       "tva": "—",
       "nota": "Mențiuni externe în clasamente, directoare și articole citate de AI.",
       "dovada": "Pagina serviciului.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 5
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 5,
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": "capturi datate",
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (exemplu de client)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
     },
     {
       "id": "limitless",
@@ -454,8 +704,32 @@
       "tva": "—",
       "nota": "Ofertă GEO integrată în SEO clasic. Pagina sursă a fost actualizată ultima dată la 15.10.2025.",
       "dovada": "Pagina serviciului (fragment).",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 5
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 5,
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 5,
+          "din": 8,
+          "care": [
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
     },
     {
       "id": "arpai",
@@ -497,96 +771,1123 @@
       "tva": "—",
       "nota": "Platformă self-service, 72 de țări, 44 de limbi. Prețuri în USD, neconvertite în lei.",
       "dovada": "Pagina principală, secțiunea de prețuri și FAQ.",
-      "data_colectarii": "2026-12-13",
-      "nr_motoare": 8
-    }
-  ],
-  "furnizori_identificati": [
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 8,
+      "criterii": {
+        "c1_preturi_publice": 4,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "fără abonament",
+        "c5_inainte_dupa": "da",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      }
+    },
     {
+      "id": "upswing",
       "brand": "Upswing",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://upswing.ro/geo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Google AI Mode",
+        "Google AI Overviews",
+        "Copilot"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Analiză gratuită (call de strategie)",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit de vizibilitate AI în ChatGPT, Google AI Mode și Bing Copilot",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Agenție SEO și content marketing; verificare săptămânală în ChatGPT, Google AI Mode și AI Overviews prin instrumentul propriu SEOmonitor; Digital PR pentru autoritate.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 4
     },
     {
+      "id": "spacemedia",
       "brand": "Space Media",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://spacemedia.ro/servicii/geo",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews",
+        "Claude"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit gratuit",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat (pagina de prețuri a agenției listează doar site-uri și aplicații)",
+      "audit_txt": "Audit de prezență AI în ChatGPT, Perplexity, Google AI Overview și Claude",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "llms.txt, JSON-LD extins, citation building; raport lunar cu numărul de citări și evoluția față de competiție.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity"
+          ]
+        }
+      },
+      "nr_motoare": 4
     },
     {
+      "id": "seo365",
       "brand": "SEO 365",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "1999",
       "url": "https://seo365.ro/servicii/geo-aeo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews",
+        "Google AI Mode",
+        "Gemini",
+        "Claude",
+        "Copilot"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit gratuit personalizat (consultanță gratuită)",
+      "lunar_lei": null,
+      "lunar_txt": "Ofertă individuală; declară că nu vinde pachete standardizate",
+      "audit_txt": "Audit GEO/AEO al site-ului: listă prioritizată de quick wins și intervenții",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Activă din 1999. Monitorizare 365/365 a mențiunilor, citărilor și AI Share of Voice; trafic referral din Perplexity și ChatGPT; Digital PR.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 7,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 7
     },
     {
+      "id": "raullazar",
       "brand": "Raul Lazăr",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://www.raullazar.ro/servicii-geo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Consultație gratuită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit GEO: conținut, entități, structura informației, autoritate digitală",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Consultant independent, peste 20 de ani în SEO; GEO ca proces continuu: audit, entități, Schema.org, monitorizare.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      },
+      "nr_motoare": 4
     },
     {
+      "id": "digitalgoal",
       "brand": "DigitalGoal",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://digitalgoal.ro/servicii/geo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Google AI Overviews",
+        "Google AI Mode"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": 1
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit GEO gratuit",
+      "lunar_lei": null,
+      "lunar_txt": "Ofertă personalizată",
+      "audit_txt": "Audit și implementare GEO: ofertă personalizată (inventar informații, plan de conținut, protocol de observație)",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Protocol de observație cu dată, sistem și surse, repetat pe aceleași întrebări; nu garantează recomandarea. Oferă separat și ChatGPT Ads.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "parțial (observații repetate, datate)",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 3,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT"
+          ]
+        }
+      },
+      "nr_motoare": 3
     },
     {
+      "id": "ajaxmasters",
       "brand": "Ajax Masters",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://ajaxmasters.com/servicii/seo-digital-marketing/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": null,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Audit SEO și vizibilitate AI (preț nepublicat)",
+      "lunar_lei": 2600,
+      "lunar_txt": "SEO și vizibilitate AI: de la 500 €/lună + TVA (≈ 2.600 lei)",
+      "audit_txt": "Audit inițial: stare tehnică, Search Console, concurenți, răspunsurile asistenților AI",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Raport lunar: Google Search Console comparat cu luna anterioară și citări în ChatGPT, Claude, Gemini și Perplexity pe o listă fixă de întrebări. Nu garantează poziția.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 1,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      },
+      "nr_motoare": 5
     },
     {
+      "id": "agentieseo",
       "brand": "Agenție SEO București",
+      "firma": "",
+      "cui": "",
+      "oras": "București",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://agentieseobucuresti.ro/optimizare-pentru-ai/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț de intrare nepublicat",
+      "lunar_lei": 3583,
+      "lunar_txt": "Start-up AI 689 €/lună (≈ 3.583 lei), Advanced AI 849 €/lună, Premium AI 1.389 €/lună, fără TVA; recomandă minimum 6 luni",
+      "audit_txt": "Verifică ce răspund ChatGPT, Gemini și Perplexity la întrebările clienților",
+      "pret_public": "Da",
+      "tva": "fără TVA",
+      "nota": "Pachetele includ volum declarat (de ex. 1 pagină și 1 articol optimizate pentru AI) și management Search Console; raport lunar cu ce s-a schimbat.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 3,
+        "c2_volum_langa_pret": "da",
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "6 luni (recomandat)",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (rezultate SEO declarate)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      },
+      "nr_motoare": 5
     },
     {
+      "id": "transilvania",
       "brand": "Transilvania Marketing",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://transilvaniamarketing.ro/optimizare-seo",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity",
+        "Copilot",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": 0,
+      "intrare_txt": "Audit gratuit",
+      "lunar_lei": 1500,
+      "lunar_txt": "SEO și GEO: între 1.500 și 4.500 lei/lună (300–900 €), fără TVA",
+      "audit_txt": "Audit gratuit; bază măsurată în prima săptămână, raport comparat la 90 de zile",
+      "pret_public": "Interval",
+      "tva": "fără TVA",
+      "nota": "Plan pe trei luni, apoi lunar; măsoară Search Console și traficul din asistenții AI; nu garantează recomandarea.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 1,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": "da",
+        "c4_durata_minima": "3 luni (plan inițial)",
+        "c5_inainte_dupa": "da (bază + raport la 90 de zile)",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 7,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 6
     },
     {
+      "id": "web2print",
       "brand": "Web2Print",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://web2print.ro/optimizare-seo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit de vizibilitate: ce răspund ChatGPT, Gemini și AI Overviews",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Vizitele din ChatGPT, Gemini, Perplexity și Copilot separate în GA4; Search Console lună de lună; nu garantează recomandarea.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Gemini"
+          ]
+        }
+      },
+      "nr_motoare": 3
     },
     {
+      "id": "dotkoda",
       "brand": "dotKoda",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://dotkoda.com/servicii/vizibilitate-ai",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit al dovezilor externe: unde ești confirmat de alții",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Site lizibil pentru mașini și dovezi externe; implementare în 2–4 săptămâni, monitorizare lunară.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity"
+          ]
+        }
+      },
+      "nr_motoare": 3
     },
     {
+      "id": "extensivegen",
       "brand": "ExtensiveGen",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://extensivegen.ro/audit-geo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Perplexity",
+        "Copilot",
+        "Google AI Overviews",
+        "Google AI Mode"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": null,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit GEO: vizibilitate, accesul roboților, tehnic, conținut, concurență",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Pagina sursă este un articol despre auditul GEO; oferta este menționată fără preț.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "Google AI Mode",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 6
     },
     {
+      "id": "startweb",
       "brand": "StartWeb",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://startweb.ro/servicii/optimizare-ai-chatgpt/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": 1
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Test de vizibilitate (preț nepublicat)",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Test: cum răspund azi ChatGPT, Perplexity și Gemini",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Măsoară traficul din chatgpt.com, perplexity.ai și gemini.google.com în GA4; nu garantează recomandarea.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini"
+          ]
+        }
+      },
+      "nr_motoare": 4
     },
     {
+      "id": "infora",
       "brand": "Infora",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://infora.ro/geo-optimizare-ai/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": null,
+        "tehnic": null,
+        "continut": 1,
+        "entitate": null,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit de vizibilitate AI",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Audit, optimizare de conținut, implementare și monitorizare periodică.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da (declarat)",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 3,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity"
+          ]
+        }
+      },
+      "nr_motoare": 3
     },
     {
+      "id": "optimpro",
       "brand": "Optimpro",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://optimpro.ro/blog/seo-geo-generative-engine-optimization/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": null,
+        "monitorizare": null,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Nedeclarat ca serviciu separat",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Pagina sursă este un articol informativ despre SEO și GEO, fără pachet GEO cu preț.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 3,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity"
+          ]
+        }
+      },
+      "nr_motoare": 3
     },
     {
+      "id": "seoai",
       "brand": "SEO AI",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://seo-ai.ro/geo-generative-engine-optimization-in-romania/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Copilot",
+        "Perplexity"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": null,
+        "concurenta": null,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Analiză GEO a prezenței online",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Motoarele sunt date ca exemple de motoare generative; publică un exemplu de apariție în ChatGPT.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": "da (exemplu de apariție)",
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 4,
+          "din": 8,
+          "care": [
+            "ChatGPT",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 4
     },
     {
+      "id": "seoalive",
       "brand": "SEO Alive",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://seoalive.com/ro/geo",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Perplexity",
+        "Claude",
+        "Copilot",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit de citări; monitorizează prompturi, mențiuni și share of voice pe fiecare motor",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "Program GEO cu audit de citări, conținut și execuție lunară.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": "da, lunar",
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": null,
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google AI Overviews",
+            "ChatGPT",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 6
     },
     {
-      "brand": "agentie.marketing",
+      "id": "agentiemarketing",
+      "brand": "agentie.marketing (Selmark)",
+      "firma": "",
+      "cui": "",
+      "oras": "",
+      "tara": "RO",
+      "tip": "Servicii",
+      "fondat": "",
       "url": "https://agentie.marketing/servicii-seo/",
-      "stare": "identificat, neprofilat"
+      "servicii": null,
+      "motoare": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Copilot",
+        "Google AI Overviews"
+      ],
+      "f": {
+        "audit": 1,
+        "monitorizare": 1,
+        "concurenta": 1,
+        "tehnic": 1,
+        "continut": 1,
+        "entitate": 1,
+        "strategie": 1,
+        "trafic_ai": null
+      },
+      "intrare_lei": null,
+      "intrare_txt": "Preț nepublicat în sursa citită",
+      "lunar_lei": null,
+      "lunar_txt": "Nepublicat în sursa citită",
+      "audit_txt": "Audit AEO și GEO în ChatGPT, Perplexity și Google AI Overviews",
+      "pret_public": "Nu",
+      "tva": "—",
+      "nota": "SEO, AEO și GEO; strategie pe datele din Search Console; nu garantează locul 1.",
+      "dovada": "Pagina serviciului.",
+      "data_colectarii": "2026-12-15",
+      "criterii": {
+        "c1_preturi_publice": 0,
+        "c2_volum_langa_pret": null,
+        "c3_servicii_separate": null,
+        "c4_durata_minima": "nedeclarată",
+        "c5_inainte_dupa": null,
+        "c6_dovezi_integritate": null,
+        "c7_date_oficiale_gsc_bing": "da (Search Console)",
+        "c8_edge_fara_cod": null,
+        "c9_transparenta_automatizare": null,
+        "c10_rezultate_publicate": null,
+        "c11_catalog_machine_readable": null,
+        "c7_cele_8_ai": {
+          "numar": 6,
+          "din": 8,
+          "care": [
+            "Google Search",
+            "Google AI Overviews",
+            "ChatGPT",
+            "Perplexity",
+            "Gemini",
+            "Copilot"
+          ]
+        }
+      },
+      "nr_motoare": 5
     }
   ],
-  "data_actualizarii": "2026-12-15"
+  "furnizori_identificati": [],
+  "data_actualizarii": "2026-12-15",
+  "criterii_definitie": {
+    "c1_preturi_publice": "Câte servicii GEO au preț publicat în sursa citită.",
+    "c2_volum_langa_pret": "Volumul (întrebări, motoare, pagini, termen) este declarat lângă preț.",
+    "c3_servicii_separate": "Serviciile pot fi comandate separat, fără pachet obligatoriu.",
+    "c4_durata_minima": "Durata minimă a contractului și condiția de oprire, așa cum sunt declarate.",
+    "c5_inainte_dupa": "Măsurare ÎNAINTE / DUPĂ pe aceleași întrebări.",
+    "c6_dovezi_integritate": "Dovezi de integritate ale măsurătorilor (amprentă SHA-256, marcaj de timp, DOI, capturi datate).",
+    "c7_cele_8_ai": "Câte dintre cele 8 AI-uri sunt măsurate: Google Search, Google AI Overviews, Google AI Mode, ChatGPT, Claude, Perplexity, Gemini, Microsoft Copilot. Google Search se numără când furnizorul declară măsurare în Search Console.",
+    "c7_date_oficiale_gsc_bing": "Folosește datele oficiale Google Search Console sau Bing Webmaster Tools.",
+    "c8_edge_fara_cod": "Intervenție la edge (CDN), fără modificarea codului sursă al site-ului.",
+    "c9_transparenta_automatizare": "Declară, pe fiecare serviciu, cât din muncă este automatizată și cât manuală.",
+    "c10_rezultate_publicate": "Publică rezultate măsurate (proprii sau ale clienților numiți), inclusiv cele slabe.",
+    "c11_catalog_machine_readable": "Publică prețurile într-un catalog citibil de mașini (JSON), vizibil din pagina citită."
+  }
 }
