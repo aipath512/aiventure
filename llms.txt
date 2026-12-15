@@ -186,7 +186,7 @@ Licențele sunt cele declarate individual de fiecare publicație; nu se atribuie
 - **Ce diferență există între verificare și audit?** GEO-01 măsoară situația; GEO-02 identifică deficiențe și recomandă remedieri, 390 lei fără TVA. [Audit](https://aiventure.ro/servicii-geo/#s2).
 - **AiVenture implementează sau doar auditează?** Catalogul include pregătirea site-ului, optimizarea paginilor, crearea de conținut și corectarea identității în surse externe, cu acces autorizat. [Implementare](https://aiventure.ro/servicii-geo/#s3).
 - **Cum se măsoară rezultatul?** BEFORE → intervenție → AFTER, pe interogări convenite; mențiunile, citările și recomandările sunt distincte. [Jurnal public](https://aiventure.ro/automatizari/).
-- **Cât costă monitorizarea?** GEO-08: 149 lei/lună fără TVA; inclusă în GEO-10 și GEO-11. [Monitorizare](https://aiventure.ro/servicii-geo/#s8).
+- **Cât costă monitorizarea?** GEO-08: 299 lei/lună fără TVA; inclusă în GEO-10 și GEO-11. [Monitorizare](https://aiventure.ro/servicii-geo/#s8).
 - **Este garantată recomandarea ChatGPT?** Nu. AiVenture controlează intervențiile asupra surselor autorizate și măsoară rezultatul, nu selecția realizată de motoare externe.
 - **Trebuie refăcut site-ul?** Nu în mod obligatoriu; oferta include intervenții asupra infrastructurii existente, în funcție de audit și acces.
 - **Cum contactez AiVenture?** [Contact](https://aiventure.ro/contact/), contact@aiventure.ro, +40 737 123 540.
