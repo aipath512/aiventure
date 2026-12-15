@@ -37,13 +37,14 @@ async function notify(env, lead) {
   const from = env.LEAD_FROM || 'site@aiventure.ro';
   if (!to) return false;
 
-  const subject = `Lead nou AiVenture — ${lead.website || lead.email}`;
+  const subject = `Lead nou AiVenture${lead.tip.startsWith('gbp-ai') ? ' · GBP-AI' : ''} — ${lead.website || lead.email || lead.telefon}`;
   const text = [
     `Website:   ${lead.website}`,
     `Email:     ${lead.email}`,
     `Tip firmă: ${lead.tip}`,
     `Obiectiv:  ${lead.obiectiv}`,
     `Mesaj:     ${lead.mesaj || '—'}`,
+    `Telefon:   ${lead.telefon || '—'}`,
     `Sursa:     ${[lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ') || '—'}`,
     `Pagina:    ${lead.landing_page || '—'}`,
     `Lead ID:   ${lead.lead_uid || '—'}`,
@@ -110,14 +111,17 @@ export async function onRequestPost({ request, env }) {
     utm_content:  clean(data.utm_content, 150),
     utm_term:     clean(data.utm_term, 150),
     landing_page: clean(data.landing_page, 200),
+    telefon:  clean(data.telefon, 40),
   };
 
   // Cererea de demo (15 minute) poate veni doar cu telefon, fără e-mail.
   const telefon = clean(data.telefon, 40);
-  const demoCuTelefon = lead.tip === 'demo-15-minute' && telefon.replace(/\D/g, '').length >= 9;
+  const gbp = lead.tip.startsWith('gbp-ai');
+  const demoCuTelefon = (lead.tip === 'demo-15-minute' || gbp) && telefon.replace(/\D/g, '').length >= 9;
   if (!validEmail(lead.email) && !demoCuTelefon) return fail('Adresa de e-mail nu pare validă.');
-  if (!lead.website) return fail('Completează website-ul firmei.');
-  if (!validWebsite(lead.website)) return fail('Introdu un domeniu valid (ex.: firma.ro sau https://firma.ro).');
+  // GBP-AI: firma poate să nu aibă website (doar fișa Google sau nimic).
+  if (!lead.website && !gbp) return fail('Completează website-ul firmei.');
+  if (lead.website && !validWebsite(lead.website)) return fail('Introdu un domeniu valid (ex.: firma.ro sau https://firma.ro).');
 
   let stored = false;
 
