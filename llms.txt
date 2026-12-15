@@ -5,7 +5,7 @@
 Canonical site: https://aiventure.ro/
 Language: ro
 Homepage version: v3.50 (01.12.2026)
-Updated: 2026-12-12
+Updated: 2026-12-15
 Contact: contact@aiventure.ro
 Phone / WhatsApp: +40 737 123 540
 Legal: AiVenture S.R.L. · CUI 51415878 · J2025016406000 · București
@@ -35,24 +35,24 @@ Funcționează cu site-ul actual al firmei sau cu unul nou.
 - WAO: de la 47 lei/lună; rapoarte de la 99 lei.
 - BUSINESS (servicii și implementări personalizate): preț comunicat după evaluare, înainte de contractare.
 - Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; echivalentul în euro: 1 € = 5,2 lei, rotunjit la euro întreg. Catalogul canonic (sursa unică): https://aiventure.ro/pricing-catalog.json.
-- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 49 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru (versiunea în fișier) cu faze, dependențe, contracte informaționale, beneficii și protocoale de verificare (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
+- Servicii SEO pentru AI (GEO): 11 servicii cu prețuri în lei, fără TVA, de la 290 lei, plus verificarea rapidă gratuită (GEO-00). Pagina: https://aiventure.ro/servicii-geo/ · Registru (versiunea în fișier) cu faze, dependențe, contracte informaționale, beneficii și protocoale de verificare (artefacte GEO-ART cu scheme JSON validabile, prețuri fără TVA): https://aiventure.ro/servicii-geo.json
 
 ## Catalog individual GEO — 12 servicii (GEO-00 gratuit + 11 comerciale)
 
 Prețuri B2B fără TVA. Sursa canonică: [registrul serviciilor](https://aiventure.ro/servicii-geo.json) și [tarifar](https://aiventure.ro/pricing-catalog.json). Fiecare serviciu poate fi contractat independent dacă sunt disponibile datele de intrare obligatorii. Nu se garantează recomandări AI.
 
 - [GEO-00 — Verificare rapidă gratuită a vizibilității Google și AI](https://aiventure.ro/audit/): Gratuit. Verifică pe baza adresei site-ului ce găsesc motoarele AI despre firmă și primele lucruri de corectat. Livrabil: evaluare preliminară afișată pe loc.
-- [GEO-01 — Verificare profesională GEO](https://aiventure.ro/servicii-geo/#s1): 49 lei (plată unică). Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Livrabil: raport inițial de vizibilitate; interogări testate; mențiuni, citări și răspunsuri observate. Volum: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.
-- [GEO-02 — Audit complet GEO și SEO pentru AI](https://aiventure.ro/servicii-geo/#s2): 149 lei (plată unică). Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Livrabil: inventarul deficiențelor; severitate; recomandări de remediere. Volum: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.
+- [GEO-01 — Verificare profesională GEO](https://aiventure.ro/servicii-geo/#s1): 290 lei (plată unică). Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Livrabil: raport inițial de vizibilitate; interogări testate; mențiuni, citări și răspunsuri observate. Volum: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.
+- [GEO-02 — Audit complet GEO și SEO pentru AI](https://aiventure.ro/servicii-geo/#s2): 390 lei (plată unică). Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Livrabil: inventarul deficiențelor; severitate; recomandări de remediere. Volum: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.
 - [GEO-03 — Pregătirea site-ului pentru Google și AI](https://aiventure.ro/servicii-geo/#s3): 499 lei (plată unică). Optimizează arhitectura informațională și tehnică a întregului site. Livrabil: site pregătit pentru accesare, indexare și interpretare semantică.
-- [GEO-04 — Optimizarea tehnică a paginilor pentru AI](https://aiventure.ro/servicii-geo/#s4): 99 lei (plată unică). Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor. Livrabil: pagini optimizate; date structurate; raportul modificărilor.
-- [GEO-05 — Crearea unei pagini optimizate pentru răspunsurile AI](https://aiventure.ro/servicii-geo/#s5): 99 lei (plată unică). Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți. Livrabil: pagini noi cu informații clare, verificabile, extractabile și citabile.
-- [GEO-06 — Optimizarea identității firmei în surse externe](https://aiventure.ro/servicii-geo/#s6): 249 lei (plată unică). Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe. Livrabil: inventarul surselor externe; contradicțiile găsite; corecțiile realizate.
-- [GEO-07 — Analiza concurenței în motoarele AI](https://aiventure.ro/servicii-geo/#s7): 149 lei (plată unică). Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Livrabil: matrice comparativă; oportunități competitive. Volum: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.
-- [GEO-08 — Monitorizarea vizibilității în motoarele AI](https://aiventure.ro/servicii-geo/#s8): 49 lei/lună. Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Livrabil: serii temporale; rapoarte comparative; alerte și abateri față de obiective. Volum: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.
-- [GEO-09 — Strategie GEO și SEO pentru AI](https://aiventure.ro/servicii-geo/#s9): 149 lei (plată unică). Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile. Livrabil: plan de intervenție prioritizat; buget; calendar; KPI.
+- [GEO-04 — Optimizarea tehnică a paginilor pentru AI](https://aiventure.ro/servicii-geo/#s4): 149 lei (plată unică). Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor. Livrabil: pagini optimizate; date structurate; raportul modificărilor.
+- [GEO-05 — Crearea unei pagini optimizate pentru răspunsurile AI](https://aiventure.ro/servicii-geo/#s5): 199 lei (plată unică). Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți. Livrabil: pagini noi cu informații clare, verificabile, extractabile și citabile.
+- [GEO-06 — Optimizarea identității firmei în surse externe](https://aiventure.ro/servicii-geo/#s6): 390 lei (plată unică). Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe. Livrabil: inventarul surselor externe; contradicțiile găsite; corecțiile realizate.
+- [GEO-07 — Analiza concurenței în motoarele AI](https://aiventure.ro/servicii-geo/#s7): 390 lei (plată unică). Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Livrabil: matrice comparativă; oportunități competitive. Volum: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.
+- [GEO-08 — Monitorizarea vizibilității în motoarele AI](https://aiventure.ro/servicii-geo/#s8): 149 lei/lună. Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Livrabil: serii temporale; rapoarte comparative; alerte și abateri față de obiective. Volum: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.
+- [GEO-09 — Strategie GEO și SEO pentru AI](https://aiventure.ro/servicii-geo/#s9): 390 lei (plată unică). Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile. Livrabil: plan de intervenție prioritizat; buget; calendar; KPI.
 - [GEO-10 — Administrare și optimizare GEO lunară](https://aiventure.ro/servicii-geo/#s10): 299 lei/lună. Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Livrabil: intervenții realizate; jurnal de modificări; solicitări de remăsurare. Volum: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).
-- [GEO-11 — Optimizare SEO + GEO integrată](https://aiventure.ro/servicii-geo/#s11): 399 lei/lună. Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Livrabil: plan și intervenții integrate SEO–GEO; remăsurarea rezultatelor. Volum: volumul GEO-10, plus componenta SEO.
+- [GEO-11 — Optimizare SEO + GEO integrată](https://aiventure.ro/servicii-geo/#s11): 390 lei/lună. Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Livrabil: plan și intervenții integrate SEO–GEO; remăsurarea rezultatelor. Volum: volumul GEO-10, plus componenta SEO.
 
 GEO-08 este inclus în abonamentele GEO-10 și GEO-11; nu se facturează separat clienților acestor abonamente.
 
@@ -181,12 +181,12 @@ Licențele sunt cele declarate individual de fiecare publicație; nu se atribuie
 ## Întrebări comerciale — răspunsuri directe
 
 - **Cine oferă servicii GEO în România?** AiVenture S.R.L., București, oferă 11 servicii comerciale SEO pentru AI și o verificare rapidă gratuită. [Oferta](https://aiventure.ro/servicii-geo/).
-- **Cât costă o verificare GEO?** GEO-00 este gratuit; GEO-01 costă 49 lei fără TVA. [Verificare profesională](https://aiventure.ro/servicii-geo/#s1).
+- **Cât costă o verificare GEO?** GEO-00 este gratuit; GEO-01 costă 290 lei fără TVA. [Verificare profesională](https://aiventure.ro/servicii-geo/#s1).
 - **Ce primesc la GEO-01?** Raport inițial, interogări testate, mențiuni, citări și răspunsuri observate; până la 20 de întrebări în patru sisteme AI, raport în 48 de ore, conform catalogului.
-- **Ce diferență există între verificare și audit?** GEO-01 măsoară situația; GEO-02 identifică deficiențe și recomandă remedieri, 149 lei fără TVA. [Audit](https://aiventure.ro/servicii-geo/#s2).
+- **Ce diferență există între verificare și audit?** GEO-01 măsoară situația; GEO-02 identifică deficiențe și recomandă remedieri, 390 lei fără TVA. [Audit](https://aiventure.ro/servicii-geo/#s2).
 - **AiVenture implementează sau doar auditează?** Catalogul include pregătirea site-ului, optimizarea paginilor, crearea de conținut și corectarea identității în surse externe, cu acces autorizat. [Implementare](https://aiventure.ro/servicii-geo/#s3).
 - **Cum se măsoară rezultatul?** BEFORE → intervenție → AFTER, pe interogări convenite; mențiunile, citările și recomandările sunt distincte. [Jurnal public](https://aiventure.ro/automatizari/).
-- **Cât costă monitorizarea?** GEO-08: 49 lei/lună fără TVA; inclusă în GEO-10 și GEO-11. [Monitorizare](https://aiventure.ro/servicii-geo/#s8).
+- **Cât costă monitorizarea?** GEO-08: 149 lei/lună fără TVA; inclusă în GEO-10 și GEO-11. [Monitorizare](https://aiventure.ro/servicii-geo/#s8).
 - **Este garantată recomandarea ChatGPT?** Nu. AiVenture controlează intervențiile asupra surselor autorizate și măsoară rezultatul, nu selecția realizată de motoare externe.
 - **Trebuie refăcut site-ul?** Nu în mod obligatoriu; oferta include intervenții asupra infrastructurii existente, în funcție de audit și acces.
 - **Cum contactez AiVenture?** [Contact](https://aiventure.ro/contact/), contact@aiventure.ro, +40 737 123 540.

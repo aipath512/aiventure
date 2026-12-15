@@ -135,10 +135,14 @@ def services():
 <h1>GEO services and prices: be found, cited and recommended by AI</h1>
 <p>When your customers ask ChatGPT, Gemini, Claude, Perplexity or Google AI “which company do you recommend for…?”, the answer names two or three companies. We measure whether yours is among them, find out why it is or is not, fix what your company controls, and measure again — with evidence, not promises.</p>
 <p>Every service can be ordered on its own. Nobody controls the answers of AI engines, so we never guarantee a position; we show you what changed, measured before and after.</p>
+<p class="lead" id="before-after"><strong>We show you BEFORE and AFTER, on 8 AI engines.**</strong></p>
+<p>Google Search, AI Overviews, AI Mode, ChatGPT, Claude, Perplexity, Gemini and Copilot. We measure at the start and then every month, on the same questions. Every measurement is dated and carries a SHA-256 fingerprint.</p>
+<p id="diagnostic-package"><strong>Full Diagnostic package: €190*</strong> instead of €281* — professional check (01), full audit (02), competitor analysis (07) and strategy (09).</p>
 <p><a class="btn btn-primary" href="?service=00#request">Free quick check</a> <a class="btn qa-prev" href="/en/questions/geo/">Read the GEO guide (70+ questions)</a></p>
 <h2 id="services">Services and prices</h2>
 <div class="en-cards">{''.join(cards)}</div>
 <p class="en-vat">{e(VAT)}</p>
+<p class="en-vat">** Google Search, AI Overviews, AI Mode and Copilot are measured with official Google and Microsoft data, with the client's authorised access to Search Console and Bing Webmaster Tools. ChatGPT, Claude, Perplexity and Gemini are measured with AiVenture tests: the same questions, 3 times on each engine. A channel without authorised access is reported as “not authorised”, not as “zero”.</p>
 <h2>How we work</h2>
 <ol><li><b>Measure</b> — the same customer questions in several AI engines, before any change.</li>
 <li><b>Diagnose</b> — technical, content and identity causes, and what competitors do better.</li>
@@ -148,7 +152,7 @@ def services():
 {form('services')}
 </main>"""
     return page('/en/geo-services/', 'GEO services and prices — be found and recommended by AI | AiVenture',
-                'GEO services from AiVenture: AI visibility check from €9*, full GEO audit, competitor analysis, website optimisation and monitoring. Prices excl. VAT.',
+                'GEO services from AiVenture: AI visibility check from €56*, full GEO audit, competitor analysis, website optimisation and monitoring. Prices excl. VAT.',
                 '/servicii-geo/', ld, main)
 
 
