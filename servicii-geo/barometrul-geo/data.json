@@ -7,7 +7,7 @@
   "licenta": "CC BY 4.0",
   "curs_conversie": "1 EUR = 5,2 lei (curs fix AiVenture, doar pentru comparație)",
   "conflict_interese": "AiVenture este autorul studiului și furnizor pe piața analizată.",
-  "verificare": "Ediția 01, actualizată la 15.12.2026: toți cei 29 de furnizori identificați sunt profilați pe aceleași criterii; cele 12 fișe inițiale au fost recitite. Fișele noi (17) sunt extrase la 15.12.2026 din pagina citată și pot fi corectate de furnizori.",
+  "verificare": "Ediția 01, actualizată la 15.12.2026: toți cei 29 de furnizori identificați sunt profilați pe aceleași criterii; cele 12 fișe inițiale au fost recitite. Fișele noi (17) sunt extrase la 15.12.2026 din pagina citată și pot fi corectate de furnizori. 15.12.2026: adăugate criteriile 12–14; paginile celor 28 de concurenți au fost citite din nou pentru ele.",
   "metodologie": "Date colectate din paginile publice ale furnizorilor la data indicată. Prețurile sunt cele de pornire declarate public, neconfirmate prin cerere de ofertă. null = informație nedeclarată în sursele citite, nu absență confirmată.",
   "furnizori_profilati": [
     {
@@ -76,7 +76,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": "da, lunar (Raportul AI gratuit)",
+        "c13_ai_vs_retele_sociale": "da (ChatGPT, Perplexity, Gemini, Claude, Copilot față de TikTok, YouTube, X, LinkedIn, Facebook, Instagram)",
+        "c14_statistici_retele_in_raport": "da (YouTube, TikTok: vizualizări și urmăritori)"
       }
     },
     {
@@ -138,7 +141,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -211,7 +217,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -273,7 +282,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -340,7 +352,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -407,7 +422,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -467,7 +485,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -533,7 +554,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -599,7 +623,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -664,7 +691,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -728,7 +758,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -796,7 +829,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       }
     },
     {
@@ -857,7 +893,10 @@
             "ChatGPT",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 4
     },
@@ -919,7 +958,10 @@
             "Claude",
             "Perplexity"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 4
     },
@@ -987,7 +1029,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 7
     },
@@ -1049,7 +1094,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 4
     },
@@ -1109,7 +1157,10 @@
             "Google AI Mode",
             "ChatGPT"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 3
     },
@@ -1174,7 +1225,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 5
     },
@@ -1239,7 +1293,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 5
     },
@@ -1306,7 +1363,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 6
     },
@@ -1367,7 +1427,10 @@
             "ChatGPT",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 3
     },
@@ -1428,7 +1491,10 @@
             "ChatGPT",
             "Perplexity"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 3
     },
@@ -1494,7 +1560,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 6
     },
@@ -1556,7 +1625,10 @@
             "Perplexity",
             "Gemini"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 4
     },
@@ -1616,7 +1688,10 @@
             "ChatGPT",
             "Perplexity"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 3
     },
@@ -1676,7 +1751,10 @@
             "ChatGPT",
             "Perplexity"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 3
     },
@@ -1738,7 +1816,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 4
     },
@@ -1804,7 +1885,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 6
     },
@@ -1869,7 +1953,10 @@
             "Gemini",
             "Copilot"
           ]
-        }
+        },
+        "c12_raport_gratuit_periodic": null,
+        "c13_ai_vs_retele_sociale": null,
+        "c14_statistici_retele_in_raport": null
       },
       "nr_motoare": 5
     }
@@ -1888,6 +1975,9 @@
     "c8_edge_fara_cod": "Intervenție la edge (CDN), fără modificarea codului sursă al site-ului.",
     "c9_transparenta_automatizare": "Declară, pe fiecare serviciu, cât din muncă este automatizată și cât manuală.",
     "c10_rezultate_publicate": "Publică rezultate măsurate (proprii sau ale clienților numiți), inclusiv cele slabe.",
-    "c11_catalog_machine_readable": "Publică prețurile într-un catalog citibil de mașini (JSON), vizibil din pagina citită."
+    "c11_catalog_machine_readable": "Publică prețurile într-un catalog citibil de mașini (JSON), vizibil din pagina citită.",
+    "c12_raport_gratuit_periodic": "Oferă gratuit un raport periodic (lunar) pe date oficiale, nu doar un audit gratuit o singură dată.",
+    "c13_ai_vs_retele_sociale": "Raportul compară vizitele venite din asistenții AI cu vizitele venite din rețelele sociale.",
+    "c14_statistici_retele_in_raport": "Raportul include statisticile conturilor de rețele sociale (de ex. YouTube, TikTok: vizualizări, urmăritori)."
   }
 }
