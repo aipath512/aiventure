@@ -1216,10 +1216,10 @@
       "pret_lei": 390,
       "recurenta": "lunar",
       "url": "https://aiventure.ro/servicii-geo/#s11",
-      "ce_face": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI.",
+      "ce_face": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI.",
       "input": [
         "monitorizarea AI",
-        "datele SEO și Google Search Console",
+        "datele SEO și datele oficiale Google",
         "strategia comercială"
       ],
       "output": [
@@ -1288,7 +1288,7 @@
       },
       "execution_mode": "de_stabilit",
       "authorization_required": [
-        "acces autorizat Google Search Console"
+        "acces autorizat la datele oficiale Google"
       ],
       "sla": "de_stabilit",
       "kpi": "de_stabilit",
@@ -1307,9 +1307,9 @@
       "risk_if_omitted": "Firma pierde oportunități pe Google sau în AI când piața se schimbă.",
       "description_ref": "ce_face",
       "expected_benefits": [
-        "tot ce include GEO-10, plus componenta SEO: Search Console, căutările Google, strategie integrată"
+        "tot ce include GEO-10, plus componenta SEO: datele oficiale Google, căutările Google, strategie integrată"
       ],
-      "verification_method": "Citește jurnalul lunar și datele Search Console (afișări, clicuri reale).",
+      "verification_method": "Citește jurnalul lunar și datele oficiale Google (afișări, clicuri reale).",
       "verification_schedule": {
         "la_livrare": "intervenții documentate",
         "ulterior": "evoluție SEO + GEO lunară"
@@ -1317,17 +1317,17 @@
       "evidence_required": [
         "jurnalul intervențiilor",
         "raportul SEO integrat",
-        "datele Search Console"
+        "datele oficiale Google"
       ],
       "limitations": [
-        "necesită acces autorizat Google Search Console",
+        "necesită acces autorizat la datele oficiale Google",
         "volumul lunar inclus e propus, încă nevalidat economic",
         "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ],
       "volum": "volumul GEO-10, plus componenta SEO",
       "automatizare": {
         "procent_estimat": 45,
-        "automat": "monitorizarea și datele din Google Search Console",
+        "automat": "monitorizarea și datele oficiale Google",
         "manual": "planul comun Google + AI și coordonarea",
         "sursa": "estimare AiVenture, 2026-12-01"
       },
@@ -1417,7 +1417,7 @@
     },
     {
       "artifact_id": "GEO-IN-GSC",
-      "nume": "Acces Google Search Console",
+      "nume": "Acces la datele oficiale Google",
       "produced_by": "client",
       "consumed_by": [
         "GEO-11"

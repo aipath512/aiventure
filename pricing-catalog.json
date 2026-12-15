@@ -998,7 +998,7 @@
         "@type": "Offer",
         "sku": "GEO-11",
         "name": "Optimizare SEO + GEO integrată",
-        "description": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
+        "description": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
         "url": "https://aiventure.ro/servicii-geo/#s11",
         "seller": {
           "@id": "https://5thelement.ai/#organization"
@@ -1008,7 +1008,7 @@
           "@type": "Service",
           "name": "Optimizare SEO + GEO integrată",
           "serviceType": "Generative Engine Optimization (GEO)",
-          "description": "Tot ce include GEO-10, plus componenta SEO: Google Search Console cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
+          "description": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
           "provider": {
             "@id": "https://5thelement.ai/#organization"
           },
