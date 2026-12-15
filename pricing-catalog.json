@@ -937,7 +937,7 @@
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": 149,
+          "price": 299,
           "priceCurrency": "RON",
           "unitCode": "MON",
           "referenceQuantity": {

@@ -958,7 +958,7 @@
       "comercial": true,
       "card": "s8",
       "nume": "Monitorizarea vizibilității în motoarele AI",
-      "pret_lei": 149,
+      "pret_lei": 299,
       "recurenta": "lunar",
       "url": "https://aiventure.ro/servicii-geo/#s8",
       "ce_face": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială.",
@@ -1084,7 +1084,7 @@
       "automation_estimated_pct": 95,
       "automation_measured_pct": null,
       "human_approval_required": false,
-      "pret_eur": 29
+      "pret_eur": 58
     },
     {
       "id": "GEO-10",
