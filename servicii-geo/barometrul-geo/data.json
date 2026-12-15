@@ -7,7 +7,7 @@
   "licenta": "CC BY 4.0",
   "curs_conversie": "1 EUR = 5,2 lei (curs fix AiVenture, doar pentru comparație)",
   "conflict_interese": "AiVenture este autorul studiului și furnizor pe piața analizată.",
-  "verificare": "Toate cele 12 pagini sursă recitite integral la 13.12.2026; 7 fișe corectate față de prima versiune.",
+  "verificare": "Toate cele 12 pagini sursă recitite integral la 13.12.2026; 7 fișe corectate față de prima versiune. 15.12.2026: fișa AiVenture actualizată după prețurile aprobate în aceeași zi; adăugat numărul de motoare AI per furnizor.",
   "metodologie": "Date colectate din paginile publice ale furnizorilor la data indicată. Prețurile sunt cele de pornire declarate public, neconfirmate prin cerere de ofertă. null = informație nedeclarată în sursele citite, nu absență confirmată.",
   "furnizori_profilati": [
     {
@@ -25,7 +25,10 @@
         "ChatGPT",
         "Gemini",
         "Claude",
-        "Perplexity"
+        "Perplexity",
+        "Google AI Overviews",
+        "Google AI Mode",
+        "Copilot"
       ],
       "f": {
         "audit": 1,
@@ -37,16 +40,17 @@
         "strategie": 1,
         "trafic_ai": null
       },
-      "intrare_lei": 49,
-      "intrare_txt": "Verificare GEO: 49 lei*",
-      "lunar_lei": 49,
-      "lunar_txt": "Monitorizare 49 lei/lună*; administrare 299 lei/lună*; SEO+GEO 399 lei/lună*",
-      "audit_txt": "Audit complet GEO 149 lei* (până la 40 de pagini, 20 de întrebări)",
+      "intrare_lei": 290,
+      "intrare_txt": "Verificare profesională GEO: 290 lei* (până la 20 de întrebări, 4 motoare AI, raport în 48 h)",
+      "lunar_lei": 149,
+      "lunar_txt": "Monitorizare 149 lei/lună*; administrare 299 lei/lună*; SEO+GEO 390 lei/lună*",
+      "audit_txt": "Audit complet GEO 390 lei* (până la 40 de pagini, 20 de întrebări). Pachet Diagnostic (01+02+07+09): 990 lei*",
       "pret_public": "Da",
       "tva": "fără TVA",
-      "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 4.12.2026.",
-      "dovada": "11 servicii cu prețuri publice; verificarea profesională 49 lei; monitorizare 49 lei/lună.",
-      "data_colectarii": "2026-12-13"
+      "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 15.12.2026. Declară măsurare ÎNAINTE/DUPĂ pe 8 canale: ChatGPT, Claude, Perplexity și Gemini prin teste proprii; Google Search, AI Overviews, AI Mode și Copilot prin datele oficiale Google și Microsoft, cu acces autorizat de client.",
+      "dovada": "11 servicii cu prețuri publice; verificarea profesională 290 lei; monitorizare 149 lei/lună; BEFORE/AFTER pe 8 canale.",
+      "data_colectarii": "2026-12-15",
+      "nr_motoare": 7
     },
     {
       "id": "grai",
@@ -84,7 +88,8 @@
       "tva": "fără TVA (declarat)",
       "nota": "Publică scoruri măsurate și clienți numiți; scanare pe 493 de cabinete stomatologice (aug. 2026).",
       "dovada": "Lista prețurilor de pornire, publicată pe fiecare pagină de serviciu (verificat 13.12.2026).",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 4
     },
     {
       "id": "websem",
@@ -130,7 +135,8 @@
       "tva": "fără TVA",
       "nota": "Scalare pe formulă publică: +75 €/lună per motor AI suplimentar, +100 €/lună per 10 prompturi. Oprește fără penalități dacă după 6 luni nu există nicio mișcare. Publică 5 studii cu DOI pe Zenodo și date brute CC BY 4.0; are propria matrice a 11 agenții AEO (25.08.2026).",
       "dovada": "Pachete AEO + GEO comune, prețuri publicate pe pagina serviciului.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 12
     },
     {
       "id": "arteum",
@@ -168,7 +174,8 @@
       "tva": "nedeclarat în sursa citită",
       "nota": "Agenție de branding și marketing; publică un studiu de caz propriu în Google AI Overview.",
       "dovada": "Tabel public de prețuri, actualizat la 6.12.2026.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 4
     },
     {
       "id": "onetop",
@@ -209,7 +216,8 @@
       "tva": "fără TVA",
       "nota": "Pachetul de bază acoperă doar ChatGPT și Google AI Overviews; restul motoarelor costă în plus. Pagină actualizată la 24.11.2026.",
       "dovada": "Pagina serviciului AEO și GEO, cu tabel de prețuri și calculator.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 7
     },
     {
       "id": "rzsit",
@@ -249,7 +257,8 @@
       "tva": "fără TVA",
       "nota": "Specialist independent: măsoară, apoi repară el însuși site-ul și profilurile externe.",
       "dovada": "Pagina serviciului, secțiunea „Cât costă”.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 6
     },
     {
       "id": "inventevolution",
@@ -286,7 +295,8 @@
       "tva": "preț final (firmă neplătitoare de TVA)",
       "nota": "Firmă din Iași. Prețurile de lansare sunt valabile până la 31.12.2026.",
       "dovada": "Pagina serviciului, secțiunile „Cum funcționează” și FAQ.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 3
     },
     {
       "id": "targetweb",
@@ -326,7 +336,8 @@
       "tva": "nedeclarat în sursa citită",
       "nota": "SEO clasic și optimizare AI vândute împreună, ca abonament lunar pe niveluri; raport lunar scris.",
       "dovada": "Pagina serviciului, secțiunea de prețuri.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 6
     },
     {
       "id": "digitalcraft",
@@ -363,7 +374,8 @@
       "tva": "—",
       "nota": "Instrument intern de audit GEO; urmărește traficul din AI în Google Analytics. Articolul său despre costuri dă intervalul pieței (300–2.500 € fără TVA), nu prețul propriu.",
       "dovada": "Pagina serviciului GEO + AEO.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 3
     },
     {
       "id": "trifumedia",
@@ -402,7 +414,8 @@
       "tva": "—",
       "nota": "Mențiuni externe în clasamente, directoare și articole citate de AI.",
       "dovada": "Pagina serviciului.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 5
     },
     {
       "id": "limitless",
@@ -441,7 +454,8 @@
       "tva": "—",
       "nota": "Ofertă GEO integrată în SEO clasic. Pagina sursă a fost actualizată ultima dată la 15.10.2025.",
       "dovada": "Pagina serviciului (fragment).",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 5
     },
     {
       "id": "arpai",
@@ -483,7 +497,8 @@
       "tva": "—",
       "nota": "Platformă self-service, 72 de țări, 44 de limbi. Prețuri în USD, neconvertite în lei.",
       "dovada": "Pagina principală, secțiunea de prețuri și FAQ.",
-      "data_colectarii": "2026-12-13"
+      "data_colectarii": "2026-12-13",
+      "nr_motoare": 8
     }
   ],
   "furnizori_identificati": [
@@ -572,5 +587,6 @@
       "url": "https://agentie.marketing/servicii-seo/",
       "stare": "identificat, neprofilat"
     }
-  ]
+  ],
+  "data_actualizarii": "2026-12-15"
 }
