@@ -38,7 +38,7 @@
         "continut": 1,
         "entitate": 1,
         "strategie": 1,
-        "trafic_ai": null
+        "trafic_ai": 1
       },
       "intrare_lei": 290,
       "intrare_txt": "Verificare profesională GEO: 290 lei* (până la 20 de întrebări, 4 motoare AI, raport în 48 h)",
@@ -47,7 +47,7 @@
       "audit_txt": "Audit complet GEO 390 lei* (până la 40 de pagini, 20 de întrebări). Pachet Diagnostic (01+02+07+09): 990 lei*",
       "pret_public": "Da",
       "tva": "fără TVA",
-      "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 15.12.2026. Declară măsurare ÎNAINTE/DUPĂ pe 8 canale: ChatGPT, Claude, Perplexity și Gemini prin teste proprii; Google Search, AI Overviews, AI Mode și Copilot prin datele oficiale Google și Microsoft, cu acces autorizat de client.",
+      "nota": "Autorul barometrului. Verificare preliminară gratuită (/audit/). Prețuri aprobate la 15.12.2026. Declară măsurare ÎNAINTE/DUPĂ pe 8 canale: ChatGPT, Claude, Perplexity și Gemini prin teste proprii; Google Search, AI Overviews, AI Mode și Copilot prin datele oficiale Google și Microsoft, cu acces autorizat de client. Raportul lunar de monitorizare include vizitele venite din ChatGPT, Perplexity, Gemini și Copilot (GA4 sau Microsoft Clarity).",
       "dovada": "11 servicii cu prețuri publice; verificarea profesională 290 lei; monitorizare 149 lei/lună; BEFORE/AFTER pe 8 canale.",
       "data_colectarii": "2026-12-15",
       "nr_motoare": 7,
