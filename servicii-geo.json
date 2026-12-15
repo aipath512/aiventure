@@ -1092,7 +1092,7 @@
       "comercial": true,
       "card": "s10",
       "nume": "Administrare și optimizare GEO lunară",
-      "pret_lei": 299,
+      "pret_lei": 349,
       "recurenta": "lunar",
       "url": "https://aiventure.ro/servicii-geo/#s10",
       "ce_face": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă.",
@@ -1205,7 +1205,7 @@
       "automation_estimated_pct": 50,
       "automation_measured_pct": null,
       "human_approval_required": true,
-      "pret_eur": 58
+      "pret_eur": 67
     },
     {
       "id": "GEO-11",
