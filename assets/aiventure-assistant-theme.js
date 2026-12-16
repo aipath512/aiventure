@@ -60,6 +60,19 @@
       .aiv-ask .aiv-guide-answer{margin:0;overflow-wrap:anywhere;font-weight:400}
       .aiv-ask .aiv-guide-answer:empty{display:none}
       .aiv-ask span{font-size:12px;font-weight:400;color:var(--chat-secondary)}
+      #chat-panel.aiv-home-chat{font:400 15px/1.48 "Segoe UI",Roboto,Arial,sans-serif!important}
+      #chat-panel.aiv-home-chat :is(button,h2,strong,textarea,label,span,a,p){font-family:inherit!important;letter-spacing:normal}
+      #chat-panel.aiv-home-chat :is(h2,.aiv-assistant-heading){font-size:17px!important;font-weight:500!important}
+      #chat-panel.aiv-home-chat :is(p,.aiv-guide-answer,.aiv-guide-choices button,a){font-size:15px!important;font-weight:400!important;line-height:1.45!important}
+      #chat-panel.aiv-home-chat .aiv-assistant-toolbar{margin-bottom:12px;padding-bottom:9px}
+      #chat-panel.aiv-home-chat .aiv-ask{font:400 15px/1.4 "Segoe UI",Roboto,Arial,sans-serif;grid-template-columns:1fr auto;align-items:center;margin:0 0 16px;gap:8px}
+      #chat-panel.aiv-home-chat .aiv-ask :is(label,textarea,.aiv-guide-answer){grid-column:1/-1}
+      #chat-panel.aiv-home-chat .aiv-ask textarea{border-radius:11px;padding:10px 12px;border-color:var(--chat-accent);background:var(--chat-in)}
+      #chat-panel.aiv-home-chat .aiv-ask textarea:focus{outline:2px solid var(--chat-accent);outline-offset:2px}
+      #chat-panel.aiv-home-chat .aiv-ask button{padding:0 15px;font-weight:500}
+      #chat-panel.aiv-home-chat .aiv-ask .aiv-guide-answer{background:var(--chat-in)}
+      #chat-panel.aiv-home-chat .aiv-guidance strong{font-weight:500}
+      #chat-panel.aiv-home-chat[data-aiv-theme="light"]{--chat-accent:#097341}
       @media(max-width:600px){
         #chat-panel.aiv-assistant-box,#aiv-global-help-panel.aiv-assistant-box{
           resize:none!important;width:calc(100vw - 26px)!important;
@@ -134,13 +147,17 @@
       const form = document.createElement('form');
       form.className = 'aiv-ask';
       form.innerHTML = `
-        <label for="aiv-question">Sau scrie întrebarea ta</label>
+        <label for="aiv-question">Scrie întrebarea ta</label>
         <textarea id="aiv-question" rows="2" maxlength="500" required
-          placeholder="Ce include verificarea GEO?" aria-describedby="aiv-notice"></textarea>
+          placeholder="Ce ai vrea să afli?" aria-describedby="aiv-notice"></textarea>
         <span id="aiv-notice">Nu include date personale sau confidențiale.</span>
         <button type="submit">Trimite →</button>
         <div class="aiv-guide-answer" role="status" aria-live="polite"></div>`;
-      guide.appendChild(form);
+      panel.classList.add('aiv-home-chat');
+      toolbar.after(form);
+      document.getElementById('chat-launcher')?.addEventListener('click', () => {
+        if (panel.classList.contains('open')) panel.scrollTop = 0;
+      });
       const note = panel.querySelector('small');
       if (note?.textContent.includes('Exemplu de conversație')) note.remove();
       const input = form.querySelector('textarea');
