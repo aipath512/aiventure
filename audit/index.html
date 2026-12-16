@@ -85,10 +85,10 @@
 
 <section class="panel" aria-labelledby="h-urmeaza">
 <h2 id="h-urmeaza">Ce urmează</h2>
-<p class="note" style="font-size:15px">Testul arată situația de azi. Monitorizarea AiVenture urmărește în timp unde și când pierzi clienți și ce s-a schimbat după corecții. Exemple concrete: <a href="/exemple/">service auto și instalații</a>.</p>
-<p><a class="btn" style="display:inline-block;width:auto;text-decoration:none" href="https://wa.me/40737123540?text=Am%20f%C4%83cut%20verificarea%20gratuit%C4%83%20pe%20aiventure.ro%20%C8%99i%20vreau%20s%C4%83%20discut%C4%83m." data-clic="audit_whatsapp_click">Discutăm pe WhatsApp →</a></p>
-<p class="note" style="font-size:15px;margin-top:18px"><strong>Etapa 2 · Verificare profesională GEO · 290 lei.</strong> Testăm până la 20 de întrebări reale ale clienților tăi în ChatGPT, Gemini, Claude și Perplexity și primești raportul de evaluare în 48 de ore.</p>
-<p><a class="btn" style="display:inline-block;width:auto;text-decoration:none" href="/servicii-geo/?serviciu=01#cerere" data-clic="audit_etapa2_149_click">Solicită verificarea GEO · 290 lei →</a></p>
+<p class="note" style="font-size:15px">Testul arată situația de azi. Monitorizarea AiVenture urmărește în timp schimbările de vizibilitate și semnalele observate după corecții. Exemple concrete: <a href="/exemple/">service auto și instalații</a>.</p>
+<p><a class="btn" style="display:inline-block;width:auto;text-decoration:none" id="geo-whatsapp" href="https://wa.me/40737123540?text=Am%20f%C4%83cut%20verificarea%20gratuit%C4%83%20pe%20aiventure.ro%20%C8%99i%20vreau%20s%C4%83%20discut%C4%83m." data-clic="audit_whatsapp_click">Discutăm pe WhatsApp →</a></p>
+<p class="note" style="font-size:15px;margin-top:18px"><strong>Etapa 2 · Verificare profesională GEO · 290 lei, fără TVA.</strong> Testăm până la 20 de întrebări reale ale clienților tăi în ChatGPT, Gemini, Claude și Perplexity și primești raportul de evaluare în 48 de ore.</p>
+<p><a class="btn" style="display:inline-block;width:auto;text-decoration:none" id="paid-geo" href="/servicii-geo/?serviciu=01#cerere" data-clic="audit_etapa2_290_click">Solicită verificarea GEO · 290 lei + TVA →</a></p>
 </section>
 </div>
 
@@ -102,7 +102,18 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const MOTOARE = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity'];
 const ETI = { DA: ['e-da', 'Te cunoaște'], PARTIAL: ['e-partial', 'Te cunoaște parțial'], NU: ['e-nu', 'Nu te cunoaște'] };
 let scan = null, motoare = [], urlCurent = '';
-const utm = (() => { try { const p = new URLSearchParams(location.search); const o = {}; for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) if (p.get(k)) o[k] = p.get(k); return o; } catch { return {}; } })();
+const utm = (() => { const p = new URLSearchParams(location.search); const o = {}; for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) { let v=p.get(k); try { if(v) sessionStorage.setItem('geo_'+k,v.slice(0,150)); else v=sessionStorage.getItem('geo_'+k); } catch {} if(v) o[k]=v.slice(0,150); } try { if(!sessionStorage.getItem('geo_first_landing')) sessionStorage.setItem('geo_first_landing',location.pathname); } catch {} return o; })();
+function paidLink() {
+  const p = new URLSearchParams({serviciu:'01',...utm});
+  if (!p.has('utm_source')) p.set('utm_source','audit');
+  if (!p.has('utm_medium')) p.set('utm_medium','website');
+  if (!p.has('utm_campaign')) p.set('utm_campaign','seo_chatgpt_geo');
+  if (!p.has('utm_content')) p.set('utm_content','post_audit');
+  try { const u=new URL(/^https?:\/\//i.test(urlCurent)?urlCurent:'https://'+urlCurent); if (!u.username&&!u.password&&u.hostname.includes('.')) p.set('site',u.hostname); } catch {}
+  $('paid-geo').href='/servicii-geo/?'+p.toString()+'#cerere';
+  $('geo-whatsapp').href='https://wa.me/40737123540?text='+encodeURIComponent('Bună ziua! Doresc să discut verificarea GEO'+(p.has('site')?' pentru '+p.get('site'):'')+'. Sursă: '+p.get('utm_source')+' / '+p.get('utm_campaign')+'.');
+}
+paidLink();
 
 function motiv(e) {
   e = String(e || '').toLowerCase();
@@ -163,12 +174,16 @@ $('f-audit').addEventListener('submit', async ev => {
   ev.preventDefault();
   const url = $('url').value.trim();
   if (!/[a-z0-9-]+\.[a-z]{2,}/i.test(url)) { $('stare').textContent = 'Scrieți adresa site-ului, de exemplu firma.ro.'; return; }
-  urlCurent = url; scan = null; $('b-audit').disabled = true;
+  urlCurent = url; paidLink(); scan = null; $('b-audit').disabled = true; $('b-email').disabled = true; $('stare-email').textContent = '';
   $('stare').textContent = 'Citesc site-ul și întreb cele 4 motoare AI… durează circa un minut.';
   $('rez').classList.remove('ascuns'); deseneaza(false);
   await Promise.all([ruleazaScan(url), ruleazaAI(url)]);
   deseneaza(true); $('b-audit').disabled = false;
-  if (!$('stare').textContent.startsWith('Site-ul') && !$('stare').textContent.includes('verificat deja') && !$('stare').textContent.includes('limita')) $('stare').textContent = 'Gata. Rezultatul e mai jos.';
+  const siteOK=Array.isArray(scan?.pages)&&scan.pages.length>0;
+  const measured=motoare.filter(m=>m.status==='PASS').length;
+  $('b-email').disabled=!(siteOK||measured>0);
+  $('stare').textContent=siteOK&&measured===MOTOARE.length?'Gata. Rezultatul e mai jos.':(siteOK||measured?'Rezultat parțial: '+measured+' din '+MOTOARE.length+' motoare au răspuns; site '+(siteOK?'citit':'indisponibil')+'.':'Verificarea nu a produs rezultate. Reîncearcă mai târziu sau contactează-ne.');
+  if(siteOK||measured){try{navigator.sendBeacon('/api/clic',JSON.stringify({e:siteOK&&measured===MOTOARE.length?'audit_complete':'audit_partial',p:location.pathname}));}catch{}}
   $('rez').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 $('f-email').addEventListener('submit', async ev => {
@@ -178,8 +193,9 @@ $('f-email').addEventListener('submit', async ev => {
   $('b-email').disabled = true; $('stare-email').textContent = 'Pregătesc și trimit raportul…';
   try {
     const r = await fetch('/api/audit-raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: urlCurent, email, gdpr: true, marketing: $('marketing').checked, utm }) });
-    const j = await r.json(); $('stare-email').textContent = j.mesaj || j.eroare || 'Cererea a fost trimisă.';
-    if (!r.ok) $('b-email').disabled = false;
+    const j = await r.json(); $('stare-email').textContent = j.mesaj || j.eroare || 'Primirea cererii nu a fost confirmată.';
+    if (!r.ok || j.ok!==true) $('b-email').disabled = false;
+    else {try {navigator.sendBeacon('/api/clic',JSON.stringify({e:j.trimis?'audit_report_sent':'audit_report_pending',p:location.pathname}));}catch{}}
   } catch { $('stare-email').textContent = 'Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe WhatsApp: +40 737 123 540.'; $('b-email').disabled = false; }
 });
 const pre = new URLSearchParams(location.search).get('url'); if (pre) $('url').value = pre;
