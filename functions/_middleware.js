@@ -1147,7 +1147,7 @@ export async function onRequest(context) {
     const displayStamp = stamp.includes("T") ? new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Bucharest",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(stamp)) : stamp;
     const label = url.pathname.startsWith("/en/") ? "Last updated" : url.pathname.startsWith("/fr/") ? "Dernière mise à jour" : "Actualizat";
     const rw = new HTMLRewriter().on("#aiv-lastmod", {element(el){el.remove();}})
-      .on("header.aiv-global-header", {element(el){el.after('<div id="aiv-lastmod" style="text-align:right;padding:2px 16px;font:12px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">'+label+': <time datetime="'+stamp+'">'+displayStamp+'</time></div>',{html:true});}});
+      .on("body > header", {element(el){el.after('<div id="aiv-lastmod" style="text-align:right;padding:2px 16px;font:12px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">'+label+': <time datetime="'+stamp+'">'+displayStamp+'</time></div>',{html:true});}});
     const out = rw.transform(response);
     out.headers.delete("content-length");
     out.headers.delete("etag");
