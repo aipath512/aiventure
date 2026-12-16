@@ -159,9 +159,9 @@
     answer.textContent = 'Alege ce ai nevoie. Îți arăt următorul pas, fără promisiuni automate.';
     const paths = [
       {label:'Verificare gratuită',copy:'Introdu adresa site-ului și verifică semnalele publice și răspunsurile AI disponibile. Fără acces la conturi.',href:'/audit/?utm_source=assistant_ai&utm_medium=chat&utm_campaign=seo_chatgpt_geo&utm_content=geo00',cta:'Verifică gratuit'},
-      {label:'Cum funcționează SCARA?',copy:'SCARA este proiectat să memoreze semnalele pieței, să anticipeze cererea și să alinieze oferta, paginile și asistentul AI. Implementarea completă este în dezvoltare.',href:'/arhitectura/#memorie',cta:'Vezi arhitectura'},
+      {label:'Pe cine recomandă AI?',copy:'Verificarea preliminară arată semnalele publice și răspunsurile disponibile. Recomandările nu sunt garantate; răspunsurile din aplicații pot diferi.',href:'/audit/?utm_source=assistant_ai&utm_medium=chat&utm_campaign=seo_chatgpt_geo&utm_content=visibility',cta:'Începe verificarea gratuită'},
       {label:'Verificare profesională',copy:'GEO-01 costă 290 lei fără TVA. Testăm până la 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Solicitarea nu este o plată.',href:'/servicii-geo/?serviciu=01&utm_source=assistant_ai&utm_medium=chat&utm_campaign=seo_chatgpt_geo&utm_content=geo01#cerere',cta:'Solicită GEO-01'},
-      {label:'Ce urmează după contact?',copy:'Parcursul urmărit este: nevoie → descoperire → clarificare → dovezi → ofertă → tranzacție → livrare. Clientul decide liber fiecare pas.',href:'/arhitectura/#parcurs',cta:'Vezi parcursul complet'}
+      {label:'Discută cu specialistul',copy:'Pentru o ofertă personalizată, termene sau intervenții, discută direct cu Dan Ionescu. Nu trimite parole sau date confidențiale.',href:'https://wa.me/40737123540?text=Bun%C4%83%20ziua%21%20Doresc%20detalii%20despre%20GEO.%20Sursa%3A%20asistent%20AI',cta:'Discută pe WhatsApp'}
     ];
     paths.forEach((path,index) => {
       const button = document.createElement('button');
@@ -320,8 +320,9 @@
           if(!input.value){input.value=question;size()}
         }finally{
           clearTimeout(timer);send.disabled=false;
-          const link=make('a','');link.href='/contact/';link.textContent='Contactează AiVenture';
-          actions.append(link);thread.append(actions);
+          const link=make('a','');link.href='/audit/?utm_source=assistant_ai&utm_medium=chat&utm_campaign=seo_chatgpt_geo&utm_content=answer';link.textContent='Verifică gratuit firma';link.dataset.clic='assistant_geo00_answer';
+          const handoff=make('a','');handoff.href='https://wa.me/40737123540?text=Bun%C4%83%20ziua%21%20Doresc%20detalii%20despre%20GEO.%20Sursa%3A%20asistent%20AI';handoff.textContent='Discută cu specialistul';
+          actions.append(link,handoff);thread.append(actions);
           stream.scrollTop+=Math.max(0,Math.min(reply.getBoundingClientRect().top-stream.getBoundingClientRect().top-10,actions.getBoundingClientRect().bottom-stream.getBoundingClientRect().bottom+12));
         }
       });

@@ -98,5 +98,5 @@ export async function onRequestPost({ request, env }) {
   await env.WAODB.prepare('INSERT INTO audit_rapoarte (id, domeniu, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis, utm, motiv) VALUES (?,?,?,?,?,1,?,?,?,?,?)')
     .bind(crypto.randomUUID(), domeniu, email, acum, expira, marketing ? 1 : 0, TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : ''), trimis ? 1 : 0, JSON.stringify(b?.utm || {}).slice(0, 500), motiv).run();
 
-  return json({ ok: true, trimis, mesaj: trimis ? 'Raportul a fost trimis. Verificați și folderul Spam.' : 'Am primit cererea. Raportul vă este trimis de echipa AiVenture în cel mult o zi lucrătoare.' });
+  return json({ ok: true, trimis, mesaj: trimis ? 'Raportul a fost trimis. Verificați și folderul Spam.' : 'Cererea a fost înregistrată. Trimiterea raportului nu este încă confirmată; echipa AiVenture va verifica livrarea.' });
 }

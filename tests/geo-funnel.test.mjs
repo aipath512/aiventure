@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const script=fs.readFileSync('audit/index.html','utf8');
 const section=script.slice(script.indexOf('const utm ='),script.indexOf('function motiv('));
 function run(search,site,prior={}){
- const nodes={'paid-geo':{},'geo-whatsapp':{}};
+ const nodes={'paid-geo':{},'geo-whatsapp':{},'direct-paid':{}};
  const sess=new Map(Object.entries(prior));
  const ctx={URL,URLSearchParams,location:{search,pathname:'/audit/'},sessionStorage:{getItem:k=>sess.get(k),setItem:(k,v)=>sess.set(k,v)},$:k=>nodes[k],urlCurent:site};
  vm.runInNewContext(section,ctx);

@@ -39,6 +39,7 @@
 .ver{list-style:none;padding:0;margin:0}.ver li{padding:8px 0;border-top:1px solid #26272e}.ver li:first-child{border-top:0}.ok{color:#9fe0b0}.ko{color:#f3a7a0}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}.chk input{width:auto;margin-top:4px}
 @media(max-width:620px){.motoare{grid-template-columns:1fr}.audit-form .btn{width:100%}}
+ .geo-trust{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.geo-trust span{font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:7px 12px}.geo-trust span:first-child{color:#a8eac2;border-color:#487b5c}.geo-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.geo-benefits article{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}.geo-benefits h2{font-size:16px;margin:0 0 8px}.geo-benefits p,.geo-direct p{color:var(--muted);font-size:14px;margin:0}.geo-direct{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:18px 0}.geo-direct a{white-space:nowrap;font-weight:700}.btn:disabled{opacity:.55;cursor:not-allowed}.audit-form input{min-width:0}.panel{margin-top:24px}.audit-form input:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid #d4ac62;outline-offset:3px}.chk input{min-width:18px;min-height:18px;accent-color:var(--gold)}@media(max-width:620px){.geo-benefits{grid-template-columns:1fr;gap:8px}.geo-benefits article{padding:14px}.geo-direct{align-items:flex-start;flex-direction:column}main{padding-top:24px}h1{font-size:clamp(34px,10vw,45px)}}
 </style>
 </head>
 <body>
@@ -46,19 +47,26 @@
 <main class="wrap">
 <div class="eyebrow">01 · Fii găsit · verificare gratuită</div>
 <nav class="seo-breadcrumb" aria-label="Breadcrumb" style="font:inherit;font-size:.85em;opacity:.82;padding:12px 0;max-width:1100px;margin:0 auto"><a href="https://aiventure.ro/">Acasă</a> <span aria-hidden="true">›</span> <span aria-current="page">Verifică gratuit firma</span></nav>
-<h1>Verifică unde pierzi clienți.</h1>
-<p class="lead">Scrii adresa site-ului. În circa un minut vezi ce răspund ChatGPT, Claude, Gemini și Perplexity despre firma ta, ce lipsește pe site și primele 3 lucruri de corectat.</p>
+<h1>Clienții te caută.<br>ChatGPT îți cunoaște firma?</h1>
+<p class="lead">Verifică gratuit ce pot înțelege ChatGPT, Gemini, Claude și Perplexity despre firma ta, pe baza informațiilor publice. Descoperă primele semnale care merită îmbunătățite.</p>
+<div class="geo-trust" aria-label="Condiții"><span>0 lei</span><span>Fără acces la conturi</span><span>Fără obligații</span></div>
 
 <section class="panel" aria-labelledby="h-verifica">
-<h2 id="h-verifica">Adresa site-ului firmei</h2>
+<h2 id="h-verifica">Verifică firma ta</h2><label for="url">Adresa publică a site-ului</label>
 <form id="f-audit" class="audit-form" novalidate>
 <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="firma.ro" aria-label="Adresa site-ului" required>
 <button class="btn" type="submit" id="b-audit" data-clic="audit_start_click">Verifică gratuit →</button>
 </form>
 <p class="stare" id="stare" role="status" aria-live="polite"></p>
-<p class="note">Fără cont și fără email. Un test gratuit pe site pe zi. Citim doar pagini publice.</p>
+<p class="note">Nu este necesar un email pentru test. Un test gratuit pe site pe zi. Citim doar pagini publice. <a href="/legal/">Confidențialitate</a>.</p>
 </section>
 
+<section class="geo-benefits" aria-label="Ce primești">
+<article><h2>Ce înțelege AI</h2><p>Observații asupra răspunsurilor disponibile, fără a garanta recomandări.</p></article>
+<article><h2>Ce poate fi citit</h2><p>Verificarea semnalelor publice de pe site.</p></article>
+<article><h2>Ce poți corecta</h2><p>Primele acțiuni prioritare pe baza rezultatelor.</p></article>
+</section>
+<section class="geo-direct"><div><strong>Ai deja nevoie de o verificare aprofundată?</strong><p>GEO-01 · 290 lei + TVA · până la 20 de întrebări, 4 motoare AI.</p></div><a id="direct-paid" href="/servicii-geo/?serviciu=01#cerere" data-clic="audit_direct_geo01">Vezi oferta</a></section>
 <div class="rez ascuns" id="rez">
 <h2>Primele lucruri de corectat</h2>
 <ol class="top" id="top3"></ol>
@@ -111,6 +119,7 @@ function paidLink() {
   if (!p.has('utm_content')) p.set('utm_content','post_audit');
   try { const u=new URL(/^https?:\/\//i.test(urlCurent)?urlCurent:'https://'+urlCurent); if (!u.username&&!u.password&&u.hostname.includes('.')) p.set('site',u.hostname); } catch {}
   $('paid-geo').href='/servicii-geo/?'+p.toString()+'#cerere';
+  $('direct-paid').href=$('paid-geo').href;
   $('geo-whatsapp').href='https://wa.me/40737123540?text='+encodeURIComponent('Bună ziua! Doresc să discut verificarea GEO'+(p.has('site')?' pentru '+p.get('site'):'')+'. Sursă: '+p.get('utm_source')+' / '+p.get('utm_campaign')+'.');
 }
 paidLink();
@@ -142,7 +151,7 @@ function deseneaza(final) {
     s.verificari.map(v => `<li><span class="${v.ok ? 'ok' : 'ko'}">${v.ok ? '✓' : '✗'}</span> ${esc(v.nume)}${v.ok ? '' : `<br><span class="mic"><b>Ce pierzi:</b> ${esc(v.pierdere)} <b>Ce faci:</b> ${esc(v.corectie)}</span>`}</li>`).join('') + '</ul></div>').join('')
     : '<p class="mic">Verific site-ul…</p>';
   $('top3').innerHTML = r.top3.length ? r.top3.map(t => `<li><b>${esc(t.titlu)}</b><span class="lbl">Ce pierzi</span> ${esc(t.pierdere)}<br><span class="lbl">Ce faci</span> ${esc(t.corectie)}</li>`).join('')
-    : `<li>${final ? 'Nu am găsit probleme majore pe pagina principală. Raportul complet arată detaliile.' : 'Se calculează…'}</li>`;
+    : `<li>${final ? ((scan?.pages?.length||motoare.some(m=>m.status==='PASS'))?'Nu am identificat recomandări prioritare în datele disponibile.':'Nu există suficiente rezultate pentru o concluzie.') : 'Se calculează…'}</li>`;
 }
 async function ruleazaScan(url) {
   try {
@@ -172,8 +181,7 @@ async function ruleazaAI(url) {
 }
 $('f-audit').addEventListener('submit', async ev => {
   ev.preventDefault();
-  const url = $('url').value.trim();
-  if (!/[a-z0-9-]+\.[a-z]{2,}/i.test(url)) { $('stare').textContent = 'Scrieți adresa site-ului, de exemplu firma.ro.'; return; }
+  let url; try { const u=new URL(/^https?:\/\//i.test($('url').value.trim())?$('url').value.trim():'https://'+$('url').value.trim()); if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(u.hostname))throw Error(); url=u.origin; } catch { $('stare').textContent='Scrieți domeniul public al firmei, de exemplu firma.ro.'; return; }
   urlCurent = url; paidLink(); scan = null; $('b-audit').disabled = true; $('b-email').disabled = true; $('stare-email').textContent = '';
   $('stare').textContent = 'Citesc site-ul și întreb cele 4 motoare AI… durează circa un minut.';
   $('rez').classList.remove('ascuns'); deseneaza(false);
@@ -189,13 +197,18 @@ $('f-audit').addEventListener('submit', async ev => {
 $('f-email').addEventListener('submit', async ev => {
   ev.preventDefault();
   const email = $('email').value.trim();
+  if ($('b-email').disabled || !urlCurent) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('stare-email').textContent='Introduceți o adresă de email validă.'; return; }
   if (!$('gdpr').checked) { $('stare-email').textContent = 'Bifați acordul ca să vă putem trimite raportul.'; return; }
   $('b-email').disabled = true; $('stare-email').textContent = 'Pregătesc și trimit raportul…';
   try {
     const r = await fetch('/api/audit-raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: urlCurent, email, gdpr: true, marketing: $('marketing').checked, utm }) });
     const j = await r.json(); $('stare-email').textContent = j.mesaj || j.eroare || 'Primirea cererii nu a fost confirmată.';
     if (!r.ok || j.ok!==true) $('b-email').disabled = false;
-    else {try {navigator.sendBeacon('/api/clic',JSON.stringify({e:j.trimis?'audit_report_sent':'audit_report_pending',p:location.pathname}));}catch{}}
+    else {
+      try {navigator.sendBeacon('/api/clic',JSON.stringify({e:j.trimis?'audit_report_sent':'audit_report_pending',p:location.pathname}));}catch{}
+      try {sessionStorage.setItem('geo_receipt',JSON.stringify({kind:j.trimis?'report_sent':'report_pending',site:new URL(urlCurent).hostname,utm,ts:Date.now()}));location.assign('/multumim-geo/');}catch{}
+    }
   } catch { $('stare-email').textContent = 'Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe WhatsApp: +40 737 123 540.'; $('b-email').disabled = false; }
 });
 const pre = new URLSearchParams(location.search).get('url'); if (pre) $('url').value = pre;
