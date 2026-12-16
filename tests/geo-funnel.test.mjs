@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const script=fs.readFileSync('audit/index.html','utf8');
+const section=script.slice(script.indexOf('const utm ='),script.indexOf('function motiv('));
+function run(search,site,prior={}){
+ const nodes={'paid-geo':{},'geo-whatsapp':{},'direct-paid':{}};
+ const sess=new Map(Object.entries(prior));
+ const ctx={URL,URLSearchParams,location:{search,pathname:'/audit/'},sessionStorage:{getItem:k=>sess.get(k),setItem:(k,v)=>sess.set(k,v)},$:k=>nodes[k],urlCurent:site};
+ vm.runInNewContext(section,ctx);
+ return {paid:new URL(nodes['paid-geo'].href,'https://aiventure.ro'),wa:new URL(nodes['geo-whatsapp'].href),sess};
+}
+let r=run('?utm_source=linkedin&utm_medium=social&utm_campaign=seo_chatgpt_geo&utm_content=post1','https://firma.ro/path?secret=ignored');
+assert.equal(r.paid.searchParams.get('site'),'firma.ro');
+assert.equal(r.paid.searchParams.get('utm_source'),'linkedin');
+assert.equal(r.paid.searchParams.get('utm_content'),'post1');
+assert.equal(r.paid.searchParams.get('serviciu'),'01');
+assert.equal(r.paid.hash,'#cerere');assert(!r.paid.href.includes('secret'));
+assert(r.wa.searchParams.get('text').includes('firma.ro'));
+assert.equal(r.sess.get('geo_first_landing'),'/audit/');
+r=run('','firma.ro',{'geo_utm_source':'youtube'});
+assert.equal(r.paid.searchParams.get('utm_source'),'youtube');
+r=run('','https://user:pass@firma.ro');
+assert(!r.paid.searchParams.has('site'));assert(!r.wa.href.includes('pass'));
+r=run('','');
+assert.equal(r.paid.searchParams.get('utm_source'),'audit');
+const report=fs.readFileSync('functions/api/audit-raport.js','utf8');
+const body=report.slice(report.indexOf('function corpEmail'),report.indexOf('export async function onRequestPost'));
+const context={URLSearchParams,esc:s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),encodeURIComponent};
+const html=vm.runInNewContext(body+'\ncorpEmail("firma.ro",{top3:[],motoare:[],sectiuni:[]},"2026-12-16",{utm_source:"tiktok",utm_content:"clip1"});',context);
+assert(html.includes('utm_source=tiktok'));assert(html.includes('site=firma.ro'));assert(html.includes('290 lei + TVA'));
+const invalid=vm.runInNewContext(body+'\ncorpEmail("firma.ro",{top3:[],motoare:[],sectiuni:[]},"2026-12-16",{utm_source:{bad:"value"}});',context);
+assert(invalid.includes('utm_source=audit_report'));
+console.log('PASS: attribution, paid CTA, WhatsApp, hostname-only, credential exclusion, email CTA, fallback');

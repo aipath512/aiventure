@@ -1,0 +1,21 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const audit=fs.readFileSync('audit/index.html','utf8').match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^\s*import[^;]+;/,'');
+const thanks=fs.readFileSync('multumim-geo/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const store=new Map();const sessionStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+function nodes(){const map=new Map();return id=>{if(!map.has(id))map.set(id,{value:'',checked:false,disabled:false,hidden:true,textContent:'',href:'',innerHTML:'',classList:{remove(){}},scrollIntoView(){},addEventListener(e,fn){this[e]=fn}});return map.get(id)}}
+let $=nodes(),nav='',mode='sent',measured=true;
+const location={search:'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=seo_chatgpt_geo',pathname:'/audit/',assign:u=>nav=u};
+const motors=['ChatGPT','Claude','Gemini','Perplexity'];
+const ev=()=>({preventDefault(){}});
+const fetch=async (u,opts)=>{if(u==='/api/3webobs-scan')return {ok:measured,json:async()=>measured?{pages:[{perspectives:[]}]}:{error:'unavailable'}};if(u.includes('lens-quick')){if(!measured)return {ok:false,json:async()=>({eroare:'offline'})};const data=new TextEncoder().encode(motors.map(m=>JSON.stringify({type:'motor',motor:m,status:'PASS',mod:'test',rezultat:{te_cunoaste:'DA',raspuns_fara_site:'mock',ce_intelege_din_site:'mock',lipseste:[],ar_recomanda:'mock',de_ce:'mock'}})).join('\n')+'\n');return {ok:true,body:{getReader:()=>{let n=0;return {read:async()=>n++?{done:true}:{done:false,value:data}}}}}}if(u==='/api/audit-raport')return {ok:mode!=='failure',json:async()=>mode==='failure'?{ok:false,eroare:'Eroare'}:{ok:true,trimis:mode==='sent',mesaj:'Recepție mock'}};throw Error(u)};
+const ctx={URL,URLSearchParams,TextEncoder,TextDecoder,document:{getElementById:$},location,sessionStorage,navigator:{sendBeacon(){}},fetch,construiesteRaport:()=>({sectiuni:[],top3:[]})};
+vm.runInNewContext(audit,ctx);$('url').value='https://firma.ro/path?secret=ignored';await $('f-audit').submit(ev());assert.equal($('b-email').disabled,false);assert($('stare').textContent.startsWith('Gata'));assert($('paid-geo').href.includes('site=firma.ro'));assert(!$('paid-geo').href.includes('secret'));
+$('email').value='test@example.com';$('gdpr').checked=true;mode='failure';await $('f-email').submit(ev());assert.equal(nav,'');assert.equal($('b-email').disabled,false);mode='sent';await $('f-email').submit(ev());assert.equal(nav,'/multumim-geo/');assert.equal(JSON.parse(store.get('geo_receipt')).kind,'report_sent');
+function renderThanks(){const get=nodes(),window={};vm.runInNewContext(thanks,{document:{getElementById:get},sessionStorage,window,URLSearchParams,encodeURIComponent});return {get,window}}
+let t=renderThanks();assert(t.get('confirmation-heading').textContent.toLowerCase().includes('raportul tău a fost trimis'));assert(t.get('next-primary').href.includes('utm_source=linkedin'));assert(t.get('next-primary').href.includes('site=firma.ro'));assert.equal(t.window.dataLayer[0].event,'audit_report_requested');assert(!store.has('geo_receipt'));
+t=renderThanks();assert.equal(t.get('confirmation-heading').textContent,'');assert.equal(t.window.dataLayer,undefined);
+store.set('geo_receipt',JSON.stringify({kind:'report_pending',ts:Date.now()}));t=renderThanks();assert(t.get('confirmation-message').textContent.includes('nu este încă confirmată'));
+store.set('geo_receipt',JSON.stringify({kind:'offer_requested',ts:Date.now()}));t=renderThanks();assert.equal(t.window.dataLayer[0].event,'generate_lead');assert(t.get('confirmation-heading').textContent.includes('solicitarea ta'));
+store.set('geo_receipt',JSON.stringify({kind:'report_sent',ts:Date.now()-3600000}));t=renderThanks();assert.equal(t.window.dataLayer,undefined);
+nav='';measured=false;$('url').value='firma.ro';await $('f-audit').submit(ev());assert($('stare').textContent.includes('nu a produs rezultate'));assert.equal($('b-email').disabled,true);await $('f-email').submit(ev());assert.equal(nav,'');
+console.log('PASS: confirmed and pending report, failed report, failed audit, paid receipt, no fake confirmation, no repeat event, original UTM, safe domain');

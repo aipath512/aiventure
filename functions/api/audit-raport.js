@@ -31,7 +31,10 @@ async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new T
 
 const ETICHETA_CUNOASTE = { DA: 'te cunoaște', PARTIAL: 'te cunoaște parțial', NU: 'nu te cunoaște' };
 
-function corpEmail(domeniu, r, data) {
+function corpEmail(domeniu, r, data, utm = {}) {
+  const p = new URLSearchParams({serviciu:'01',site:domeniu,utm_source:'audit_report',utm_medium:'email',utm_campaign:'seo_chatgpt_geo',utm_content:'geo01'});
+  for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) if (typeof utm?.[k]==='string' && utm[k].trim()) p.set(k,utm[k].slice(0,150));
+  const paidURL = esc('https://aiventure.ro/servicii-geo/?'+p.toString()+'#cerere');
   const h3 = t => `<h3 style="color:#9a7414;margin:22px 0 8px;font-size:17px">${esc(t)}</h3>`;
   const top = r.top3.length ? h3('Primele lucruri de corectat') + '<ol style="padding-left:20px">' + r.top3.map(t =>
     `<li style="margin:0 0 10px"><b>${esc(t.titlu)}</b><br><span style="color:#5d5a52">Ce pierzi:</span> ${esc(t.pierdere)}<br><span style="color:#5d5a52">Ce faci:</span> ${esc(t.corectie)}</li>`).join('') + '</ol>' : '';
@@ -47,7 +50,7 @@ ${m.rezultat.lipseste.length ? `<p style="margin:4px 0"><i>Îi lipsește clientu
 <h2 style="margin:0 0 4px">Raportul auditului gratuit AiVenture</h2>
 <p style="color:#5d5a52;margin:0 0 6px">Site: <b>${esc(domeniu)}</b> · ${esc(data)}</p>
 ${top}${ai}${site}
-${h3('Ce urmează')}<p>Acest test arată pagina principală și ce răspund motoarele AI azi. <b>Monitorizarea</b> AiVenture urmărește lunar unde și când pierzi clienți și ce s-a schimbat după corecții.
+${h3('Ce urmează')}<p>Acest test arată semnalele publice observate și răspunsurile disponibile azi. Următorul pas, opțional: <b>Verificare profesională GEO — 290 lei + TVA</b>, până la 20 de întrebări în patru motoare AI, cu raport în 48 de ore. <a href="${paidURL}">Solicită verificarea profesională</a>.
 Răspundeți la acest email sau scrieți-ne pe WhatsApp: <a href="https://wa.me/40737123540">+40 737 123 540</a>.</p>
 <p style="font-size:12px;color:#5d5a52;margin-top:18px">Limite: verificarea site-ului citește până la 5 pagini publice. ChatGPT, Claude și Gemini răspund prin API din cunoștințele modelului, Perplexity cu căutare pe web; răspunsul din aplicația pe care o folosește un client poate fi diferit. Nicio recomandare AI nu poate fi garantată.</p>
 <p style="font-size:11px;color:#8a867c">AiVenture S.R.L. · CUI 51415878 · București · aiventure.ro · Ștergerea datelor: contact@aiventure.ro</p></div>`;
@@ -83,7 +86,7 @@ export async function onRequestPost({ request, env }) {
   } catch {}
   const r = construiesteRaport(scan, motoare);
   const data = new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' });
-  const html = corpEmail(domeniu, r, data);
+  const html = corpEmail(domeniu, r, data, b?.utm);
 
   const notificare = RT(env);
   const r1 = await trimiteEmail(env, { catre: email, subiect: `Raportul auditului gratuit · ${domeniu}`, html, raspuns_la: notificare });
@@ -95,5 +98,5 @@ export async function onRequestPost({ request, env }) {
   await env.WAODB.prepare('INSERT INTO audit_rapoarte (id, domeniu, email, creat_la, expira_la, acord_gdpr, acord_marketing, text_acord, trimis, utm, motiv) VALUES (?,?,?,?,?,1,?,?,?,?,?)')
     .bind(crypto.randomUUID(), domeniu, email, acum, expira, marketing ? 1 : 0, TEXT_ACORD_GDPR + (marketing ? ' | ' + TEXT_ACORD_MARKETING : ''), trimis ? 1 : 0, JSON.stringify(b?.utm || {}).slice(0, 500), motiv).run();
 
-  return json({ ok: true, trimis, mesaj: trimis ? 'Raportul a fost trimis. Verificați și folderul Spam.' : 'Am primit cererea. Raportul vă este trimis de echipa AiVenture în cel mult o zi lucrătoare.' });
+  return json({ ok: true, trimis, mesaj: trimis ? 'Raportul a fost trimis. Verificați și folderul Spam.' : 'Cererea a fost înregistrată. Trimiterea raportului nu este încă confirmată; echipa AiVenture va verifica livrarea.' });
 }
