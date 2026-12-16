@@ -1127,7 +1127,13 @@ export async function onRequest(context) {
   try {
     const url = new URL(context.request.url);
     const normalize = value => new URL(value).pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
-    const sitemap = await context.env.ASSETS.fetch(new Request(SITE + "/sitemap.xml"));
+    const sitemapURL = new URL("/sitemap.xml", SITE);
+    let sitemap;
+    if (context.env?.ASSETS) {
+      try { sitemap = await context.env.ASSETS.fetch(new Request(sitemapURL)); }
+      catch (_) { /* fallback */ }
+    }
+    if (!sitemap?.ok) sitemap = await fetch(sitemapURL);
     if (!sitemap.ok) return response;
     const xml = await sitemap.text();
     let stamp = "";
