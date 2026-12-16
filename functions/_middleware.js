@@ -983,7 +983,7 @@ async function numaraVizita(env, pagina, ua) {
   }
 }
 
-export async function onRequest(context) {
+async function serveExistingPage(context) {
   const u0 = new URL(context.request.url);
   // 2026-12-08: explicit legacy URL cleanup; never block actual /assets/* files.
   const legacyPath = u0.pathname.replace(/\/+$/, "") || "/";
@@ -1117,4 +1117,33 @@ export async function onRequest(context) {
     }
   } catch (_) { /* pagina rămâne cu butonul WhatsApp */ }
   return commonFixes(rw).transform(response);
+}
+
+/* LASTMOD: use the same deployed sitemap asset; never synthesize timestamps. */
+export async function onRequest(context) {
+  const response = await serveExistingPage(context);
+  if (context.request.method !== "GET" || response.status !== 200 ||
+      !(response.headers.get("content-type") || "").includes("text/html")) return response;
+  try {
+    const url = new URL(context.request.url);
+    const normalize = value => new URL(value).pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
+    const sitemap = await context.env.ASSETS.fetch(new Request(SITE + "/sitemap.xml"));
+    if (!sitemap.ok) return response;
+    const xml = await sitemap.text();
+    let stamp = "";
+    for (const entry of xml.match(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/gi) || []) {
+      const loc = entry.match(/<loc>\s*([^<]+)\s*<\/loc>/i)?.[1]?.trim();
+      if (!loc || normalize(loc) !== normalize(url.href)) continue;
+      stamp = entry.match(/<lastmod>\s*([^<]+)\s*<\/lastmod>/i)?.[1]?.trim() || "";
+      break;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/.test(stamp) || !Number.isFinite(Date.parse(stamp))) return response;
+    const label = url.pathname.startsWith("/en/") ? "Last updated" : url.pathname.startsWith("/fr/") ? "Dernière mise à jour" : "Ultima actualizare";
+    const rw = new HTMLRewriter().on("#aiv-lastmod", {element(el){el.remove();}})
+      .on("body", {element(el){el.prepend('<div id="aiv-lastmod" style="text-align:right;padding:6px 16px;font:12px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">'+label+': <time datetime="'+stamp+'">'+stamp+'</time></div>',{html:true});}});
+    const out = rw.transform(response);
+    out.headers.delete("content-length");
+    out.headers.delete("etag");
+    return out;
+  } catch (_) { return response; }
 }
