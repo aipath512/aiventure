@@ -1121,9 +1121,18 @@ async function serveExistingPage(context) {
 
 /* LASTMOD: use the same deployed sitemap asset; never synthesize timestamps. */
 export async function onRequest(context) {
-  const response = await serveExistingPage(context);
+  let response = await serveExistingPage(context);
   if (context.request.method !== "GET" || response.status !== 200 ||
       !(response.headers.get("content-type") || "").includes("text/html")) return response;
+  // Shared public-page badge, independent of sitemap availability.
+  const badge = '<div id="aiv-edge-badge" style="padding:4px 16px 0;display:flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #65513d;border-radius:99px;background:#131212b8;font:700 16px/1.3 system-ui,sans-serif;letter-spacing:.12em;color:#e3c48b"><img src="https://cdn.simpleicons.org/cloudflare/F38020" width="125" height="125" alt="Cloudflare" style="width:24px;height:24px;object-fit:contain">FĂRĂ INTERVENȚIE ÎN SITE</span></div>';
+  let inserted = false;
+  const badgeRewriter = new HTMLRewriter()
+    .on('.edge-line, .aiv-no-site-change, #aiv-edge-badge', {element(el){el.remove();}})
+    .on('head', {element(el){el.append('<style id="aiv-edge-spacing">#aiv-edge-badge + main > .hero:first-child, #aiv-edge-badge + main > section.hero:first-child{padding-top:12px!important;align-items:flex-start!important} #aiv-edge-badge{box-sizing:border-box}</style>',{html:true});}})
+    .on('body > main', {element(el){if(!inserted){inserted=true;el.before(badge,{html:true});}}})
+    .on('body', {element(el){el.onEndTag(end=>{if(!inserted)end.before(badge,{html:true});});}});
+  response = badgeRewriter.transform(response);
   try {
     const url = new URL(context.request.url);
     const normalize = value => new URL(value).pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
