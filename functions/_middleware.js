@@ -149,9 +149,9 @@ function wrap(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{a
 function apply(m){document.querySelectorAll('[data-aiv-pret]').forEach(function(el){show(el,m)});
  document.querySelectorAll('.aiv-moneda').forEach(function(b){b.textContent=m==='eur'?'\\u20ac':'lei';b.setAttribute('aria-label',m==='eur'?'Pre\\u021buri \\u00een euro. Ap\\u0103sa\\u021bi pentru lei':'Pre\\u021buri \\u00een lei. Ap\\u0103sa\\u021bi pentru euro')})}
 function init(){if(/^\\/(intentii|blog|assets)(-|\\/|$)/.test(location.pathname))return;wrap(document.body);if(!document.querySelector('[data-aiv-pret]'))return;
- var ref=document.querySelector('.aiv-gh-theme')||document.getElementById('theme');
- if(ref&&!document.querySelector('.aiv-moneda')){var b=document.createElement('button');b.type='button';b.className=ref.className+' aiv-moneda';
-  b.style.cssText='width:auto;min-width:46px;padding:0 10px;font-size:15px;font-weight:700';b.title='1 \\u20ac = 5,2 lei';
+ var ref=Array.from(document.querySelectorAll('main [data-aiv-pret]')).find(function(p){return !p.closest('header,nav,footer')});
+ if(ref&&!document.querySelector('.aiv-moneda')){var b=document.createElement('button');b.type='button';b.className='aiv-moneda';
+  b.style.cssText='display:inline-block;vertical-align:middle;margin-inline-start:8px;min-width:40px;padding:3px 8px;font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:99px;background:transparent;color:inherit;cursor:pointer';b.title='1 \\u20ac = 5,2 lei';
   b.addEventListener('click',function(){var m=mode()==='eur'?'ron':'eur';try{localStorage.setItem(K,m)}catch(e){}wrap(document.body);apply(m)});
   ref.parentNode.insertBefore(b,ref.nextSibling)}
  apply(mode());}
