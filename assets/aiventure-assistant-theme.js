@@ -53,7 +53,7 @@
       .aiv-assistant-box .aiv-guide-answer{margin-top:12px;padding:11px;background:var(--chat-bg);border-radius:10px;font-size:15px;line-height:1.5;white-space:pre-line}
       .aiv-assistant-box .aiv-guide-answer a{margin:10px 0 0!important;text-align:center}
       #chat-panel.aiv-home-chat.open{
-        display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;
+        display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;
         padding:0;resize:none;overflow:hidden;isolation:isolate;
         width:min(var(--av-w,420px),calc(100vw - 32px))!important;
         height:var(--av-h,620px);max-height:calc(100dvh - 106px - env(safe-area-inset-bottom,0px))!important;
@@ -70,7 +70,7 @@
       #chat-panel.aiv-home-chat .aiv-assistant-heading{font-size:16px;font-weight:500;letter-spacing:0}
       #chat-panel.aiv-home-chat .aiv-assistant-tools button{border:0;display:grid;place-items:center;padding:5px;font-size:19px}
       #chat-panel.aiv-home-chat :is(button,a,textarea):focus-visible{outline:2px solid var(--chat-accent);outline-offset:1px}
-      #chat-panel.aiv-home-chat .aiv-stream{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 15px}
+      #chat-panel.aiv-home-chat .aiv-stream{display:block!important;min-height:0;min-width:0;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;padding:0 15px}
       #chat-panel.aiv-home-chat :is(.aiv-thread,.aiv-guidance,.aiv-more,.aiv-compose){max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
       #chat-panel.aiv-home-chat .aiv-guidance{background:transparent;padding:16px 0 0;border:0}
       #chat-panel.aiv-home-chat .aiv-guidance strong{font-weight:500}
@@ -82,8 +82,8 @@
       #chat-panel.aiv-home-chat .aiv-more p{font-size:14px!important}
       #chat-panel.aiv-home-chat :is(.aiv-more,.aiv-actions) a{display:inline-block!important;padding:4px 0!important;margin:0!important;background:none!important;border:0!important;color:var(--chat-accent)!important;font:400 14px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
       #chat-panel.aiv-home-chat .aiv-more a{display:block!important}
-      .aiv-thread{padding-bottom:10px}
-      .aiv-turn{margin:20px 0 0;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;line-height:1.55}
+      .aiv-thread{display:block!important;visibility:visible!important;padding-bottom:10px;color:var(--chat-fg)}
+      .aiv-turn{display:block!important;visibility:visible!important;opacity:1!important;color:var(--chat-fg)!important;margin:20px 0 0;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;line-height:1.55}
       .aiv-turn.user{width:fit-content;max-width:85%;margin-left:auto;background:var(--chat-in);border:1px solid var(--chat-border);border-radius:16px 16px 4px 16px;padding:9px 14px}
       .aiv-turn.assistant:before{content:"AiVenture";display:block;color:var(--chat-accent);font-size:13px;font-weight:500;margin-bottom:4px}
       .aiv-actions{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin:5px 0 12px}
@@ -213,7 +213,7 @@
       panel.append(stream,dock,grip);
       const form=dock.querySelector('form'), input=form.querySelector('textarea'), send=form.querySelector('button');
       const size=()=>{input.style.height='auto';input.style.height=Math.max(40,input.scrollHeight)+'px'};
-      const bottom=()=>{stream.scrollTop=stream.scrollHeight};
+      const bottom=()=>{requestAnimationFrame(()=>{stream.scrollTop=stream.scrollHeight})};
       function viewport(){
         panel.style.setProperty('--av-vh',(window.visualViewport?.height||innerHeight)+'px');
         panel.style.setProperty('--av-top',(window.visualViewport?.offsetTop||0)+'px');
@@ -320,7 +320,7 @@
           clearTimeout(timer);send.disabled=false;
           const link=make('a','');link.href='/contact/';link.textContent='Contactează AiVenture';
           actions.append(link);thread.append(actions);
-          stream.scrollTop+=Math.max(0,Math.min(reply.getBoundingClientRect().top-stream.getBoundingClientRect().top-10,actions.getBoundingClientRect().bottom-stream.getBoundingClientRect().bottom+12));
+          bottom();
         }
       });
 
