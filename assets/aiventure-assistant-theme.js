@@ -266,7 +266,7 @@
       thread.setAttribute('aria-label',L.log);
       const more=make('details','aiv-more');
       const summary=make('summary','');
-      summary.textContent=panel.querySelector('h2')?.textContent||L.more;
+      summary.textContent=L.h2||panel.querySelector('h2')?.textContent||L.more;
       more.append(summary,...panel.querySelectorAll(':scope > p,:scope > a'));
       panel.querySelector(':scope > h2')?.remove();
       panel.querySelector(':scope > small')?.remove();
