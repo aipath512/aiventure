@@ -188,6 +188,8 @@
       #chat-panel.aiv-home-chat .aiv-compose textarea{color:var(--ios-grey-fg)!important;font:400 16px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif!important;padding:6px 0!important}
       #chat-panel.aiv-home-chat .aiv-compose button{width:32px!important;height:32px!important;background:var(--ios-blue)!important;color:#fff!important}
       #chat-panel.aiv-home-chat #aiv-notice{color:var(--ios-sub)!important}
+      #chat-panel.aiv-home-chat details.aiv-more{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;margin-top:10px!important}
+      #chat-panel.aiv-home-chat .aiv-compose:focus-within{border-color:var(--ios-blue)!important;box-shadow:0 0 0 2px rgba(10,132,255,.25)!important}
       #chat-launcher:after,#chat-launcher{background:var(--ios-blue,#0a84ff)!important;color:#fff!important}
       #chat-launcher .chat-dots i{background:#fff!important}
     `;
