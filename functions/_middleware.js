@@ -580,8 +580,8 @@ const panel=h?h.querySelector('.aiv-gh-panel'):document.querySelector('#menu-pan
 const btn=h?h.querySelector('.aiv-gh-menu'):document.querySelector('#menu');
 if(!panel||!btn||!panel.querySelector('[data-aiv-menu]'))return;
 function sync(){document.body.classList.toggle('aiv-nav-locked',panel.classList.contains('open')&&matchMedia('(max-width:700px)').matches)}
-function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Deschide meniul');sync()}
-if(h)btn.addEventListener('click',()=>{const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Închide meniul':'Deschide meniul');sync()});
+function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()}
+if(h)btn.addEventListener('click',()=>{const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?(location.pathname.indexOf('/en/')===0?'Close menu':location.pathname.indexOf('/fr/')===0?'Fermer le menu':'Închide meniul'):(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()});
 else btn.addEventListener('click',sync);
 panel.querySelectorAll('[data-aiv-expand]').forEach(b=>b.addEventListener('click',()=>{
 const content=document.getElementById(b.dataset.aivExpand);if(!content)return;
