@@ -119,7 +119,8 @@
       #chat-panel.aiv-home-chat .aiv-guide-choices button:hover{border-color:var(--chat-accent)}
       #chat-panel.aiv-home-chat .aiv-guide-answer{margin:0;padding:0}
       #chat-panel.aiv-home-chat .aiv-more{margin-top:12px;font-size:14px;color:var(--chat-secondary)}
-      #chat-panel.aiv-home-chat summary{cursor:pointer;padding:5px 0}
+      #chat-panel.aiv-home-chat summary{cursor:pointer;padding:5px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--chat-secondary)!important;font:400 14px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important;list-style:revert!important}
+      #chat-panel.aiv-home-chat summary::after{content:none!important}
       #chat-panel.aiv-home-chat .aiv-more p{font-size:14px!important}
       #chat-panel.aiv-home-chat :is(.aiv-more,.aiv-actions) a{display:inline-block!important;padding:4px 0!important;margin:0!important;background:none!important;border:0!important;color:var(--chat-accent)!important;font:400 14px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
       #chat-panel.aiv-home-chat .aiv-more a{display:block!important}
