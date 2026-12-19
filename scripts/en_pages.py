@@ -13,7 +13,7 @@ e = lambda s: html.escape(str(s), quote=True)
 SITE = G.SITE
 DATA = json.loads((ROOT / 'servicii-geo.json').read_text())
 SERV = DATA['servicii']
-ORG = 'https://5thelement.ai/#organization'
+ORG = 'https://aiventure.ro/#organization'
 
 EN = {
  'GEO-00': ('Free quick check of your Google and AI visibility', 'Using your website address, we check what AI engines find about your company and the first things to correct.', 'a preliminary assessment'),

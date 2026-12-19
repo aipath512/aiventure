@@ -147,7 +147,7 @@ def build(ro, en):
     dm = s.find('meta', attrs={'name': 'description'})
     ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": en_url + '#webpage', "url": en_url, "name": title,
           "description": dm['content'] if dm else '', "inLanguage": "en", "isPartOf": {"@id": f"{SITE}/#website"},
-          "publisher": {"@id": "https://5thelement.ai/#organization"}, "translationOfWork": {"@id": ro_url + '#webpage'}}
+          "publisher": {"@id": "https://aiventure.ro/#organization"}, "translationOfWork": {"@id": ro_url + '#webpage'}}
     j = s.new_tag('script', type='application/ld+json'); j.string = json.dumps(ld, ensure_ascii=False); s.head.append(j)
     out = ROOT / en / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)

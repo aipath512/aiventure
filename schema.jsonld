@@ -3,7 +3,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://5thelement.ai/#organization",
+      "@id": "https://aiventure.ro/#organization",
       "name": "AiVenture S.R.L.",
       "url": "https://5thelement.ai/",
       "email": "contact@aiventure.ro",
@@ -80,7 +80,7 @@
       "url": "https://aiventure.ro/",
       "name": "AiVenture",
       "publisher": {
-        "@id": "https://5thelement.ai/#organization"
+        "@id": "https://aiventure.ro/#organization"
       },
       "inLanguage": "ro"
     },
@@ -90,7 +90,7 @@
       "name": "Agent-Ready B2B Services",
       "description": "Transformarea unui serviciu B2B existent într-o ofertă structurată, versionată, verificabilă și guvernată, pregătită să fie găsită, comparată, solicitată și progresiv cumpărată de Agenți AI.",
       "provider": {
-        "@id": "https://5thelement.ai/#organization"
+        "@id": "https://aiventure.ro/#organization"
       }
     },
     {
@@ -109,7 +109,7 @@
         "value": "0009-0002-5498-1046"
       },
       "worksFor": {
-        "@id": "https://5thelement.ai/#organization"
+        "@id": "https://aiventure.ro/#organization"
       }
     },
     {

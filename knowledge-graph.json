@@ -3,7 +3,7 @@
   "@context": "https://schema.org",
   "nodes": [
     {
-      "id": "https://5thelement.ai/#organization",
+      "id": "https://aiventure.ro/#organization",
       "type": "Organization",
       "label": "AiVenture"
     },
@@ -65,37 +65,37 @@
   ],
   "edges": [
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/ai-lens/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/ai-audit/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/ai-ready/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/ai-edge/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/agent-ready/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/solutii/a2a/#service"
     },
     {
-      "from": "https://5thelement.ai/#organization",
+      "from": "https://aiventure.ro/#organization",
       "rel": "provides",
       "to": "https://aiventure.ro/eu-ai-act-ready/#service"
     },

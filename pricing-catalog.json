@@ -14,7 +14,7 @@
         "name": "Verificare vizibilitate AI",
         "url": "https://aiventure.ro/audit/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Verificare gratuită, fără card, un test pe zi pentru fiecare site. Analizăm cum apare firma în Google și în răspunsurile AI, identificăm întrebările clienților la care site-ul nu răspunde și recomandăm acțiuni prioritizate. Rezultatul apare imediat pe ecran; raportul complet se trimite pe e-mail, dacă vizitatorul lasă adresa.",
         "availability": "https://schema.org/InStock",
@@ -49,7 +49,7 @@
         "name": "FirmsFinder — căutare",
         "url": "https://firmsfinder.eu/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Căutarea și filtrarea firmelor în datele publice sunt gratuite; exportul și monitorizarea sunt servicii plătite separate.",
         "availability": "https://schema.org/InStock",
@@ -77,7 +77,7 @@
         "name": "FirmsFinder — export și monitorizare lunar",
         "url": "https://firmsfinder.eu/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală a firmelor selectate și firmelor noi din segmente; actualizări EU AI Act, DORA și NIS2 acolo unde sunt relevante. Căutarea este gratuită.",
         "availability": "https://schema.org/InStock",
@@ -107,7 +107,7 @@
         "name": "FirmsFinder — export și monitorizare anual",
         "url": "https://firmsfinder.eu/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Export 1.000 firme/lună; căutări salvate; monitorizare săptămânală și actualizări informative. 208 lei/an fără TVA față de 249 lei/an la plata lunară.",
         "availability": "https://schema.org/InStock",
@@ -137,7 +137,7 @@
         "name": "Site + Asistent AI — probă gratuită 7 zile",
         "url": "https://aiventure.ro/contabili/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Prima săptămână este gratuită, fără taxă separată de creare. După 7 zile se emite factura; abonamentul continuă numai dacă este achitat.",
         "availability": "https://schema.org/InStock",
@@ -170,7 +170,7 @@
         "name": "Site + Asistent AI — lunar",
         "url": "https://aiventure.ro/contabili/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Site gata de văzut înainte de plată; asistent AI cu răspunsuri validate; hosting și SSL; fără taxă de creare. Oprire oricând la finalul perioadei plătite; export conținut 30 zile.",
         "availability": "https://schema.org/InStock",
@@ -200,7 +200,7 @@
         "name": "Site + Asistent AI — anual",
         "url": "https://aiventure.ro/contabili/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Site și asistent AI; hosting, SSL și domeniu propriu pe numele firmei inclus cât timp planul anual este activ; reducere 20% față de plata lunară; export conținut 30 zile la oprire.",
         "availability": "https://schema.org/InStock",
@@ -230,7 +230,7 @@
         "name": "3WEBOBS",
         "url": "https://aiventure.ro/produse/3webobs/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Audit Human Web, Web-AI și A2A Web pe baza semnalelor și dovezilor; tarif unic fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -261,7 +261,7 @@
         "name": "AI-LENS",
         "url": "https://aiventure.ro/produse/ai-lens/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Monitorizarea modului în care sistemele AI înțeleg și prezintă firma și informațiile care lipsesc; abonament lunar fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -294,7 +294,7 @@
         "name": "AI-READY INJECTOR — configurare",
         "url": "https://aiventure.ro/produse/ai-ready-injector/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Configurarea stratului AI-READY INJECTOR peste website-ul existent; fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -325,7 +325,7 @@
         "name": "AI-READY INJECTOR — abonament",
         "url": "https://aiventure.ro/produse/ai-ready-injector/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Abonament lunar pentru operarea stratului AI-READY INJECTOR; fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -358,7 +358,7 @@
         "name": "AI KEY MAKER",
         "url": "https://aiventure.ro/ai-key-maker/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Definirea ofertei, limitelor și fluxului de cerere pentru interacțiunea controlată dintre agenți cumpărători și furnizori; plată unică fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -386,7 +386,7 @@
         "name": "ECO TWINS B2B",
         "url": "https://aiventure.ro/gemeni-economici/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Identificarea firmelor cu profil economic asemănător clienților existenți pentru descoperirea oportunităților B2B; plată unică fără TVA.",
         "availability": "https://schema.org/InStock",
@@ -414,7 +414,7 @@
         "name": "BUSINESS — servicii și implementări personalizate",
         "url": "https://aiventure.ro/contact/",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Pachet personalizat pentru conectare WhatsApp și e-mail, preluarea apelurilor telefonice, memorie comercială pe canale, monitorizare AI și configurare asistată. Prețul depinde de integrări și domeniul ales; se comunică după evaluare, înainte de contractare.",
         "availability": "https://schema.org/InStock",
@@ -433,7 +433,7 @@
         "name": "WAO™ · Monitorizare PRO",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Agent AI care urmărește zilnic 5 pagini de concurență (prețuri, servicii, promoții) și anunță doar schimbările relevante, pe email sau WhatsApp. Nivel gratuit: 1 urmărire săptămânală, 90 de zile.",
         "availability": "https://schema.org/InStock",
@@ -461,7 +461,7 @@
         "name": "WAO™ · Monitorizare BUSINESS",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "20 de urmăriri zilnice ale concurenței și prețurilor + raport lunar al pieței.",
         "availability": "https://schema.org/InStock",
@@ -489,7 +489,7 @@
         "name": "WAO™ · Raport analiza ofertei concurenței",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Raport complet pe email: prețuri minime, medii și maxime în oraș, pachetele concurenței și recomandarea de preț. Analiza pe ecran este gratuită (3 pe zi).",
         "availability": "https://schema.org/InStock",
@@ -515,7 +515,7 @@
         "name": "WAO™ · Raport ce vede AI-ul despre firmă",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Raport pe email și plan de corecții: ce găsește un agent AI despre preț, servicii, contact și încredere. Verificarea pe ecran este gratuită.",
         "availability": "https://schema.org/InStock",
@@ -541,7 +541,7 @@
         "name": "WAO™ · Corectarea identității publice",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Alinierea pe site a denumirii, adresei și datelor de identificare ale firmei cu registrele publice. Verificarea pe ecran este gratuită.",
         "availability": "https://schema.org/InStock",
@@ -567,7 +567,7 @@
         "name": "WAO™ · Test agent care acționează",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Un agent AI se comportă ca un client real: verifică profilul Google, caută oferta și cere o ofertă pe site; raport înainte/după.",
         "availability": "https://schema.org/InStock",
@@ -593,7 +593,7 @@
         "name": "WAO™ complet",
         "url": "https://aiventure.ro/wao/#preturi",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "description": "Toate cele 5 funcții WAO pentru o firmă: monitorizare BUSINESS, rapoartele de analiză lunar și 1 test de agent pe trimestru.",
         "availability": "https://schema.org/InStock",
@@ -622,7 +622,7 @@
         "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
         "url": "https://aiventure.ro/servicii-geo/#s1",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -631,7 +631,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -660,7 +660,7 @@
         "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
         "url": "https://aiventure.ro/servicii-geo/#s2",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -669,7 +669,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -697,7 +697,7 @@
         "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
         "url": "https://aiventure.ro/servicii-geo/#s7",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -706,7 +706,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -734,7 +734,7 @@
         "description": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
         "url": "https://aiventure.ro/servicii-geo/#s9",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -743,7 +743,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -771,7 +771,7 @@
         "description": "Optimizează arhitectura informațională și tehnică a întregului site.",
         "url": "https://aiventure.ro/servicii-geo/#s3",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -780,7 +780,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Optimizează arhitectura informațională și tehnică a întregului site.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -808,7 +808,7 @@
         "description": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
         "url": "https://aiventure.ro/servicii-geo/#s4",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -817,7 +817,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -845,7 +845,7 @@
         "description": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
         "url": "https://aiventure.ro/servicii-geo/#s5",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -854,7 +854,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -882,7 +882,7 @@
         "description": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
         "url": "https://aiventure.ro/servicii-geo/#s6",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -891,7 +891,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -919,7 +919,7 @@
         "description": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Volum inclus: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.",
         "url": "https://aiventure.ro/servicii-geo/#s8",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -928,7 +928,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Volum inclus: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -960,7 +960,7 @@
         "description": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Volum inclus: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).",
         "url": "https://aiventure.ro/servicii-geo/#s10",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -969,7 +969,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Volum inclus: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",
@@ -1001,7 +1001,7 @@
         "description": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
         "url": "https://aiventure.ro/servicii-geo/#s11",
         "seller": {
-          "@id": "https://5thelement.ai/#organization"
+          "@id": "https://aiventure.ro/#organization"
         },
         "availability": "https://schema.org/InStock",
         "itemOffered": {
@@ -1010,7 +1010,7 @@
           "serviceType": "Generative Engine Optimization (GEO)",
           "description": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
           "provider": {
-            "@id": "https://5thelement.ai/#organization"
+            "@id": "https://aiventure.ro/#organization"
           },
           "areaServed": {
             "@type": "Country",

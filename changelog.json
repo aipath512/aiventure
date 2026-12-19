@@ -4,7 +4,7 @@
  "name": "Jurnal de modificări aiventure.ro",
  "url": "https://aiventure.ro/changelog.json",
  "publisher": {
-  "@id": "https://5thelement.ai/#organization"
+  "@id": "https://aiventure.ro/#organization"
  },
  "inLanguage": "ro",
  "dateModified": "2026-12-13",

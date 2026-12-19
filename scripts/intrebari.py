@@ -15,7 +15,7 @@ SERV = {s['id']: s for s in json.loads((ROOT / 'servicii-geo.json').read_text())
 SHELL = (ROOT / 'intrebari/index.html').read_text()
 HEADER = SHELL[SHELL.find('<body>') + 6:SHELL.find('</header>') + 9]
 FOOTER = SHELL[SHELL.rfind('<footer'):SHELL.rfind('</body>')]
-ORG = 'https://5thelement.ai/#organization'
+ORG = 'https://aiventure.ro/#organization'
 e = lambda s: html.escape(str(s), quote=True)
 
 def valid_web_date(value):
