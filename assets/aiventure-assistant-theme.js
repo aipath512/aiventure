@@ -323,6 +323,10 @@
           bottom();
         }
       });
+      // 20.12.2026: linkurile „Întreabă asistentul AI” de pe celelalte pagini deschid chatul direct
+      const openFromHash=()=>{if(location.hash==='#asistent'&&!panel.classList.contains('open')){launcher?.click();setTimeout(()=>input.focus({preventScroll:true}),150)}};
+      setTimeout(openFromHash,400);
+      window.addEventListener('hashchange',openFromHash);
 
     }
 

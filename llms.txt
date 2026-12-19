@@ -5,7 +5,7 @@
 Canonical site: https://aiventure.ro/
 Language: ro
 Homepage version: v3.50 (01.12.2026)
-Updated: 2026-12-15
+Updated: 2026-12-20
 Contact: contact@aiventure.ro
 Phone / WhatsApp: +40 737 123 540
 Legal: AiVenture S.R.L. · CUI 51415878 · J2025016406000 · București
@@ -244,6 +244,7 @@ Sursa: [registrul editorial](https://aiventure.ro/blog/articles.json). Articolel
 - https://aiventure.ro/buyer-agent/
 - https://aiventure.ro/intrebari/
 - https://aiventure.ro/faq-hub.html
+- https://aiventure.ro/aio/ — AIO (AI Optimization): cele 26 de semnale AIO
 - https://aiventure.ro/contact/
 
 ## Machine-readable resources
@@ -310,6 +311,7 @@ Do not declare OTS VERIFIED or Bitcoin block confirmation until the exact canoni
 
 ## AIO layer
 
+- https://aiventure.ro/aio/ — pagina AIO (RO) · https://aiventure.ro/en/aio/ (EN)
 - https://aiventure.ro/semantic-keyword-clusters.json
 - https://aiventure.ro/concept-cluster-coverage.json
 - https://aiventure.ro/proprietary-stats.json
