@@ -13,13 +13,13 @@
   const L = {
     ro:{h2:'Cum te poate ajuta AiVenture?',intro:'Întreabă orice despre pagina pe care o citești. Răspunsul vine din textul ei, cu trimitere la secțiune.',l1:['https://firmsfinder.eu/','Caută potențiali clienți'],l2:['/audit/','Verifică dacă ești găsit'],head:'AiVenture · Asistent',themeT:'Comută Dark / Light',themeA:'Comută tema asistentului',close:'Închide asistentul',guide:'Cum continuăm? · SCARA v2.1',guideA:'Ghidul de parcurs AiVenture',guideIntro:'Alege ce ai nevoie. Îți arăt următorul pas, fără promisiuni automate.',
       paths:[['Vreau să fiu găsit','Începem prin verificarea vizibilității și a mesajului firmei în raport cu nevoile clienților.','/audit/','Verifică firma'],['Cum funcționează SCARA?','SCARA este proiectat să memoreze semnalele pieței, să anticipeze cererea și să alinieze oferta, paginile și asistentul AI. Implementarea completă este în dezvoltare.','/arhitectura/#memorie','Vezi arhitectura'],['Vreau o ofertă','Putem continua cu o solicitare de ofertă. Prețul, disponibilitatea și condițiile concrete trebuie confirmate de AiVenture.','/contact/','Contactează AiVenture'],['Ce urmează după contact?','Parcursul urmărit este: nevoie → descoperire → clarificare → dovezi → ofertă → tranzacție → livrare. Clientul decide liber fiecare pas.','/arhitectura/#parcurs','Vezi parcursul complet']],
-      grip:'Trage pentru redimensionare',log:'Conversație',more:'Alte opțiuni',ask:'Scrie întrebarea ta…',askA:'Scrie întrebarea ta',send:'Trimite',notice:'Nu include date personale sau confidențiale.',wait:'Caut răspunsul în pagină…',err:'Nu am putut obține răspunsul. Încearcă din nou.',src:'Vezi pasajul în pagină',contact:'Contactează AiVenture',contactUrl:'/contact/',copy:'Copiază',copied:'Copiat ✓',manual:'Text selectat · Copiază manual',full:'Ecran complet',compact:'Revino la fereastra compactă',open:'Deschide asistentul AiVenture',shut:'Închide asistentul AiVenture'},
+      grip:'Trage pentru redimensionare',log:'Conversație',more:'Alte opțiuni',ask:'Scrie întrebarea ta…',askA:'Scrie întrebarea ta',send:'Trimite',notice:'Nu include date personale sau confidențiale.',wait:'Caut răspunsul în pagină…',err:'Nu am putut obține răspunsul. Încearcă din nou.',src:'Vezi pasajul în pagină',contact:'Contactează AiVenture',contactUrl:'/contact/',copy:'Copiază',copied:'Copiat ✓',manual:'Text selectat · Copiază manual',full:'Ecran complet',compact:'Revino la fereastra compactă',open:'Deschide asistentul AiVenture',shut:'Închide asistentul AiVenture',me:'Dumneavoastră'},
     en:{h2:'How can AiVenture help?',intro:'Ask anything about the page you are reading. The answer is quoted from its text, with a link to the section.',l1:['https://firmsfinder.eu/','Find potential customers'],l2:['/en/geo-services/?service=00#request','Check whether you are found'],head:'AiVenture · Assistant',themeT:'Switch Dark / Light',themeA:'Switch assistant theme',close:'Close the assistant',guide:'How do we continue?',guideA:'AiVenture guide',guideIntro:'Choose what you need. I show you the next step, with no automatic promises.',
       paths:[['I want to be found','We start by checking your visibility and your company message against what customers need.','/en/geo-services/?service=00#request','Check your company'],['I want an offer','We can continue with a quote request. Price, availability and terms must be confirmed by AiVenture.','/en/contact/','Contact AiVenture']],
-      grip:'Drag to resize',log:'Conversation',more:'More options',ask:'Type your question…',askA:'Type your question',send:'Send',notice:'Do not include personal or confidential data.',wait:'Looking for the answer on this page…',err:'I could not get the answer. Please try again.',src:'See the passage on the page',contact:'Contact AiVenture',contactUrl:'/en/contact/',copy:'Copy',copied:'Copied ✓',manual:'Text selected · copy manually',full:'Full screen',compact:'Back to compact window',open:'Open the AiVenture assistant',shut:'Close the AiVenture assistant'},
+      grip:'Drag to resize',log:'Conversation',more:'More options',ask:'Type your question…',askA:'Type your question',send:'Send',notice:'Do not include personal or confidential data.',wait:'Looking for the answer on this page…',err:'I could not get the answer. Please try again.',src:'See the passage on the page',contact:'Contact AiVenture',contactUrl:'/en/contact/',copy:'Copy',copied:'Copied ✓',manual:'Text selected · copy manually',full:'Full screen',compact:'Back to compact window',open:'Open the AiVenture assistant',shut:'Close the AiVenture assistant',me:'You'},
     fr:{h2:'Comment AiVenture peut-elle vous aider ?',intro:'Posez une question sur la page que vous lisez. La réponse est citée de son texte, avec un lien vers la section.',l1:['https://firmsfinder.eu/','Trouver des clients potentiels'],l2:['/fr/audit/','Vérifier si vous êtes trouvé'],head:'AiVenture · Assistant',themeT:'Basculer Sombre / Clair',themeA:'Changer le thème de l’assistant',close:'Fermer l’assistant',guide:'Comment continuer ?',guideA:'Guide AiVenture',guideIntro:'Choisissez ce dont vous avez besoin. Je vous montre l’étape suivante, sans promesse automatique.',
       paths:[['Je veux être trouvé','Nous commençons par vérifier la visibilité et le message de l’entreprise face aux besoins des clients.','/fr/audit/','Vérifier l’entreprise'],['Je veux une offre','Nous pouvons continuer par une demande de devis. Le prix, la disponibilité et les conditions doivent être confirmés par AiVenture.','/contact/','Contacter AiVenture']],
-      grip:'Faire glisser pour redimensionner',log:'Conversation',more:'Autres options',ask:'Écrivez votre question…',askA:'Écrivez votre question',send:'Envoyer',notice:'N’incluez pas de données personnelles ou confidentielles.',wait:'Je cherche la réponse dans la page…',err:'Je n’ai pas pu obtenir la réponse. Réessayez.',src:'Voir le passage dans la page',contact:'Contacter AiVenture',contactUrl:'/contact/',copy:'Copier',copied:'Copié ✓',manual:'Texte sélectionné · copiez manuellement',full:'Plein écran',compact:'Revenir à la fenêtre compacte',open:'Ouvrir l’assistant AiVenture',shut:'Fermer l’assistant AiVenture'}
+      grip:'Faire glisser pour redimensionner',log:'Conversation',more:'Autres options',ask:'Écrivez votre question…',askA:'Écrivez votre question',send:'Envoyer',notice:'N’incluez pas de données personnelles ou confidentielles.',wait:'Je cherche la réponse dans la page…',err:'Je n’ai pas pu obtenir la réponse. Réessayez.',src:'Voir le passage dans la page',contact:'Contacter AiVenture',contactUrl:'/contact/',copy:'Copier',copied:'Copié ✓',manual:'Texte sélectionné · copiez manuellement',full:'Plein écran',compact:'Revenir à la fenêtre compacte',open:'Ouvrir l’assistant AiVenture',shut:'Fermer l’assistant AiVenture',me:'Vous'}
   }[LANG];
 
   // Pages without their own chat panel get the same panel + launcher as the homepage.
@@ -162,6 +162,34 @@
           right:13px!important;left:auto!important;
         }
       }
+      /* 20.12.2026 — iMessage-style conversation: the visitor on the right (blue), AiVenture on the left (grey) */
+      #chat-panel.aiv-home-chat{--ios-blue:#0a84ff;--ios-grey:#e9e9eb;--ios-grey-fg:#000;--ios-bg:#fff;--ios-sep:#d1d1d6;--ios-sub:#8e8e93;
+        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif!important;background:var(--ios-bg)!important;border:0!important;border-radius:22px!important;box-shadow:0 20px 60px rgba(0,0,0,.35)!important}
+      #chat-panel.aiv-home-chat[data-aiv-theme=dark]{--ios-grey:#26252a;--ios-grey-fg:#fff;--ios-bg:#000;--ios-sep:#38383a;--ios-sub:#98989d}
+      #chat-panel.aiv-home-chat .aiv-assistant-toolbar{background:var(--ios-bg)!important;border-bottom:.5px solid var(--ios-sep)!important;padding:12px 14px!important}
+      #chat-panel.aiv-home-chat .aiv-assistant-heading{color:var(--ios-grey-fg)!important;font-size:17px!important;font-weight:600!important;letter-spacing:-.2px!important}
+      #chat-panel.aiv-home-chat .aiv-assistant-heading:before{width:28px!important;height:28px!important;margin-right:9px!important;vertical-align:middle;background:linear-gradient(135deg,#34c759,#0a84ff)!important}
+      #chat-panel.aiv-home-chat .aiv-assistant-tools button{color:var(--ios-blue)!important}
+      #chat-panel.aiv-home-chat .aiv-stream{background:var(--ios-bg)!important;padding:0 12px!important}
+      #chat-panel.aiv-home-chat .aiv-guidance strong{color:var(--ios-sub)!important;font-size:13px!important;font-weight:400!important;text-align:center;display:block}
+      #chat-panel.aiv-home-chat .aiv-guide-choices button{background:transparent!important;color:var(--ios-blue)!important;border:1px solid var(--ios-blue)!important;border-radius:18px!important;padding:8px 12px!important;font:400 15px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif!important;text-align:center!important}
+      #chat-panel.aiv-home-chat .aiv-guide-choices button[aria-pressed=true]{background:var(--ios-blue)!important;color:#fff!important}
+      #chat-panel.aiv-home-chat .aiv-thread{display:flex!important;flex-direction:column;gap:2px;padding:6px 0 12px}
+      #chat-panel.aiv-home-chat .aiv-turn{position:relative;max-width:78%!important;width:fit-content!important;margin:10px 0 0!important;padding:8px 13px!important;border-radius:19px!important;font:400 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif!important;border:0!important;white-space:pre-wrap}
+      #chat-panel.aiv-home-chat .aiv-turn.user{align-self:flex-end;margin-left:auto!important;background:var(--ios-blue)!important;color:#fff!important;border-bottom-right-radius:5px!important}
+      #chat-panel.aiv-home-chat .aiv-turn.assistant{align-self:flex-start;margin-right:auto!important;background:var(--ios-grey)!important;color:var(--ios-grey-fg)!important;border-bottom-left-radius:5px!important;margin-top:22px!important}
+      #chat-panel.aiv-home-chat .aiv-turn.assistant:before{content:"AiVenture"!important;position:absolute;top:-17px;left:12px;margin:0!important;color:var(--ios-sub)!important;font-size:12px!important;font-weight:400!important}
+      #chat-panel.aiv-home-chat .aiv-turn.user:after{content:attr(data-me);position:absolute;top:-17px;right:12px;color:var(--ios-sub);font-size:12px}
+      #chat-panel.aiv-home-chat .aiv-turn.user{margin-top:22px!important}
+      #chat-panel.aiv-home-chat .aiv-actions{align-self:flex-start;margin:4px 0 6px 6px!important;gap:2px 14px!important}
+      #chat-panel.aiv-home-chat .aiv-actions a,#chat-panel.aiv-home-chat .aiv-actions button{color:var(--ios-blue)!important;font-size:13px!important}
+      #chat-panel.aiv-home-chat .aiv-dock{background:var(--ios-bg)!important;border-top:.5px solid var(--ios-sep)}
+      #chat-panel.aiv-home-chat .aiv-compose{background:var(--ios-bg)!important;border:1px solid var(--ios-sep)!important;border-radius:22px!important;padding:4px 4px 4px 12px!important}
+      #chat-panel.aiv-home-chat .aiv-compose textarea{color:var(--ios-grey-fg)!important;font:400 16px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif!important;padding:6px 0!important}
+      #chat-panel.aiv-home-chat .aiv-compose button{width:32px!important;height:32px!important;background:var(--ios-blue)!important;color:#fff!important}
+      #chat-panel.aiv-home-chat #aiv-notice{color:var(--ios-sub)!important}
+      #chat-launcher:after,#chat-launcher{background:var(--ios-blue,#0a84ff)!important;color:#fff!important}
+      #chat-launcher .chat-dots i{background:#fff!important}
     `;
     document.head.appendChild(css);
     panel.classList.add('aiv-assistant-box');
@@ -332,7 +360,7 @@
         const question=input.value.trim();
         if(!question||send.disabled)return;
         const user=make('div','aiv-turn user'),reply=make('div','aiv-turn assistant');
-        user.textContent=question;reply.textContent=L.wait;
+        user.textContent=question;user.dataset.me=L.me;reply.textContent=L.wait;
         thread.append(user,reply);
         send.disabled=true;input.value='';size();input.focus({preventScroll:true});bottom();
         const actions=make('div','aiv-actions');

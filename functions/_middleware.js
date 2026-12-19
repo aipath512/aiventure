@@ -1080,7 +1080,7 @@ async function serveExistingPage(context) {
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
-        .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : path.startsWith("/fr/") ? ASSISTANT_FR : ASSISTANT) + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js?v=e01cde438e"></script>', { html: true }); } })
+        .on("body", { element(el) { el.prepend(header(path.startsWith("/en/")?"en":path.startsWith("/fr/")?"fr":"ro"), { html: true }); el.append(footer(I) + WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : path.startsWith("/fr/") ? ASSISTANT_FR : ASSISTANT) + GLOBAL_HEADER_SCRIPT + '<script defer src="/assets/aiventure-assistant-theme.js?v=9f63e71657"></script>', { html: true }); } })
         .on("div.crumb", { element(el) { if (!crumbDone) { el.replace(crumb, { html: true }); crumbDone = true; } } })
         .on("h1", { element(el) { if (!h1Done) { h1Done = true; if (!crumbDone) { el.before(crumb, { html: true }); crumbDone = true; } el.after(by + toc, { html: true }); } } })
         .on("main h2", { element(el) { n++; if (!el.getAttribute("id")) el.setAttribute("id", "s" + n); } })
@@ -1122,7 +1122,7 @@ async function serveExistingPage(context) {
       } })
       .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
   } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
-  rw = rw.on("footer", { element(el) { el.append(TRUST_LINK(path.startsWith("/fr/") ? "fr" : path.startsWith("/en/")), { html: true }); } }).on("body", { element(el) { el.append(WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : path.startsWith("/fr/") ? ASSISTANT_FR : ASSISTANT) + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js?v=e01cde438e"></script>', { html: true }); } });
+  rw = rw.on("footer", { element(el) { el.append(TRUST_LINK(path.startsWith("/fr/") ? "fr" : path.startsWith("/en/")), { html: true }); } }).on("body", { element(el) { el.append(WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : path.startsWith("/fr/") ? ASSISTANT_FR : ASSISTANT) + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js?v=9f63e71657"></script>', { html: true }); } });
   try {
     if (path === AUTHOR_PATH) {
       const [I, all] = await Promise.all([loadIdentity(), loadArticles(context)]);
