@@ -1,12 +1,53 @@
 /* AiVenture Assistant UI — shared look for existing and globally injected panels.
- * Free-text input is enabled on the Romanian homepage only.
+ * 20.12.2026: the conversational assistant runs on EVERY page of aiventure.ro (RO / EN / FR).
+ * Each question is sent with the current page path: the answer is quoted from the page the visitor
+ * is reading (its section, with a link), and only then from the rest of the site.
  */
 (() => {
   'use strict';
   if (window.__aivAssistantSkinApplied) return;
   window.__aivAssistantSkinApplied = true;
 
+
+  const LANG = /^\/en(\/|$)/.test(location.pathname) ? 'en' : /^\/fr(\/|$)/.test(location.pathname) ? 'fr' : 'ro';
+  const L = {
+    ro:{h2:'Cum te poate ajuta AiVenture?',intro:'Întreabă orice despre pagina pe care o citești. Răspunsul vine din textul ei, cu trimitere la secțiune.',l1:['https://firmsfinder.eu/','Caută potențiali clienți'],l2:['/audit/','Verifică dacă ești găsit'],head:'AiVenture · Asistent',themeT:'Comută Dark / Light',themeA:'Comută tema asistentului',close:'Închide asistentul',guide:'Cum continuăm? · SCARA v2.1',guideA:'Ghidul de parcurs AiVenture',guideIntro:'Alege ce ai nevoie. Îți arăt următorul pas, fără promisiuni automate.',
+      paths:[['Vreau să fiu găsit','Începem prin verificarea vizibilității și a mesajului firmei în raport cu nevoile clienților.','/audit/','Verifică firma'],['Cum funcționează SCARA?','SCARA este proiectat să memoreze semnalele pieței, să anticipeze cererea și să alinieze oferta, paginile și asistentul AI. Implementarea completă este în dezvoltare.','/arhitectura/#memorie','Vezi arhitectura'],['Vreau o ofertă','Putem continua cu o solicitare de ofertă. Prețul, disponibilitatea și condițiile concrete trebuie confirmate de AiVenture.','/contact/','Contactează AiVenture'],['Ce urmează după contact?','Parcursul urmărit este: nevoie → descoperire → clarificare → dovezi → ofertă → tranzacție → livrare. Clientul decide liber fiecare pas.','/arhitectura/#parcurs','Vezi parcursul complet']],
+      grip:'Trage pentru redimensionare',log:'Conversație',more:'Alte opțiuni',ask:'Scrie întrebarea ta…',askA:'Scrie întrebarea ta',send:'Trimite',notice:'Nu include date personale sau confidențiale.',wait:'Caut răspunsul în pagină…',err:'Nu am putut obține răspunsul. Încearcă din nou.',src:'Vezi pasajul în pagină',contact:'Contactează AiVenture',contactUrl:'/contact/',copy:'Copiază',copied:'Copiat ✓',manual:'Text selectat · Copiază manual',full:'Ecran complet',compact:'Revino la fereastra compactă',open:'Deschide asistentul AiVenture',shut:'Închide asistentul AiVenture'},
+    en:{h2:'How can AiVenture help?',intro:'Ask anything about the page you are reading. The answer is quoted from its text, with a link to the section.',l1:['https://firmsfinder.eu/','Find potential customers'],l2:['/en/geo-services/?service=00#request','Check whether you are found'],head:'AiVenture · Assistant',themeT:'Switch Dark / Light',themeA:'Switch assistant theme',close:'Close the assistant',guide:'How do we continue?',guideA:'AiVenture guide',guideIntro:'Choose what you need. I show you the next step, with no automatic promises.',
+      paths:[['I want to be found','We start by checking your visibility and your company message against what customers need.','/en/geo-services/?service=00#request','Check your company'],['I want an offer','We can continue with a quote request. Price, availability and terms must be confirmed by AiVenture.','/en/contact/','Contact AiVenture']],
+      grip:'Drag to resize',log:'Conversation',more:'More options',ask:'Type your question…',askA:'Type your question',send:'Send',notice:'Do not include personal or confidential data.',wait:'Looking for the answer on this page…',err:'I could not get the answer. Please try again.',src:'See the passage on the page',contact:'Contact AiVenture',contactUrl:'/en/contact/',copy:'Copy',copied:'Copied ✓',manual:'Text selected · copy manually',full:'Full screen',compact:'Back to compact window',open:'Open the AiVenture assistant',shut:'Close the AiVenture assistant'},
+    fr:{h2:'Comment AiVenture peut-elle vous aider ?',intro:'Posez une question sur la page que vous lisez. La réponse est citée de son texte, avec un lien vers la section.',l1:['https://firmsfinder.eu/','Trouver des clients potentiels'],l2:['/fr/audit/','Vérifier si vous êtes trouvé'],head:'AiVenture · Assistant',themeT:'Basculer Sombre / Clair',themeA:'Changer le thème de l’assistant',close:'Fermer l’assistant',guide:'Comment continuer ?',guideA:'Guide AiVenture',guideIntro:'Choisissez ce dont vous avez besoin. Je vous montre l’étape suivante, sans promesse automatique.',
+      paths:[['Je veux être trouvé','Nous commençons par vérifier la visibilité et le message de l’entreprise face aux besoins des clients.','/fr/audit/','Vérifier l’entreprise'],['Je veux une offre','Nous pouvons continuer par une demande de devis. Le prix, la disponibilité et les conditions doivent être confirmés par AiVenture.','/contact/','Contacter AiVenture']],
+      grip:'Faire glisser pour redimensionner',log:'Conversation',more:'Autres options',ask:'Écrivez votre question…',askA:'Écrivez votre question',send:'Envoyer',notice:'N’incluez pas de données personnelles ou confidentielles.',wait:'Je cherche la réponse dans la page…',err:'Je n’ai pas pu obtenir la réponse. Réessayez.',src:'Voir le passage dans la page',contact:'Contacter AiVenture',contactUrl:'/contact/',copy:'Copier',copied:'Copié ✓',manual:'Texte sélectionné · copiez manuellement',full:'Plein écran',compact:'Revenir à la fenêtre compacte',open:'Ouvrir l’assistant AiVenture',shut:'Fermer l’assistant AiVenture'}
+  }[LANG];
+
+  // Pages without their own chat panel get the same panel + launcher as the homepage.
+  function ensurePanel(){
+    if (document.getElementById('chat-panel')) return;
+    document.getElementById('aiv-global-help')?.remove();
+    if (!document.getElementById('aiv-chat-base')){
+      const st=document.createElement('style');st.id='aiv-chat-base';
+      st.textContent='.chat-launcher{position:fixed;right:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9998;width:55px;height:55px;border-radius:50%;border:1px solid #b7b8bd;background:#f7f7f7;color:#16171a;display:grid;place-items:center;box-shadow:0 9px 30px #0008;cursor:pointer;padding:0;opacity:.6;transition:opacity .15s}.chat-launcher:hover,.chat-launcher:focus-visible,.chat-launcher[aria-expanded="true"]{opacity:1}.chat-launcher:after{content:"";position:absolute;width:13px;height:13px;background:#f7f7f7;right:6px;bottom:1px;transform:rotate(35deg);border-radius:1px 1px 3px 1px}.chat-dots{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;position:relative;z-index:1}.chat-dots i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor}.chat-panel{position:fixed;right:22px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9999;width:min(340px,calc(100vw - 36px));padding:22px;border-radius:19px;display:none;text-align:left}.chat-panel.open{display:block}.chat-panel h2{font-size:20px;margin:0 0 9px}.chat-panel p{margin:0 0 12px}.chat-panel a{display:block;padding:12px 13px;margin-top:8px;border-radius:10px;font-weight:700;text-decoration:none}@media(max-width:600px){.chat-launcher{right:15px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:49px;height:49px}.chat-panel{right:15px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}@media print{.chat-panel,.chat-launcher{display:none!important}}';
+      document.head.appendChild(st);
+    }
+    const aside=document.createElement('aside');
+    aside.className='chat-panel';aside.id='chat-panel';aside.setAttribute('aria-label',L.head);
+    const h2=document.createElement('h2');h2.textContent=L.h2;
+    const p=document.createElement('p');p.textContent=L.intro;
+    aside.append(h2,p);
+    [L.l1,L.l2].forEach(([u,t])=>{const a=document.createElement('a');a.href=u;a.textContent=t;aside.append(a)});
+    const btn=document.createElement('button');
+    btn.className='chat-launcher';btn.id='chat-launcher';btn.type='button';
+    btn.setAttribute('aria-label',L.open);btn.setAttribute('aria-controls','chat-panel');btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    btn.addEventListener('click',()=>{const open=aside.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?L.shut:L.open)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){aside.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+    document.body.append(aside,btn);
+  }
+
   function init() {
+    ensurePanel();
     const existing = document.getElementById('chat-panel');
     const panel = existing || document.getElementById('aiv-global-help-panel');
     if (!panel || panel.dataset.aivSkin === '1') return;
@@ -128,18 +169,18 @@
     toolbar.className = 'aiv-assistant-toolbar';
     const label = document.createElement('span');
     label.className = 'aiv-assistant-heading';
-    label.textContent = 'AiVenture · Asistent';
+    label.textContent = L.head;
     const controls = document.createElement('div');
     controls.className = 'aiv-assistant-tools';
     const theme = document.createElement('button');
     theme.type = 'button';
-    theme.title = 'Comută Dark / Light';
-    theme.setAttribute('aria-label', 'Comută tema asistentului');
+    theme.title = L.themeT;
+    theme.setAttribute('aria-label', L.themeA);
     const close = document.createElement('button');
     close.type = 'button';
     close.textContent = '×';
-    close.title = 'Închide asistentul';
-    close.setAttribute('aria-label', 'Închide asistentul');
+    close.title = L.close;
+    close.setAttribute('aria-label', L.close);
     controls.append(theme,close);
     toolbar.append(label,controls);
     panel.prepend(toolbar);
@@ -147,22 +188,17 @@
     // Ghid determinist: toate răspunsurile sunt trasee editoriale validate, nu AI generativ.
     const guide = document.createElement('section');
     guide.className = 'aiv-guidance';
-    guide.setAttribute('aria-label', 'Ghidul de parcurs AiVenture');
+    guide.setAttribute('aria-label', L.guideA);
     const heading = document.createElement('strong');
-    heading.textContent = 'Cum continuăm? · SCARA v2.1';
+    heading.textContent = L.guide;
     const choices = document.createElement('div');
     choices.className = 'aiv-guide-choices';
     const answer = document.createElement('div');
     answer.className = 'aiv-guide-answer';
     answer.setAttribute('role', 'status');
     answer.setAttribute('aria-live', 'polite');
-    answer.textContent = 'Alege ce ai nevoie. Îți arăt următorul pas, fără promisiuni automate.';
-    const paths = [
-      {label:'Vreau să fiu găsit',copy:'Începem prin verificarea vizibilității și a mesajului firmei în raport cu nevoile clienților.',href:'/#verifica',cta:'Verifică firma'},
-      {label:'Cum funcționează SCARA?',copy:'SCARA este proiectat să memoreze semnalele pieței, să anticipeze cererea și să alinieze oferta, paginile și asistentul AI. Implementarea completă este în dezvoltare.',href:'/arhitectura/#memorie',cta:'Vezi arhitectura'},
-      {label:'Vreau o ofertă',copy:'Putem continua cu o solicitare de ofertă. Prețul, disponibilitatea și condițiile concrete trebuie confirmate de AiVenture.',href:'/contact/',cta:'Contactează AiVenture'},
-      {label:'Ce urmează după contact?',copy:'Parcursul urmărit este: nevoie → descoperire → clarificare → dovezi → ofertă → tranzacție → livrare. Clientul decide liber fiecare pas.',href:'/arhitectura/#parcurs',cta:'Vezi parcursul complet'}
-    ];
+    answer.textContent = L.guideIntro;
+    const paths = L.paths.map(([label,copy,href,cta])=>({label,copy,href,cta}));
     paths.forEach((path,index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -183,7 +219,7 @@
     guide.append(heading,choices,answer);
     toolbar.after(guide);
 
-    if (existing && location.hostname === 'aiventure.ro' && ['/', '/index.html'].includes(location.pathname)) {
+    if (existing && location.hostname === 'aiventure.ro') {
       panel.classList.add('aiv-home-chat');
       const launcher=document.getElementById('chat-launcher');
       const make=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;return el};
@@ -192,14 +228,14 @@
       expand.type='button';
       controls.insertBefore(expand,close);
       const grip=make('div','aiv-grip');
-      grip.title='Trage pentru redimensionare';
+      grip.title=L.grip;
       const stream=make('div','aiv-stream');
       const thread=make('div','aiv-thread');
       thread.setAttribute('role','log');
-      thread.setAttribute('aria-label','Conversație');
+      thread.setAttribute('aria-label',L.log);
       const more=make('details','aiv-more');
       const summary=make('summary','');
-      summary.textContent=panel.querySelector('h2')?.textContent||'Alte opțiuni';
+      summary.textContent=panel.querySelector('h2')?.textContent||L.more;
       more.append(summary,...panel.querySelectorAll(':scope > p,:scope > a'));
       panel.querySelector(':scope > h2')?.remove();
       panel.querySelector(':scope > small')?.remove();
@@ -207,9 +243,9 @@
       stream.append(guide,more,thread);
       const dock=make('div','aiv-dock');
       dock.innerHTML=`<form class="aiv-compose">
-        <textarea id="aiv-question" aria-label="Scrie întrebarea ta" rows="1" maxlength="500" required placeholder="Scrie întrebarea ta…" aria-describedby="aiv-notice"></textarea>
-        <button type="submit" title="Trimite" aria-label="Trimite">${icon('M12 20V4m-7 7 7-7 7 7')}</button>
-      </form><div id="aiv-notice">Nu include date personale sau confidențiale.</div>`;
+        <textarea id="aiv-question" aria-label="${L.askA}" rows="1" maxlength="500" required placeholder="${L.ask}" aria-describedby="aiv-notice"></textarea>
+        <button type="submit" title="${L.send}" aria-label="${L.send}">${icon('M12 20V4m-7 7 7-7 7 7')}</button>
+      </form><div id="aiv-notice">${L.notice}</div>`;
       panel.append(stream,dock,grip);
       const form=dock.querySelector('form'), input=form.querySelector('textarea'), send=form.querySelector('button');
       const size=()=>{input.style.height='auto';input.style.height=Math.max(40,input.scrollHeight)+'px'};
@@ -221,7 +257,7 @@
       function full(on){
         panel.classList.toggle('aiv-full',on);
         document.documentElement.classList.toggle('aiv-lock',on);
-        expand.title=on?'Revino la fereastra compactă':'Ecran complet';
+        expand.title=on?L.compact:L.full;
         expand.setAttribute('aria-label',expand.title);
         expand.setAttribute('aria-pressed',String(on));
         expand.innerHTML=icon(on?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6');
@@ -242,7 +278,7 @@
       grip.onlostpointercapture=()=>{drag=null};
       const reset=()=>{
         full(false);panel.setAttribute('aria-hidden','true');
-        launcher?.setAttribute('aria-label','Deschide ajutorul AiVenture');
+        launcher?.setAttribute('aria-label',L.open);
       };
       close.addEventListener('click',()=>{reset();launcher?.focus({preventScroll:true})});
       launcher?.addEventListener('click',()=>{
@@ -270,15 +306,15 @@
       function copyButton(message){
         const copy=make('button','aiv-copy');
         copy.type='button';
-        const normal=()=>{copy.innerHTML=icon('M9 9h11v12H9zM5 15H3V3h11v2')+'Copiază'};
+        const normal=()=>{copy.innerHTML=icon('M9 9h11v12H9zM5 15H3V3h11v2')+L.copy};
         normal();
         copy.onclick=async()=>{
-          try{await navigator.clipboard.writeText(message.textContent);copy.textContent='Copiat ✓'}
+          try{await navigator.clipboard.writeText(message.textContent);copy.textContent=L.copied}
           catch{
             const range=document.createRange();range.selectNodeContents(message);
             const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
             let copied=false;try{copied=document.execCommand('copy')}catch{}
-            copy.textContent=copied?'Copiat ✓':'Text selectat · Copiază manual';
+            copy.textContent=copied?L.copied:L.manual;
           }
           setTimeout(normal,2300);
         };
@@ -295,14 +331,14 @@
         const question=input.value.trim();
         if(!question||send.disabled)return;
         const user=make('div','aiv-turn user'),reply=make('div','aiv-turn assistant');
-        user.textContent=question;reply.textContent='Caut răspunsul…';
+        user.textContent=question;reply.textContent=L.wait;
         thread.append(user,reply);
         send.disabled=true;input.value='';size();input.focus({preventScroll:true});bottom();
         const actions=make('div','aiv-actions');
         const controller=new AbortController();
         const timer=setTimeout(()=>controller.abort(),30000);
         try{
-          const r=await fetch('/api/aiventure-chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question}),signal:controller.signal});
+          const r=await fetch('/api/aiventure-chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question,page:location.pathname}),signal:controller.signal});
           const data=await r.json();
           if(typeof data.answer!=='string'||!data.answer.trim())throw Error();
           reply.textContent=data.answer;
@@ -310,15 +346,15 @@
           if(data.source){
             const url=new URL(data.source);
             if(url.origin===location.origin){
-              const source=make('a','');source.href=url.href;source.textContent='Vezi sursa';actions.append(source);
+              const source=make('a','');source.href=url.href;source.textContent=L.src;actions.append(source);
             }
           }
         }catch{
-          reply.textContent='Nu am putut obține răspunsul. Încearcă din nou.';
+          reply.textContent=L.err;
           if(!input.value){input.value=question;size()}
         }finally{
           clearTimeout(timer);send.disabled=false;
-          const link=make('a','');link.href='/contact/';link.textContent='Contactează AiVenture';
+          const link=make('a','');link.href=L.contactUrl;link.textContent=L.contact;
           actions.append(link);thread.append(actions);
           bottom();
         }
