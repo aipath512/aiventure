@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.40 (2026-12-20): Organization.url = https://aiventure.ro/ (o singură identitate; 5thelement.ai rămâne în sameAs); dateModified al nodului WebPage = lastmod din sitemap.xml (SSOT), adăugat și unde lipsea.
 // v1.39 (2026-12-14) · sesiunea 0008H: un singur catalog de ofertă — nodul vechi „#offercatalog” scris de mână în pagini e scos, trimiterile spre el duc la pricing-catalog.json#catalog.
 // v1.38 (2026-12-14) · sesiunea 0008H: Person (Founder & CEO, domenii, ORCID, LinkedIn) + Book (CEO Cockpit, The Three Webs) + Report/ScholarlyArticle (Zenodo) pe fiecare pagină, cu relații bidirecționale author ↔ @reverse.author; Organization.sameAs + LinkedIn 138484430 și showcase 112224768.
 // v1.37 (2026-12-14): meniul RO — „SEO Educativ”, „AEO Educativ”, „AIO Educativ” (înainte trei linkuri diferite cu aceeași etichetă „Educativ”).
@@ -694,7 +695,7 @@ function worksNodes(I) {
 function orgNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
-    alternateName: "AiVenture", url: "https://5thelement.ai/", taxID: f.cui, areaServed: "RO",
+    alternateName: "AiVenture", url: SITE + "/", taxID: f.cui, areaServed: "RO",
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
@@ -1171,7 +1172,15 @@ export async function onRequest(context) {
     if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/.test(stamp) || !Number.isFinite(Date.parse(stamp))) return response;
     const displayStamp = stamp.includes("T") ? new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Bucharest",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(stamp)) : stamp;
     const label = url.pathname.startsWith("/en/") ? "Last updated" : url.pathname.startsWith("/fr/") ? "Dernière mise à jour" : "Actualizat";
-    const rw = new HTMLRewriter().on("#aiv-lastmod", {element(el){el.remove();}})
+    // SSOT: lastmod din sitemap → dateModified pe nodurile de tip pagină ale acestei adrese (WebPage, CollectionPage, FAQPage…).
+    const pagePath = normalize(url.href), pageId = SITE + (/\.[a-z0-9]+$/i.test(pagePath) || pagePath === "/" ? pagePath : pagePath + "/");
+    const isPageNode = n => [].concat(n["@type"] || []).some(t => /Page$/.test(String(t))) && (!n["@id"] || String(n["@id"]).split("#")[0] === pageId);
+    let pageNodeSeen = false, ldBuf = "";
+    const stampLd = data => { const walk = n => { if (Array.isArray(n)) return n.forEach(walk); if (!n || typeof n !== "object") return; if (isPageNode(n)) { n.dateModified = stamp; pageNodeSeen = true; } Object.values(n).forEach(v => v && typeof v === "object" && walk(v)); }; walk(data); return data; };
+    const rw = new HTMLRewriter()
+      .on('script[type="application/ld+json"]', { text(t) { ldBuf += t.text; if (t.lastInTextNode) { try { t.replace(JSON.stringify(stampLd(JSON.parse(ldBuf))).replace(/</g, "\\u003c"), { html: true }); } catch (_) { t.replace(ldBuf, { html: true }); } ldBuf = ""; } else t.remove(); } })
+      .on("body", { element(el) { el.onEndTag(end => { if (!pageNodeSeen) end.before('<script type="application/ld+json" id="aiv-lastmod-ld">' + JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": pageId + "#webpage", url: pageId, isPartOf: { "@id": SITE + "/#website" }, dateModified: stamp }) + '</script>', { html: true }); }); } })
+      .on("#aiv-lastmod", {element(el){el.remove();}})
       .on("body > header", {element(el){el.after('<div id="aiv-lastmod" style="text-align:right;padding:2px 16px;font:12px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">'+label+': <time datetime="'+stamp+'">'+displayStamp+'</time></div>',{html:true});}});
     const out = rw.transform(response);
     out.headers.delete("content-length");
