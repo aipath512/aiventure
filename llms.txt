@@ -261,7 +261,7 @@ Sursa: [registrul editorial](https://aiventure.ro/blog/articles.json). Articolel
 - https://aiventure.ro/governance.json
 - https://aiventure.ro/policy.json
 - https://aiventure.ro/authority.json
-- https://aiventure.ro/rrvi.json
+- https://aiventure.ro/registry/rrvi.json
 - https://aiventure.ro/allow-lane-matrix.json
 - https://aiventure.ro/evidence.json
 - https://aiventure.ro/proof.json

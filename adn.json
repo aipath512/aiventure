@@ -142,7 +142,7 @@
         "/ere-dictionary.json",
         "/agent-card.json",
         "/governance.json",
-        "/rrvi.json",
+        "/registry/rrvi.json",
         "/evidence.json",
         "/proof.json"
       ]

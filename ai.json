@@ -77,7 +77,7 @@
     "governance": "https://aiventure.ro/governance.json",
     "policy": "https://aiventure.ro/policy.json",
     "authority": "https://aiventure.ro/authority.json",
-    "rrvi": "https://aiventure.ro/rrvi.json",
+    "rrvi": "https://aiventure.ro/registry/rrvi.json",
     "allow_lane_matrix": "https://aiventure.ro/allow-lane-matrix.json",
     "evidence": "https://aiventure.ro/evidence.json",
     "proof": "https://aiventure.ro/proof.json",

@@ -52,7 +52,7 @@
   },
   "controlled_by": {
     "id": "E_RRVI",
-    "uri": "https://aiventure.ro/rrvi.json"
+    "uri": "https://aiventure.ro/registry/rrvi.json"
   },
   "evidence": "https://aiventure.ro/evidence.json"
 }

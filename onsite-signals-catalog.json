@@ -2054,7 +2054,7 @@
       "id": "OS156",
       "family": "ai_discovery_files",
       "name": "rrvi.json present",
-      "check": "/rrvi.json există.",
+      "check": "/registry/rrvi.json există.",
       "scope": "on-site",
       "status_model": [
         "PASS",

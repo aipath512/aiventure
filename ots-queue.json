@@ -21,7 +21,7 @@
     {
       "artifact": "rrvi.json",
       "sha256": "b4e32d40693f77e079612e1e47b17472850244917c7c4ea466945190e0ac21a7",
-      "expected_ots_file": "/artifacts/rrvi.json.ots",
+      "expected_ots_file": "/artifacts/registry/rrvi.json.ots",
       "status": "PENDING"
     },
     {

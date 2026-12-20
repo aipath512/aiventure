@@ -31,7 +31,7 @@
       "core_term": "RRVI",
       "related_terms": ["Remote-Inspection-Ready", "autonomie", "L1-L5", "Discover", "Compare", "Request", "Quote", "Order", "aprobare", "escaladare"],
       "intent_stage": "MOF",
-      "pages": ["https://aiventure.ro/intrebari/", "https://aiventure.ro/rrvi.json"]
+      "pages": ["https://aiventure.ro/intrebari/", "https://aiventure.ro/registry/rrvi.json"]
     },
     {
       "cluster_id": "CLU-04",

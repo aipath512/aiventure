@@ -75,5 +75,5 @@
     "required": true,
     "registry": "https://aiventure.ro/evidence.json"
   },
-  "rrvi": "https://aiventure.ro/rrvi.json"
+  "rrvi": "https://aiventure.ro/registry/rrvi.json"
 }

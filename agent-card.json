@@ -77,6 +77,6 @@
   "offer": "https://aiventure.ro/ai.json",
   "governance": "https://aiventure.ro/governance.json",
   "policy": "https://aiventure.ro/policy.json",
-  "rrvi": "https://aiventure.ro/rrvi.json",
+  "rrvi": "https://aiventure.ro/registry/rrvi.json",
   "evidence": "https://aiventure.ro/evidence.json"
 }

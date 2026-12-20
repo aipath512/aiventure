@@ -80,7 +80,7 @@
     {
       "id": "AIS014",
       "name": "RRVI/action gate",
-      "primary_surface": "/rrvi.json"
+      "primary_surface": "/registry/rrvi.json"
     },
     {
       "id": "AIS015",
