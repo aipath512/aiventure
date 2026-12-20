@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.41 (2026-12-20): bloc „Ce face o firmă vizibilă în AI?” (semnale externe vs SEO/AEO/GEO/AI Signals, 3 studii, „Vezi mai multe” → /resurse/) pe homepage și pe paginile de servicii RO.
 // v1.40 (2026-12-20): Organization.url = https://aiventure.ro/ (o singură identitate; 5thelement.ai rămâne în sameAs); dateModified al nodului WebPage = lastmod din sitemap.xml (SSOT), adăugat și unde lipsea.
 // v1.39 (2026-12-14) · sesiunea 0008H: un singur catalog de ofertă — nodul vechi „#offercatalog” scris de mână în pagini e scos, trimiterile spre el duc la pricing-catalog.json#catalog.
 // v1.38 (2026-12-14) · sesiunea 0008H: Person (Founder & CEO, domenii, ORCID, LinkedIn) + Book (CEO Cockpit, The Three Webs) + Report/ScholarlyArticle (Zenodo) pe fiecare pagină, cu relații bidirecționale author ↔ @reverse.author; Organization.sameAs + LinkedIn 138484430 și showcase 112224768.
@@ -1134,6 +1135,17 @@ async function serveExistingPage(context) {
   return commonFixes(rw).transform(response);
 }
 
+/* v1.41: bloc comun „vizibilitate AI” — un singur text, pe homepage și pe paginile de servicii (RO). Sursele: /resurse/. */
+const VIZ_AI_PATHS = p => p === "/" || p === "/agentie-geo-romania/" || /^\/servicii\//.test(p) || (/^\/servicii-geo\//.test(p) && !/^\/servicii-geo\/barometrul-geo\//.test(p));
+const VIZ_AI_BLOCK = '<section id="aiv-viz-ai" aria-labelledby="aiv-viz-ai-t" style="box-sizing:border-box;max-width:1040px;margin:40px auto;padding:22px 24px;border:1px solid #c9a24b;border-radius:8px;background:#131313;color:#ece7de;font:16px/1.6 system-ui,sans-serif">'
+  + '<h2 id="aiv-viz-ai-t" style="margin:0 0 10px;font:700 clamp(21px,3vw,26px)/1.25 system-ui,sans-serif;color:#c9a24b">Ce face o firmă vizibilă în AI?</h2>'
+  + '<p style="margin:0 0 12px;color:#ece7de"><strong>Studiile publicate indică faptul că vizibilitatea în AI depinde în principal de semnale din afara site-ului:</strong> ce găsește ChatGPT, Gemini, Perplexity sau Google prin propria căutare și ce spun alte surse despre firmă (mențiuni, recenzii, presă, video). SEO, AEO, GEO și AI Signals fac site-ul găsit, indexat și înțeles — condiția de intrare, nu garanția recomandării.</p>'
+  + '<ul style="margin:0 0 14px;padding-left:20px;color:#ece7de">'
+  + '<li>Universitatea din Toronto, 2026 (158.099 de răspunsuri AI): ce aduce căutarea motorului explică 32% din diferențele de citare dintre paginile unui site; caracteristicile paginilor, 2,8%.</li>'
+  + '<li>Ahrefs, 2025 (75.000 de branduri): mențiunile pe web și pe YouTube au cea mai puternică legătură cu vizibilitatea AI (corelații 0,66–0,74, nu cauzalitate).</li>'
+  + '<li>Princeton, KDD 2024: optimizarea GEO a conținutului a crescut vizibilitatea cu până la 40%, în condiții experimentale.</li></ul>'
+  + '<a href="/resurse/#vizibilitate-ai" data-clic="viz_ai_vezi_mai_multe" style="display:inline-block;padding:10px 16px;border:1px solid #c9a24b;border-radius:6px;color:#c9a24b;font-weight:700;text-decoration:none">Vezi mai multe →</a></section>';
+
 /* LASTMOD: use the same deployed sitemap asset; never synthesize timestamps. */
 export async function onRequest(context) {
   let response = await serveExistingPage(context);
@@ -1149,6 +1161,12 @@ export async function onRequest(context) {
     .on('head', {element(el){el.append('<style id="aiv-edge-spacing">#aiv-edge-badge + main > .hero:first-child, #aiv-edge-badge + main > section.hero:first-child{padding-top:12px!important;align-items:flex-start!important} #aiv-edge-badge{box-sizing:border-box}</style>',{html:true});}})
     .on('body > main', {element(el){if(!inserted){inserted=true;el.before(badge,{html:true});}}})
     .on('body', {element(el){el.onEndTag(end=>{if(!inserted)end.before(badge,{html:true});});}});
+  if (VIZ_AI_PATHS(badgePath)) {
+    let vizDone = false;
+    badgeRewriter.on('#aiv-viz-ai', {element(el){el.remove();}})
+      .on('footer', {element(el){if(!vizDone){vizDone=true;el.before(VIZ_AI_BLOCK,{html:true});}}})
+      .on('body', {element(el){el.onEndTag(end=>{if(!vizDone){vizDone=true;end.before(VIZ_AI_BLOCK,{html:true});}});}});
+  }
   response = badgeRewriter.transform(response);
   try {
     const url = new URL(context.request.url);

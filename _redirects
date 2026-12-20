@@ -36,8 +36,12 @@
 /oferta/                       /#oferta                301
 /pentru-cine/*                 /use-cases/             301
 /pentru-cine                   /use-cases/             301
-/resurse/*                     /blog/                  301
-/resurse                       /blog/                  301
+/resurse/ghiduri/*             /blog/                  301
+/resurse/semnale/*             /blog/                  301
+/resurse/index                 /blog/                  301
+/resurse/AiVenture_Manual_217_Semnale_OFF-PAGE_SESSION_0002H.pdf  /blog/  301
+/resurse/AiVenture_Manual_252_Semnale_ON-SITE_SESSION_0002H.pdf  /blog/  301
+/resurse/AiVenture_Manual_ON-PAGE_HOME_MONEY_PAGES_SESSION_0002H.pdf  /blog/  301
 /politica-confidentialitate/   /legal/                 301
 /politica-confidentialitate    /legal/                 301
 /cookies/                      /legal/                 301
