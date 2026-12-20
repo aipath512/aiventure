@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.43 (2026-12-20): /geo/ închis (301 → /servicii-geo/); meniul „GEO Educativ” → „Ghid GEO: întrebări și răspunsuri” (/intrebari/geo/); EN: „What is GEO?” scos din meniu (rămâne „GEO guide”).
 // v1.42 (2026-12-20): geo și hasMap descriu sediul (Organization.location → Place).
 // v1.41 (2026-12-20): bloc „Ce face o firmă vizibilă în AI?” (semnale externe vs SEO/AEO/GEO/AI Signals, 3 studii, „Vezi mai multe” → /resurse/) pe homepage și pe paginile de servicii RO.
 // v1.40 (2026-12-20): Organization.url = https://aiventure.ro/ (o singură identitate; 5thelement.ai rămâne în sameAs); dateModified al nodului WebPage = lastmod din sitemap.xml (SSOT), adăugat și unde lipsea.
@@ -471,7 +472,7 @@ const SITE_CSS = `<style>
 </style>`;
 const BASE_CSS = `<style>*{box-sizing:border-box}body{margin:0;background:#090b10;color:#f5f5f5;font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:820px;margin:auto;padding:26px 18px 80px}a{color:#e7c86e;text-decoration:none}h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:20px 0 12px}h2{margin-top:40px;line-height:1.2}</style>`;
 
-const NAV = [["/", "Acasă"], ["/produse/", "Produse"], ["/servicii/", "Servicii"], ["/geo/", "GEO"], ["/blog/", "Blog"], ["/contact/", "Contact"]];
+const NAV = [["/", "Acasă"], ["/produse/", "Produse"], ["/servicii/", "Servicii"], ["/servicii-geo/", "GEO"], ["/blog/", "Blog"], ["/contact/", "Contact"]];
 // Header unic: aceeași identitate vizuală și aceleași acțiuni ca pe homepage.
 // Stilurile sunt încapsulate pentru a nu schimba tipografia și layoutul paginilor vechi.
 const GLOBAL_HEADER_CSS = `<style id="aiv-global-header-style">
@@ -547,7 +548,7 @@ body.aiv-nav-locked{overflow:hidden}
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
     {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["SEO Educativ","/seo/"],["Servicii SEO","/seo/"]]},
-    {title:"GEO · AI Search",href:"/geo/",group:"Motoare & AI Search",links:[["GEO Educativ","/geo/"],["Servicii SEO pentru AI","/servicii-geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
+    {title:"GEO · AI Search",href:"/servicii-geo/",group:"Motoare & AI Search",links:[["Ghid GEO: întrebări și răspunsuri","/intrebari/geo/"],["Servicii SEO pentru AI","/servicii-geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
     {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["AEO Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["AIO Educativ","/aio/"],["Servicii AIO","/aio/"]]},
@@ -568,7 +569,7 @@ const GLOBAL_RESOURCES = [
   ["/intentii/","Intenții și cuvinte-cheie"],["/blog/","Blog"],["/contact/","Contact"]
 ];
 // 2026-12-13: meniu propriu pentru paginile în engleză (doar pagini EN existente)
-const EN_MENU = [["What is GEO?","/en/geo/"],["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Solutions: the AI maturity ladder","/en/solutions/"],["Products","/en/products/"],["SEO · AEO · AIO","/en/aio/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română — Romanian site","/"]];
+const EN_MENU = [["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Solutions: the AI maturity ladder","/en/solutions/"],["Products","/en/products/"],["SEO · AEO · AIO","/en/aio/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română — Romanian site","/"]];
 const FR_MENU = [["Accueil","/fr/"],["Demander un audit de visibilité","/fr/audit/"],["Blog","/fr/blog/"],["Études de cas","/fr/etudes-de-cas/"],["Preuve OBS-002","/fr/preuves/OBS-002/"],["Expérience EXP-GEO-0001","/fr/preuves/EXP-GEO-0001/"],["English site","/en/"],["Română — site roumain","/"]];
 const renderMenu = (lang="ro") => lang==="fr" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-fr"><div class="aiv-nav-resources"><strong>AiVenture · Français</strong><div>${FR_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : lang==="en" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-en"><div class="aiv-nav-resources"><strong>AiVenture · English</strong><div>${EN_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
 <section class="aiv-nav-branch aiv-nav-${g.id}">
