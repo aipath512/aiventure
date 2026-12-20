@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.42 (2026-12-20): geo și hasMap descriu sediul (Organization.location → Place).
 // v1.41 (2026-12-20): bloc „Ce face o firmă vizibilă în AI?” (semnale externe vs SEO/AEO/GEO/AI Signals, 3 studii, „Vezi mai multe” → /resurse/) pe homepage și pe paginile de servicii RO.
 // v1.40 (2026-12-20): Organization.url = https://aiventure.ro/ (o singură identitate; 5thelement.ai rămâne în sameAs); dateModified al nodului WebPage = lastmod din sitemap.xml (SSOT), adăugat și unde lipsea.
 // v1.39 (2026-12-14) · sesiunea 0008H: un singur catalog de ofertă — nodul vechi „#offercatalog” scris de mână în pagini e scos, trimiterile spre el duc la pricing-catalog.json#catalog.
@@ -704,8 +705,11 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
-    geo: { "@type": "GeoCoordinates", latitude: (s.geo || {}).latitudine || 44.531287, longitude: (s.geo || {}).longitudine || 26.101059 },
-    hasMap: p.google_business || GBP_URL,
+    location: {
+      "@type": "Place",
+      geo: { "@type": "GeoCoordinates", latitude: (s.geo || {}).latitudine || 44.531287, longitude: (s.geo || {}).longitudine || 26.101059 },
+      hasMap: p.google_business || GBP_URL
+    },
     sameAs: [...new Set([p.linkedin_firma, p.linkedin_firma_adresa, p.linkedin_firma_2, p.linkedin_showcase, p.linkedin_showcase_2, p.google_business || GBP_URL, p.crunchbase, p.facebook, p.x, p.youtube, p.medium, p.reddit,
       ...(((I.referinte || {}).directoare) || []).filter(d => d && d.url && d.stare === "live").map(d => d.url_firma || d.url),
       "https://5thelement.ai/", SITE + "/"].filter(Boolean))] };
