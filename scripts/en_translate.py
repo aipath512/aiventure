@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paginile în engleză traduse din cele românești — AiVenture (v1.0 · 2026-12-13).
+"""Paginile în engleză traduse din cele românești — AiVenture (v1.1 · 2026-12-20: linkuri relative, date JSON și scripturi traduse).
 Ia pagina românească, înlocuiește fiecare text vizibil cu traducerea din data/en-pages.json (dicționar RO → EN),
 mută linkurile interne pe paginile EN existente, pune lang="en", canonical, hreflang ro↔en și un JSON-LD în engleză.
 Un text nou din pagina românească, care nu e încă în dicționar, rămâne în română până se adaugă traducerea.
@@ -12,6 +12,36 @@ SITE = 'https://aiventure.ro'
 D = json.loads((ROOT / 'data/en-pages.json').read_text())
 # descrieri scurtate (≤ 158 caractere) pentru meta description / og / twitter, când traducerea completă e prea lungă
 SHORT = json.loads((ROOT / 'data/en-descriptions-short.json').read_text())
+# v1.1 (20.12.2026): înlocuiri în scripturile inline ale unor pagini (etichete afișate de JavaScript), pe pagina EN
+_SF = ROOT / 'data/en-scripts.json'
+SCRIPTS = json.loads(_SF.read_text()) if _SF.exists() else {}
+# câmpuri din datele JSON ale paginii care sunt folosite de cod (filtre), nu doar afișate: rămân în română, cu o copie _en pentru afișare
+KEEP_FIELDS = {'id', 'url', 'brand', 'firma', 'cui', 'motoare', 'f', 'data_colectarii', 'pret_public', 'tip', 'care'}
+
+
+def tr_data(o, key=None):
+    if isinstance(o, dict):
+        out = {}
+        for k, v in o.items():
+            if k in KEEP_FIELDS:
+                out[k] = v
+                if k in ('pret_public', 'tip') and isinstance(v, str):
+                    out[k + '_en'] = D.get(norm(v), v)
+            else:
+                out[k] = tr_data(v, k)
+        return out
+    if isinstance(o, list):
+        return [tr_data(x, key) for x in o]
+    if isinstance(o, str):
+        return D.get(norm(o), o)
+    return o
+
+
+def rel(h, ro):
+    """Linkurile relative (fișierele paginii românești: article.txt, raport.pdf, .ots…) trimit la folderul paginii RO."""
+    if not h or h.startswith(('/', '#', '?', 'http:', 'https:', 'mailto:', 'tel:', 'data:', 'javascript:', '{', '$', "'")):
+        return h
+    return '/' + (ro + '/' if ro else '') + h
 PAGES = {  # pagina RO → pagina EN
     'geo': 'en/geo', 'seo': 'en/seo', 'aeo': 'en/aeo', 'aio': 'en/aio',
     'produse': 'en/products', 'produse/3webobs': 'en/products/3webobs', 'produse/ai-lens': 'en/products/ai-lens',
@@ -119,7 +149,10 @@ def build(ro, en):
         if tag.name == 'meta' and tag.get('content') in SHORT and (tag.get('name') in ('description', 'twitter:description') or tag.get('property') == 'og:description'):
             tag['content'] = SHORT[tag['content']]
         if tag.name == 'a' and tag.get('href'):
-            tag['href'] = link(tag['href'])
+            tag['href'] = link(rel(tag['href'], ro))
+        for a in ('src', 'href'):
+            if tag.name in ('img', 'source', 'link', 'iframe') and isinstance(tag.get(a), str):
+                tag[a] = rel(tag[a], ro)
     # pe paginile EN prețurile sunt deja în euro: scoatem comutatorul LEI / EURO și legătura prețurilor cu el
     for v in s.select('#valuta'):
         v.decompose()
@@ -141,6 +174,11 @@ def build(ro, en):
         l = s.new_tag('link', rel='alternate', hreflang=lang, href=url); can.insert_after(l)
     if not ro:  # prima pagină are și versiunea franceză
         l = s.new_tag('link', rel='alternate', hreflang='fr', href=f'{SITE}/fr/'); can.insert_after(l)
+    for sc in s.find_all('script', type='application/json'):
+        try:
+            sc.string = json.dumps(tr_data(json.loads(sc.string or '')), ensure_ascii=False, indent=1)
+        except ValueError:
+            pass
     for sc in s.find_all('script', type='application/ld+json'):
         sc.decompose()
     title = norm(s.title.string) if s.title and s.title.string else 'AiVenture'
@@ -152,6 +190,8 @@ def build(ro, en):
     out = ROOT / en / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     html_out = str(s).replace('<!DOCTYPE html>', '', 1).lstrip()
+    for a, b in SCRIPTS.get(en, []):
+        html_out = html_out.replace(a, b)
     # scripturi inline: textele vizibile și un meniu care poate lipsi pe paginile EN (antetul e pus de middleware)
     for a, b in (("menu.addEventListener('click'", "if(menu)menu.addEventListener('click'"),
                  ("panel.querySelectorAll('a').forEach(", "if(panel)panel.querySelectorAll('a').forEach("),

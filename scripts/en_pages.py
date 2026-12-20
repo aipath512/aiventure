@@ -27,7 +27,7 @@ EN = {
  'GEO-06': ('Company identity in external sources', 'Checks and, where authorised access exists, corrects how your company is represented in external public sources.', 'inventory of external sources, contradictions found, corrections made'),
  'GEO-08': ('Monitoring visibility in AI engines', 'Periodically measures how your visibility, mentions, citations and representation in AI answers evolve. It can start right after the initial measurement.', 'time series, comparative reports, alerts and deviations from objectives'),
  'GEO-10': ('Monthly GEO management and optimisation', 'Turns monitoring findings into corrective actions for visibility in AI answers (mentions, citations, semantic GEO optimisation). No separate SEO component.', 'actions carried out, change log, re-measurement requests'),
- 'GEO-11': ('Integrated SEO + GEO optimisation', 'Everything in the monthly GEO service, plus SEO: Google Search Console with authorised access, analysis of Google searches and an integrated Google + AI strategy.', 'integrated SEO–GEO plan and actions, re-measurement of results'),
+ 'GEO-11': ('Integrated SEO + GEO optimisation', 'Everything in the monthly GEO service, plus SEO: official Google data with authorised access, analysis of Google searches and an integrated Google + AI strategy.', 'integrated SEO–GEO plan and actions, re-measurement of results'),
 }
 PHASES = {'F0': 'Check for free', 'F1': 'Measure', 'F2': 'Diagnose', 'F3': 'Plan', 'F4': 'Optimise', 'F5': 'Re-measure', 'F6': 'Fine-tune continuously'}
 VAT = '* Prices exclude VAT.'
@@ -142,7 +142,7 @@ def services():
 <h2 id="services">Services and prices</h2>
 <div class="en-cards">{''.join(cards)}</div>
 <p class="en-vat">{e(VAT)}</p>
-<p class="en-vat">** Google Search, AI Overviews, AI Mode and Copilot are measured with official Google and Microsoft data, with the client's authorised access to Search Console and Bing Webmaster Tools. ChatGPT, Claude, Perplexity and Gemini are measured with AiVenture tests: the same questions, 3 times on each engine. A channel without authorised access is reported as “not authorised”, not as “zero”.</p>
+<p class="en-vat">** Google Search, AI Overviews, AI Mode and Copilot are measured with official Google and Microsoft data, with the client's authorised access. ChatGPT, Claude, Perplexity and Gemini are measured with AiVenture tests: the same questions, 3 times on each engine. A channel without authorised access is reported as “not authorised”, not as “zero”.</p>
 <h2>How we work</h2>
 <ol><li><b>Measure</b> — the same customer questions in several AI engines, before any change.</li>
 <li><b>Diagnose</b> — technical, content and identity causes, and what competitors do better.</li>

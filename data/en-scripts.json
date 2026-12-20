@@ -1,0 +1,160 @@
+{
+ "en/geo-services/geo-barometer": [
+  [
+   "if(this.value!=='ro'){alert('Versiunea în această limbă este în pregătire. Disponibil acum: română.');this.value='ro'}",
+   "if(this.value==='ro')location.assign('/servicii-geo/barometrul-geo/');else if(this.value==='fr')location.assign('/fr/')"
+  ],
+  [
+   "return'Gratuit'",
+   "return'Free'"
+  ],
+  [
+   "toLocaleString('ro-RO')+' lei'",
+   "toLocaleString('en-GB')+' lei'"
+  ],
+  [
+   "Math.round(l/R).toLocaleString('ro-RO')+' €'",
+   "'€'+Math.round(l/R).toLocaleString('en-GB')"
+  ],
+  [
+   "'+esc(p.tip)+'</span>",
+   "'+esc(p.tip_en||p.tip)+'</span>"
+  ],
+  [
+   "autorul barometrului</span>",
+   "author of the barometer</span>"
+  ],
+  [
+   "'din '+esc(p.fondat)",
+   "'since '+esc(p.fondat)"
+  ],
+  [
+   "' servicii':''",
+   "' services':''"
+  ],
+  [
+   "'CUI '+esc(p.cui)",
+   "'company no. '+esc(p.cui)"
+  ],
+  [
+   "<div class=\"price\">Intrare: <b>",
+   "<div class=\"price\">Entry: <b>"
+  ],
+  [
+   "<strong>Abonament:</strong>",
+   "<strong>Subscription:</strong>"
+  ],
+  [
+   "<strong>Motoare AI ('",
+   "<strong>AI engines ('"
+  ],
+  [
+   "<strong>Preț public:</strong> '+esc(p.pret_public)+' · <strong>TVA:</strong>",
+   "<strong>Public price:</strong> '+esc(p.pret_public_en||p.pret_public)+' · <strong>VAT:</strong>"
+  ],
+  [
+   "target=\"_blank\">Sursa · citită la '",
+   "target=\"_blank\">Source · read on '"
+  ],
+  [
+   "['audit','Audit / verificare'],['monitorizare','Monitorizare'],['concurenta','Analiză concurență'],['tehnic','Implementare tehnică'],['continut','Conținut'],['entitate','Surse externe / entitate'],['strategie','Strategie'],['trafic_ai','Măsurare trafic din AI']",
+   "['audit','Audit / check'],['monitorizare','Monitoring'],['concurenta','Competitor analysis'],['tehnic','Technical implementation'],['continut','Content'],['entitate','External sources / entity'],['strategie','Strategy'],['trafic_ai','AI traffic measurement']"
+  ],
+  [
+   "<th>Funcționalitate</th>",
+   "<th>Feature</th>"
+  ],
+  [
+   "<tr><td>Nr. motoare AI</td>",
+   "<tr><td>No. of AI engines</td>"
+  ],
+  [
+   "<tr><td>Motoare AI citate</td>",
+   "<tr><td>AI engines cited</td>"
+  ],
+  [
+   "<tr><td>Preț public</td>'+P.map(function(p){return'<td class=\"c\">'+esc(p.pret_public)",
+   "<tr><td>Public price</td>'+P.map(function(p){return'<td class=\"c\">'+esc(p.pret_public_en||p.pret_public)"
+  ],
+  [
+   "'1 · Servicii cu preț public'",
+   "'1 · Services with a public price'"
+  ],
+  [
+   "'2 · Volum declarat lângă preț'",
+   "'2 · Volume stated next to the price'"
+  ],
+  [
+   "'3 · Servicii comandabile separat'",
+   "'3 · Services orderable separately'"
+  ],
+  [
+   "'4 · Durata minimă a contractului'",
+   "'4 · Minimum contract duration'"
+  ],
+  [
+   "'5 · Măsurare ÎNAINTE / DUPĂ'",
+   "'5 · BEFORE / AFTER measurement'"
+  ],
+  [
+   "'6 · Dovezi de integritate'",
+   "'6 · Integrity evidence'"
+  ],
+  [
+   "'7 · Câte din cele 8 AI-uri'",
+   "'7 · How many of the 8 AIs'"
+  ],
+  [
+   "'8 · Intervenție la edge, fără cod'",
+   "'8 · Edge intervention, no code'"
+  ],
+  [
+   "'9 · Automatizare declarată pe serviciu'",
+   "'9 · Automation declared per service'"
+  ],
+  [
+   "'10 · Rezultate publicate'",
+   "'10 · Published results'"
+  ],
+  [
+   "'11 · Catalog de prețuri JSON'",
+   "'11 · JSON price catalogue'"
+  ],
+  [
+   "'12 · Raport gratuit lunar'",
+   "'12 · Free monthly report'"
+  ],
+  [
+   "'13 · Trafic AI față de rețele sociale'",
+   "'13 · AI traffic versus social networks'"
+  ],
+  [
+   "'14 · Statistici YouTube / TikTok în raport'",
+   "'14 · YouTube / TikTok statistics in the report'"
+  ],
+  [
+   "esc(v||'nedeclarată')",
+   "esc(v||'not stated')"
+  ],
+  [
+   "<th>Furnizor</th>",
+   "<th>Provider</th>"
+  ],
+  [
+   "' motor':' motoare'",
+   "' engine':' engines'"
+  ],
+  [
+   "money(v)+'/lună'",
+   "money(v)+'/month'"
+  ],
+  [
+   "(esc(p.firma)||'de identificat')",
+   "(esc(p.firma)||'to be identified')"
+  ],
+  [
+   "<td>în colectare (FirmsFinder)</td>",
+   "<td>being collected (FirmsFinder)</td>"
+  ]
+ ]
+}

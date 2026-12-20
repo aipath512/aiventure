@@ -36,6 +36,12 @@ for f in sorted(ROOT.rglob('*.html')):
     if can and can.group(1).split('?')[0].rstrip('/') != url.rstrip('/'):
         continue
     urls.append((url, old.get(url, today)))
+# 20.12.2026: pagini publice servite de Workers / middleware, fără fișier .html în repo (indexabile, verificate live)
+EXTRA = ['/dictionar/', '/glosar/', '/legal/eu-ai-act/']
+have = {u for u, _ in urls}
+for pth in EXTRA:
+    if SITE + pth not in have:
+        urls.append((SITE + pth, old.get(SITE + pth, today)))
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, lm in urls:
     out += ['<url>', f'<loc>{u}</loc>', f'<lastmod>{lm}</lastmod>', '</url>']
