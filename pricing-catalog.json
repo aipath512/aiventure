@@ -4,23 +4,23 @@
   "@id": "https://aiventure.ro/pricing-catalog.json#catalog",
   "name": "Tarifar comercial oficial AiVenture",
   "url": "https://aiventure.ro/produse/",
-  "description": "Catalog oficial de produse și servicii AiVenture — sursa unică a prețurilor pe aiventure.ro. Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; afișarea în euro folosește 1 € = 5,2 lei, rotunjit la euro întreg. Serviciile GEO (GEO-01…GEO-11) vin din registrul servicii-geo.json. Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.",
+  "description": "Catalog oficial de produse și servicii AiVenture. Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; afișarea în euro folosește 1 € = 5,2 lei, rotunjit la euro întreg. Serviciile fără preț fix sunt marcate „la ofertă”.",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Offer",
-        "name": "Verificare vizibilitate AI",
-        "url": "https://aiventure.ro/audit/",
+        "name": "Verificare gratuită a vizibilității în Google și AI",
+        "url": "https://aiventure.ro/servicii-geo/geo-00/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
-        "description": "Verificare gratuită, fără card, un test pe zi pentru fiecare site. Analizăm cum apare firma în Google și în răspunsurile AI, identificăm întrebările clienților la care site-ul nu răspunde și recomandăm acțiuni prioritizate. Rezultatul apare imediat pe ecran; raportul complet se trimite pe e-mail, dacă vizitatorul lasă adresa.",
+        "description": "Verificare gratuită, pe baza adresei site-ului, a semnalelor pe care Google și asistenții AI le pot citi despre o firmă. Rezultatul apare imediat pe ecran; interpretarea se poate trimite pe e-mail.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Service",
-          "name": "Verificare vizibilitate AI",
+          "name": "Verificare gratuită a vizibilității în Google și AI",
           "identifier": "GEO-00",
           "@id": "https://aiventure.ro/servicii-geo/#service-geo-00"
         },
@@ -31,12 +31,7 @@
           "price": 0,
           "priceCurrency": "RON",
           "valueAddedTaxIncluded": false,
-          "unitText": "per test"
-        },
-        "eligibleQuantity": {
-          "@type": "QuantitativeValue",
-          "value": 1,
-          "unitText": "test pe zi per site"
+          "unitText": "per verificare"
         },
         "@id": "https://aiventure.ro/#offer-verificare-vizibilitate-ai"
       }

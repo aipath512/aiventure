@@ -209,7 +209,7 @@ def page_issues(d, html, fix=False):
     return err, html
 
 PCAT = ROOT / 'pricing-catalog.json'
-PCAT_DESC = 'Catalog oficial de produse și servicii AiVenture — sursa unică a prețurilor pe aiventure.ro. Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; afișarea în euro folosește 1 € = 5,2 lei, rotunjit la euro întreg. Serviciile GEO (GEO-01…GEO-11) vin din registrul servicii-geo.json. Prețurile personalizate sunt marcate la ofertă, fără sumă inventată.'
+PCAT_DESC = 'Catalog oficial de produse și servicii AiVenture. Toate prețurile sunt în lei (RON), fără TVA, rotunjite la leu întreg; afișarea în euro folosește 1 € = 5,2 lei, rotunjit la euro întreg. Serviciile fără preț fix sunt marcate „la ofertă”.'
 
 def pcat_items(d):
     """v1.2.1 — serviciile GEO comerciale în tarifarul oficial, cu aceleași date ca pe /servicii-geo/ (vânzătorul după convenția tarifarului)."""
@@ -224,7 +224,7 @@ def pcat_items(d):
 
 def pcat_issues(d, fix=False):
     cat = json.loads(PCAT.read_text())
-    keep = [x for x in cat['itemListElement'] if not x['item'].get('url', '').startswith('https://aiventure.ro/servicii-geo/')]
+    keep = [x for x in cat['itemListElement'] if not x['item'].get('url', '').startswith('https://aiventure.ro/servicii-geo/') or x['item'].get('itemOffered', {}).get('identifier') == 'GEO-00']  # GEO-00 rămâne în tarifar, cu adresa paginii sale
     want = keep + [{"@type": "ListItem", "item": o} for o in pcat_items(d)]
     for i, x in enumerate(want, 1): x['position'] = i
     if cat['itemListElement'] != want or cat.get('description') != PCAT_DESC:
