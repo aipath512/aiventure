@@ -4,6 +4,8 @@
  *  Fiecare fapt are dovadă; ce nu se poate verifica rămâne NV în pagină, nu 0.
  *  v0.3 (2026-12-21): paginile mari se analizează parțial (primii 1,5 MB), nu se mai resping; redirecționarea
  *  domeniu ↔ www este acceptată; firma paginii = organizația de pe același domeniu.
+ *  v0.4 (2026-12-21): o reîncercare la 429/5xx temporare; prima pagină poate redirecționa spre domeniul nou al firmei
+ *  (ex. firma.ro → firma.com), iar scanarea continuă pe domeniul final.
  */
 const MAX_PAGES = 5;
 const MAX_BYTES = 1500000; // peste limită: se analizează doar începutul paginii (truncated), nu se respinge
@@ -44,18 +46,24 @@ async function readCapped(response) {
   for (const chunk of chunks) { bytes.set(chunk, at); at += chunk.byteLength; }
   return new TextDecoder().decode(bytes);
 }
-async function fetchPage(url, { accept = 'text/html,application/xhtml+xml', html = true } = {}) {
+const RETRY = [429, 500, 502, 503, 504, 520, 521, 522, 523, 524];
+async function fetchPage(url, { accept = 'text/html,application/xhtml+xml', html = true, crossDomain = false } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     let current = url;
-    for (let redirects = 0; redirects <= 2; redirects++) {
+    let retried = false;
+    for (let redirects = 0; redirects <= 3; redirects++) {
       const t0 = Date.now();
-      const response = await fetch(current, { redirect: 'manual', signal: controller.signal, headers: { 'Accept': accept, 'User-Agent': 'AiVenture-3WEBOBS/1.0 (+https://aiventure.ro/three-webs/)' } });
+      let response = await fetch(current, { redirect: 'manual', signal: controller.signal, headers: { 'Accept': accept, 'User-Agent': 'AiVenture-3WEBOBS/1.0 (+https://aiventure.ro/three-webs/)' } });
+      if (RETRY.includes(response.status) && !retried) {
+        retried = true; await new Promise(r => setTimeout(r, 1200)); redirects--;
+        continue;
+      }
       const ttfbMs = Date.now() - t0;
       if ([301, 302, 303, 307, 308].includes(response.status)) {
         const next = safeUrl(response.headers.get('location') || '', current);
-        if (!next || bareHost(next.hostname) !== bareHost(url.hostname)) throw new Error('Redirecționare în afara domeniului');
+        if (!next || (!crossDomain && bareHost(next.hostname) !== bareHost(url.hostname))) throw new Error('Redirecționare în afara domeniului');
         current = next;
         continue;
       }
@@ -239,18 +247,22 @@ export async function onRequestPost({ request }) {
   const initial = safeUrl(String(data?.url || '').trim());
   if (!initial) return json({ error: 'Introdu un URL public HTTP(S) valid, fără IP privat sau port personalizat.' }, 400);
   const start = Date.now();
-  const sitePromise = siteFacts(initial.origin, initial.href);
   const queue = [initial.href], visited = new Set(), pages = [], errors = [];
+  let siteOrigin = initial.origin, siteHref = initial.href;
   while (queue.length && pages.length < MAX_PAGES && visited.size < MAX_PAGES + 3) {
     const url = queue.shift(); if (visited.has(url)) continue; visited.add(url);
     try {
-      const result = await fetchPage(safeUrl(url));
-      if (bareHost(new URL(result.finalUrl).hostname) !== bareHost(initial.hostname)) throw new Error('Domeniul final diferă');
+      const first = pages.length === 0;
+      const result = await fetchPage(safeUrl(url), { crossDomain: first });
+      const finalU = new URL(result.finalUrl);
+      if (first) { siteOrigin = finalU.origin; siteHref = finalU.href; }
+      else if (bareHost(finalU.hostname) !== bareHost(new URL(siteOrigin).hostname)) throw new Error('Domeniul final diferă');
       pages.push(analyze(result.html, result.finalUrl, result.status, { ttfbMs: result.ttfbMs, lastModified: result.lastModified }));
-      if (pages.length === 1) queue.push(...internalLinks(result.html, result.finalUrl).filter(x => !visited.has(x)));
+      if (first) queue.push(...internalLinks(result.html, result.finalUrl).filter(x => !visited.has(x)));
     } catch (error) { errors.push({ url, reason: String(error.message || error).slice(0, 160) }); }
   }
+  const sitePromise = siteFacts(siteOrigin, siteHref);
   const site = await sitePromise;
-  return json({ product: '3WEBOBS Web X-Ray', version: '0.2', target: initial.origin, scannedAt: new Date().toISOString(), durationMs: Date.now()-start, maxPages: MAX_PAGES, pages, site, errors, limitations: ['Analiză publică, fără acces la Google Search Console', 'AI: evaluare a semnalelor accesibile, nu test real de răspuns ChatGPT', 'A2A: semnale detectate, fără execuție de acțiuni și fără tranzacții', 'Rezultatele sunt indicii tehnice, nu poziții garantate în Google sau AI'] });
+  return json({ product: '3WEBOBS Web X-Ray', version: '0.2', target: siteOrigin, requested: initial.origin, redirected: bareHost(new URL(siteOrigin).hostname) !== bareHost(initial.hostname), scannedAt: new Date().toISOString(), durationMs: Date.now()-start, maxPages: MAX_PAGES, pages, site, errors, limitations: ['Analiză publică, fără acces la Google Search Console', 'AI: evaluare a semnalelor accesibile, nu test real de răspuns ChatGPT', 'A2A: semnale detectate, fără execuție de acțiuni și fără tranzacții', 'Rezultatele sunt indicii tehnice, nu poziții garantate în Google sau AI'] });
 }
 export function onRequestGet() { return json({ error: 'Folosește POST cu JSON {url}.' }, 405); }
