@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.48 (2026-12-21): un singur footer RO (4 coloane: Servicii, Soluții, Resurse, AiVenture), fără dubluri; „Prețuri” → /produse/ peste tot; footerele vechi din pagini scoase (homepage neatins).
 // v1.47 (2026-12-21): meniul RO curățat — 31 de linkuri (7 destinații) → doar linkurile vitale; restul mutate în footer ca „Linkuri rapide”; un singur test gratuit (GEO-00); /audit/ → 301 spre /servicii-geo/geo-00/.
 // v1.46 (2026-12-21): meniul RO — „Servicii AEO” → „Servicii optimizare AEO” (fără coliziune cu AEO vamal = Operator Economic Autorizat).
 // v1.45 (2026-12-21): dateModified din sitemap doar pe nodul paginii curente, nu și pe paginile externe citate (citation) fără @id.
@@ -561,9 +562,16 @@ const GLOBAL_MENU = [
 ];
 // v1.47: în meniu rămân doar linkurile vitale; restul sunt în footer (QUICK_LINKS).
 const GLOBAL_RESOURCES = [["/produse/","Prețuri"],["/studii-de-caz/","Studii de caz"],["/contact/","Contact"]];
-const QUICK_LINKS = [["/intrebari/geo/","Ghid GEO"],["/blog/","Blog"],["/faq/","FAQ"],["/dovezi/","Dovezi"],["/presa/","Presă"],["/echipa/","Echipa"],["/despre/","Despre"],["/viziune/","Viziune"],["/arhitectura/","Arhitectură"],["/exemple/","Exemple"],["/intentii/","Intenții și cuvinte-cheie"],["/eu-ai-act-ready/","EU AI Act"],["/three-webs/","3 Webs"],["/autor/dan-ionescu/","Autor"],["/presa/#profiluri","Trust &amp; Authority"],["/legal/","Informații legale"]];
-const QUICK_BLOCK = `<nav class="aiv-quick" aria-label="Linkuri rapide"><strong>Linkuri rapide</strong>${QUICK_LINKS.map(([u,l])=>`<a href="${u}">${l}</a>`).join("")}</nav>`;
-const QUICK_CSS = `<style id="aiv-quick-css">.aiv-quick{max-width:1100px;margin:28px auto 0;padding:18px;border-top:1px solid #292d36;font-size:13px;line-height:2;text-align:center;color:#9298a4}.aiv-quick strong{display:block;margin-bottom:4px;color:#c7cbd3;font-weight:600}.aiv-quick a{color:#9298a4;margin:0 8px;white-space:nowrap}.aiv-quick a:hover{color:#fff}body.light .aiv-quick a{color:#4b5160}body.light .aiv-quick strong{color:#20232a}</style>`;
+// v1.48: un singur footer pentru toate paginile RO (fără dubluri); înlocuiește footerele vechi scrise în pagini.
+const FOOTER_COLS = [
+  ["Servicii",[["/servicii-geo/","GEO · AI Search"],["/seo/","SEO · Google"],["/aeo/","AEO · Answer Engine Optimization"],["/aio/","AIO · AI Optimization"],["/wao/","WAO™ · Agenți pe web"],["https://firmsfinder.eu/","FirmsFinder"],["/servicii/","Toate serviciile"],["/produse/","Prețuri"],["/servicii-geo/geo-00/","Test gratuit"]]],
+  ["Soluții",[["/solutii/ai-lens/","AI LENS"],["/solutii/ai-audit/","AI AUDIT"],["/solutii/ai-edge/","AI EDGE"],["/solutii/agent-ready/","AGENT READY"],["/solutii/a2a/","A2A READY"],["/niveluri/","Nivelurile AI"],["/use-cases/","Pentru cine"],["/standard/","Standard"]]],
+  ["Resurse",[["/intrebari/geo/","Ghid GEO"],["/intrebari/","Banca de întrebări"],["/servicii-geo/barometrul-geo/","Barometrul GEO"],["/studii-de-caz/","Studii de caz"],["/exemple/","Exemple"],["/exemplu-ecbtax/","Exemplu ECBTAX"],["/rezultate/","Rezultate"],["/dovezi/","Dovezi"],["/blog/","Blog"],["/faq/","FAQ"],["/intentii/","Intenții și cuvinte-cheie"]]],
+  ["AiVenture",[["/despre/","Despre"],["/echipa/","Echipa"],["/viziune/","Viziune"],["/cum/","Cum funcționează"],["/de-ce-ai/","De ce AI?"],["/de-ce-acum/","De ce acum?"],["/arhitectura/","Arhitectură"],["/tehnologie/","Tehnologie"],["/three-webs/","3 Webs"],["/eu-ai-act-ready/","EU AI Act"],["/presa/","Presă"],["/autor/dan-ionescu/","Autor"],["/presa/#profiluri","Trust &amp; Authority"],["/contact/","Contact"],["/legal/","Informații legale"]]]
+];
+const SITE_FOOTER_CSS = `<style id="aiv-site-footer-css">.aiv-site-footer{border-top:1px solid #292d36;margin-top:48px;padding:32px 20px 22px;color:#9298a4;font-size:13.5px;line-height:1.5}.aiv-site-footer .aiv-sf-in{max-width:1100px;margin:0 auto}.aiv-site-footer .aiv-sf-tag{margin:0 0 22px;color:#c7cbd3;max-width:640px}.aiv-site-footer .aiv-sf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.aiv-site-footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d4af37}.aiv-site-footer .aiv-sf-grid a{display:block;color:#9298a4;text-decoration:none;padding:3px 0}.aiv-site-footer a:hover{color:#fff}.aiv-site-footer .aiv-sf-base{margin-top:26px;padding-top:16px;border-top:1px solid #292d36;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:12.5px}.aiv-site-footer .aiv-sf-base a{color:#9298a4}@media(max-width:860px){.aiv-site-footer .aiv-sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.aiv-site-footer .aiv-sf-grid{grid-template-columns:1fr}}body.light .aiv-site-footer,body.light .aiv-site-footer a{color:#4b5160}body.light .aiv-site-footer .aiv-sf-tag{color:#20232a}body.light .aiv-site-footer a:hover{color:#000}</style>`;
+const SITE_FOOTER = `<footer class="aiv-site-footer" data-aiv-footer="v1"><div class="aiv-sf-in"><p class="aiv-sf-tag">Nu trebuie să devii o companie AI. Trebuie să faci compania ta pregătită pentru lumea în care AI-ul o poate descoperi, înțelege, recomanda și utiliza.</p><nav class="aiv-sf-grid" aria-label="Linkuri site">${FOOTER_COLS.map(([h,ls])=>`<div><h4>${h}</h4>${ls.map(([u,l])=>`<a href="${u}">${l}</a>`).join("")}</div>`).join("")}</nav><div class="aiv-sf-base"><span>© 2026 AiVenture S.R.L. · CUI 51415878 · București</span><span><a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp +40 737 123 540</a></span></div></div></footer>`;
+const QUICK_BLOCK = SITE_FOOTER, QUICK_CSS = SITE_FOOTER_CSS;
 // 2026-12-13: meniu propriu pentru paginile în engleză (doar pagini EN existente)
 const EN_MENU = [["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Solutions: the AI maturity ladder","/en/solutions/"],["Products","/en/products/"],["SEO · AEO · AIO","/en/aio/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română — Romanian site","/"]];
 const FR_MENU = [["Accueil","/fr/"],["Demander un audit de visibilité","/fr/audit/"],["Blog","/fr/blog/"],["Études de cas","/fr/etudes-de-cas/"],["Preuve OBS-002","/fr/preuves/OBS-002/"],["Expérience EXP-GEO-0001","/fr/preuves/EXP-GEO-0001/"],["English site","/en/"],["Română — site roumain","/"]];
@@ -597,7 +605,7 @@ const lang=h.querySelector('select');const p=location.pathname;lang.value=p.star
 lang.addEventListener('change',()=>{const alt=document.querySelector('link[rel=alternate][hreflang="'+lang.value+'"]');location.assign(alt?alt.href:(lang.value==='ro'?'/':'/'+lang.value+'/'))});
 }
 })();</script>`;
-const footer = (I, lang="ro") => `<footer class="aiv-ftr">${lang==="ro"?QUICK_CSS+QUICK_BLOCK:""}${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/presa/#profiluri">Trust &amp; Authority</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
+const footer = (I, lang="ro") => lang==="ro" ? SITE_FOOTER_CSS + SITE_FOOTER : `<footer class="aiv-ftr">${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")} · CUI ${esc((I.firma || {}).cui || "51415878")} · <a href="mailto:contact%40aiventure.ro">contact&#64;aiventure.ro</a> · <a href="https://wa.me/40737123540" rel="noopener">WhatsApp</a><br><a href="/produse/">Produse</a><a href="/servicii/">Servicii</a><a href="/blog/">Blog</a><a href="${AUTHOR_PATH}">Autor</a><a href="/presa/#profiluri">Trust &amp; Authority</a><a href="/contact/">Contact</a><a href="/legal/">Informații legale</a></footer>`;
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 // Preserve known calendar dates; publish DateTime only when the time and zone are known.
@@ -1125,11 +1133,12 @@ async function serveExistingPage(context) {
       } })
       .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
   } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
-  const isRO = !path.startsWith("/en/") && !path.startsWith("/fr/");
-  let quickDone = false;
-  if (isRO) rw = rw.on("head", { element(el) { el.append(QUICK_CSS, { html: true }); } })
-    .on("body > footer, footer.aiv-ftr", { element(el) { if (!quickDone) { quickDone = true; el.prepend(QUICK_BLOCK, { html: true }); } } })
-    .on("body", { element(el) { el.onEndTag((end) => { if (!quickDone) { quickDone = true; end.before(QUICK_BLOCK, { html: true }); } }); } });
+  // v1.48: pe paginile RO (fără homepage) footerele vechi de la nivelul body sunt înlocuite cu SITE_FOOTER.
+  const isRO = !path.startsWith("/en/") && !path.startsWith("/fr/") && path !== "/";
+  let footerDone = false;
+  if (isRO) rw = rw.on("head", { element(el) { el.append(SITE_FOOTER_CSS, { html: true }); } })
+    .on("body", { element(el) { el.onEndTag((end) => { if (!footerDone) { footerDone = true; end.before(SITE_FOOTER, { html: true }); } }); } })
+    .on("body > footer", { element(el) { if (!footerDone) { footerDone = true; el.replace(SITE_FOOTER, { html: true }); } else el.remove(); } });
   rw = rw.on("footer", { element(el) { el.append(TRUST_LINK(path.startsWith("/fr/") ? "fr" : path.startsWith("/en/")), { html: true }); } }).on("body", { element(el) { el.append(WIDGET + CURRENCY + (path.startsWith("/en/") ? ASSISTANT_EN : path.startsWith("/fr/") ? ASSISTANT_FR : ASSISTANT) + ((globalHeaderEnabled || path === "/") ? GLOBAL_HEADER_SCRIPT : "") + '<script defer src="/assets/aiventure-assistant-theme.js?v=2e7a644442"></script>', { html: true }); } });
   try {
     if (path === AUTHOR_PATH) {
