@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # istoricul e necesar pentru lastmod real (scripts/sync-lastmod.py)
       - name: Generează paginile /intrebari/<domeniu>/ și sitemap-ul
         id: gen
         run: |
@@ -19,6 +21,7 @@ jobs:
           python3 scripts/en_pages.py
           pip install -q beautifulsoup4 lxml && python3 scripts/en_translate.py
           python3 scripts/sitemap.py
+          python3 scripts/sync-lastmod.py
           git add intrebari en sitemap.xml
           CHANGED=$(git diff --cached --name-only --diff-filter=AM -- 'intrebari/*.html' 'en/*.html' | sed -E 's#index\.html$##' | sed 's#^#https://aiventure.ro/#')
           printf '%s\n' "$CHANGED" > /tmp/urls.txt
