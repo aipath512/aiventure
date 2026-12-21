@@ -217,5 +217,8 @@ def build(ro, en):
 
 if __name__ == '__main__':
     for ro, en in PAGES.items():
+        if not (ROOT / ro / 'index.html' if ro else ROOT / 'index.html').exists():
+            print(en, 'sărit: pagina RO nu mai există (redirecționată)')
+            continue
         left = build(ro, en)
         print(en, 'rămas în română:', len(left), left[:3])
