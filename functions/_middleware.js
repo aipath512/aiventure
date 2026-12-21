@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.53 (2026-12-21): întrebarea „top 30 firme GEO” — adresa corectată (firme-se → firme-de), 301 de la adresa veche.
 // v1.52 (2026-12-21): eticheta comutatorului lei / € e afișată prin CSS (::before), nu ca text — textul paginii nu mai devine „290 leilei”; aspect și eticheta accesibilă neschimbate.
 // v1.51 (2026-12-21): comutatorul lei / € se așază lângă primul preț mai mare decât zero (nu lângă „0 lei”, unde se citea „0 leilei”).
 // v1.50 (2026-12-21): titlurile coloanelor din footer (Servicii, Soluții, Resurse, AiVenture) devin H2 în loc de H4 — fără salt H2 → H4; aspect neschimbat (aceleași reguli CSS, fixate explicit).
@@ -915,6 +916,8 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
 
 // v1.22: redirecționări 301 mutate din _redirects (Pages respectă doar primele 100 de reguli acolo).
 const REDIRECTS_301 = {
+"/intrebari/geo/care-sunt-top-30-firme-se-servicii-de-optimizare-geo-din-romania/": "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/",
+"/intrebari/geo/care-sunt-top-30-firme-se-servicii-de-optimizare-geo-din-romania": "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/",
 "/bot-96/": "/bot96/",
 "/bot-96": "/bot96/",
 "/legal/gdpr-rights": "/legal/#gdpr-rights",
