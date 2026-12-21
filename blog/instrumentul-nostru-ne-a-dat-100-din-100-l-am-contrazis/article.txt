@@ -1,0 +1,36 @@
+<p>Azi am făcut un lucru pe care îl recomand oricărei firme care vinde audituri: ne-am auditat propria pagină. Am trecut pagina GEO-00 — verificarea gratuită AiVenture a ceea ce pot citi Google și asistenții AI despre o firmă — prin propriul nostru motor. Rezultatul: 100/100.</p>
+<h2>De ce nu am acceptat scorul de 100/100?</h2>
+<p>Pentru că, privind în detaliu, doar 19 din cele 28 de criterii GEO fuseseră verificate efectiv. Celelalte 9 nu aveau încă o regulă de calcul: diferențiere, cercetări proprii, studii de caz, metodologie, consecvență factuală, limite și condiții, mențiuni externe, recenzii externe și coerența informațiilor între platforme.</p>
+<p>Sunt tocmai criteriile de încredere și autoritate. Un 100 obținut pe 19 din 28 de criterii (68%) nu înseamnă 100. Înseamnă „știm 68%, restul nu l-am verificat încă”.</p>
+<h2>Ce am mai găsit verificându-ne singuri?</h2>
+<ul><li>Oferta GEO-00 din catalogul nostru de prețuri trimitea la o adresă veche, redirecționată, cu o descriere diferită de pagina serviciului.</li><li>Descrierea publică a catalogului conținea note interne de lucru, care nu priveau clientul.</li><li>Un raport intern declara 14 din 14 verificări reușite, deși două corecții nu fuseseră încă făcute pe site.</li><li>Criteriul despre accesul roboților verifica doar permisiunea declarată, nu și accesul efectiv.</li></ul>
+<p>Primele trei au fost corectate în aceeași zi. Ultimul ține de motorul de calcul și este în lucru.</p>
+<h2>Care sunt cele 10 reguli ale metodei AiVenture?</h2>
+<p>După peste 25 de ani de sisteme informatice în bănci și companii enterprise, am fixat pentru toată activitatea AiVenture S.R.L. zece reguli de verificare:</p>
+<ol><li><strong>Nu știm nu înseamnă lipsește.</strong> Ce nu s-a verificat se marchează „neverificat”, nu „absent”.</li><li><strong>Niciun scor fără acoperire.</strong> Nota stă mereu lângă câte criterii au fost verificate.</li><li><strong>Nu afirmăm mai mult decât putem dovedi.</strong> Fiecare bifă verde are sursă, dată și dovadă.</li><li><strong>Spunem unde ne-am uitat:</strong> pagina, restul site-ului, sursele externe sau răspunsurile efective ale AI.</li><li><strong>Fiecare treaptă se dovedește separat.</strong> Accesul nu înseamnă citire, citirea nu înseamnă recomandare, recomandarea nu înseamnă client.</li><li><strong>Datele de actualizare sunt reale.</strong></li><li><strong>Pagina spune același lucru oamenilor și mașinilor.</strong></li><li><strong>Clientul vede rezultatul, nu bucătăria.</strong></li><li><strong>ÎNAINTE și DUPĂ se măsoară identic</strong>, cu dată și amprentă verificabilă.</li><li><strong>„Gata” înseamnă verificat pe site</strong>, nu doar trimis.</li></ol>
+<p>Explicația completă a fiecărei reguli este în <a href="/resurse/#metoda-10-reguli">metodologia AiVenture</a>.</p>
+<h2>Ce întrebare contează când primiți un scor de vizibilitate AI?</h2>
+<p>Piața de vizibilitate în AI este plină de scoruri spectaculoase. Întrebarea care contează nu este „cât ați obținut?”, ci „din cât ați verificat?”. Un scor fără acoperire, fără dovezi și fără dată nu poate fi comparat cu nimic — nici cu concurenții, nici cu propria măsurare de peste o lună.</p>
+<p>Prima firmă care trebuie să treacă aceste reguli este chiar AiVenture S.R.L. Abia apoi clienții noștri.</p>
+<p>Vă puteți verifica gratuit site-ul, fără cont și fără obligații, pe pagina <a href="/servicii-geo/geo-00/">GEO-00 · verificarea gratuită a vizibilității în Google și AI</a>.</p>
+<h2>Întrebări frecvente</h2>
+<h3>Ce este GEO-00?</h3>
+<p>GEO-00 este verificarea gratuită AiVenture S.R.L. care arată, pe baza adresei site-ului, ce pot citi Google și asistenții AI despre o firmă, pe 28 de criterii GEO.</p>
+<h3>De ce un scor de 100/100 poate fi înșelător?</h3>
+<p>Pentru că poate fi calculat doar pe o parte din criterii. Un 100 pe 19 din 28 de criterii nu spune nimic despre celelalte 9.</p>
+<h3>Ce înseamnă acoperirea unui scor?</h3>
+<p>Acoperirea arată câte criterii au putut fi verificate efectiv din totalul celor prevăzute. Scorul se citește întotdeauna împreună cu ea.</p>
+<h3>Ce înseamnă „neverificat” (NV)?</h3>
+<p>Înseamnă că verificarea nu s-a făcut sau nu s-a putut finaliza. Nu înseamnă că informația lipsește de pe site.</p>
+<h3>De ce și-a auditat AiVenture propria pagină?</h3>
+<p>Pentru că o metodă de verificare trebuie să treacă întâi pe firma care o aplică, înainte de a fi aplicată clienților.</p>
+<h3>Ce criterii nu sunt încă calculate automat?</h3>
+<p>Nouă criterii legate de încredere și autoritate, printre care recenziile externe, mențiunile independente și studiile de caz. Ele apar ca neverificate până la existența unei reguli și a dovezilor.</p>
+<h3>Garantează un scor mare recomandarea în ChatGPT?</h3>
+<p>Nu. Scorul arată cât de bine pot fi citite informațiile site-ului. Apariția, citarea și recomandarea efectivă în răspunsurile AI se măsoară separat.</p>
+<h3>Cum se compară două măsurători în timp?</h3>
+<p>Cu aceleași întrebări, aceleași motoare AI și același perimetru, cu dată și amprentă SHA-256 la fiecare măsurare.</p>
+<h3>Unde sunt explicate cele 10 reguli?</h3>
+<p>În secțiunea de metodologie a paginii Resurse: aiventure.ro/resurse/#metoda-10-reguli.</p>
+<h3>Cât costă verificarea GEO-00?</h3>
+<p>Verificarea GEO-00 este gratuită, fără cont și fără abonament.</p>

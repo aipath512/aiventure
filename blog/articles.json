@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-02",
+  "updated": "2026-12-21T14:45:00+02:00",
   "articles": [
     {
       "id": "ART-000001",
@@ -649,6 +649,43 @@
           "at": "2026-12-02T09:07:35+02:00",
           "sha256": "5ae84572022c9a80c71d3cc6ce2403e30506333f78dccdad0744afd55c522354",
           "path": "/blog/search-console-masoara-vizibilitatea-in-ai-1-dec-2026/"
+        }
+      ]
+    },
+    {
+      "id": "ART-000041",
+      "title": "Instrumentul nostru ne-a dat 100/100. L-am contrazis.",
+      "seo_title": "Instrumentul nostru ne-a dat 100/100. L-am contrazis. | AiVenture",
+      "description": "AiVenture și-a auditat propria pagină GEO-00: 100/100 pe doar 19 din 28 de criterii. Ce am găsit și cele 10 reguli ale metodei de verificare.",
+      "keywords": [
+        "scor GEO",
+        "acoperire audit",
+        "audit GEO",
+        "vizibilitate AI",
+        "GEO-00",
+        "metodologie audit AI",
+        "ChatGPT",
+        "Google AI"
+      ],
+      "faq": 10,
+      "slug": "instrumentul-nostru-ne-a-dat-100-din-100-l-am-contrazis",
+      "category": "GEO · Vizibilitate AI",
+      "author": "Dan Ionescu",
+      "publisher": "AiVenture S.R.L.",
+      "published": "2026-12-21",
+      "published_at": "2026-12-21T14:45:00+02:00",
+      "version": "1.0",
+      "status": "published",
+      "canonical": "https://aiventure.ro/blog/instrumentul-nostru-ne-a-dat-100-din-100-l-am-contrazis/",
+      "sha256": "0661fb2099148f10d769c4bd733959386c90bfd203b5f91a189d55d540c64b1f",
+      "ots_status": "NOT_SUBMITTED",
+      "source": "claude",
+      "versions": [
+        {
+          "version": "1.0",
+          "at": "2026-12-21T14:45:00+02:00",
+          "sha256": "0661fb2099148f10d769c4bd733959386c90bfd203b5f91a189d55d540c64b1f",
+          "path": "/blog/instrumentul-nostru-ne-a-dat-100-din-100-l-am-contrazis/"
         }
       ]
     }
