@@ -2,12 +2,15 @@
  *  v0.2 (2026-12-20): GEO-00 fără plafon de 50/100 — fapte suplimentare pe pagină (structură, FAQ, cifre, surse,
  *  identitate juridică, autor, sameAs, prospețime, TTFB) și verificări la nivel de site (robots.txt, llms.txt, sitemap.xml).
  *  Fiecare fapt are dovadă; ce nu se poate verifica rămâne NV în pagină, nu 0.
+ *  v0.3 (2026-12-21): paginile mari se analizează parțial (primii 1,5 MB), nu se mai resping; redirecționarea
+ *  domeniu ↔ www este acceptată; firma paginii = organizația de pe același domeniu.
  */
 const MAX_PAGES = 5;
-const MAX_BYTES = 260000;
+const MAX_BYTES = 1500000; // peste limită: se analizează doar începutul paginii (truncated), nu se respinge
 const TIMEOUT_MS = 8500;
 const AI_BOTS = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot'];
 
+const bareHost = h => String(h || '').toLowerCase().replace(/^www\./, '');
 const json = (value, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': 'https://aiventure.ro' } });
 const forbiddenHost = host => {
   const h = host.toLowerCase().replace(/\.$/, '');
@@ -27,15 +30,14 @@ function safeUrl(input, base) {
   return u;
 }
 async function readCapped(response) {
-  if (Number(response.headers.get('content-length') || 0) > MAX_BYTES) throw new Error('Fișier prea mare pentru analiza rapidă');
   const reader = response.body?.getReader();
   if (!reader) throw new Error('Răspuns fără conținut');
   let total = 0; const chunks = [];
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
+    if (total + value.byteLength > MAX_BYTES) { chunks.push(value.slice(0, MAX_BYTES - total)); total = MAX_BYTES; await reader.cancel(); break; }
     total += value.byteLength;
-    if (total > MAX_BYTES) { await reader.cancel(); throw new Error('Limită de 260 KB/fișier'); }
     chunks.push(value);
   }
   const bytes = new Uint8Array(total); let at = 0;
@@ -53,7 +55,7 @@ async function fetchPage(url, { accept = 'text/html,application/xhtml+xml', html
       const ttfbMs = Date.now() - t0;
       if ([301, 302, 303, 307, 308].includes(response.status)) {
         const next = safeUrl(response.headers.get('location') || '', current);
-        if (!next || next.hostname !== url.hostname) throw new Error('Redirecționare în afara domeniului');
+        if (!next || bareHost(next.hostname) !== bareHost(url.hostname)) throw new Error('Redirecționare în afara domeniului');
         current = next;
         continue;
       }
@@ -243,7 +245,7 @@ export async function onRequestPost({ request }) {
     const url = queue.shift(); if (visited.has(url)) continue; visited.add(url);
     try {
       const result = await fetchPage(safeUrl(url));
-      if (new URL(result.finalUrl).hostname !== initial.hostname) throw new Error('Domeniul final diferă');
+      if (bareHost(new URL(result.finalUrl).hostname) !== bareHost(initial.hostname)) throw new Error('Domeniul final diferă');
       pages.push(analyze(result.html, result.finalUrl, result.status, { ttfbMs: result.ttfbMs, lastModified: result.lastModified }));
       if (pages.length === 1) queue.push(...internalLinks(result.html, result.finalUrl).filter(x => !visited.has(x)));
     } catch (error) { errors.push({ url, reason: String(error.message || error).slice(0, 160) }); }
