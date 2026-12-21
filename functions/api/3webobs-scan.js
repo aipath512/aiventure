@@ -103,7 +103,13 @@ function analyze(raw, finalUrl, status, meta = {}) {
   const nodes = ldNodes(parsed.filter(Boolean));
   const types = [...new Set(nodes.flatMap(n => [].concat(n['@type'])).map(String))];
   const orgs = nodes.filter(n => isType(n, /^(?:Organization|LocalBusiness|Corporation|ProfessionalService|.*Business)$/));
-  const org = orgs.find(o => o.name && (o.url || o.address || o.taxID || o.vatID)) || orgs[0] || null;
+  // v0.3 (2026-12-21): firma paginii = organizația de pe același domeniu (url sau @id); altfel cea mai completă.
+  // Înainte se lua prima organizație cu nume + url, adică uneori o sursă citată (ex. Ahrefs ca editor al unui studiu).
+  const host = (() => { try { return new URL(finalUrl).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+  const sameHost = (v) => { try { return !!v && new URL(String(v)).hostname.replace(/^www\./, '') === host; } catch { return false; } };
+  const orgScore = (o) => ['name', 'url', 'logo', 'address', 'telephone', 'email', 'sameAs', 'taxID', 'vatID', 'legalName', 'contactPoint'].filter(k => o[k]).length;
+  const org = orgs.filter(o => sameHost(o.url) || sameHost(o['@id'])).sort((a, b) => orgScore(b) - orgScore(a))[0]
+    || [...orgs].sort((a, b) => orgScore(b) - orgScore(a))[0] || null;
   const orgSameAs = org ? [...new Set([].concat(org.sameAs || []).filter(Boolean))].length : 0;
   const orgFields = org ? ['name', 'url', 'logo', 'address', 'telephone', 'email', 'sameAs', 'taxID', 'vatID', 'legalName', 'contactPoint'].filter(k => org[k]).length : 0;
   const persons = nodes.filter(n => isType(n, /^Person$/));
