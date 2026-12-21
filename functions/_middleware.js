@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.49 (2026-12-21): homepage — footerul vechi înlocuit cu același SITE_FOOTER (cu acordul lui Eli).
 // v1.48 (2026-12-21): un singur footer RO (4 coloane: Servicii, Soluții, Resurse, AiVenture), fără dubluri; „Prețuri” → /produse/ peste tot; footerele vechi din pagini scoase (homepage neatins).
 // v1.47 (2026-12-21): meniul RO curățat — 31 de linkuri (7 destinații) → doar linkurile vitale; restul mutate în footer ca „Linkuri rapide”; un singur test gratuit (GEO-00); /audit/ → 301 spre /servicii-geo/geo-00/.
 // v1.46 (2026-12-21): meniul RO — „Servicii AEO” → „Servicii optimizare AEO” (fără coliziune cu AEO vamal = Operator Economic Autorizat).
@@ -1136,6 +1137,8 @@ async function serveExistingPage(context) {
   // v1.48: pe paginile RO (fără homepage) footerele vechi de la nivelul body sunt înlocuite cu SITE_FOOTER.
   const isRO = !path.startsWith("/en/") && !path.startsWith("/fr/") && path !== "/";
   let footerDone = false;
+  if (path === "/") rw = rw.on("head", { element(el) { el.append(SITE_FOOTER_CSS, { html: true }); } })
+    .on("footer", { element(el) { if (!footerDone) { footerDone = true; el.replace(SITE_FOOTER, { html: true }); } } });
   if (isRO) rw = rw.on("head", { element(el) { el.append(SITE_FOOTER_CSS, { html: true }); } })
     .on("body", { element(el) { el.onEndTag((end) => { if (!footerDone) { footerDone = true; end.before(SITE_FOOTER, { html: true }); } }); } })
     .on("body > footer", { element(el) { if (!footerDone) { footerDone = true; el.replace(SITE_FOOTER, { html: true }); } else el.remove(); } });
