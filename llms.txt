@@ -243,6 +243,7 @@ Sursa: [registrul editorial](https://aiventure.ro/blog/articles.json). Articolel
 - https://aiventure.ro/produse/
 - https://aiventure.ro/buyer-agent/
 - https://aiventure.ro/intrebari/
+- https://aiventure.ro/intrebari/aeo/ — Ghidul AEO (Answer Engine Optimization): întrebări și răspunsuri
 - https://aiventure.ro/faq-hub.html
 - https://aiventure.ro/aio/ — AIO (AI Optimization): cele 26 de semnale AIO
 - https://aiventure.ro/contact/

@@ -211,8 +211,9 @@ def build(dom):
     anypub = any(q.get('publicat') for q in qs)
     robots = 'index, follow, max-snippet:-1' if anypub else 'noindex, follow'
     crumb = [('Acasă', '/'), ('Întrebări', '/intrebari/'), (label, f'/intrebari/{dom}/')]
-    title = f'{label}: {len(qs)} de întrebări și răspunsuri pentru firme din România'
-    desc = f'Ghidul {label} AiVenture: {len(qs)} de întrebări și răspunsuri despre cum este găsită, citată și recomandată o firmă de ChatGPT, Gemini, Perplexity și Google AI.'
+    nq = f'{len(qs)} de' if len(qs) % 100 >= 20 or (len(qs) and len(qs) % 100 == 0) else str(len(qs))
+    title = f'{label}: {nq} întrebări și răspunsuri pentru firme din România'
+    desc = f'Ghidul {label} AiVenture: {nq} întrebări și răspunsuri despre cum este găsită, citată și recomandată o firmă de ChatGPT, Gemini, Perplexity și Google AI.'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + '#webpage', "url": url, "name": title, "inLanguage": "ro-RO",
          "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
@@ -287,7 +288,7 @@ def build_en(dom):
         url = f'{SITE}{burl}{E["slug"]}/'
         ro_url = f'{SITE}/intrebari/{dom}/{q["slug"]}/'
         s = SERV.get(q.get('serviciu', 'GEO-01'), SERV['GEO-01'])
-        crumb = [('Home', '/en/'), ('GEO guide', burl), (E['q'], f'{burl}{E["slug"]}/')]
+        crumb = [('Home', '/en/'), (f'{label} guide', burl), (E['q'], f'{burl}{E["slug"]}/')]
         pa = plain(E['a'])
         desc = pa[:155].rsplit(' ', 1)[0] + '…' if len(pa) > 158 else pa
         ld = {"@context": "https://schema.org", "@graph": [
@@ -321,7 +322,7 @@ def build_en(dom):
         pth.write_text(head(f'{E["q"]} | AiVenture {label} guide', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', ro_url) + body)
         written.append(pth)
     url = f'{SITE}{burl}'
-    crumb = [('Home', '/en/'), ('GEO guide', burl)]
+    crumb = [('Home', '/en/'), (f'{label} guide', burl)]
     title = f'{label}: {len(qs)} questions and answers on being found by AI'
     desc = f'The AiVenture {label} guide: {len(qs)} questions and answers on how a company is found, cited and recommended by ChatGPT, Gemini, Perplexity and Google AI.'
     ld = {"@context": "https://schema.org", "@graph": [

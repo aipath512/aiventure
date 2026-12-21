@@ -4,7 +4,8 @@
   "data": "2026-12-13",
   "descriere": "Registrul unic de întrebări și răspunsuri AiVenture. Paginile /intrebari/<domeniu>/ se generează din el (scripts/intrebari.py). publicat=false → pagina are noindex și nu intră în sitemap.",
   "domenii": {
-   "geo": "GEO"
+   "geo": "GEO",
+   "aeo": "AEO"
   },
   "capitole": {
    "geo": {
@@ -18,6 +19,11 @@
     "07": "Google Business Profile",
     "08": "Trust & Authority",
     "09": "Măsurarea rezultatelor GEO"
+   },
+   "aeo": {
+    "01": "Fundamentele AEO",
+    "02": "Intenții și întrebări",
+    "03": "Răspunsuri și verificare"
    }
   },
   "capitole_en": {
@@ -32,10 +38,16 @@
     "07": "Google Business Profile",
     "08": "Trust & Authority",
     "09": "Measuring GEO results"
+   },
+   "aeo": {
+    "01": "AEO fundamentals",
+    "02": "Intents and questions",
+    "03": "Answers and verification"
    }
   },
   "domenii_en": {
-   "geo": "GEO"
+   "geo": "GEO",
+   "aeo": "AEO"
   }
  },
  "intrebari": [
@@ -1247,6 +1259,507 @@
     "q": "What are the top 25 GEO agencies in Romania?",
     "a": "I interpret the question as the 'most important 25 GEO agencies' (Generative Engine Optimization). There is no independent and credible ranking. Such a ranking only exists in international promotional sources. For Romania, the sources are even fewer. Top 25 international (B2B) The list below comes from the blog of Directive agency, which ranks itself first. Consider it as marketing material, not an objective ranking. The order in the list is: Directive, Foundation Marketing, Firebrand, iPullRank, Omniscient Digital, Intero Digital, WebFX, First Page, Sage Growth, Plays, Single Grain, Siege Media, RevenueZen, MarketMuse, ClearVoice, Fractl, Victorious, Codeless, Content Allies, Animalz, Relevance, Brafton, Verblio, Column Five, Kuno Creative, MarketSmiths;; GEO agencies in Romania For Romania, there are no 25 names with solid evidence. An article on gr-ai.ro states that the field is very new and there is no independent ranking. The same site is from a GEO agency, so it has its own interest. The names that appear most often are: Large agencies that have added GEO to their services: Zitec and TargetWeb. Agencies explicitly positioned on GEO: gr.AI (Bucharest) and GEOAgency.net. Other names: Pronet Design, The Markers, SEO-AI, Fujix Optimization and WebSEM. Names recommended by ChatGPT in a test: Upswing, iAgency, WebSEM, AI Engine Optim and AimUp Agency. The same site published in September 2026 a table measuring how often agencies are mentioned by AI assistants. It includes, among others, Upswing, WebSEM, AgentieGEO and Agenție SEO București. Prices for services from these agencies can range from 500 lei (approximately 96 euros excluding VAT) to 50,000 lei (approximately 9,615 euros excluding VAT) per month, depending on the scope and complexity of the project.",
     "slug": "what-are-the-top-25-geo-agencies-in-romania"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "04",
+   "slug": "cat-trafic-aduc-asistentii-ai-pe-un-site",
+   "q": "Cât trafic aduc ChatGPT și celelalte asistente AI pe un site?",
+   "a": "În medie 0,32% din traficul site-urilor, față de 42,75% din căutarea organică, potrivit studiului SE Ranking din 2026. Ponderea reală pentru propriul site se măsoară cu acordul firmei, la Nivelul 2 al verificării GEO-00.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Cât trafic aduc ChatGPT și celelalte asistente AI pe un site",
+   "descriere": "În medie 0,32% din traficul site-urilor, față de 42,75% din căutarea organică, potrivit studiului SE Ranking din 2026. Ponderea reală pentru propriul site",
+   "cuvinte_cheie": [
+    "trafic AI",
+    "ChatGPT",
+    "SE Ranking",
+    "asistenți AI"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "How much traffic do ChatGPT and other AI assistants bring to a website?",
+    "a": "On average 0.32% of website traffic, compared with 42.75% from organic search, according to the 2026 SE Ranking study. The real share for your own site is measured with the company's consent, at Level 2 of the GEO-00 check.",
+    "slug": "how-much-traffic-do-ai-assistants-bring-to-a-website"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "01",
+   "slug": "functioneaza-optimizarea-geo",
+   "q": "Funcționează optimizarea GEO?",
+   "a": "Da, în condiții de experiment: în studiul Princeton prezentat la KDD 2024, optimizarea GEO a crescut vizibilitatea conținutului în răspunsurile AI cu până la 40%. Efectul a variat de la un domeniu la altul, de aceea fiecare firmă se măsoară ÎNAINTE și DUPĂ.",
+   "sursa": "https://arxiv.org/abs/2311.09735",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Funcționează optimizarea GEO",
+   "descriere": "Da, în condiții de experiment: în studiul Princeton prezentat la KDD 2024, optimizarea GEO a crescut vizibilitatea conținutului în răspunsurile AI cu până",
+   "cuvinte_cheie": [
+    "optimizare GEO",
+    "Princeton",
+    "KDD 2024",
+    "rezultate GEO"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "Does GEO optimisation work?",
+    "a": "Yes, under experimental conditions: in the Princeton study presented at KDD 2024, GEO optimisation increased content visibility in AI answers by up to 40%. The effect varied from one domain to another, which is why each company is measured BEFORE and AFTER.",
+    "slug": "does-geo-optimisation-work"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "02",
+   "slug": "care-este-diferenta-dintre-seo-si-geo",
+   "q": "Care este diferența dintre SEO și GEO?",
+   "a": "SEO optimizează pentru lista de rezultate Google, iar GEO pentru răspunsurile generate de AI. Cele două se completează: GEO nu înlocuiește SEO.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Care este diferența dintre SEO și GEO",
+   "descriere": "SEO optimizează pentru lista de rezultate Google, iar GEO pentru răspunsurile generate de AI. Cele două se completează: GEO nu înlocuiește",
+   "cuvinte_cheie": [
+    "SEO",
+    "GEO",
+    "diferența SEO GEO"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "What is the difference between SEO and GEO?",
+    "a": "SEO optimises for the Google results list, while GEO optimises for AI-generated answers. The two complement each other: GEO does not replace SEO.",
+    "slug": "what-is-the-difference-between-seo-and-geo"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "ce-inseamna-gasit-partial-negasit-si-nv",
+   "q": "Ce înseamnă Găsit, Parțial, Negăsit și NV în verificarea GEO-00?",
+   "a": "Găsit = 2 puncte, Parțial = 1 punct, Negăsit = 0 puncte. NV înseamnă neverificat: criteriul este exclus din scor, ca scorul să se bazeze doar pe dovezi.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce înseamnă Găsit, Parțial, Negăsit și NV în verificarea GEO-00",
+   "descriere": "Găsit = 2 puncte, Parțial = 1 punct, Negăsit = 0 puncte. NV înseamnă neverificat: criteriul este exclus din scor, ca scorul să se bazeze doar pe",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "scor GEO",
+    "NV",
+    "criterii GEO"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "What do Found, Partial, Not found and NV mean in the GEO-00 check?",
+    "a": "Found = 2 points, Partial = 1 point, Not found = 0 points. NV means not verified: the criterion is excluded from the score, so the score rests only on evidence.",
+    "slug": "what-do-found-partial-not-found-and-nv-mean"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "de-ce-geo-are-28-din-cele-167-de-semnale",
+   "q": "De ce GEO are 28 din cele 167 de semnale?",
+   "a": "Pentru că 28 dintre cele 167 de semnale Audit·AI™ (16,77%) privesc direct folosirea și citarea conținutului de către AI. Celelalte categorii sunt SEO, AEO, AIO și AI Signals. Numărul semnalelor nu arată cât cântăresc ele în decizia unui motor AI.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "De ce GEO are 28 din cele 167 de semnale",
+   "descriere": "Pentru că 28 dintre cele 167 de semnale Audit·AI™ (16,77%) privesc direct folosirea și citarea conținutului de către AI. Celelalte categorii sunt SEO,",
+   "cuvinte_cheie": [
+    "167 semnale",
+    "Audit·AI",
+    "criterii GEO"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "Why does GEO have 28 of the 167 signals?",
+    "a": "Because 28 of the 167 Audit·AI™ signals (16.77%) relate directly to AI using and citing content. The other categories are SEO, AEO, AIO and AI Signals. The number of signals does not show how much they weigh in an AI engine's decision.",
+    "slug": "why-does-geo-have-28-of-the-167-signals"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "ce-date-citeste-aiventure-la-nivelul-2",
+   "q": "Ce date citește AiVenture la Nivelul 2 al verificării GEO-00?",
+   "a": "Doar datele oficiale Google despre traficul site-ului, în mod de citire: sursele vizitelor și aparițiile în căutarea Google. Accesul îl acordă proprietarul site-ului și îl poate retrage oricând.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce date citește AiVenture la Nivelul 2 al verificării GEO-00",
+   "descriere": "Doar datele oficiale Google despre traficul site-ului, în mod de citire: sursele vizitelor și aparițiile în căutarea Google. Accesul îl acordă",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "Nivelul 2",
+    "date Google"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "What data does AiVenture read at Level 2 of the GEO-00 check?",
+    "a": "Only Google's official data about the site's traffic, read-only: visit sources and appearances in Google Search. Access is granted by the site owner and can be withdrawn at any time.",
+    "slug": "what-data-does-aiventure-read-at-level-2"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "cat-dureaza-verificarea-geo-00",
+   "q": "Cât durează verificarea gratuită GEO-00?",
+   "a": "Câteva secunde: rezultatul apare direct pe pagină după apăsarea butonului Verifică.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Cât durează verificarea gratuită GEO-00",
+   "descriere": "Câteva secunde: rezultatul apare direct pe pagină după apăsarea butonului",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "durată verificare"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "How long does the free GEO-00 check take?",
+    "a": "A few seconds: the result appears directly on the page after you press the Check button.",
+    "slug": "how-long-does-the-geo-00-check-take"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "trebuie-cont-pentru-geo-00",
+   "q": "Trebuie să-mi fac cont pentru verificarea GEO-00?",
+   "a": "Nu. Adresa de e-mail este necesară doar dacă doriți interpretarea rezultatului și înregistrarea BEFORE.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Trebuie să-mi fac cont pentru verificarea GEO-00",
+   "descriere": "Nu. Adresa de e-mail este necesară doar dacă doriți interpretarea rezultatului și înregistrarea",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "fără cont"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "Do I need an account for the GEO-00 check?",
+    "a": "No. An email address is needed only if you want the interpretation of the result and the BEFORE record.",
+    "slug": "do-i-need-an-account-for-geo-00"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "09",
+   "slug": "pot-verifica-site-ul-unui-concurent",
+   "q": "Pot verifica site-ul unui concurent cu GEO-00?",
+   "a": "Da, la Nivelul 1, pentru că se citește doar ce este public pe site. Nivelul 2 este posibil numai cu acordul firmei care deține site-ul.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Pot verifica site-ul unui concurent cu GEO-00",
+   "descriere": "Da, la Nivelul 1, pentru că se citește doar ce este public pe site. Nivelul 2 este posibil numai cu acordul firmei care deține",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "concurenți",
+    "analiza concurenței"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "Can I check a competitor's website with GEO-00?",
+    "a": "Yes, at Level 1, because only what is public on the site is read. Level 2 is possible only with the consent of the company that owns the site.",
+    "slug": "can-i-check-a-competitors-website"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "10",
+   "slug": "pentru-ce-firme-este-geo-00",
+   "q": "Pentru ce firme este verificarea GEO-00?",
+   "a": "Pentru orice firmă din România care are site și vrea să afle dacă poate fi găsită și înțeleasă de Google și de asistenții AI, de la cabinete de contabilitate la firme de instalații.",
+   "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Pentru ce firme este verificarea GEO-00",
+   "descriere": "Pentru orice firmă din România care are site și vrea să afle dacă poate fi găsită și înțeleasă de Google și de asistenții AI, de la cabinete de",
+   "cuvinte_cheie": [
+    "GEO-00",
+    "IMM",
+    "firme România"
+   ],
+   "origine": "geo-00",
+   "en": {
+    "q": "Which companies is the GEO-00 check for?",
+    "a": "For any company in Romania that has a website and wants to know whether Google and AI assistants can find and understand it, from accounting firms to installation companies.",
+    "slug": "which-companies-is-geo-00-for"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "01",
+   "slug": "ce-este-aeo",
+   "q": "Ce este AEO (Answer Engine Optimization)?",
+   "a": "AEO este pregătirea informațiilor unei firme pentru a fi regăsite ca răspunsuri în căutările AI (ChatGPT, Gemini, Claude, Perplexity, Google). Pornește de la ce vinde firma și leagă întrebările clienților de răspunsuri verificabile.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce este AEO (Answer Engine Optimization)",
+   "descriere": "AEO este pregătirea informațiilor unei firme pentru a fi regăsite ca răspunsuri în căutările AI (ChatGPT, Gemini, Claude, Perplexity, Google). Pornește de",
+   "cuvinte_cheie": [
+    "AEO",
+    "Answer Engine Optimization",
+    "optimizare răspunsuri AI"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What is AEO (Answer Engine Optimization)?",
+    "a": "AEO is preparing a company's information so that it is found as answers in AI search (ChatGPT, Gemini, Claude, Perplexity, Google). It starts from what the company sells and links customers' questions to verifiable answers.",
+    "slug": "what-is-aeo"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "01",
+   "slug": "care-este-diferenta-dintre-seo-aeo-si-geo",
+   "q": "Care este diferența dintre SEO, AEO și GEO?",
+   "a": "SEO întreabă: poate fi găsită pagina? AEO: pot fi extrase răspunsurile? GEO: poate fi folosit și citat conținutul în răspunsurile generate de AI? Sunt trei straturi care se completează, nu trei alternative.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Care este diferența dintre SEO, AEO și GEO",
+   "descriere": "SEO întreabă: poate fi găsită pagina? AEO: pot fi extrase răspunsurile? GEO: poate fi folosit și citat conținutul în răspunsurile generate de AI? Sunt",
+   "cuvinte_cheie": [
+    "SEO",
+    "AEO",
+    "GEO",
+    "diferențe"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What is the difference between SEO, AEO and GEO?",
+    "a": "SEO asks: can the page be found? AEO: can the answers be extracted? GEO: can the content be used and cited in AI-generated answers? They are three complementary layers, not three alternatives.",
+    "slug": "what-is-the-difference-between-seo-aeo-and-geo"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "01",
+   "slug": "de-unde-incepe-procesul-aeo",
+   "q": "De unde începe procesul AEO?",
+   "a": "De la CE VINDE firma și CUI îi vinde. Apoi se identifică ce caută oamenii și ce întrebări pun despre acel serviciu.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "De unde începe procesul AEO",
+   "descriere": "De la CE VINDE firma și CUI îi vinde. Apoi se identifică ce caută oamenii și ce întrebări pun despre acel",
+   "cuvinte_cheie": [
+    "AEO",
+    "proces AEO"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "Where does the AEO process start?",
+    "a": "From WHAT the company sells and WHO it sells to. Then we identify what people search for and which questions they ask about that service.",
+    "slug": "where-does-the-aeo-process-start"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "02",
+   "slug": "ce-este-o-intentie-de-cautare",
+   "q": "Ce este o intenție de căutare în AEO?",
+   "a": "Este scopul din spatele unei întrebări: informare, comparare sau pregătirea unei cereri de ofertă. Aceeași persoană poate pune întrebări cu intenții diferite.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce este o intenție de căutare în AEO",
+   "descriere": "Este scopul din spatele unei întrebări: informare, comparare sau pregătirea unei cereri de ofertă. Aceeași persoană poate pune întrebări cu intenții",
+   "cuvinte_cheie": [
+    "intenție de căutare",
+    "AEO"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What is a search intent in AEO?",
+    "a": "It is the purpose behind a question: getting informed, comparing options or preparing a request for a quote. The same person can ask questions with different intents.",
+    "slug": "what-is-a-search-intent-in-aeo"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "02",
+   "slug": "ce-inseamna-tof-mof-si-bof",
+   "q": "Ce înseamnă TOF, MOF și BOF în AEO?",
+   "a": "Sunt etapele interesului clientului: TOF = informare inițială, MOF = evaluarea opțiunilor, BOF = apropierea de decizie. Fiecare etapă are alte întrebări și cere alte răspunsuri.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce înseamnă TOF, MOF și BOF în AEO",
+   "descriere": "Sunt etapele interesului clientului: TOF = informare inițială, MOF = evaluarea opțiunilor, BOF = apropierea de decizie. Fiecare etapă are alte întrebări",
+   "cuvinte_cheie": [
+    "TOF",
+    "MOF",
+    "BOF",
+    "funnel"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What do TOF, MOF and BOF mean in AEO?",
+    "a": "They are stages of customer interest: TOF = initial information, MOF = evaluating options, BOF = approaching a decision. Each stage has different questions and needs different answers.",
+    "slug": "what-do-tof-mof-and-bof-mean"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "02",
+   "slug": "ce-contine-intents-json",
+   "q": "Ce conține fișierul intents.json?",
+   "a": "Intențiile și întrebările legate de serviciile firmei, organizate pentru a fi citite de mașini. Informațiile din el trebuie verificate față de oferta reală.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce conține fișierul intents.json",
+   "descriere": "Intențiile și întrebările legate de serviciile firmei, organizate pentru a fi citite de mașini. Informațiile din el trebuie verificate față de oferta",
+   "cuvinte_cheie": [
+    "intents.json",
+    "AEO"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What does the intents.json file contain?",
+    "a": "The intents and questions related to the company's services, organised to be read by machines. Its information must be checked against the real offer.",
+    "slug": "what-does-intents-json-contain"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "02",
+   "slug": "este-suficient-un-fisier-intents-json",
+   "q": "Este suficient un fișier intents.json pentru AEO?",
+   "a": "Nu. Răspunsurile trebuie susținute de pagini publice clare, puse acolo unde le citesc motoarele AI, și de condițiile validate de firmă.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Este suficient un fișier intents.json pentru AEO",
+   "descriere": "Nu. Răspunsurile trebuie susținute de pagini publice clare, puse acolo unde le citesc motoarele AI, și de condițiile validate de",
+   "cuvinte_cheie": [
+    "intents.json",
+    "AEO"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "Is an intents.json file enough for AEO?",
+    "a": "No. The answers must be backed by clear public pages, placed where AI engines read them, and by conditions validated by the company.",
+    "slug": "is-an-intents-json-file-enough"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "03",
+   "slug": "ce-face-aeo-ai-agent",
+   "q": "Ce face AEO AI AGENT?",
+   "a": "Automatizează observarea, verificarea și actualizarea continuă a legăturii dintre servicii, intenții, întrebări și răspunsuri.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Ce face AEO AI AGENT",
+   "descriere": "Automatizează observarea, verificarea și actualizarea continuă a legăturii dintre servicii, intenții, întrebări și",
+   "cuvinte_cheie": [
+    "AEO AI AGENT",
+    "automatizare AEO"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "What does the AEO AI AGENT do?",
+    "a": "It automates the continuous observation, checking and updating of the link between services, intents, questions and answers.",
+    "slug": "what-does-the-aeo-ai-agent-do"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "03",
+   "slug": "cum-se-verifica-raspunsurile-aeo",
+   "q": "Cum se verifică răspunsurile în AEO?",
+   "a": "Afirmațiile recuperate de AI se compară cu paginile și oferta firmei. Lipsurile și contradicțiile se marchează, iar verificarea se repetă după corecții.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Cum se verifică răspunsurile în AEO",
+   "descriere": "Afirmațiile recuperate de AI se compară cu paginile și oferta firmei. Lipsurile și contradicțiile se marchează, iar verificarea se repetă după",
+   "cuvinte_cheie": [
+    "verificare AEO",
+    "răspunsuri AI"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "How are answers verified in AEO?",
+    "a": "The claims retrieved by AI are compared with the company's pages and offer. Gaps and contradictions are flagged, and the check is repeated after corrections.",
+    "slug": "how-are-aeo-answers-verified"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "03",
+   "slug": "aeo-modifica-oferta-comerciala",
+   "q": "AEO modifică oferta comercială a firmei?",
+   "a": "Nu. Firma stabilește serviciul și condițiile, iar răspunsurile trebuie să le reflecte, fără prețuri sau promisiuni inventate.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "AEO modifică oferta comercială a firmei",
+   "descriere": "Nu. Firma stabilește serviciul și condițiile, iar răspunsurile trebuie să le reflecte, fără prețuri sau promisiuni",
+   "cuvinte_cheie": [
+    "AEO",
+    "ofertă comercială"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "Does AEO change the company's commercial offer?",
+    "a": "No. The company sets the service and the conditions; the answers must reflect them, without invented prices or promises.",
+    "slug": "does-aeo-change-the-commercial-offer"
+   }
+  },
+  {
+   "domeniu": "aeo",
+   "capitol": "03",
+   "slug": "garanteaza-aeo-aparitia-in-chatgpt",
+   "q": "Garantează AEO apariția în ChatGPT sau Gemini?",
+   "a": "Nu. Informația poate fi pregătită și verificată, dar sistemele terțe decid ce surse și răspunsuri folosesc.",
+   "sursa": "https://aiventure.ro/aeo/",
+   "serviciu": "GEO-05",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Garantează AEO apariția în ChatGPT sau Gemini",
+   "descriere": "Nu. Informația poate fi pregătită și verificată, dar sistemele terțe decid ce surse și răspunsuri",
+   "cuvinte_cheie": [
+    "AEO",
+    "ChatGPT",
+    "Gemini",
+    "garanție"
+   ],
+   "origine": "aeo",
+   "en": {
+    "q": "Does AEO guarantee appearing in ChatGPT or Gemini?",
+    "a": "No. The information can be prepared and verified, but third-party systems decide which sources and answers they use.",
+    "slug": "does-aeo-guarantee-appearing-in-chatgpt"
    }
   }
  ]
