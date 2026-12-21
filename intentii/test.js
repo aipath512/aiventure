@@ -54,7 +54,7 @@
           else if (j.type === 'market_comparison' && j.comparison) { const b = pending[j.provider]; if (b) { b.insertAdjacentHTML('beforeend', '<br><small>Comparație:</small> ' + esc(j.comparison)); } }
           else if (j.type === 'ai_error') bubble(esc(j.error));
           else if (j.type === 'end') {
-            bubble(measured ? '<b>Rezumat:</b> ' + (present ? 'firma este recomandată de ' + present + ' din ' + measured : 'firma nu este recomandată de niciunul din cei ' + measured) + ' asistenți AI care au putut fi măsurați acum. ' + (present < measured ? 'Unde lipsește, întrebarea nu are încă un răspuns clar pe site sau în alte surse. <a href="/#verifica">Verifică-ți firma gratuit</a>.' : '') : 'Asistenții AI nu au putut fi măsurați acum. Încearcă din nou mai târziu.');
+            bubble(measured ? '<b>Rezumat:</b> ' + (present ? 'firma este recomandată de ' + present + ' din ' + measured : 'firma nu este recomandată de niciunul din cei ' + measured) + ' asistenți AI care au putut fi măsurați acum. ' + (present < measured ? 'Unde lipsește, întrebarea nu are încă un răspuns clar pe site sau în alte surse. <a href="/servicii-geo/geo-00/">Verifică-ți firma gratuit</a>.' : '') : 'Asistenții AI nu au putut fi măsurați acum. Încearcă din nou mai târziu.');
           }
         }
       }

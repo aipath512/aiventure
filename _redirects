@@ -86,8 +86,8 @@
 /servicii/request-qualification/   /servicii/               301
 /servicii/master-context/          /servicii/               301
 /servicii/quote-order/             /servicii/               301
-/verifica/                     /#verifica              301
-/verifica                      /#verifica              301
+/verifica/                     /servicii-geo/geo-00/              301
+/verifica                      /servicii-geo/geo-00/              301
 # 29.11.2026 — paginile AI READY șterse; vechile adrese duc la /audit/
 /ai-ready/*             /servicii-geo/geo-00/   301
 /ai-ready               /servicii-geo/geo-00/   301

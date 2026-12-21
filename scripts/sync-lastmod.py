@@ -4,6 +4,7 @@ import subprocess, re, pathlib, datetime, urllib.parse, json
 root=pathlib.Path(__file__).resolve().parents[1]
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+# Commiturile cu [fara-lastmod] în mesaj (linkuri de meniu, curățenie) nu schimbă data paginilor.
 # 21.12.2026: paginile ghidului de întrebări au un cuprins comun, care se schimbă în toate la fiecare întrebare nouă.
 # Pentru ele lastmod = ultimul commit în care s-a schimbat chiar întrebarea/răspunsul din registru, nu cuprinsul.
 def date_intrebari():
@@ -35,7 +36,7 @@ def update(m):
         if not (root/f).is_file() or not f.endswith('.html'): continue
         stamp=INTREBARI.get(p)
         if not stamp:
-            history=git('log','-1','--format=%cI','--',f).splitlines()
+            history=git('log','-1','--format=%cI','-F','--invert-grep','--grep=[fara-lastmod]','--',f).splitlines()
             if not history: continue
             stamp=history[0]
         if re.search(r'<lastmod>[^<]*</lastmod>',entry):
