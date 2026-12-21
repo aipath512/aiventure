@@ -189,4 +189,20 @@ $('mailForm').onsubmit=async e=>{e.preventDefault();const msg=$('mailMsg'),btn=e
 $('lvl2Form').onsubmit=e=>{e.preventDefault();if(!$('gdpr2').checked)return;sendLead({tip:'geo-00-nivel2',website:$('site2').value.trim(),email:$('mail2').value.trim(),obiectiv:'Nivel 2 - masurare reala canale (acord dat)',mesaj:'Acord GDPR bifat: '+new Date().toISOString(),companie_website:e.target.companie_website.value},$('lvl2Msg'),e.target.querySelector('button'))};
 function gauge(){const set=(k,v)=>{const n=$('n-'+k);if(n)n.setAttribute('transform','rotate('+(1.8*(v??0))+' 150 150)');const t=$('v-'+k);if(t)t.textContent=v==null?(ran?'NV':'—'):v};const all=summary(plus);set('all',all.pct);$('pct').textContent=all.pct??'—';$('gcov').textContent='/100 · scor de ansamblu'+(ran?' · acoperire '+all.n+'/167':'');['ai','aio','aeo','seo','geo'].forEach(k=>{const v=[];catalog.forEach((c,i)=>{if(c.id.replace(/\d+$/,'')===k&&plus[i])v.push(plus[i])});set(k,summary(v).pct)})}
 function why(x){const c=(String(x).match(/HTTP (\d{3})/)||[])[1];if(c==='403'||c==='429'||c==='511'||c==='503'||c==='401')return 'Site-ul a refuzat citirea automată (HTTP '+c+'). Nu putem calcula scorul; roboții asistenților AI pot întâmpina același obstacol.';if(c==='404'||c==='410')return 'Pagina nu există (HTTP '+c+'). Verificați adresa introdusă.';if(c==='530')return 'Domeniul nu există sau nu răspunde (HTTP 530). Verificați adresa introdusă.';if(c&&c[0]==='5')return 'Site-ul răspunde cu o eroare de server (HTTP '+c+'), de exemplu o problemă de certificat HTTPS. Nu putem calcula scorul.';if(/Redirec|Domeniul final/.test(x))return 'Site-ul redirecționează către alt domeniu. Introduceți direct adresa finală a site-ului.';if(/HTML/.test(x))return 'Adresa nu duce la o pagină web (HTML).';if(/URL public|valid/.test(x))return 'Adresa nu este validă. Exemplu: firma.ro';return 'Site-ul nu a putut fi citit (domeniul nu răspunde sau răspunde prea încet). Verificați adresa.'}
-render();</script></body></html>
+render();</script><script id="geo00-events">(function(w,d){
+var E=function(n,p){if(w.aivEvent)w.aivEvent(n,Object.assign({pagina:'geo-00'},p||{}))},once={};
+var O=function(n,p){if(once[n])return;once[n]=1;E(n,p)};
+O('geo00_view');
+var f=d.getElementById('form'),u=d.getElementById('url');
+if(u){u.addEventListener('input',function(){O('geo00_form_start')});
+u.addEventListener('change',function(){if(/\S+\.\S+/.test(u.value.trim()))O('geo00_url_entered')})}
+if(f)f.addEventListener('submit',function(){E('geo00_submit')});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+var h=a.getAttribute('href')||'';if(a.closest('#cta')||/geo-01|servicii-geo\/?#s1/.test(h))E('geo00_cta_click',{tinta:h||'buton'})});
+var l2=d.getElementById('lvl2Form');if(l2)l2.addEventListener('submit',function(){E('geo00_level2_request')});
+var F=w.fetch;w.fetch=function(i,o){var url=String(i&&i.url||i),p=F.apply(this,arguments);
+if(/\/api\/3webobs-scan/.test(url))p.then(function(r){if(r.ok)r.clone().json().then(function(j){if(j&&j.pages&&j.pages.length)E('geo00_success')}).catch(function(){})}).catch(function(){});
+if(/\/api\/geo00-before/.test(url))p.then(function(r){if(r.ok)E('geo00_before')}).catch(function(){});
+return p};
+})(window,document);</script>
+</body></html>

@@ -826,7 +826,20 @@ const CLARITY = `<script id="aiv-clarity">(function(win,doc){
     })(win, doc, "clarity", "script", "zpdrkbhu2x");
     win.clarity("consentv2",{ad_Storage:(c&&c.marketing)?"granted":"denied",analytics_Storage:"granted"});
   }
-  function check(c){ if (c && c.analytics === true) load(c); }
+  // v1.29: marcaj „intern” (?intern=1 o singură dată pe aparat; ?intern=0 îl scoate) + funcția comună aivEvent → Clarity + GA4
+  var intern = false;
+  try {
+    var q = new URLSearchParams(win.location.search).get("intern");
+    if (q === "1") win.localStorage.setItem("aiv_intern", "1");
+    if (q === "0") win.localStorage.removeItem("aiv_intern");
+    intern = win.localStorage.getItem("aiv_intern") === "1";
+  } catch(_) {}
+  win.aivIntern = intern;
+  win.aivEvent = function(name, params){
+    try { if (loaded && win.clarity) win.clarity("event", name); } catch(_) {}
+    try { if (typeof win.gtag === "function") win.gtag("event", name, Object.assign({}, params || {}, intern ? {traffic_type: "internal"} : {})); } catch(_) {}
+  };
+  function check(c){ if (c && c.analytics === true) { load(c); if (intern) win.clarity("set", "intern", "da"); } }
   check(win.aivConsent || read());
   win.addEventListener("aiv:consent", function(e){ check(e && e.detail); });
 })(window,document);</script>`;
