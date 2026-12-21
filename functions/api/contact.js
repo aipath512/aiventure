@@ -1,5 +1,5 @@
 /**
- * /api/contact v2.0 (2026-11-27) — validat / salvat (lead_id) / notificat, UTM în câmpuri separate.
+ * /api/contact v2.1 (2026-12-21) — validat / salvat (lead_id) / notificat, UTM în câmpuri separate.
  * Preia formularul de contact fără serviciu terț.
  *
  * Scrie lead-ul în D1 (tabela `lead`) și, dacă este configurat un
@@ -13,6 +13,8 @@
  *   LEAD_FROM    — adresa expeditor de pe domeniul tău (ex. site@aiventure.ro)
  *   RESEND_KEY   — dacă folosești Resend; fără ea se încearcă MailChannels
  */
+
+import { trimiteEmail } from '../_lib/email.js';
 
 const ok = (msg) => new Response(
   JSON.stringify({ ok: true, message: msg }),
@@ -33,49 +35,21 @@ function validEmail(e) {
 function validWebsite(v){try{const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(u.hostname)}catch(_){return false}}
 
 async function notify(env, lead) {
-  const to = env.LEAD_TO;
-  const from = env.LEAD_FROM || 'site@aiventure.ro';
-  if (!to) return false;
-
-  const subject = `Lead nou AiVenture${lead.tip.startsWith('gbp-ai') ? ' · GBP-AI' : ''} — ${lead.website || lead.email || lead.telefon}`;
-  const text = [
-    `Website:   ${lead.website}`,
-    `Email:     ${lead.email}`,
-    `Tip firmă: ${lead.tip}`,
-    `Obiectiv:  ${lead.obiectiv}`,
-    `Mesaj:     ${lead.mesaj || '—'}`,
-    `Telefon:   ${lead.telefon || '—'}`,
-    `Sursa:     ${[lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ') || '—'}`,
-    `Pagina:    ${lead.landing_page || '—'}`,
-    `Lead ID:   ${lead.lead_uid || '—'}`,
-    ``,
-    `Primit:    ${lead.ts}`,
-  ].join('\n');
-
-  try {
-    if (env.RESEND_KEY) {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [to], subject, text }),
-      });
-      return r.ok;
-    } else {
-      // MailChannels — disponibil din Workers fără cont separat
-      const r = await fetch('https://api.mailchannels.net/tx/v1/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          personalizations: [{ to: [{ email: to }] }],
-          from: { email: from, name: 'AiVenture' },
-          subject,
-          content: [{ type: 'text/plain', value: text }],
-        }),
-      });
-      return r.ok;
-    }
-  } catch (_) { /* notificarea nu blochează salvarea lead-ului */ }
-  return false;
+  // v2.1 (2026-12-21): trimite prin Worker-ul central aiventure-email (binding EMAIL), ca restul site-ului.
+  const catre = env.LEAD_TO || 'contact@aiventure.ro';
+  const subiect = `Lead nou AiVenture · ${lead.tip || 'contact'} — ${lead.website || lead.email || lead.telefon}`;
+  const esc = (v) => String(v || '—').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rows = [
+    ['Website', lead.website], ['Email', lead.email], ['Tip', lead.tip], ['Obiectiv', lead.obiectiv],
+    ['Mesaj', lead.mesaj], ['Telefon', lead.telefon],
+    ['Sursa', [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ')],
+    ['Pagina', lead.landing_page], ['Lead ID', lead.lead_uid], ['Primit', lead.ts],
+  ];
+  const html = '<table style="font:14px system-ui;border-collapse:collapse">' +
+    rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>`).join('') +
+    '</table>';
+  const r = await trimiteEmail(env, { catre, subiect, html, raspuns_la: validEmail(lead.email) ? lead.email : undefined });
+  return !!(r && r.ok);
 }
 
 export async function onRequestPost({ request, env }) {
