@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.46 (2026-12-21): meniul RO — „Servicii AEO” → „Servicii optimizare AEO” (fără coliziune cu AEO vamal = Operator Economic Autorizat).
 // v1.45 (2026-12-21): dateModified din sitemap doar pe nodul paginii curente, nu și pe paginile externe citate (citation) fără @id.
 // v1.44 (2026-12-21): meniul RO „FII GĂSIT” — GEO · AI Search pe primul loc, cu „Verificare gratuită (GEO-00)” primul link.
 // v1.43 (2026-12-20): /geo/ închis (301 → /servicii-geo/); meniul „GEO Educativ” → „Ghid GEO: întrebări și răspunsuri” (/intrebari/geo/); EN: „What is GEO?” scos din meniu (rămâne „GEO guide”).
@@ -551,7 +552,7 @@ const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
     {title:"GEO · AI Search",href:"/servicii-geo/",group:"Motoare & AI Search",links:[["Verificare gratuită (GEO-00)","/servicii-geo/geo-00/"],["Servicii SEO pentru AI","/servicii-geo/"],["Ghid GEO: întrebări și răspunsuri","/intrebari/geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
     {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["SEO Educativ","/seo/"],["Servicii SEO","/seo/"]]},
-    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["AEO Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
+    {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["AEO Educativ","/aeo/"],["Servicii optimizare AEO","/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["AIO Educativ","/aio/"],["Servicii AIO","/aio/"]]},
     {title:"ON-SITE",href:"/seo/#faq",group:"Optimizare & autoritate"},
