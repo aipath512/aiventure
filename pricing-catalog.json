@@ -615,7 +615,7 @@
         "sku": "GEO-01",
         "name": "Verificare profesională GEO",
         "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
-        "url": "https://aiventure.ro/servicii-geo/#s1",
+        "url": "https://aiventure.ro/servicii-geo/geo-01/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -653,7 +653,7 @@
         "sku": "GEO-02",
         "name": "Audit complet GEO și SEO pentru AI",
         "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
-        "url": "https://aiventure.ro/servicii-geo/#s2",
+        "url": "https://aiventure.ro/servicii-geo/geo-02/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -690,7 +690,7 @@
         "sku": "GEO-07",
         "name": "Analiza concurenței în motoarele AI",
         "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
-        "url": "https://aiventure.ro/servicii-geo/#s7",
+        "url": "https://aiventure.ro/servicii-geo/geo-07/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -727,7 +727,7 @@
         "sku": "GEO-09",
         "name": "Strategie GEO și SEO pentru AI",
         "description": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
-        "url": "https://aiventure.ro/servicii-geo/#s9",
+        "url": "https://aiventure.ro/servicii-geo/geo-09/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -764,7 +764,7 @@
         "sku": "GEO-03",
         "name": "Pregătirea site-ului pentru Google și AI",
         "description": "Optimizează arhitectura informațională și tehnică a întregului site.",
-        "url": "https://aiventure.ro/servicii-geo/#s3",
+        "url": "https://aiventure.ro/servicii-geo/geo-03/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -801,7 +801,7 @@
         "sku": "GEO-04",
         "name": "Optimizarea tehnică a paginilor pentru AI",
         "description": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
-        "url": "https://aiventure.ro/servicii-geo/#s4",
+        "url": "https://aiventure.ro/servicii-geo/geo-04/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -838,7 +838,7 @@
         "sku": "GEO-05",
         "name": "Crearea unei pagini optimizate pentru răspunsurile AI",
         "description": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
-        "url": "https://aiventure.ro/servicii-geo/#s5",
+        "url": "https://aiventure.ro/servicii-geo/geo-05/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -875,7 +875,7 @@
         "sku": "GEO-06",
         "name": "Optimizarea identității firmei în surse externe",
         "description": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
-        "url": "https://aiventure.ro/servicii-geo/#s6",
+        "url": "https://aiventure.ro/servicii-geo/geo-06/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -912,7 +912,7 @@
         "sku": "GEO-08",
         "name": "Monitorizarea vizibilității în motoarele AI",
         "description": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială. Volum inclus: până la 20 de întrebări, testate lunar în ChatGPT, Gemini, Claude și Perplexity; raport lunar comparat cu luna anterioară.",
-        "url": "https://aiventure.ro/servicii-geo/#s8",
+        "url": "https://aiventure.ro/servicii-geo/geo-08/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -953,7 +953,7 @@
         "sku": "GEO-10",
         "name": "Administrare și optimizare GEO lunară",
         "description": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă. Volum inclus: tot ce include GEO-08, plus până la 3 pagini lucrate pe lună (conținut și date structurate).",
-        "url": "https://aiventure.ro/servicii-geo/#s10",
+        "url": "https://aiventure.ro/servicii-geo/geo-10/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
@@ -994,7 +994,7 @@
         "sku": "GEO-11",
         "name": "Optimizare SEO + GEO integrată",
         "description": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI. Volum inclus: volumul GEO-10, plus componenta SEO.",
-        "url": "https://aiventure.ro/servicii-geo/#s11",
+        "url": "https://aiventure.ro/servicii-geo/geo-11/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },

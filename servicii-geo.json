@@ -183,7 +183,7 @@
       "nume": "Verificare profesională GEO",
       "pret_lei": 290,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s1",
+      "url": "https://aiventure.ro/servicii-geo/geo-01/",
       "ce_face": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților.",
       "input": [
         "URL",
@@ -282,7 +282,7 @@
       "nume": "Audit complet GEO și SEO pentru AI",
       "pret_lei": 390,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s2",
+      "url": "https://aiventure.ro/servicii-geo/geo-02/",
       "ce_face": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei.",
       "input": [
         "raportul inițial",
@@ -370,7 +370,7 @@
       "nume": "Analiza concurenței în motoarele AI",
       "pret_lei": 390,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s7",
+      "url": "https://aiventure.ro/servicii-geo/geo-07/",
       "ce_face": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive.",
       "input": [
         "interogările din GEO-01",
@@ -457,7 +457,7 @@
       "nume": "Strategie GEO și SEO pentru AI",
       "pret_lei": 390,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s9",
+      "url": "https://aiventure.ro/servicii-geo/geo-09/",
       "ce_face": "Stabilește ce se modifică, unde, în ce ordine, cu ce buget și cu ce obiective măsurabile.",
       "input": [
         "diagnosticul intern",
@@ -560,7 +560,7 @@
       "nume": "Pregătirea site-ului pentru Google și AI",
       "pret_lei": 499,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s3",
+      "url": "https://aiventure.ro/servicii-geo/geo-03/",
       "ce_face": "Optimizează arhitectura informațională și tehnică a întregului site.",
       "input": [
         "strategia GEO",
@@ -656,7 +656,7 @@
       "nume": "Optimizarea tehnică a paginilor pentru AI",
       "pret_lei": 149,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s4",
+      "url": "https://aiventure.ro/servicii-geo/geo-04/",
       "ce_face": "Optimizează tehnic și semantic paginile existente, pentru extragerea și interpretarea informațiilor.",
       "input": [
         "paginile existente",
@@ -761,7 +761,7 @@
       "nume": "Crearea unei pagini optimizate pentru răspunsurile AI",
       "pret_lei": 199,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s5",
+      "url": "https://aiventure.ro/servicii-geo/geo-05/",
       "ce_face": "Creează paginile care lipsesc, pentru intențiile și întrebările potențialilor clienți.",
       "input": [
         "întrebările pieței",
@@ -864,7 +864,7 @@
       "nume": "Optimizarea identității firmei în surse externe",
       "pret_lei": 390,
       "recurenta": "unic",
-      "url": "https://aiventure.ro/servicii-geo/#s6",
+      "url": "https://aiventure.ro/servicii-geo/geo-06/",
       "ce_face": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
       "input": [
         "identitatea verificată a firmei",
@@ -960,7 +960,7 @@
       "nume": "Monitorizarea vizibilității în motoarele AI",
       "pret_lei": 299,
       "recurenta": "lunar",
-      "url": "https://aiventure.ro/servicii-geo/#s8",
+      "url": "https://aiventure.ro/servicii-geo/geo-08/",
       "ce_face": "Măsoară periodic evoluția vizibilității, mențiunilor, citărilor și reprezentării firmei în răspunsurile AI. Poate începe imediat după măsurarea inițială.",
       "input": [
         "măsurarea inițială",
@@ -1094,7 +1094,7 @@
       "nume": "Administrare și optimizare GEO lunară",
       "pret_lei": 349,
       "recurenta": "lunar",
-      "url": "https://aiventure.ro/servicii-geo/#s10",
+      "url": "https://aiventure.ro/servicii-geo/geo-10/",
       "ce_face": "Transformă constatările monitorizării în intervenții corective pentru vizibilitatea în răspunsurile AI (mențiuni, citări, optimizare semantică GEO). Fără componenta SEO distinctă.",
       "input": [
         "rapoarte, alerte și abateri",
@@ -1215,7 +1215,7 @@
       "nume": "Optimizare SEO + GEO integrată",
       "pret_lei": 390,
       "recurenta": "lunar",
-      "url": "https://aiventure.ro/servicii-geo/#s11",
+      "url": "https://aiventure.ro/servicii-geo/geo-11/",
       "ce_face": "Tot ce include GEO-10, plus componenta SEO: datele oficiale Google, cu acces autorizat, analiza căutărilor Google și strategie integrată Google + AI.",
       "input": [
         "monitorizarea AI",

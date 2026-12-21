@@ -285,12 +285,16 @@ async function loadCatalog(context) {
 
 // Partea comună: firma + site + catalogul de oferte, un singur bloc pe fiecare pagină.
 // Nodul complet al firmei (orgNode) e pus aici, o singură dată pe pagină; restul trimiterilor sunt @id. Ofertele fără preț („la cerere”) nu intră în catalogul schema.org.
-function commonGraph(I, cat) {
+function commonGraph(I, cat, path = "") {
   // 1 dec 2026: nodul complet al firmei revine aici (sursa unică = middleware-ul site-ului, din masterul aiventure-identity);
   // aiventure-legal-worker a fost scos de pe aiventure.ro.
   const graph = [orgNode(I), personNode(I), ...worksNodes(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
+  // Profilul firmei folosește nodul unic din graful comun după cleanLd.
+  if (path === "/ai/" || path === "/ai") {
+    graph[0].description = "AiVenture S.R.L. este o agenție GEO din București care oferă firmelor din România 11 servicii cu prețuri publice și verificarea gratuită GEO-00.";
+  }
   if (cat) {
     const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
     const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => {
@@ -1151,7 +1155,7 @@ async function serveExistingPage(context) {
         if (t.lastInTextNode) { if (ids.size) t.replace(cleanLd(buf, ids), { html: true }); else t.replace(normalizeLdText(buf), { html: true }); buf = ""; }
         else t.remove();
       } })
-      .on("head", { element(el) { el.append(commonGraph(I, CAT), { html: true }); } });
+      .on("head", { element(el) { el.append(commonGraph(I, CAT, path), { html: true }); } });
   } catch (_) { /* fără blocul comun, pagina rămâne cum e */ }
   // v1.48: pe paginile RO (fără homepage) footerele vechi de la nivelul body sunt înlocuite cu SITE_FOOTER.
   const isRO = !path.startsWith("/en/") && !path.startsWith("/fr/") && path !== "/";

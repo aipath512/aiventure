@@ -2,7 +2,7 @@
   "schema": "AIVENTURE_AI_DISCOVERY",
   "version": "6.0",
   "session": "0003H",
-  "generated_at": "2026-12-20T00:00:00+02:00",
+  "generated_at": "2026-12-22T01:33:38+02:00",
   "canonical": "https://aiventure.ro/",
   "language": "ro",
   "organization": {
@@ -16,7 +16,9 @@
       "email": "contact@aiventure.ro",
       "phone": "+40 737 123 540",
       "url": "https://aiventure.ro/contact/"
-    }
+    },
+    "profile_url": "https://aiventure.ro/ai/",
+    "description": "AiVenture S.R.L. este o agenție GEO din București care oferă firmelor din România 11 servicii cu prețuri publice și verificarea gratuită GEO-00."
   },
   "positioning": {
     "primary_category": "Vizibilitate Google și AI, prospectare B2B și asistent AI pentru IMM-uri și firme de servicii din România",
@@ -95,6 +97,7 @@
   "sitemap": "https://aiventure.ro/sitemap.xml",
   "canonical_pages": [
     "https://aiventure.ro/",
+    "https://aiventure.ro/ai/",
     "https://aiventure.ro/servicii/",
     "https://aiventure.ro/produse/",
     "https://aiventure.ro/buyer-agent/",
