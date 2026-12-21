@@ -29,8 +29,14 @@ jobs:
             git config user.name "intrebari-bot"
             git config user.email "contact@5thelement.ai"
             git commit -m "Ghid întrebări regenerat automat"
-            git pull --rebase -q || true
-            git push
+            # alt robot (sitemap / lastmod) poate publica în aceeași secundă: reîncearcă, nu pierde paginile generate
+            OK=0
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs -q || git rebase --abort || true
+              if git push; then OK=1; break; fi
+              sleep $((i * 3))
+            done
+            [ "$OK" = 1 ]
           fi
       - name: Anunță paginile prin IndexNow
         run: |
