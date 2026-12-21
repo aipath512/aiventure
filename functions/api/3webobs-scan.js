@@ -6,6 +6,10 @@
  *  domeniu ↔ www este acceptată; firma paginii = organizația de pe același domeniu.
  *  v0.4 (2026-12-21): o reîncercare la 429/5xx temporare; prima pagină poate redirecționa spre domeniul nou al firmei
  *  (ex. firma.ro → firma.com), iar scanarea continuă pe domeniul final.
+ *  v0.5 (2026-12-21): pasul 2 GEO-00 — SITE: paginile 2–5 sunt alese întâi dintre studii, dovezi, resurse,
+ *  metodologie, despre, contact și termeni, iar fiecare pagină raportează conținutul de cercetare, studii de caz,
+ *  metodologie și limite (cu adresa dovezii). ENTITY: CUI-ul găsit pe site se confirmă în registrul public ANAF
+ *  (denumire, adresă, stare, TVA) și se compară denumirea și adresa cu cele de pe site. Registrul indisponibil = NV.
  */
 const MAX_PAGES = 5;
 const MAX_BYTES = 1500000; // peste limită: se analizează doar începutul paginii (truncated), nu se respinge
@@ -145,6 +149,20 @@ function analyze(raw, finalUrl, status, meta = {}) {
   const imgs = [...raw.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
   const lastModifiedHeader = meta.lastModified && Number.isFinite(Date.parse(meta.lastModified)) ? new Date(meta.lastModified).toISOString() : '';
   const headings = [...h1, ...h2].filter(Boolean);
+  // v0.5: tipuri de conținut ON-SITE — 2 = pagină dedicată (adresă, titlu sau H1), 1 = menționat în titlurile secțiunilor.
+  const path = (() => { try { return decodeURIComponent(new URL(finalUrl).pathname).toLowerCase(); } catch { return ''; } })();
+  const head1 = (title + ' ' + (h1[0] || '')).toLowerCase();
+  const subheads = [...h2, ...h3].join(' ').toLowerCase();
+  const KINDS = {
+    research: /studi[iu]|cercet|barometr|research|study|studies|survey|raport|report|étude|recherche/,
+    caseStudy: /studi[iu] de caz|studii-de-caz|case[- ]stud|cazul|exemple?|client|înainte|before|étude de cas|references?|portofoliu|portfolio/,
+    methodology: /metodolog|methodolog|metodă|metoda|method|cum calcul|cum verific|how we|méthod/,
+    limits: /limit|condiți|conditi|termeni|terms|garanți|garanti|disclaimer|conditions|mentions légales/
+  };
+  const kinds = {};
+  for (const [k, re] of Object.entries(KINDS)) kinds[k] = (re.test(path) || re.test(head1)) ? 2 : re.test(subheads) ? 1 : 0;
+  const addrNode = org && org.address ? (typeof org.address === 'string' ? org.address : [org.address.streetAddress, org.address.addressLocality, org.address.postalCode].filter(Boolean).join(', ')) : '';
+  const sameAsHosts = org ? [...new Set([].concat(org.sameAs || []).map(x => { try { return new URL(String(x)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } }).filter(Boolean))] : [];
   const textLength = body.length;
   const facts = {
     h1Count: h1.length, title: title.slice(0, 140), titleLength: title.length, h1: h1[0] || '',
@@ -168,6 +186,7 @@ function analyze(raw, finalUrl, status, meta = {}) {
     hasPrice: /(?:€|EUR|RON|lei|preț|pret|tarif|price)/i.test(body),
     hasServices: /(?:servicii|serviciile|services|prestări|ofertă|offer)/i.test(body),
     hasAgentSignals: /agent-card|agent\.json|ai\.json|application\/json|api\//i.test(raw),
+    kinds, orgName: org ? String(org.legalName || org.name || '').slice(0, 160) : '', orgAddress: String(addrNode).slice(0, 240), orgSameAsHosts: sameAsHosts.slice(0, 40),
   };
   const perspectives = [
     { id: 'om', label: 'OM', checks: [
@@ -195,7 +214,7 @@ function analyze(raw, finalUrl, status, meta = {}) {
       ['Condiții comerciale detectabile', facts.hasPrice, 'Indicator lexical orientativ']
     ] }
   ].map(p => ({ ...p, passed: p.checks.filter(x => x[1]).length, total: p.checks.length, checks: p.checks.map(([name,ok,evidence]) => ({ name, status: ok ? 'detectat' : 'neverificat', evidence })) }));
-  return { url: finalUrl, status, title, h1: h1[0] || '', facts, perspectives };
+  return { url: finalUrl, status, title, h1: h1[0] || '', facts, perspectives, _text: body.slice(0, 60000) };
 }
 
 // robots.txt: grupuri User-agent → reguli; blocat = „Disallow: /” în grupul botului (sau în „*” dacă botul nu are grup propriu).
@@ -237,9 +256,40 @@ function internalLinks(raw, base) {
     if (!u || u.origin !== origin || !/^https?:/.test(u.href) || /\.(?:pdf|jpg|png|webp|svg|zip|xml|json)$/i.test(u.pathname)) continue;
     u.search = '';
     if (!out.includes(u.href)) out.push(u.href);
-    if (out.length >= 35) break;
+    if (out.length >= 60) break;
   }
-  return out;
+  // v0.5: întâi paginile care pot purta dovezi pentru firmă (studii, dovezi, metodologie, despre, contact, termeni).
+  const PRIO = /studi|caz|case|dovez|proof|evidence|resurse|resource|metodolog|method|despre|about|contact|termeni|terms|legal|cercet|research|raport|report|barometr/i;
+  return out.map((h, i) => ({ h, i, p: PRIO.test(decodeURIComponent(new URL(h).pathname)) ? 0 : 1 })).sort((a, b) => a.p - b.p || a.i - b.i).map(x => x.h).slice(0, 35);
+}
+
+// v0.5: confirmarea firmei în registrul public ANAF (gratuit, fără cheie). Orice eroare = NV, nu „firmă inexistentă”.
+const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const coreName = s => fold(s).replace(/\b(s\.?\s?r\.?\s?l\.?|s\.?\s?a\.?|srl|sa|pfa|ii|snc|scs)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+async function registryRo(cui, pagesOut) {
+  const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const r = await fetch('https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva', { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json', 'User-Agent': 'AiVenture-3WEBOBS/1.0 (+https://aiventure.ro/three-webs/)' }, body: JSON.stringify([{ cui: Number(cui), data: day }]) });
+    if (!r.ok) return { source: 'ANAF', status: 'error', cui, reason: 'HTTP ' + r.status };
+    const j = await r.json();
+    const f = j?.found?.[0];
+    if (!f) return { source: 'ANAF', status: 'notFound', cui, checkedOn: day };
+    const g = f.date_generale || {}, a = f.adresa_sediu_social || {}, st = f.stare_inactiv || {};
+    const active = !st.statusInactivi && !st.dataRadiere;
+    const siteNames = pagesOut.map(p => p.facts.orgName).filter(Boolean);
+    const regName = coreName(g.denumire);
+    const nameMatch = regName ? (siteNames.some(n => { const c = coreName(n); return c && (c === regName || c.includes(regName) || regName.includes(c)); }) || pagesOut.some(p => coreName(p._text).includes(regName)) ) : null;
+    // Registrul are uneori două grafii ale străzii (câmpul structurat și adresa completă): oricare se acceptă.
+    const cleanStreet = x => fold(x).replace(/^(str|strada|drm|drumul|bd|bdul|bulevardul|cal|calea|sos|soseaua|al|aleea|spl|splaiul|p-ta|piata)\.?\s+/, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const streets = [...new Set([a.sdenumire_Strada, (String(g.adresa || '').match(/,\s*([^,]+?),\s*NR\.?/i) || [])[1]].map(cleanStreet).filter(Boolean))];
+    const street = streets[0] || '';
+    const number = fold(a.snumar_Strada).replace(/[^a-z0-9]/g, '');
+    const texts = pagesOut.map(p => fold(p.facts.orgAddress + ' ' + p._text).replace(/[^a-z0-9 ]+/g, ' '));
+    const addressMatch = streets.length ? texts.some(t => { const tt = t.replace(/\s+/g, ' '); return streets.some(st => tt.includes(st)) && (!number || t.replace(/\s+/g, '').includes(number)); }) : null;
+    return { source: 'ANAF', status: 'found', cui: String(g.cui || cui), checkedOn: day, name: g.denumire || '', address: g.adresa || '', registrationNo: g.nrRegCom || '', caen: g.cod_CAEN || '', registeredOn: g.data_inregistrare || '', active, vat: !!f.inregistrare_scop_Tva?.scpTVA, nameMatch, addressMatch, street: a.sdenumire_Strada || '', number: a.snumar_Strada || '' };
+  } catch (e) { return { source: 'ANAF', status: 'error', cui, reason: String(e.name === 'AbortError' ? 'timeout' : (e.message || e)).slice(0, 80) }; }
+  finally { clearTimeout(timer); }
 }
 export async function onRequestPost({ request }) {
   let data;
@@ -263,6 +313,18 @@ export async function onRequestPost({ request }) {
   }
   const sitePromise = siteFacts(siteOrigin, siteHref);
   const site = await sitePromise;
-  return json({ product: '3WEBOBS Web X-Ray', version: '0.2', target: siteOrigin, requested: initial.origin, redirected: bareHost(new URL(siteOrigin).hostname) !== bareHost(initial.hostname), scannedAt: new Date().toISOString(), durationMs: Date.now()-start, maxPages: MAX_PAGES, pages, site, errors, limitations: ['Analiză publică, fără acces la Google Search Console', 'AI: evaluare a semnalelor accesibile, nu test real de răspuns ChatGPT', 'A2A: semnale detectate, fără execuție de acțiuni și fără tranzacții', 'Rezultatele sunt indicii tehnice, nu poziții garantate în Google sau AI'] });
+  // v0.5: SITE — cel mai bun nivel găsit pentru fiecare tip de conținut, cu pagina-dovadă și perimetrul citit.
+  const content = { pagesRead: pages.length, urls: pages.map(p => p.url) };
+  for (const k of ['research', 'caseStudy', 'methodology', 'limits']) {
+    const best = pages.map(p => ({ url: p.url, level: p.facts.kinds?.[k] || 0 })).sort((a, b) => b.level - a.level)[0];
+    content[k] = best || { url: '', level: 0 };
+  }
+  site.content = content;
+  // v0.5: ENTITY — CUI din pagina introdusă, apoi din celelalte pagini citite; doar coduri fiscale românești.
+  const cuiRaw = [pages[0]?.facts.cuiText, pages[0]?.facts.orgTaxId, ...pages.slice(1).flatMap(p => [p.facts.cuiText, p.facts.orgTaxId])].find(x => x && /^(?:RO)?\s?\d{2,10}$/i.test(String(x).trim()));
+  const cui = cuiRaw ? String(cuiRaw).replace(/\D/g, '') : '';
+  const entity = cui ? await registryRo(cui, pages) : { source: 'ANAF', status: 'noCui' };
+  pages.forEach(p => { delete p._text; });
+  return json({ product: '3WEBOBS Web X-Ray', version: '0.5', target: siteOrigin, requested: initial.origin, redirected: bareHost(new URL(siteOrigin).hostname) !== bareHost(initial.hostname), scannedAt: new Date().toISOString(), durationMs: Date.now()-start, maxPages: MAX_PAGES, pages, site, entity, errors, limitations: ['Analiză publică, fără acces la Google Search Console', 'AI: evaluare a semnalelor accesibile, nu test real de răspuns ChatGPT', 'A2A: semnale detectate, fără execuție de acțiuni și fără tranzacții', 'Rezultatele sunt indicii tehnice, nu poziții garantate în Google sau AI'] });
 }
 export function onRequestGet() { return json({ error: 'Folosește POST cu JSON {url}.' }, 405); }
