@@ -9,7 +9,7 @@
  */
 const MAX_PAGES = 5;
 const MAX_BYTES = 1500000; // peste limită: se analizează doar începutul paginii (truncated), nu se respinge
-const TIMEOUT_MS = 8500;
+const TIMEOUT_MS = 12000; // v0.4: site-uri lente (TTFB 4–5 s pe găzduiri ieftine)
 const AI_BOTS = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot'];
 
 const bareHost = h => String(h || '').toLowerCase().replace(/^www\./, '');
