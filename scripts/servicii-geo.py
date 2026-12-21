@@ -50,6 +50,8 @@ def validate(d):
     ids = [s['id'] for s in d['servicii']]
     by = {s['id']: s for s in d['servicii']}
     faze = {f['cod'] for f in d['faze']}
+    if by.get('GEO-00', {}).get('url') != 'https://aiventure.ro/servicii-geo/geo-00/':
+        err.append('GEO-00 trebuie să folosească URL-ul canonic al verificării gratuite')
     if len(ids) != len(set(ids)): err.append('ID-uri duplicate')
     if sorted(i for i in ids if by[i]['comercial']) != [f'GEO-{n:02d}' for n in range(1, 12)]:
         err.append('Trebuie exact 11 servicii comerciale GEO-01..GEO-11')
@@ -225,6 +227,15 @@ def pcat_items(d):
 def pcat_issues(d, fix=False):
     cat = json.loads(PCAT.read_text())
     keep = [x for x in cat['itemListElement'] if not x['item'].get('url', '').startswith('https://aiventure.ro/servicii-geo/') or x['item'].get('itemOffered', {}).get('identifier') == 'GEO-00']  # GEO-00 rămâne în tarifar, cu adresa paginii sale
+    # Sincronizăm și serviciul gratuit, păstrând identificatorul și poziția ofertei.
+    free = [x for x in keep if x['item'].get('itemOffered', {}).get('identifier') == 'GEO-00']
+    if len(free) != 1:
+        return ['pricing-catalog.json: trebuie să existe exact o ofertă GEO-00']
+    svc = next(s for s in d['servicii'] if s['id'] == 'GEO-00')
+    offer = dict(free[0]['item'], name=svc['nume'], description=svc['ce_face'],
+                 url=svc['url'], price=svc['pret_lei'])
+    offer['itemOffered'] = dict(offer['itemOffered'], name=svc['nume'])
+    keep = [dict(x, item=offer) if x is free[0] else dict(x) for x in keep]
     want = keep + [{"@type": "ListItem", "item": o} for o in pcat_items(d)]
     for i, x in enumerate(want, 1): x['position'] = i
     if cat['itemListElement'] != want or cat.get('description') != PCAT_DESC:

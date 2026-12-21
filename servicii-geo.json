@@ -111,11 +111,11 @@
       "id": "GEO-00",
       "faza": "F0",
       "comercial": false,
-      "nume": "Verificare rapidă gratuită a vizibilității Google și AI",
+      "nume": "Verificare gratuită a vizibilității în Google și AI",
       "pret_lei": 0,
       "recurenta": "unic",
       "url": "https://aiventure.ro/servicii-geo/geo-00/",
-      "ce_face": "Verifică pe baza adresei site-ului ce găsesc motoarele AI despre firmă și primele lucruri de corectat.",
+      "ce_face": "Verificare gratuită, pe baza adresei site-ului, a semnalelor pe care Google și asistenții AI le pot citi despre o firmă. Rezultatul apare imediat pe ecran. Interpretarea se poate trimite pe e-mail.",
       "input": [
         "adresa site-ului"
       ],

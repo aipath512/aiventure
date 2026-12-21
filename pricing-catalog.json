@@ -16,7 +16,7 @@
         "seller": {
           "@id": "https://aiventure.ro/#organization"
         },
-        "description": "Verificare gratuită, pe baza adresei site-ului, a semnalelor pe care Google și asistenții AI le pot citi despre o firmă. Rezultatul apare imediat pe ecran; interpretarea se poate trimite pe e-mail.",
+        "description": "Verificare gratuită, pe baza adresei site-ului, a semnalelor pe care Google și asistenții AI le pot citi despre o firmă. Rezultatul apare imediat pe ecran. Interpretarea se poate trimite pe e-mail.",
         "availability": "https://schema.org/InStock",
         "itemOffered": {
           "@type": "Service",
