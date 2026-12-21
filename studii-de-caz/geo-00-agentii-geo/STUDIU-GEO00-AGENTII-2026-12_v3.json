@@ -1,0 +1,656 @@
+{
+ "id": "STUDIU-GEO00-AGENTII-2026-12",
+ "versiune": "v3",
+ "titlu": "Agențiile care vând GEO în România: scor GEO și preț public · 21.12.2026",
+ "sursa": "AiVenture S.R.L. (CUI 51415878), măsurare proprie cu GEO-00, https://aiventure.ro/servicii-geo/geo-00/",
+ "data_masurarii": "2026-12-21",
+ "interval_masurare_utc": [
+  "2026-12-21T10:21:14Z",
+  "2026-12-21T10:23:11Z"
+ ],
+ "scor": {
+  "geo_off": "Trust & Authority OFF (implicit): cele 28 de criterii GEO-00, doar cele verificabile pe site; partea externă (NV) este scoasă din scor pentru toți.",
+  "geo_on": "Trust & Authority ON: cele 28 de criterii GEO-00, cu partea externă inclusă; cât timp nu este măsurată, contează zero pentru toți."
+ },
+ "conflict_de_interese": "AiVenture S.R.L. este autorul studiului, proprietarul instrumentului GEO-00 și concurent pe aceeași piață; site-ul aiventure.ro a fost optimizat cu același instrument în ziua măsurării. AiVenture apare în tabel, în afara clasamentului.",
+ "statistici_fara_autor": {
+  "agentii": 28,
+  "geo_off_medie": 76,
+  "geo_on_medie": 52,
+  "geo_off_min": 47,
+  "geo_off_max": 92
+ },
+ "comparatie_firme": {
+  "sursa": "STUDIU-GEO00-2026-12 (94 de site-uri de firme din 10 activități CAEN, 21.12.2026)",
+  "geo_off_medie": 53,
+  "geo_on_medie": null
+ },
+ "limite": [
+  "Măsurare pe 21.12.2026; între rulări repetate în aceeași zi, scorurile au variat cu până la 3 puncte.",
+  "Scorul măsoară pregătirea propriului site al agenției, nu calitatea serviciilor, rezultatele pentru clienți sau recomandarea efectivă în AI.",
+  "Partea externă (Trust & Authority) nu a fost încă măsurată; în poziția ON contează zero pentru toți.",
+  "Prețurile sunt cele publicate în sursele indicate; prețul negociat și serviciile incluse pot diferi."
+ ],
+ "agentii": [
+  {
+   "agentie": "gr.AI",
+   "site": "https://gr-ai.ro/",
+   "masurat_utc": "2026-12-21T10:21:14Z",
+   "geo_off": 87,
+   "geo_on": 59,
+   "criterii_verificate": "19/28",
+   "ansamblu": 90,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 63,
+    "SEO": 85,
+    "GEO": 100
+   },
+   "pret_public": "de la 390 lei/lună (GEO Monitor)",
+   "pret_lunar_minim_lei": 390,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Upswing",
+   "site": "https://upswing.ro/",
+   "masurat_utc": "2026-12-21T10:21:16Z",
+   "geo_off": 61,
+   "geo_on": 41,
+   "criterii_verificate": "19/28",
+   "ansamblu": 60,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 75,
+    "GEO": 56
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "GEO Agency",
+   "site": "https://geoagency.net/",
+   "masurat_utc": "2026-12-21T10:21:21Z",
+   "geo_off": 71,
+   "geo_on": 48,
+   "criterii_verificate": "19/28",
+   "ansamblu": 62,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 25,
+    "SEO": 80,
+    "GEO": 67
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "AI Engine Optim",
+   "site": "https://aiengineoptim.ro/",
+   "masurat_utc": "2026-12-21T10:21:28Z",
+   "geo_off": 68,
+   "geo_on": 46,
+   "criterii_verificate": "19/28",
+   "ansamblu": 59,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 70,
+    "GEO": 56
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "AiVenture",
+   "site": "https://aiventure.ro/",
+   "masurat_utc": "2026-12-21T10:21:30Z",
+   "geo_off": 92,
+   "geo_on": 63,
+   "criterii_verificate": "19/28",
+   "ansamblu": 93,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 75,
+    "SEO": 90,
+    "GEO": 100
+   },
+   "pret_public": "de la 299 lei/lună (monitorizare)",
+   "pret_lunar_minim_lei": 299,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": true
+  },
+  {
+   "agentie": "FastApp",
+   "site": "https://fastapp.ro/",
+   "masurat_utc": "2026-12-21T10:21:32Z",
+   "geo_off": 47,
+   "geo_on": 32,
+   "criterii_verificate": "19/28",
+   "ansamblu": 55,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 70,
+    "GEO": 44
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "OptimizareAI",
+   "site": "https://optimizareai.online/",
+   "masurat_utc": "2026-12-21T10:21:38Z",
+   "geo_off": 63,
+   "geo_on": 43,
+   "criterii_verificate": "19/28",
+   "ansamblu": 74,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 50,
+    "SEO": 70,
+    "GEO": 72
+   },
+   "pret_public": "monitorizare 800 €/lună; audit de la 1.500 €",
+   "pret_lunar_minim_lei": 4160,
+   "sursa_pret": "websem.ro, măsurat 25.08.2026",
+   "url_sursa_pret": "https://websem.ro/resurse/aeo/agentii-aeo-romania",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "ARPAI GEO",
+   "site": "https://arpai-geo.com/",
+   "masurat_utc": "2026-12-21T10:21:40Z",
+   "geo_off": 82,
+   "geo_on": 55,
+   "criterii_verificate": "19/28",
+   "ansamblu": 83,
+   "categorii": {
+    "AI Signals": 90,
+    "AIO": 100,
+    "AEO": 63,
+    "SEO": 90,
+    "GEO": 78
+   },
+   "pret_public": "12 USD per rulare de monitorizare (minimum 25 USD)",
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "SEO AI",
+   "site": "https://seo-ai.ro/",
+   "masurat_utc": "2026-12-21T10:21:42Z",
+   "geo_off": 71,
+   "geo_on": 48,
+   "criterii_verificate": "19/28",
+   "ansamblu": 72,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 75,
+    "SEO": 85,
+    "GEO": 72
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Citabil",
+   "site": "https://citabil.ro/",
+   "masurat_utc": "2026-12-21T10:21:47Z",
+   "geo_off": 66,
+   "geo_on": 45,
+   "criterii_verificate": "19/28",
+   "ansamblu": 79,
+   "categorii": {
+    "AI Signals": 90,
+    "AIO": 100,
+    "AEO": 50,
+    "SEO": 89,
+    "GEO": 72
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Outglow",
+   "site": "https://outglow.ro/",
+   "masurat_utc": "2026-12-21T10:21:48Z",
+   "geo_off": 79,
+   "geo_on": 54,
+   "criterii_verificate": "19/28",
+   "ansamblu": 76,
+   "categorii": {
+    "AI Signals": 90,
+    "AIO": 100,
+    "AEO": 75,
+    "SEO": 75,
+    "GEO": 67
+   },
+   "pret_public": "299 / 699 / 1.299 lei, plată unică",
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": "websem.ro, măsurat 25.08.2026",
+   "url_sursa_pret": "https://websem.ro/resurse/aeo/agentii-aeo-romania",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Servicii SEO București / Growwwise",
+   "site": "https://serviciiseobucuresti.ro/",
+   "masurat_utc": "2026-12-21T10:21:54Z",
+   "geo_off": 84,
+   "geo_on": 57,
+   "criterii_verificate": "19/28",
+   "ansamblu": 81,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 88,
+    "SEO": 95,
+    "GEO": 83
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Agenție SEO București",
+   "site": "https://agentieseobucuresti.ro/",
+   "masurat_utc": "2026-12-21T10:22:05Z",
+   "geo_off": 87,
+   "geo_on": 59,
+   "criterii_verificate": "19/28",
+   "ansamblu": 78,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 95,
+    "GEO": 89
+   },
+   "pret_public": "689–1.389 €/lună, fără TVA",
+   "pret_lunar_minim_lei": 3583,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Five Elements Digital",
+   "site": "https://fiveelementsdigital.com/",
+   "masurat_utc": "2026-12-21T10:22:10Z",
+   "geo_off": 61,
+   "geo_on": 41,
+   "criterii_verificate": "19/28",
+   "ansamblu": 64,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 25,
+    "SEO": 85,
+    "GEO": 67
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "iAgency",
+   "site": "https://iagency.ro/",
+   "masurat_utc": "2026-12-21T10:22:17Z",
+   "geo_off": 79,
+   "geo_on": 54,
+   "criterii_verificate": "19/28",
+   "ansamblu": 71,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 95,
+    "GEO": 67
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "TargetWeb",
+   "site": "https://targetweb.ro/",
+   "masurat_utc": "2026-12-21T10:22:20Z",
+   "geo_off": 87,
+   "geo_on": 59,
+   "criterii_verificate": "19/28",
+   "ansamblu": 66,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 38,
+    "SEO": 75,
+    "GEO": 78
+   },
+   "pret_public": "800–4.000+ €/lună",
+   "pret_lunar_minim_lei": 4160,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "WebSEM",
+   "site": "https://websem.ro/",
+   "masurat_utc": "2026-12-21T10:22:28Z",
+   "geo_off": 89,
+   "geo_on": 61,
+   "criterii_verificate": "19/28",
+   "ansamblu": 90,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 50,
+    "SEO": 90,
+    "GEO": 100
+   },
+   "pret_public": "250–1.250 €/lună + setare 1.000–2.500 €",
+   "pret_lunar_minim_lei": 1300,
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01",
+   "url_sursa_pret": "/servicii-geo/barometrul-geo/",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Marketing Lab",
+   "site": "https://marketinglab.ro/",
+   "masurat_utc": "2026-12-21T10:22:30Z",
+   "geo_off": 79,
+   "geo_on": 54,
+   "criterii_verificate": "19/28",
+   "ansamblu": 74,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 75,
+    "SEO": 85,
+    "GEO": 78
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Zitec",
+   "site": "https://zitec.com/",
+   "masurat_utc": "2026-12-21T10:22:34Z",
+   "geo_off": 63,
+   "geo_on": 43,
+   "criterii_verificate": "19/28",
+   "ansamblu": 55,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 25,
+    "SEO": 80,
+    "GEO": 44
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "DWF",
+   "site": "https://dwf.ro/",
+   "masurat_utc": "2026-12-21T10:22:35Z",
+   "geo_off": 89,
+   "geo_on": 61,
+   "criterii_verificate": "19/28",
+   "ansamblu": 60,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 25,
+    "SEO": 80,
+    "GEO": 61
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "TUYA Digital",
+   "site": "https://tuyadigital.com/",
+   "masurat_utc": "2026-12-21T10:22:37Z",
+   "geo_off": 76,
+   "geo_on": 52,
+   "criterii_verificate": "19/28",
+   "ansamblu": 67,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 85,
+    "GEO": 67
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Limitless Agency",
+   "site": "https://limitless.ro/",
+   "masurat_utc": "2026-12-21T10:22:41Z",
+   "geo_off": 76,
+   "geo_on": 52,
+   "criterii_verificate": "19/28",
+   "ansamblu": 81,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 13,
+    "SEO": 85,
+    "GEO": 94
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "The Markers",
+   "site": "https://themarkers.ro/",
+   "masurat_utc": "2026-12-21T10:22:50Z",
+   "geo_off": 71,
+   "geo_on": 48,
+   "criterii_verificate": "19/28",
+   "ansamblu": 74,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 75,
+    "SEO": 85,
+    "GEO": 78
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Danco Vision",
+   "site": "https://dancovision.ro/",
+   "masurat_utc": "2026-12-21T10:22:57Z",
+   "geo_off": 61,
+   "geo_on": 41,
+   "criterii_verificate": "19/28",
+   "ansamblu": 74,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 25,
+    "SEO": 90,
+    "GEO": 94
+   },
+   "pret_public": "retainer 1.800–4.500 €/lună; audit 2.500–5.000 €",
+   "pret_lunar_minim_lei": 9360,
+   "sursa_pret": "websem.ro, măsurat 25.08.2026",
+   "url_sursa_pret": "https://websem.ro/resurse/aeo/agentii-aeo-romania",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "NION",
+   "site": "https://nion.ro/",
+   "masurat_utc": "2026-12-21T10:23:01Z",
+   "geo_off": 76,
+   "geo_on": 52,
+   "criterii_verificate": "19/28",
+   "ansamblu": 90,
+   "categorii": {
+    "AI Signals": 100,
+    "AIO": 100,
+    "AEO": 38,
+    "SEO": 95,
+    "GEO": 100
+   },
+   "pret_public": "2.390 lei/lună pe 12 luni + 4.990 lei setare",
+   "pret_lunar_minim_lei": 2390,
+   "sursa_pret": "websem.ro, măsurat 25.08.2026",
+   "url_sursa_pret": "https://websem.ro/resurse/aeo/agentii-aeo-romania",
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Vivinet",
+   "site": "https://vivinet.ro/",
+   "masurat_utc": "2026-12-21T10:23:04Z",
+   "geo_off": 92,
+   "geo_on": 63,
+   "criterii_verificate": "19/28",
+   "ansamblu": 84,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 88,
+    "SEO": 95,
+    "GEO": 94
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Trifu Media",
+   "site": "https://trifumedia.com/",
+   "masurat_utc": "2026-12-21T10:23:06Z",
+   "geo_off": 92,
+   "geo_on": 63,
+   "criterii_verificate": "19/28",
+   "ansamblu": 84,
+   "categorii": {
+    "AI Signals": 90,
+    "AIO": 100,
+    "AEO": 75,
+    "SEO": 85,
+    "GEO": 83
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "Digital Craft",
+   "site": "https://digitalcraft.ro/",
+   "masurat_utc": "2026-12-21T10:23:07Z",
+   "geo_off": 89,
+   "geo_on": 61,
+   "criterii_verificate": "19/28",
+   "ansamblu": 93,
+   "categorii": {
+    "AI Signals": 90,
+    "AIO": 100,
+    "AEO": 75,
+    "SEO": 95,
+    "GEO": 100
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  },
+  {
+   "agentie": "TheFactory / SEO Factory",
+   "site": "https://seo-factory.ro/",
+   "masurat_utc": "2026-12-21T10:23:11Z",
+   "geo_off": 82,
+   "geo_on": 55,
+   "criterii_verificate": "19/28",
+   "ansamblu": 69,
+   "categorii": {
+    "AI Signals": 50,
+    "AIO": 50,
+    "AEO": 50,
+    "SEO": 80,
+    "GEO": 78
+   },
+   "pret_public": null,
+   "pret_lunar_minim_lei": null,
+   "sursa_pret": null,
+   "url_sursa_pret": null,
+   "autorul_studiului": false
+  }
+ ],
+ "fara_site_confirmat": [
+  {
+   "agentie": "Arteum",
+   "pret_public": "de la 400 €/lună, minimum 6 luni",
+   "sursa_pret": "Barometrul GEO AiVenture, ed. 01"
+  }
+ ],
+ "versiuni_anterioare": [
+  "STUDIU-GEO00-AGENTII-2026-12.json (v1, 11:35–11:37)",
+  "STUDIU-GEO00-AGENTII-2026-12_v2.json (v2, 11:49–11:52)"
+ ]
+}
