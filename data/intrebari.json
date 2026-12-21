@@ -1,7 +1,7 @@
 {
  "_meta": {
   "versiune": "1.0",
-  "data": "2026-12-13",
+  "data": "2026-12-21",
   "descriere": "Registrul unic de întrebări și răspunsuri AiVenture. Paginile /intrebari/<domeniu>/ se generează din el (scripts/intrebari.py). publicat=false → pagina are noindex și nu intră în sitemap.",
   "domenii": {
    "geo": "GEO",
@@ -1760,6 +1760,32 @@
     "q": "Does AEO guarantee appearing in ChatGPT or Gemini?",
     "a": "No. The information can be prepared and verified, but third-party systems decide which sources and answers they use.",
     "slug": "does-aeo-guarantee-appearing-in-chatgpt"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "10",
+   "slug": "care-sunt-top-30-firme-se-servicii-de-optimizare-geo-din-romania",
+   "q": "Care sunt top 30 firme se servicii de optimizare GEO din România ?",
+   "a": "Nu există un clasament independent și verificabil al agențiilor GEO din România. Domeniul e nou, iar listele publicate vin de obicei de la agenții care se promovează singure. Mai jos este o listă de 30 de nume, adunate din inventare și liste publice. Ordinea nu reprezintă o calitate. Atenție la sursele listelor: Lista AppLabx „Top 10” se plasează pe primul loc pe ea însăși, urmată de TUYA Digital, DWF și AI Engine Optim (REBEL GEO). gr-ai Ghidul de pe Wall-Street.ro recomandă Upswing, care se prezintă drept prima agenție din România cu un framework GEO dedicat. wall-street Barometrul AiVenture este făcut de un furnizor GEO care apare și el în inventar. aiventure Agenții specializate sau poziționate pe GEO gr.AI, care lucrează exclusiv pe GEO gr-ai Upswing wall-street GEO Agency (GEOAgency.net) gr-ai AI Engine Optim (REBEL GEO) applabx AiVenture aiventure FastApp, care se numește „Regii GEO” gr-ai OptimizareAI gr-ai ARPAI GEO aiventure SEO AI / SEO-AI aiventure Fujix Optimization gr-ai Citabil gr-ai Outglow, cu servicii GEO la prețuri fixe websem Agenții SEO și full-service cu GEO Servicii SEO București / Growwwise gr-ai Agenție SEO București aiventure Five Elements Digital gr-ai iAgency applabx TargetWeb applabx WebSEM gr-ai Marketing Lab gr-ai Zitec gr-ai DWF (Digital Web Fast) applabx TUYA Digital applabx Limitless Agency aiventure Pronet Design gr-ai The Markers gr-ai Danco Vision gr-ai Arteum aiventure Trifu Media aiventure Digital Craft aiventure TheFactory, o agenție de transformare digitală cu 5.0 pe Google Maps getaiso Alte surse utile Studiul gr-ai.ro a analizat 46 de agenții, pe două criterii: ce declară site-ul și cât le menționează asistenții AI. WebSEM a verificat 11 agenții AEO/GEO la 25 august 2026 și precizează că nu e un clasament. Aiso listează 25 de agenții pe baza notelor de pe Google Maps, dar nu e un clasament de performanță. gr-ai Înainte să alegi, cere studii de caz, clienți verificabili și metodologia de măsurare.",
+   "sursa": "",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-21",
+   "titlu_seo": "Top firme GEO România",
+   "descriere": "Lista cu 30 de agenții GEO din România, cu informații despre serviciile lor și sursele listelor",
+   "cuvinte_cheie": [
+    "firme GEO",
+    "agenții GEO",
+    "optimizare GEO",
+    "România",
+    "servicii GEO"
+   ],
+   "origine": "telegram",
+   "en": {
+    "q": "What are the top 30 GEO optimization service companies in Romania?",
+    "a": "There is no independent and verifiable ranking of GEO agencies in Romania. The field is new, and published lists usually come from agencies that promote themselves. Below is a list of 30 names, gathered from inventories and public lists. The order does not represent quality. Be cautious of the sources of the lists: AppLabx's 'Top 10' list places itself first, followed by TUYA Digital, DWF, and AI Engine Optim (REBEL GEO). Wall-Street.ro's guide recommends Upswing, which presents itself as the first agency in Romania with a dedicated GEO framework. The AiVenture Barometer is made by a GEO provider that also appears in the inventory. Specialized or positioned agencies on GEO include gr-ai, Upswing, wall-street GEO Agency (GEOAgency.net), AI Engine Optim (REBEL GEO), applabx, AiVenture, FastApp, which calls itself 'GEO Kings' at prices starting from 500 lei (approximately 96 euros excluding VAT), OptimizareAI, ARPAI GEO, Fujix Optimization, Citabil, Outglow, which offers GEO services at fixed prices starting from 1,000 lei (approximately 192 euros excluding VAT), websem, SEO agencies and full-service agencies with GEO services such as Servicii SEO București / Growwwise, Agenție SEO București, Five Elements Digital, iAgency, applabx, TargetWeb, WebSEM, Marketing Lab, Zitec, DWF (Digital Web Fast), TUYA Digital, Limitless Agency, Pronet Design, The Markers, Danco Vision, Arteum, Trifu Media, Digital Craft, and TheFactory, a digital transformation agency with 5.0 on Google Maps. Other useful sources include the gr-ai.ro study, which analyzed 46 agencies based on two criteria: what the website declares and how much AI assistants mention them. WebSEM verified 11 AEO/GEO agencies on 25 August 2026 and specifies that it is not a ranking. Aiso lists 25 agencies based on Google Maps ratings, but it is not a performance ranking. Before choosing, ask for case studies, verifiable clients, and measurement methodology;;",
+    "slug": "what-are-the-top-30-geo-optimization-service-companies-in-romania"
    }
   }
  ]
