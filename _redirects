@@ -1,3 +1,6 @@
+# 2026-12-21 — un singur test gratuit: /audit/ închis, duce la GEO-00
+/audit/               /servicii-geo/geo-00/   301
+/audit                /servicii-geo/geo-00/   301
 # 2026-12-20 — /geo/ închis: o singură pagină pentru „optimizare geo” (evită concurența internă cu /servicii-geo/)
 /geo/                  /servicii-geo/          301
 /geo                   /servicii-geo/          301
@@ -86,14 +89,14 @@
 /verifica/                     /#verifica              301
 /verifica                      /#verifica              301
 # 29.11.2026 — paginile AI READY șterse; vechile adrese duc la /audit/
-/ai-ready/*             /audit/   301
-/ai-ready               /audit/   301
-/servicii-ai-ready/*    /audit/   301
-/servicii-ai-ready      /audit/   301
-/multumim-ai-ready/*    /audit/   301
-/multumim-ai-ready      /audit/   301
-/solutii/ai-ready/*     /audit/   301
-/solutii/ai-ready       /audit/   301
+/ai-ready/*             /servicii-geo/geo-00/   301
+/ai-ready               /servicii-geo/geo-00/   301
+/servicii-ai-ready/*    /servicii-geo/geo-00/   301
+/servicii-ai-ready      /servicii-geo/geo-00/   301
+/multumim-ai-ready/*    /servicii-geo/geo-00/   301
+/multumim-ai-ready      /servicii-geo/geo-00/   301
+/solutii/ai-ready/*     /servicii-geo/geo-00/   301
+/solutii/ai-ready       /servicii-geo/geo-00/   301
 # 2026-12-07: adrese vechi încă știute de Bing (Site Explorer) -> pagina actuală echivalentă
 /acasa                         /                       301
 /acasa/                        /                       301
