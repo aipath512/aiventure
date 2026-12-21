@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.45 (2026-12-21): dateModified din sitemap doar pe nodul paginii curente, nu și pe paginile externe citate (citation) fără @id.
 // v1.44 (2026-12-21): meniul RO „FII GĂSIT” — GEO · AI Search pe primul loc, cu „Verificare gratuită (GEO-00)” primul link.
 // v1.43 (2026-12-20): /geo/ închis (301 → /servicii-geo/); meniul „GEO Educativ” → „Ghid GEO: întrebări și răspunsuri” (/intrebari/geo/); EN: „What is GEO?” scos din meniu (rămâne „GEO guide”).
 // v1.42 (2026-12-20): geo și hasMap descriu sediul (Organization.location → Place).
@@ -1198,7 +1199,7 @@ export async function onRequest(context) {
     const label = url.pathname.startsWith("/en/") ? "Last updated" : url.pathname.startsWith("/fr/") ? "Dernière mise à jour" : "Actualizat";
     // SSOT: lastmod din sitemap → dateModified pe nodurile de tip pagină ale acestei adrese (WebPage, CollectionPage, FAQPage…).
     const pagePath = normalize(url.href), pageId = SITE + (/\.[a-z0-9]+$/i.test(pagePath) || pagePath === "/" ? pagePath : pagePath + "/");
-    const isPageNode = n => [].concat(n["@type"] || []).some(t => /Page$/.test(String(t))) && (!n["@id"] || String(n["@id"]).split("#")[0] === pageId);
+    const isPageNode = n => [].concat(n["@type"] || []).some(t => /Page$/.test(String(t))) && (n["@id"] ? String(n["@id"]).split("#")[0] === pageId : (!n.url || String(n.url).split("#")[0] === pageId)); // v1.45: nu ștampila paginile externe citate (au url propriu)
     let pageNodeSeen = false, ldBuf = "";
     const stampLd = data => { const walk = n => { if (Array.isArray(n)) return n.forEach(walk); if (!n || typeof n !== "object") return; if (isPageNode(n)) { n.dateModified = stamp; pageNodeSeen = true; } Object.values(n).forEach(v => v && typeof v === "object" && walk(v)); }; walk(data); return data; };
     const rw = new HTMLRewriter()
