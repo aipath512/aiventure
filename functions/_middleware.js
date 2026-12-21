@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.44 (2026-12-21): meniul RO „FII GĂSIT” — GEO · AI Search pe primul loc, cu „Verificare gratuită (GEO-00)” primul link.
 // v1.43 (2026-12-20): /geo/ închis (301 → /servicii-geo/); meniul „GEO Educativ” → „Ghid GEO: întrebări și răspunsuri” (/intrebari/geo/); EN: „What is GEO?” scos din meniu (rămâne „GEO guide”).
 // v1.42 (2026-12-20): geo și hasMap descriu sediul (Organization.location → Place).
 // v1.41 (2026-12-20): bloc „Ce face o firmă vizibilă în AI?” (semnale externe vs SEO/AEO/GEO/AI Signals, 3 studii, „Vezi mai multe” → /resurse/) pe homepage și pe paginile de servicii RO.
@@ -547,8 +548,8 @@ body.aiv-nav-locked{overflow:hidden}
 // Sursa unică de navigație pentru ambele prezentări: mega-menu și drawer.
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
+    {title:"GEO · AI Search",href:"/servicii-geo/",group:"Motoare & AI Search",links:[["Verificare gratuită (GEO-00)","/servicii-geo/geo-00/"],["Servicii SEO pentru AI","/servicii-geo/"],["Ghid GEO: întrebări și răspunsuri","/intrebari/geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
     {title:"SEO · Google",href:"/seo/",group:"Motoare & AI Search",links:[["SEO Educativ","/seo/"],["Servicii SEO","/seo/"]]},
-    {title:"GEO · AI Search",href:"/servicii-geo/",group:"Motoare & AI Search",links:[["Ghid GEO: întrebări și răspunsuri","/intrebari/geo/"],["Servicii SEO pentru AI","/servicii-geo/"],["Barometrul GEO","/servicii-geo/barometrul-geo/"]]},
     {title:"AEO · Answers",href:"/aeo/",group:"Motoare & AI Search",links:[["AEO Educativ","/aeo/"],["Servicii AEO","/aeo/"]]},
     {title:"AI-SEO",href:"/seo/",group:"Motoare & AI Search",links:[["Ghid SEO","/seo/"],["Servicii SEO","/seo/"]]},
     {title:"AIO",href:"/aio/",group:"Motoare & AI Search",links:[["AIO Educativ","/aio/"],["Servicii AIO","/aio/"]]},
