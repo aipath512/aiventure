@@ -1,6 +1,6 @@
 {
   "registru": "servicii-geo",
-  "versiune": "1.4.0",
+  "versiune": "1.5.0",
   "data": "2026-12-15",
   "furnizor": {
     "nume": "AiVenture S.R.L.",
@@ -26,6 +26,83 @@
     "DEP-M": "Obligatorie: datele de intrare trebuie să existe înaintea execuției (din serviciul din amonte sau aduse de client).",
     "DEP-O": "Opțională: rezultatul altui serviciu îmbunătățește execuția.",
     "DEP-F": "Feedback: rezultatul declanșează o nouă intervenție."
+  },
+  "parcurs_client": {
+    "etape": [
+      {
+        "verb": "Verifică",
+        "intrebare": "Ce pot citi motoarele și ce îi răspund clientului?",
+        "servicii": {
+          "GEO-00": "Vezi gratuit ce pot citi motoarele pe site.",
+          "GEO-01": "Verifică ce răspund efectiv cele patru sisteme AI."
+        }
+      },
+      {
+        "verb": "Înțelege",
+        "intrebare": "De ce lipsește firma și cine apare în locul ei?",
+        "servicii": {
+          "GEO-02": "Află cauzele și ce ai de remediat.",
+          "GEO-07": "Compară firma cu până la 6 concurenți."
+        }
+      },
+      {
+        "verb": "Planifică",
+        "intrebare": "Ce merită făcut mai întâi, cu ce buget și în ce termen?",
+        "servicii": {
+          "GEO-09": "Primești un plan cu priorități, termene și buget."
+        }
+      },
+      {
+        "verb": "Corectează",
+        "intrebare": "Unde trebuie să intervii?",
+        "servicii": {
+          "GEO-03": "Pregătește întregul site.",
+          "GEO-04": "Optimizează paginile existente.",
+          "GEO-05": "Creează o pagină care lipsește.",
+          "GEO-06": "Corectează datele firmei în surse externe."
+        }
+      },
+      {
+        "verb": "Măsoară",
+        "intrebare": "Cum s-au schimbat răspunsurile de la o lună la alta?",
+        "servicii": {
+          "GEO-08": "Compară rezultatele și urmărește schimbările."
+        }
+      },
+      {
+        "verb": "Crește",
+        "intrebare": "Cine aplică îmbunătățirile în fiecare lună?",
+        "servicii": {
+          "GEO-10": "Monitorizare și intervenții GEO pe maximum 3 pagini lunar.",
+          "GEO-11": "Tot ce include GEO-10, plus SEO pentru Google."
+        }
+      }
+    ],
+    "include": {
+      "GEO-10": [
+        "GEO-08"
+      ],
+      "GEO-11": [
+        "GEO-08",
+        "GEO-10"
+      ]
+    },
+    "masurare": {
+      "motoare": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Perplexity"
+      ],
+      "rulari": 3,
+      "max_intrebari": 20,
+      "sursa": "GEO-ART-001",
+      "analize": [
+        "GEO-02",
+        "GEO-07"
+      ],
+      "monitorizare": "GEO-08"
+    }
   },
   "faze": [
     {
@@ -350,7 +427,7 @@
         "auditul vede doar ce e public sau accesibil cu acordul clientului",
         "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ],
-      "volum": "până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity",
+      "volum": "până la 40 de pagini și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Folosim răspunsurile compatibile din raportul inițial și completăm doar verificările necesare",
       "automatizare": {
         "procent_estimat": 70,
         "automat": "verificarea tehnică a paginilor, a datelor structurate și testele AI",
@@ -437,7 +514,7 @@
         "concurenții și răspunsurile AI se schimbă; comparația e valabilă la data ei",
         "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ],
-      "volum": "până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity",
+      "volum": "până la 6 concurenți și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Refolosim răspunsurile complete și comparabile, inclusiv dintr-un raport echivalent",
       "automatizare": {
         "procent_estimat": 75,
         "automat": "testarea întrebărilor și extragerea firmelor recomandate de AI",

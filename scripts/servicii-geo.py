@@ -189,8 +189,40 @@ def auto_issues(d, html, fix=False):
             else: err.append(f"{s['id']}: blocul Automat/Manual de pe pagină ≠ registru")
     return err, html
 
+def client_path(d):
+    """Gruparea comercială păstrează fazele tehnice F0–F6 și identificatorii."""
+    e = _h.escape
+    by = {s['id']: s for s in d['servicii']}
+    path = d['parcurs_client']
+    blocks = []
+    ids = []
+    for i, stage in enumerate(path['etape'], 1):
+        links = []
+        for code, label in stage['servicii'].items():
+            ids.append(code)
+            s = by[code]
+            cost = '0 lei' if not s['comercial'] else lei(s['pret_lei'], s['recurenta'])
+            links.append(f'<li><a href="{e(s["url"].removeprefix("https://aiventure.ro"))}"><b>{e(code)}</b> · {e(cost)}</a> {e(label)}</li>')
+        blocks.append(f'<li><h3><span>{i:02}</span> {e(stage["verb"])}</h3><p>{e(stage["intrebare"])}</p><ul>{"".join(links)}</ul></li>')
+    if sorted(ids) != sorted(by) or len(blocks) != 6:
+        raise ValueError('Fiecare serviciu trebuie să apară o dată în cele șase etape')
+    return '<ol class="geo-steps">' + ''.join(blocks) + '</ol>'
+
+
 def page_issues(d, html, fix=False):
     err, html = auto_issues(d, html, fix)
+    for start, end, expected in [
+        ('<!--geo-steps-->', '<!--/geo-steps-->', client_path(d)),
+        ('<!--geo-includes-->', '<!--/geo-includes-->', '<script type="application/json" id="geo-includes">'+json.dumps(d['parcurs_client']['include'], separators=(',', ':'))+'</script>')
+    ]:
+        if html.count(start) != 1 or html.count(end) != 1:
+            err.append(f'Marcaj lipsă sau repetat: {start}')
+            continue
+        left, part = html.split(start)
+        actual, right = part.split(end)
+        if actual != expected:
+            if fix: html = left + start + expected + end + right
+            else: err.append(f'Parcursul diferă de registru: {start}')
     for s in d['servicii']:
         if not s.get('card'): continue
         m = re.search(r'(<article class="card" id="%s">.*?<h3>)(.*?)(</h3>.*?<div class="prices">.*?)(<strong>[^<]*\d[^<]*</strong>)' % s['card'], html, re.S)

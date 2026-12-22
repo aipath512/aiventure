@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-
-// Import the Cloudflare Pages Function as ESM without changing project packaging.
-const source = readFileSync(resolve('functions/api/contact.js'), 'utf8');
-const { onRequestPost } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const esm = text => 'data:text/javascript;base64,' + Buffer.from(text).toString('base64');
+const email = esm(readFileSync(new URL('../functions/_lib/email.js', import.meta.url), 'utf8'));
+const source = readFileSync(new URL('../functions/api/contact.js', import.meta.url), 'utf8');
+const { onRequestPost } = await import(esm(source.replace('../_lib/email.js', email)));
 
 class FakeD1 {
   constructor() {
@@ -63,12 +62,14 @@ const honeypot = await submit({ ...base, companie_website: 'robot' }, { DB });
 assert.equal(honeypot.body.saved, false);
 assert.equal(DB.leads.length, 0);
 
-const valid = await submit(base, { DB });
+const mesaj = 'CUI: 51415878\nDate declarate de client, de verificat: Am un raport GEO-01\nServiciu selectat: 02 · Audit complet GEO și SEO pentru AI';
+const valid = await submit({...base, mesaj}, { DB });
 assert.equal(valid.status, 200);
 assert.equal(valid.body.validated, true);
 assert.equal(valid.body.saved, true);
 assert.equal(typeof valid.body.lead_id, 'string');
 assert.equal(DB.leads.length, 1);
+assert.equal(DB.leads[0][4], mesaj);
 assert.equal(DB.leads[0][9], 'newsletter');
 assert.equal(DB.leads[0][11], 'geo-test');
 assert.equal(DB.leads[0][14], '/geo/');

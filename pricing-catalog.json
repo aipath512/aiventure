@@ -652,7 +652,7 @@
         "@type": "Offer",
         "sku": "GEO-02",
         "name": "Audit complet GEO și SEO pentru AI",
-        "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+        "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Folosim răspunsurile compatibile din raportul inițial și completăm doar verificările necesare.",
         "url": "https://aiventure.ro/servicii-geo/geo-02/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
@@ -662,7 +662,7 @@
           "@type": "Service",
           "name": "Audit complet GEO și SEO pentru AI",
           "serviceType": "Generative Engine Optimization (GEO)",
-          "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini verificate tehnic; până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+          "description": "Identifică motivele tehnice, informaționale și semantice care limitează vizibilitatea firmei. Volum inclus: până la 40 de pagini și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Folosim răspunsurile compatibile din raportul inițial și completăm doar verificările necesare.",
           "provider": {
             "@id": "https://aiventure.ro/#organization"
           },
@@ -689,7 +689,7 @@
         "@type": "Offer",
         "sku": "GEO-07",
         "name": "Analiza concurenței în motoarele AI",
-        "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+        "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Refolosim răspunsurile complete și comparabile, inclusiv dintr-un raport echivalent.",
         "url": "https://aiventure.ro/servicii-geo/geo-07/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
@@ -699,7 +699,7 @@
           "@type": "Service",
           "name": "Analiza concurenței în motoarele AI",
           "serviceType": "Generative Engine Optimization (GEO)",
-          "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți, la până la 20 de întrebări testate în ChatGPT, Gemini, Claude și Perplexity.",
+          "description": "Identifică firmele menționate și recomandate de AI, sursele folosite, diferențiatorii și avantajele competitive. Volum inclus: până la 6 concurenți și 20 de întrebări în ChatGPT, Gemini, Claude și Perplexity. Refolosim răspunsurile complete și comparabile, inclusiv dintr-un raport echivalent.",
           "provider": {
             "@id": "https://aiventure.ro/#organization"
           },
