@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.59 (2026-12-22): meniul RO — „SERVICII ȘI PREȚURI” pe primul loc, deschis: GEO-00 … GEO-11 cu preț și link direct, citite din servicii-geo.json (sursa unică).
 // v1.57 (2026-12-22): Search Console „Metadate pentru imagine” — license, acquireLicensePage, creditText, copyrightNotice (+ creator, contentUrl) pe toate nodurile ImageObject ale site-ului, dintr-o singură funcție (imageRights).
 // v1.56 (2026-12-22): comunicatele de presă din master (referinte.comunicate_presa) → noduri Article + Organization.subjectOf pe toate paginile; author/about = firma, publisher = agenția (cu acordul lui Eli).
 // v1.55 (2026-12-22): butonul ☀ / ☾ funcționează pe toate paginile întunecate, inclusiv homepage: culorile paginii se inversează, imaginile rămân neschimbate (înainte: fundal neschimbat și text ilizibil).
@@ -97,6 +98,7 @@
 // v1.1: butoane rotunde mici (iconițe), stau în marginea din stânga și nu mai acoperă textul.
 // Butonul WhatsApp se adaugă automat la fiecare pagină HTML, inclusiv paginile noi; restul fișierelor trec neatinse.
 
+import GEO_REG from "../servicii-geo.json";
 const SITE = "https://aiventure.ro";
 const AUTHOR_NAME = "Dan Ionescu";
 const AUTHOR_PATH = "/autor/dan-ionescu/";
@@ -549,6 +551,13 @@ const GLOBAL_HEADER_CSS = `<style id="aiv-global-header-style">
 .aiv-nav-tree .aiv-nav-resources>strong{display:block;margin:0 8px 8px;color:#d7b779;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
 .aiv-nav-tree .aiv-nav-resources>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .aiv-nav-tree .aiv-nav-resources a{font-size:14px!important;color:#c9cbd3!important}
+.aiv-nav-tree .aiv-nav-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.aiv-nav-tree .aiv-nav-svc a{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 12px!important;border-radius:9px;border-bottom:1px solid #333640;color:#f1f1f4!important;font-size:15px!important;font-weight:600!important;line-height:1.3!important;text-decoration:none!important}
+.aiv-nav-tree .aiv-nav-svc a:hover,.aiv-nav-tree .aiv-nav-svc a:focus-visible{background:#292c34}
+.aiv-nav-tree .aiv-nav-svc small{display:block;color:#aeb2bd;font-size:12px;font-weight:600}
+.aiv-nav-tree .aiv-nav-svc b{flex:none;color:#e5bf7b;font-size:15px;white-space:nowrap}
+.aiv-nav-tree .aiv-nav-svc a.aiv-svc-free{grid-column:1/-1;border:1px solid #d4ac62}
+.aiv-nav-tree .aiv-nav-tva{margin:8px 12px 2px;color:#aeb2bd;font-size:13px}
 .aiv-nav-tree .aiv-nav-cta{display:block!important;text-align:center;background:#d4ac62!important;color:#15100a!important;border-radius:11px;padding:13px!important;font-size:16px!important;font-weight:800!important}
 .aiv-nav-tree .aiv-nav-fii .aiv-nav-subtree{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
 .aiv-nav-tree .aiv-nav-fii .aiv-nav-subtree .aiv-nav-sub{border-bottom:1px solid #333640;padding-bottom:3px}
@@ -558,7 +567,7 @@ const GLOBAL_HEADER_CSS = `<style id="aiv-global-header-style">
 body.aiv-nav-locked{overflow:hidden}
 @media(max-width:700px){
 .aiv-global-header .aiv-gh-panel:has(.aiv-nav-tree),#menu-panel:has(.aiv-nav-tree){position:fixed;top:80px;left:0;right:0;width:100vw;max-width:none;height:calc(100dvh - 80px);max-height:none;border-radius:0;border-left:0;border-right:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 17px 35px;background:#15161c}
-.aiv-nav-tree .aiv-nav-fii .aiv-nav-subtree{grid-template-columns:1fr}
+.aiv-nav-tree .aiv-nav-fii .aiv-nav-subtree,.aiv-nav-tree .aiv-nav-svc{grid-template-columns:1fr}
 .aiv-nav-tree .aiv-nav-fii .aiv-nav-sub:nth-child(n){grid-column:auto;grid-row:auto}
 .aiv-nav-tree .aiv-nav-fii .aiv-nav-cta{grid-column:auto;grid-row:auto}
 .aiv-nav-tree .aiv-nav-tertiary{display:none;margin-left:12px}
@@ -586,6 +595,10 @@ const GLOBAL_MENU = [
     {title:"WAO™ · Agenți pe web",href:"/wao/"}
   ]}
 ];
+// v1.59: serviciile plătite, în ordinea codului, cu prețul din registrul oficial (servicii-geo.json).
+const MENU_LUNAR = new Set(["GEO-08","GEO-10","GEO-11"]);
+const MENU_SERVICES = [...GEO_REG.servicii].sort((a,b)=>a.id.localeCompare(b.id)).map(s=>({id:s.id,nume:s.nume,href:new URL(s.url).pathname,pret:s.pret_lei?`${s.pret_lei} lei${MENU_LUNAR.has(s.id)?"/lună":""}*`:"Gratuit"}));
+const SERVICES_BLOCK = `<section class="aiv-nav-branch aiv-nav-servicii"><div class="aiv-nav-heading"><a href="/servicii-geo/">SERVICII ȘI PREȚURI</a></div><div class="aiv-nav-svc">${MENU_SERVICES.map(s=>`<a href="${s.href}"${s.pret==="Gratuit"?' class="aiv-svc-free"':""}><span class="aiv-svc-n"><small>${s.id}</small>${s.nume}</span><b>${s.pret}</b></a>`).join("")}</div><p class="aiv-nav-tva">* Prețurile sunt fără TVA.</p></section>`;
 // v1.47: în meniu rămân doar linkurile vitale; restul sunt în footer (QUICK_LINKS).
 const GLOBAL_RESOURCES = [["/produse/","Prețuri"],["/studii-de-caz/","Studii de caz"],["/contact/","Contact"]];
 // v1.48: un singur footer pentru toate paginile RO (fără dubluri); înlocuiește footerele vechi scrise în pagini.
@@ -601,7 +614,7 @@ const QUICK_BLOCK = SITE_FOOTER, QUICK_CSS = SITE_FOOTER_CSS;
 // 2026-12-13: meniu propriu pentru paginile în engleză (doar pagini EN existente)
 const EN_MENU = [["GEO services and prices","/en/geo-services/"],["Free quick check","/en/geo-services/?service=00#request"],["GEO guide: questions and answers","/en/questions/geo/"],["Solutions: the AI maturity ladder","/en/solutions/"],["Products","/en/products/"],["SEO · AEO · AIO","/en/aio/"],["Case studies","/en/case-studies/"],["Journal","/en/blog/"],["About AiVenture","/en/about/"],["Contact","/en/contact/"],["Română — Romanian site","/"]];
 const FR_MENU = [["Accueil","/fr/"],["Demander un audit de visibilité","/fr/audit/"],["Blog","/fr/blog/"],["Études de cas","/fr/etudes-de-cas/"],["Preuve OBS-002","/fr/preuves/OBS-002/"],["Expérience EXP-GEO-0001","/fr/preuves/EXP-GEO-0001/"],["English site","/en/"],["Română — site roumain","/"]];
-const renderMenu = (lang="ro") => lang==="fr" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-fr"><div class="aiv-nav-resources"><strong>AiVenture · Français</strong><div>${FR_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : lang==="en" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-en"><div class="aiv-nav-resources"><strong>AiVenture · English</strong><div>${EN_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${GLOBAL_MENU.map(g=>`
+const renderMenu = (lang="ro") => lang==="fr" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-fr"><div class="aiv-nav-resources"><strong>AiVenture · Français</strong><div>${FR_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : lang==="en" ? `<div class="aiv-nav-tree" data-aiv-menu="v2-en"><div class="aiv-nav-resources"><strong>AiVenture · English</strong><div>${EN_MENU.map(([l,u])=>`<a href="${u}">${l}</a>`).join("")}</div></div></div>` : `<div class="aiv-nav-tree" data-aiv-menu="v2"><div class="aiv-nav-primary">${SERVICES_BLOCK}${GLOBAL_MENU.map(g=>`
 <section class="aiv-nav-branch aiv-nav-${g.id}">
 <div class="aiv-nav-heading"><a href="${g.href}">${g.title}</a><button type="button" aria-expanded="false" aria-label="Extinde ${g.title}" aria-controls="aiv-sub-${g.id}" data-aiv-expand="aiv-sub-${g.id}">⌄</button></div>
 <div class="aiv-nav-subtree" id="aiv-sub-${g.id}">${g.children.map((c,i)=>`<div class="aiv-nav-sub" data-group="${c.group||""}"><div class="aiv-nav-sub-row"><a href="${c.href}">${g.id==="fii"?`${i+1}. `:""}${c.title}</a>${c.links?`<button type="button" aria-expanded="false" aria-label="Opțiuni ${c.title}" aria-controls="aiv-third-${g.id}-${i}" data-aiv-expand="aiv-third-${g.id}-${i}">⌄</button>`:""}</div>${c.links?`<div class="aiv-nav-tertiary" id="aiv-third-${g.id}-${i}">${c.links.map(([label,href])=>`<a href="${href}">${label}</a>`).join("")}</div>`:""}</div>`).join("")}
