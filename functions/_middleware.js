@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.56 (2026-12-22): comunicatele de presă din master (referinte.comunicate_presa) → noduri Article + Organization.subjectOf pe toate paginile; author/about = firma, publisher = agenția (cu acordul lui Eli).
 // v1.55 (2026-12-22): butonul ☀ / ☾ funcționează pe toate paginile întunecate, inclusiv homepage: culorile paginii se inversează, imaginile rămân neschimbate (înainte: fundal neschimbat și text ilizibil).
 // v1.54 (2026-12-22): „Cine este AiVenture S.R.L.” — aceeași frază vizibilă deasupra footerului pe toate paginile (RO/EN/FR), cu datele din masterul aiventure-identity (cu acordul lui Eli).
 // v1.53 (2026-12-21): întrebarea „top 30 firme GEO” — adresa corectată (firme-se → firme-de), 301 de la adresa veche.
@@ -290,7 +291,7 @@ async function loadCatalog(context) {
 function commonGraph(I, cat, path = "") {
   // 1 dec 2026: nodul complet al firmei revine aici (sursa unică = middleware-ul site-ului, din masterul aiventure-identity);
   // aiventure-legal-worker a fost scos de pe aiventure.ro.
-  const graph = [orgNode(I), personNode(I), ...worksNodes(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
+  const graph = [orgNode(I), personNode(I), ...worksNodes(I), ...pressNodes(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   // Profilul firmei folosește nodul unic din graful comun după cleanLd.
@@ -722,7 +723,16 @@ function worksNodes(I) {
   for (const o of out) for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k];
   return out;
 }
+// Comunicate de presă emise de firmă (nu articole de redacție), din masterul de identitate.
+function pressNodes(I) {
+  return (((I.referinte || {}).comunicate_presa) || []).filter(x => x && x.url && x.stare === "live").map(x => ({
+    "@type": "Article", "@id": x.url + "#article", url: x.url, headline: x.titlu, genre: "Comunicat de presă", articleSection: x.sectiune || undefined,
+    inLanguage: x.limba || "ro-RO", datePublished: x.data || undefined, image: x.imagine || undefined,
+    author: { "@id": ORG_ID }, about: { "@id": ORG_ID }, publisher: { "@type": "Organization", name: x.editor, url: x.editor_url || undefined } }));
+}
+
 function orgNode(I) {
+  const press = pressNodes(I).map(n => ({ "@id": n["@id"] }));
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
     alternateName: "AiVenture", url: SITE + "/", taxID: f.cui, areaServed: "RO",
@@ -733,6 +743,7 @@ function orgNode(I) {
     logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
+    subjectOf: press.length ? press : undefined,
     location: {
       "@type": "Place",
       geo: { "@type": "GeoCoordinates", latitude: (s.geo || {}).latitudine || 44.531287, longitude: (s.geo || {}).longitudine || 26.101059 },
