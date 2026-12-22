@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.57 (2026-12-22): Search Console „Metadate pentru imagine” — license, acquireLicensePage, creditText, copyrightNotice (+ creator, contentUrl) pe toate nodurile ImageObject ale site-ului, dintr-o singură funcție (imageRights).
 // v1.56 (2026-12-22): comunicatele de presă din master (referinte.comunicate_presa) → noduri Article + Organization.subjectOf pe toate paginile; author/about = firma, publisher = agenția (cu acordul lui Eli).
 // v1.55 (2026-12-22): butonul ☀ / ☾ funcționează pe toate paginile întunecate, inclusiv homepage: culorile paginii se inversează, imaginile rămân neschimbate (înainte: fundal neschimbat și text ilizibil).
 // v1.54 (2026-12-22): „Cine este AiVenture S.R.L.” — aceeași frază vizibilă deasupra footerului pe toate paginile (RO/EN/FR), cu datele din masterul aiventure-identity (cu acordul lui Eli).
@@ -326,7 +327,7 @@ function commonGraph(I, cat, path = "") {
       description: cat.description, numberOfItems: items.length, itemListElement: items });
     graph[0] = { ...graph[0], hasOfferCatalog: { "@id": CATALOG_ID } }; // v1.19: provider nu există pe OfferCatalog (avertisment Google) — legătura se face din Organization
   }
-  return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+  return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": imageRights(graph) }).replace(/</g, "\\u003c")}</script>`;
 }
 
 // JSON-LD scris de mână în pagină: fără dubluri și fără prețuri în afara catalogului.
@@ -344,8 +345,20 @@ function normalizeLdDates(n) {
   Object.values(n).forEach(normalizeLdDates);
   return n;
 }
+// v1.57: drepturile imaginilor proprii (găzduite pe aiventure.ro). Imaginile altora nu se ating; ce e scris deja în pagină are prioritate.
+function imageRights(n) {
+  if (Array.isArray(n)) { n.forEach(imageRights); return n; }
+  if (!n || typeof n !== "object") return n;
+  const src = n.contentUrl || n.url;
+  if ([].concat(n["@type"] || []).includes("ImageObject") && typeof src === "string" && src.startsWith(SITE + "/")) {
+    const rights = { contentUrl: src, creator: { "@id": ORG_ID }, creditText: "AiVenture S.R.L.", copyrightNotice: "© AiVenture S.R.L.", license: SITE + "/legal/", acquireLicensePage: SITE + "/contact/" };
+    for (const k of Object.keys(rights)) if (!n[k]) n[k] = rights[k];
+  }
+  Object.values(n).forEach(imageRights);
+  return n;
+}
 function normalizeLdText(text) {
-  try { return JSON.stringify(normalizeLdDates(JSON.parse(text))).replace(/</g, "\\u003c"); }
+  try { return JSON.stringify(imageRights(normalizeLdDates(JSON.parse(text)))).replace(/</g, "\\u003c"); }
   catch (_) { return text; }
 }
 
@@ -374,7 +387,7 @@ function cleanLd(text, ids) {
     return n;
   };
   if (data && data["@id"] === ORG_ID || data && data["@id"] === WEBSITE_ID) return "{}";
-  const out = walk(normalizeLdDates(data));
+  const out = walk(imageRights(normalizeLdDates(data)));
   return out === null ? "{}" : JSON.stringify(out).replace(/</g, "\\u003c");
 }
 
@@ -783,7 +796,7 @@ function articleGraph(I, A, cur, url, title, en = {}, faqList = []) {
   ];
   if (faqList.length >= 2) graph.push({ "@type": "FAQPage", "@id": url + "#faq", isPartOf: { "@id": url + "#webpage" },
     mainEntity: faqList.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
-  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": imageRights(graph) }).replace(/</g, "\\u003c")}</script>`;
 }
 
 const fmtRo = (a) => {
