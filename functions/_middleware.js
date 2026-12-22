@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.55 (2026-12-22): butonul ☀ / ☾ funcționează pe toate paginile întunecate, inclusiv homepage: culorile paginii se inversează, imaginile rămân neschimbate (înainte: fundal neschimbat și text ilizibil).
 // v1.54 (2026-12-22): „Cine este AiVenture S.R.L.” — aceeași frază vizibilă deasupra footerului pe toate paginile (RO/EN/FR), cu datele din masterul aiventure-identity (cu acordul lui Eli).
 // v1.53 (2026-12-21): întrebarea „top 30 firme GEO” — adresa corectată (firme-se → firme-de), 301 de la adresa veche.
 // v1.52 (2026-12-21): eticheta comutatorului lei / € e afișată prin CSS (::before), nu ca text — textul paginii nu mai devine „290 leilei”; aspect și eticheta accesibilă neschimbate.
@@ -491,6 +492,7 @@ const NAV = [["/", "Acasă"], ["/produse/", "Produse"], ["/servicii/", "Servicii
 // Header unic: aceeași identitate vizuală și aceleași acțiuni ca pe homepage.
 // Stilurile sunt încapsulate pentru a nu schimba tipografia și layoutul paginilor vechi.
 const GLOBAL_HEADER_CSS = `<style id="aiv-global-header-style">
+.aiv-inv-el,.aiv-inv-el :is(img,video,iframe,canvas,.aiv-inv-keep){filter:invert(1) hue-rotate(180deg)}
 .aiv-global-header{position:sticky;top:0;z-index:1000;width:100%;background:#08090cf2;border-bottom:1px solid #2e3037;backdrop-filter:blur(16px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f4f6;line-height:1.2}
 .aiv-global-header *{box-sizing:border-box}
 .aiv-global-header .aiv-gh-row{width:min(1160px,calc(100% - 34px));min-height:80px;margin:auto;display:flex;align-items:center;gap:10px}
@@ -597,6 +599,18 @@ const h=document.querySelector('.aiv-global-header');
 const panel=h?h.querySelector('.aiv-gh-panel'):document.querySelector('#menu-panel');
 const btn=h?h.querySelector('.aiv-gh-menu'):document.querySelector('#menu');
 if(!panel||!btn||!panel.querySelector('[data-aiv-menu]'))return;
+/* Tema luminoasă: pagină întunecată → se inversează blocurile ei; elementele fixe (WhatsApp, asistent, cookie) și câmpurile deja albe rămân cum sunt. */
+let lightOn=false;
+const rgb=c=>(c.match(/[0-9.]+/g)||[]).map(Number),lum=c=>(c[0]*299+c[1]*587+c[2]*114)/1000;
+function aivTheme(on){const b=document.body;
+document.querySelectorAll('.aiv-inv-el,.aiv-inv-keep').forEach(e=>e.classList.remove('aiv-inv-el','aiv-inv-keep'));b.classList.remove('light');b.style.removeProperty('background');if(!on)return;
+if(lum(rgb(getComputedStyle(document.querySelector('main')||b).color))<=128){b.classList.add('light');return}
+let g=rgb(getComputedStyle(b).backgroundColor);if(g.length<3||g[3]===0)g=rgb(getComputedStyle(document.documentElement).backgroundColor);if(g.length<3||g[3]===0)g=[10,10,10];
+const els=[...b.children].filter(e=>!/^(SCRIPT|STYLE|LINK|TEMPLATE|DIALOG)$/.test(e.tagName)&&e.offsetHeight>0&&getComputedStyle(e).position!=='fixed');
+const keep=els.flatMap(e=>[...e.querySelectorAll('input,select,textarea,summary')]).filter(e=>{const c=rgb(getComputedStyle(e).backgroundColor);return c.length>2&&c[3]!==0&&lum(c)>180});
+b.style.setProperty('background','rgb('+g.slice(0,3).map(x=>255-x).join(',')+')','important');els.forEach(e=>e.classList.add('aiv-inv-el'));keep.forEach(e=>e.classList.add('aiv-inv-keep'))}
+const theme=h?h.querySelector('.aiv-gh-theme'):document.querySelector('#theme');
+if(theme)document.addEventListener('click',ev=>{if(!theme.contains(ev.target))return;ev.stopPropagation();lightOn=!lightOn;aivTheme(lightOn);theme.textContent=lightOn?'☾':'☀';const p=location.pathname;theme.setAttribute('aria-label',p.startsWith('/en/')?(lightOn?'Switch to dark mode':'Switch to light mode'):p.startsWith('/fr/')?(lightOn?'Activer le mode sombre':'Activer le mode clair'):(lightOn?'Activează modul întunecat':'Activează modul luminos'))},true);
 function sync(){document.body.classList.toggle('aiv-nav-locked',panel.classList.contains('open')&&matchMedia('(max-width:700px)').matches)}
 function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()}
 if(h)btn.addEventListener('click',()=>{const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?(location.pathname.indexOf('/en/')===0?'Close menu':location.pathname.indexOf('/fr/')===0?'Fermer le menu':'Închide meniul'):(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()});
@@ -610,7 +624,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{if(!panel.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close()});
 window.addEventListener('resize',sync);
 if(h){
-const theme=h.querySelector('.aiv-gh-theme');theme.addEventListener('click',()=>{const light=document.body.classList.toggle('light');theme.textContent=light?'☾':'☀';theme.setAttribute('aria-label',light?'Activează modul întunecat':'Activează modul luminos')});
 const lang=h.querySelector('select');const p=location.pathname;lang.value=p.startsWith('/en/')?'en':p.startsWith('/fr/')?'fr':'ro';
 lang.addEventListener('change',()=>{const alt=document.querySelector('link[rel=alternate][hreflang="'+lang.value+'"]');location.assign(alt?alt.href:(lang.value==='ro'?'/':'/'+lang.value+'/'))});
 }
