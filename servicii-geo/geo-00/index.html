@@ -232,7 +232,16 @@ if(!x){st.textContent='Introduceți întâi adresa site-ului. Îl verificăm, ap
 if(v.disabled){wait();return}
 wait();f.requestSubmit(v)});
 function wait(){ob=new MutationObserver(function(){if(v.disabled)return;ob.disconnect();ob=null;if(ok())setTimeout(go,60)});ob.observe(v,{attributes:true,attributeFilter:['disabled']})}
-})(document);</script><script id="geo00-events">(function(w,d){
+})(document);</script><script id="geo00-focus">(function(w,d){
+/* După „Verifică”: câmpul și butoanele urcă sub antet, ceasul rămâne în centrul ecranului. */
+var f=d.getElementById('form'),v=f.querySelector('button'),u=d.getElementById('url');
+function sus(){var h=d.querySelector('.aiv-global-header'),y=f.getBoundingClientRect().top+w.pageYOffset-(h?h.offsetHeight:0)-10;
+w.scrollTo({top:Math.max(0,y),behavior:w.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+f.addEventListener('submit',function(){if(!v.disabled)return;u.blur();sus();
+/* pe telefon, tastatura se închide și schimbă înălțimea ecranului: repoziționăm o dată */
+var atins=false,t=function(){atins=true};w.addEventListener('touchstart',t,{once:true,passive:true});w.addEventListener('wheel',t,{once:true,passive:true});
+setTimeout(function(){if(!atins)sus()},450)});
+})(window,document);</script><script id="geo00-events">(function(w,d){
 var E=function(n,p){if(w.aivEvent)w.aivEvent(n,Object.assign({pagina:'geo-00'},p||{}))},once={};
 var O=function(n,p){if(once[n])return;once[n]=1;E(n,p)};
 O('geo00_view');
