@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.63 (2026-12-22): butonul ☀ / ☾ întunecă și paginile deschise la culoare (ex. GEO-00); headerul global nu mai moștenește marginile paginii (☰ ieșea din ecran pe telefon).
 // v1.60 (2026-12-22): homepage — primele două butoane duc la GEO-00 (gratuit) și GEO-01 (290 lei); GEO-00: cei doi pași următori apar imediat sub cadran.
 // v1.59 (2026-12-22): meniul RO — „SERVICII ȘI PREȚURI” pe primul loc, deschis: GEO-00 … GEO-11 cu preț și link direct, citite din servicii-geo.json (sursa unică).
 // v1.57 (2026-12-22): Search Console „Metadate pentru imagine” — license, acquireLicensePage, creditText, copyrightNotice (+ creator, contentUrl) pe toate nodurile ImageObject ale site-ului, dintr-o singură funcție (imageRights).
@@ -512,6 +513,7 @@ const GLOBAL_HEADER_CSS = `<style id="aiv-global-header-style">
 .aiv-inv-el,.aiv-inv-el :is(img,video,iframe,canvas,.aiv-inv-keep){filter:invert(1) hue-rotate(180deg)}
 .aiv-global-header{position:sticky;top:0;z-index:1000;width:100%;background:#08090cf2;border-bottom:1px solid #2e3037;backdrop-filter:blur(16px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f4f6;line-height:1.2}
 .aiv-global-header *{box-sizing:border-box}
+header.aiv-global-header{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
 .aiv-global-header .aiv-gh-row{width:min(1160px,calc(100% - 34px));min-height:80px;margin:auto;display:flex;align-items:center;gap:10px}
 .aiv-global-header .aiv-gh-brand{display:flex;align-items:center;gap:11px;margin-right:auto;color:#f4f4f6!important;text-decoration:none!important;font-size:27px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap}
 .aiv-global-header .aiv-gh-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#22b9a9;color:#032a2b;font-size:24px;letter-spacing:-1px}
@@ -577,7 +579,7 @@ body.aiv-nav-locked{overflow:hidden}
 .aiv-nav-tree .aiv-nav-resources>div{grid-template-columns:1fr}
 .aiv-nav-tree .aiv-nav-branch{padding:7px}
 }
-@media(max-width:540px){.aiv-global-header .aiv-gh-row{min-height:67px}.aiv-global-header .aiv-gh-brand{font-size:24px}.aiv-global-header .aiv-gh-mark{width:36px;height:36px;font-size:21px}.aiv-global-header .aiv-gh-control,.aiv-global-header .aiv-gh-language select{height:36px}.aiv-global-header .aiv-gh-theme{width:36px}.aiv-global-header .aiv-gh-language select{width:61px}.aiv-global-header .aiv-gh-menu{width:39px}.aiv-global-header .aiv-gh-panel:has(.aiv-nav-tree),#menu-panel:has(.aiv-nav-tree){top:67px;height:calc(100dvh - 67px)}}
+@media(max-width:540px){.aiv-global-header .aiv-gh-row{min-height:67px}.aiv-global-header .aiv-gh-brand{font-size:24px}.aiv-global-header .aiv-gh-mark{width:36px;height:36px;font-size:21px}.aiv-global-header .aiv-gh-control,.aiv-global-header .aiv-gh-language select{height:36px}.aiv-global-header .aiv-gh-theme{width:36px}.aiv-global-header .aiv-gh-language select{width:62px;padding:0 22px 0 11px;font-size:15px}.aiv-global-header .aiv-gh-menu{width:39px}.aiv-global-header .aiv-gh-panel:has(.aiv-nav-tree),#menu-panel:has(.aiv-nav-tree){top:67px;height:calc(100dvh - 67px)}}
 @media(max-width:360px){.aiv-global-header .aiv-gh-row{gap:6px}.aiv-global-header .aiv-gh-brand{font-size:21px;gap:8px}.aiv-global-header .aiv-gh-mark{width:32px;height:32px;font-size:18px}.aiv-global-header .aiv-gh-theme{width:34px}.aiv-global-header .aiv-gh-menu{width:36px;font-size:24px}}
 </style>`;
 // Sursa unică de navigație pentru ambele prezentări: mega-menu și drawer.
@@ -630,15 +632,21 @@ if(!panel||!btn||!panel.querySelector('[data-aiv-menu]'))return;
 /* Tema luminoasă: pagină întunecată → se inversează blocurile ei; elementele fixe (WhatsApp, asistent, cookie) și câmpurile deja albe rămân cum sunt. */
 let lightOn=false;
 const rgb=c=>(c.match(/[0-9.]+/g)||[]).map(Number),lum=c=>(c[0]*299+c[1]*587+c[2]*114)/1000;
+const aivLightPage=()=>lum(rgb(getComputedStyle(document.querySelector('main')||document.body).color))<=128;
 function aivTheme(on){const b=document.body;
 document.querySelectorAll('.aiv-inv-el,.aiv-inv-keep').forEach(e=>e.classList.remove('aiv-inv-el','aiv-inv-keep'));b.classList.remove('light');b.style.removeProperty('background');if(!on)return;
-if(lum(rgb(getComputedStyle(document.querySelector('main')||b).color))<=128){b.classList.add('light');return}
+if(aivLightPage()){/* pagină deschisă la culoare → o întunecăm; ce este deja făcut pentru fundal închis (header, badge, footer, cadran) rămâne neschimbat */
+const isDark=e=>{const c=rgb(getComputedStyle(e).backgroundColor);return c.length>2&&(c[3]===undefined||c[3]>.6)&&lum(c)<60};
+const el2=[...b.children].filter(e=>!/^(SCRIPT|STYLE|LINK|TEMPLATE|DIALOG)$/.test(e.tagName)&&e.id!=='aiv-edge-badge'&&e.offsetHeight>0&&getComputedStyle(e).position!=='fixed'&&!isDark(e)&&lum(rgb(getComputedStyle(e).color))<=128);
+const kp=el2.flatMap(e=>[...e.querySelectorAll('div,section,figure,aside,table')]).filter(isDark).filter((e,i,a)=>!a.some(o=>o!==e&&o.contains(e)));
+b.style.setProperty('background','#0b0c10','important');el2.forEach(e=>e.classList.add('aiv-inv-el'));kp.forEach(e=>e.classList.add('aiv-inv-keep'));return}
 let g=rgb(getComputedStyle(b).backgroundColor);if(g.length<3||g[3]===0)g=rgb(getComputedStyle(document.documentElement).backgroundColor);if(g.length<3||g[3]===0)g=[10,10,10];
 const els=[...b.children].filter(e=>!/^(SCRIPT|STYLE|LINK|TEMPLATE|DIALOG)$/.test(e.tagName)&&e.offsetHeight>0&&getComputedStyle(e).position!=='fixed');
 const keep=els.flatMap(e=>[...e.querySelectorAll('input,select,textarea,summary')]).filter(e=>{const c=rgb(getComputedStyle(e).backgroundColor);return c.length>2&&c[3]!==0&&lum(c)>180});
 b.style.setProperty('background','rgb('+g.slice(0,3).map(x=>255-x).join(',')+')','important');els.forEach(e=>e.classList.add('aiv-inv-el'));keep.forEach(e=>e.classList.add('aiv-inv-keep'))}
 const theme=h?h.querySelector('.aiv-gh-theme'):document.querySelector('#theme');
-if(theme)document.addEventListener('click',ev=>{if(!theme.contains(ev.target))return;ev.stopPropagation();lightOn=!lightOn;aivTheme(lightOn);theme.textContent=lightOn?'☾':'☀';const p=location.pathname;theme.setAttribute('aria-label',p.startsWith('/en/')?(lightOn?'Switch to dark mode':'Switch to light mode'):p.startsWith('/fr/')?(lightOn?'Activer le mode sombre':'Activer le mode clair'):(lightOn?'Activează modul întunecat':'Activează modul luminos'))},true);
+const natLight=aivLightPage();if(theme&&natLight)theme.textContent='☾';
+if(theme)document.addEventListener('click',ev=>{if(!theme.contains(ev.target))return;ev.stopPropagation();lightOn=!lightOn;aivTheme(lightOn);const moon=lightOn!==natLight;theme.textContent=moon?'☾':'☀';const p=location.pathname;theme.setAttribute('aria-label',p.startsWith('/en/')?(moon?'Switch to dark mode':'Switch to light mode'):p.startsWith('/fr/')?(moon?'Activer le mode sombre':'Activer le mode clair'):(moon?'Activează modul întunecat':'Activează modul luminos'))},true);
 function sync(){document.body.classList.toggle('aiv-nav-locked',panel.classList.contains('open')&&matchMedia('(max-width:700px)').matches)}
 function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()}
 if(h)btn.addEventListener('click',()=>{const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?(location.pathname.indexOf('/en/')===0?'Close menu':location.pathname.indexOf('/fr/')===0?'Fermer le menu':'Închide meniul'):(location.pathname.indexOf('/en/')===0?'Open menu':location.pathname.indexOf('/fr/')===0?'Ouvrir le menu':'Deschide meniul'));sync()});
