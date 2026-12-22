@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.60 (2026-12-22): homepage — primele două butoane duc la GEO-00 (gratuit) și GEO-01 (290 lei); GEO-00: cei doi pași următori apar imediat sub cadran.
 // v1.59 (2026-12-22): meniul RO — „SERVICII ȘI PREȚURI” pe primul loc, deschis: GEO-00 … GEO-11 cu preț și link direct, citite din servicii-geo.json (sursa unică).
 // v1.57 (2026-12-22): Search Console „Metadate pentru imagine” — license, acquireLicensePage, creditText, copyrightNotice (+ creator, contentUrl) pe toate nodurile ImageObject ale site-ului, dintr-o singură funcție (imageRights).
 // v1.56 (2026-12-22): comunicatele de presă din master (referinte.comunicate_presa) → noduri Article + Organization.subjectOf pe toate paginile; author/about = firma, publisher = agenția (cu acordul lui Eli).
@@ -169,7 +170,7 @@ function wrap(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{a
 function apply(m){document.querySelectorAll('[data-aiv-pret]').forEach(function(el){show(el,m)});
  document.querySelectorAll('.aiv-moneda').forEach(function(b){b.textContent='';b.setAttribute('data-label',m==='eur'?'\\u20ac':'lei');b.setAttribute('aria-label',m==='eur'?'Pre\\u021buri \\u00een euro. Ap\\u0103sa\\u021bi pentru lei':'Pre\\u021buri \\u00een lei. Ap\\u0103sa\\u021bi pentru euro')})}
 function init(){if(/^\\/(intentii|blog|assets)(-|\\/|$)/.test(location.pathname))return;wrap(document.body);if(!document.querySelector('[data-aiv-pret]'))return;
- var ref=Array.from(document.querySelectorAll('main [data-aiv-pret]')).find(function(p){return !p.closest('header,nav,footer')&&+p.dataset.ronA>0});
+ var ref=Array.from(document.querySelectorAll('main [data-aiv-pret]')).find(function(p){return !p.closest('header,nav,footer,[data-aiv-no-toggle]')&&+p.dataset.ronA>0});
  if(ref&&!document.querySelector('.aiv-moneda')){var b=document.createElement('button');b.type='button';b.className='aiv-moneda';if(!document.getElementById('aiv-moneda-css')){var st=document.createElement('style');st.id='aiv-moneda-css';st.textContent='.aiv-moneda::before{content:attr(data-label)}';document.head.appendChild(st)}
   b.style.cssText='display:inline-block;vertical-align:middle;margin-inline-start:8px;min-width:40px;padding:3px 8px;font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:99px;background:transparent;color:inherit;cursor:pointer';b.title='1 \\u20ac = 5,2 lei';
   b.addEventListener('click',function(){var m=mode()==='eur'?'ron':'eur';try{localStorage.setItem(K,m)}catch(e){}wrap(document.body);apply(m)});
