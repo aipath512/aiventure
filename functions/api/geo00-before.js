@@ -25,6 +25,12 @@ const b64 = (u8) => { let s = ''; for (const b of u8) s += String.fromCharCode(b
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 // Antetul standard al unui fișier .ots (DetachedTimestampFile), versiunea 1, operația SHA-256 (0x08).
+// Interpretarea pleacă automat doar pe mail de firmă: domeniul adresei = domeniul site-ului verificat (v1.2, 2026-12-22).
+const PUBLICE = /^(gmail|googlemail|yahoo|ymail|outlook|hotmail|live|msn|icloud|me|aol|proton|protonmail|gmx|mail|zoho|zohomail|yandex)\.[a-z.]+$/i;
+const mailDeFirma = (email, url) => {
+  const d = email.split('@').pop().toLowerCase(), h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+  return !PUBLICE.test(d) && (d === h || h.endsWith('.' + d) || d.endsWith('.' + h));
+};
 const OTS_MAGIC = new Uint8Array([0x00, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x73, 0x00, 0x00, 0x50, 0x72, 0x6f, 0x6f, 0x66, 0x00, 0xbf, 0x89, 0xe2, 0xe8, 0x84, 0xe8, 0x92, 0x94]);
 const CALENDARS = ['https://a.pool.opentimestamps.org', 'https://b.pool.opentimestamps.org', 'https://a.pool.eternitywall.com'];
 
@@ -112,7 +118,7 @@ export async function onRequestPost({ request, env }) {
         json TEXT NOT NULL, sha256 TEXT NOT NULL, ots_b64 TEXT, ots_calendar TEXT)`).run();
       const ieri = new Date(Date.now() - 864e5).toISOString();
       const c = await env.DB.prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN lower(email) = lower(?) THEN 1 ELSE 0 END) AS adresa FROM geo00_before WHERE ts > ?').bind(email, ieri).first();
-      potTrimite = (c?.adresa || 0) < 3 && (c?.total || 0) < 200;
+      potTrimite = ((c?.adresa || 0) < 3 || /@aiventure\.ro$/i.test(email)) && (c?.total || 0) < 200;
       await env.DB.prepare('INSERT INTO geo00_before (id, ts, url, email, json, sha256, ots_b64, ots_calendar) VALUES (?,?,?,?,?,?,?,?)')
         .bind(id, ts, url, email, jsonText, sha256, ots.ok ? b64(ots.ots) : null, ots.ok ? ots.calendar : null).run();
       await env.DB.prepare(`INSERT INTO lead (website, email, tip, obiectiv, mesaj, ua, country, ts, lead_uid, landing_page)
@@ -144,15 +150,16 @@ export async function onRequestPost({ request, env }) {
 <h3>Cele 167 de semnale (verificate)</h3><table style="border-collapse:collapse;font-size:13px">${rows(p.semnale)}</table>
 </div>`;
   let client = null, trimisClientului = '';
-  if (potTrimite && saved) {
+  const firma = mailDeFirma(email, url);
+  if (saved) {
     const m = interpretare({ url, geo: record.rezultate.geo_28.semnale, plus: record.rezultate.semnale_167.semnale });
     if (m) {
-      client = await trimiteEmail(env, { fara_copie: true, catre: email, subiect: m.subiect, html: m.html, raspuns_la: 'contact@aiventure.ro', expeditor: 'contact@5thelement.ai' });
+      if (firma && potTrimite) client = await trimiteEmail(env, { fara_copie: true, catre: email, subiect: m.subiect, html: m.html, raspuns_la: 'contact@aiventure.ro', expeditor: 'contact@5thelement.ai' });
       // Copia exactă a mesajului primit de client intră în notificarea firmei.
       trimisClientului = `<h2 style="margin:22px 0 6px">${client?.ok ? 'Ce a primit clientul, exact' : 'Interpretarea pregătită, NETRIMISĂ'}</h2><p style="margin:0 0 8px"><b>Către:</b> ${esc(email)}<br><b>Subiect:</b> ${esc(m.subiect)}</p><div style="border:2px solid #0755a6;border-radius:10px;padding:10px;max-width:640px">${m.html}</div><h2 style="margin:26px 0 8px">Datele verificării</h2>`;
     }
   }
-  const stareClient = client?.ok ? 'trimisă automat clientului' : 'NETRIMISĂ — răspundeți-i dumneavoastră' + (client?.eroare ? ' (' + client.eroare + ')' : '');
+  const stareClient = client?.ok ? 'trimisă automat clientului' : 'NETRIMISĂ — răspundeți-i dumneavoastră' + (!firma ? ' (adresa nu este pe domeniul site-ului verificat)' : client?.eroare ? ' (' + client.eroare + ')' : !potTrimite ? ' (limita zilnică atinsă)' : '');
   const mail = await trimiteEmail(env, {
     catre: cutiaFirmei(env),
     expeditor: 'contact@5thelement.ai',   // ajunge în Inbox, nu în dosarul Notification
@@ -162,7 +169,7 @@ export async function onRequestPost({ request, env }) {
   });
 
   if (!saved && !(mail && mail.ok)) return J({ ok: false, error: 'Nu am putut înregistra cererea. Scrieți-ne pe WhatsApp la +40737123540.' }, 503);
-  return J({ ok: true, message: 'Mulțumim. Am înregistrat rezultatul.', id, sha256, ots: ots.ok, saved, trimis_client: !!(client && client.ok), notified: !!(mail && mail.ok) });
+  return J({ ok: true, message: 'Mulțumim. Am înregistrat rezultatul.', id, sha256, ots: ots.ok, saved, trimis_client: !!(client && client.ok), mail_firma: firma, notified: !!(mail && mail.ok) });
 }
 
 export async function onRequestGet({ request, env }) {
