@@ -1,0 +1,37 @@
+{
+ "id": "ART-000042",
+ "title": "Cum apare firma dumneavoastră în Google, AI Overviews, AI Mode și Gemini",
+ "seo_title": "Firma în Google, AI Overviews, AI Mode și Gemini | AiVenture",
+ "description": "Ce cere Google cu adevărat, ce este mit și cum măsurați prezența firmei în răspunsurile AI. Ghid verificat în decembrie 2026.",
+ "keywords": [
+  "Google AI Overviews",
+  "AI Mode",
+  "Gemini",
+  "Google-Extended",
+  "Search Console",
+  "Google Business Profile",
+  "Schema.org",
+  "vizibilitate AI"
+ ],
+ "faq": 10,
+ "slug": "cum-apare-firma-in-google-ai-overviews-ai-mode-gemini",
+ "category": "GEO · Vizibilitate AI",
+ "author": "Dan Ionescu",
+ "publisher": "AiVenture S.R.L.",
+ "published": "2026-12-22",
+ "published_at": "2026-12-22T17:27:00+02:00",
+ "version": "1.0",
+ "status": "published",
+ "canonical": "https://aiventure.ro/blog/cum-apare-firma-in-google-ai-overviews-ai-mode-gemini/",
+ "sha256": "c33b1dc143202cb7bbc2fd127952a61ec56e283d0af9cea53c04e3a2325cebee",
+ "ots_status": "PENDING",
+ "source": "claude",
+ "versions": [
+  {
+   "version": "1.0",
+   "at": "2026-12-22T17:27:00+02:00",
+   "sha256": "c33b1dc143202cb7bbc2fd127952a61ec56e283d0af9cea53c04e3a2325cebee",
+   "path": "/blog/cum-apare-firma-in-google-ai-overviews-ai-mode-gemini/"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+<p>Nu există un fișier magic pentru AI. <a href="https://developers.google.com/search/docs/appearance/ai-features">Google precizează</a> că nu cere fișiere speciale și nici un marcaj schema.org dedicat pentru funcțiile AI din căutare. Există însă o ordine corectă a pașilor.</p>
+<h2>Cum verificați dacă firma are voie să apară?</h2>
+<ul><li>Pagina este indexată și poate fi afișată cu fragment de text (fără <code>nosnippet</code>).</li><li>Site-ul este inclus în funcțiile AI generative din Search Console.</li><li>Googlebot nu este blocat în robots.txt.</li><li>Google-Extended nu este blocat, dacă doriți să fiți citat în Gemini. <a href="https://developers.google.com/crawling/docs/google-extended">Prezența în Search nu depinde de acest token</a>, dar blocarea lui limitează folosirea paginilor ca sursă în afara Search.</li></ul>
+<p>Acești pași vă fac eligibil. Nu garantează citarea.</p>
+<h2>Ce conținut merită publicat?</h2>
+<p>Ce nu poate scrie altcineva: prețuri explicate, cazuri reale, măsurători proprii, greșeli întâlnite în practică. Un text pe care îl poate semna orice concurent nu oferă un motiv să fiți ales.</p>
+<p>Puneți răspunsul la începutul secțiunii, apoi detaliile. Nu este o cerință Google, dar cititorul găsește imediat ce caută. Acoperiți subiectul complet pe o pagină bună, nu pe zeci de pagini aproape identice.</p>
+<h2>De ce contează profilul Google al firmei?</h2>
+<p>Pentru că poate ajuta serviciile să apară în răspunsurile AI și în celelalte rezultate Google. Completați categoria corectă, serviciile, programul, fotografiile și răspundeți la recenzii.</p>
+<h2>De ce trebuie să spuneți același lucru peste tot?</h2>
+<p>Un caz real: la o firmă din București am găsit trei variante de nume. Una în acte, alta pe profilul Google, cu ordinea cuvintelor inversată, și a treia pe LinkedIn. Un client atent se întreabă dacă este aceeași firmă. O mașină poate avea aceeași problemă.</p>
+<p>Verificați numele, adresa, telefonul și serviciile pe site, pe Google, pe LinkedIn și în directoare.</p>
+<h2>La ce folosește Schema.org?</h2>
+<p>La claritate: datele structurate descriu firma, autorul și serviciile. Pentru căutarea AI din Google nu sunt obligatorii, dar Google recomandă păstrarea lor. Marcați doar ce se vede pe pagină. Nu vă bazați pe FAQPage ca pârghie de vizibilitate: rezultatele FAQ au dispărut din Google la 7 mai 2026.</p>
+<h2>Cum măsurați rezultatul?</h2>
+<ul><li><strong>AI Overviews și AI Mode:</strong> Search Console are un <a href="https://support.google.com/webmasters/answer/16984139">raport pentru funcțiile AI generative</a>, cu afișări și clicuri cumulate pentru ambele.</li><li><strong>Gemini:</strong> testați manual aceleași întrebări, în sesiuni noi, și notați data, răspunsul și sursele citate.</li></ul>
+<p>Un singur test nu dovedește nimic, pentru că răspunsurile variază. Repetați aceleași întrebări înainte și după fiecare modificare.</p>
+<h2>Care este ordinea corectă, pe scurt?</h2>
+<p>Întâi eligibilitatea, apoi conținutul propriu, profilul Google, consecvența, datele structurate și măsurarea. Nimeni nu poate garanta cinstit o citare. Puteți însă elimina motivele pentru care sunteți ignorat.</p>
+<p>Vă puteți verifica gratuit site-ul pe pagina <a href="/servicii-geo/geo-00/">GEO-00 · verificarea gratuită a vizibilității în Google și AI</a>.</p>
+<h2>Întrebări frecvente</h2>
+<h3>Este nevoie de un fișier special pentru AI Overviews sau AI Mode?</h3>
+<p>Nu. Google precizează că nu cere fișiere speciale pentru AI și nici un marcaj schema.org dedicat.</p>
+<h3>Ce condiții trebuie să îndeplinească o pagină?</h3>
+<p>Să fie indexată, să poată fi afișată cu fragment de text și să aparțină unui site inclus în funcțiile AI generative din Search Console.</p>
+<h3>Ce se întâmplă dacă blochez Google-Extended?</h3>
+<p>Rămâneți în Google Search, dar limitați folosirea paginilor pentru antrenare și ca sursă în afara Search, inclusiv în aplicația Gemini.</p>
+<h3>Ce efect are nosnippet?</h3>
+<p>Pagina nu mai poate fi afișată cu fragment de text, iar acesta este una dintre condițiile pentru funcțiile AI din căutarea Google.</p>
+<h3>Sunt obligatorii datele structurate?</h3>
+<p>Nu, pentru căutarea AI din Google. Rămân utile pentru a descrie clar firma, autorul și serviciile.</p>
+<h3>Mai are rost FAQPage?</h3>
+<p>Marcajul poate rămâne pe pagină, dar rezultatele FAQ nu mai apar în Google din 7 mai 2026. Nu este o pârghie de vizibilitate.</p>
+<h3>Este obligatoriu ca răspunsul să fie primul pe pagină?</h3>
+<p>Nu este o cerință Google. Ajută însă cititorul să găsească imediat ce caută.</p>
+<h3>Unde văd afișările din AI Overviews și AI Mode?</h3>
+<p>În Search Console, în raportul pentru funcțiile AI generative. Datele celor două sunt cumulate, nu separate.</p>
+<h3>Cum măsor prezența în Gemini?</h3>
+<p>Manual: aceleași întrebări, în sesiuni noi, cu data, răspunsul și sursele notate la fiecare test.</p>
+<h3>Poate cineva garanta că firma va fi citată de AI?</h3>
+<p>Nu. Se pot îndeplini condițiile și se pot elimina obstacolele, dar citarea nu poate fi garantată.</p>
