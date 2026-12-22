@@ -3,10 +3,10 @@
  * Întâi prin Worker-ul central aiventure-email (service binding EMAIL, cheia Resend stă doar acolo);
  * dacă legătura lipsește, prin cheia Resend locală (dacă există); altfel { ok:false } și cererea rămâne în D1.
  */
-export async function trimiteEmail(env, { catre, subiect, html, raspuns_la }) {
+export async function trimiteEmail(env, { catre, subiect, html, raspuns_la, expeditor }) {
   const site = 'aiventure.ro';
   if (env.EMAIL && typeof env.EMAIL.trimite === 'function') {
-    try { return await env.EMAIL.trimite({ catre, subiect, html, raspuns_la, site }); }
+    try { return await env.EMAIL.trimite({ catre, subiect, html, raspuns_la, site, expeditor }); }
     catch (e) { return { ok: false, eroare: 'aiventure-email: ' + String(e?.message || e).slice(0, 200) }; }
   }
   const cheie = env.RESEND_API_KEY || env.RESEND_KEY;

@@ -1,5 +1,5 @@
 /**
- * /api/geo00-before v1.0 (2026-12-21) — înregistrarea BEFORE a unei verificări GEO-00.
+ * /api/geo00-before v1.1 (2026-12-22: e-mailul și site-ul în subiect; copie în Gmail) — înregistrarea BEFORE a unei verificări GEO-00.
  *
  * POST  { url, email, scannedAt, rezultate:{ geo:{pct,sum,max,acoperire,items[]}, plus:{...} } }
  *   1. construiește înregistrarea BEFORE (URL testat, e-mail, timestamp, rezultate) ca JSON canonic;
@@ -7,12 +7,14 @@
  *   3. trimite amprenta la un calendar OpenTimestamps și construiește fișierul .ots (în așteptare
  *      de confirmare Bitcoin; se poate actualiza ulterior cu `ots upgrade`);
  *   4. salvează lead-ul (tabela `lead`) și înregistrarea (tabela `geo00_before`) în D1;
- *   5. trimite notificarea pe e-mail (Worker-ul central aiventure-email).
+ *   5. trimite clientului interpretarea (v1.1; max. 3 pe zi la aceeași adresă, 200 pe zi în total);
+ *   6. trimite notificarea pe e-mail (Worker-ul central aiventure-email).
  *
  * GET   /api/geo00-before?id=<uuid>&f=json|ots|html  → descarcă înregistrarea / dovada .ots.
  *       Identificatorul este un UUID aleator, cunoscut doar de cine a primit e-mailul.
  */
 import { trimiteEmail } from '../_lib/email.js';
+import { interpretare } from '../_lib/geo00-interpretare.js';
 
 const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 const clean = (v, max = 500) => String(v == null ? '' : v).trim().slice(0, max);
@@ -102,12 +104,15 @@ export async function onRequestPost({ request, env }) {
   const sha256 = hex(digest);
   const ots = await otsStamp(digest);
 
-  let saved = false;
+  let saved = false, potTrimite = false;
   if (env.DB) {
     try {
       await env.DB.prepare(`CREATE TABLE IF NOT EXISTS geo00_before (
         id TEXT PRIMARY KEY, ts TEXT NOT NULL, url TEXT, email TEXT,
         json TEXT NOT NULL, sha256 TEXT NOT NULL, ots_b64 TEXT, ots_calendar TEXT)`).run();
+      const ieri = new Date(Date.now() - 864e5).toISOString();
+      const c = await env.DB.prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN lower(email) = lower(?) THEN 1 ELSE 0 END) AS adresa FROM geo00_before WHERE ts > ?').bind(email, ieri).first();
+      potTrimite = (c?.adresa || 0) < 3 && (c?.total || 0) < 200;
       await env.DB.prepare('INSERT INTO geo00_before (id, ts, url, email, json, sha256, ots_b64, ots_calendar) VALUES (?,?,?,?,?,?,?,?)')
         .bind(id, ts, url, email, jsonText, sha256, ots.ok ? b64(ots.ots) : null, ots.ok ? ots.calendar : null).run();
       await env.DB.prepare(`INSERT INTO lead (website, email, tip, obiectiv, mesaj, ua, country, ts, lead_uid, landing_page)
@@ -122,6 +127,7 @@ export async function onRequestPost({ request, env }) {
   const g = record.rezultate.geo_28, p = record.rezultate.semnale_167;
   const rows = (list) => list.map((x) => `<tr><td>${esc(x.nr)}</td><td>${esc(x.semnal)}</td><td>${esc(x.rezultat)}</td><td style="color:#666">${esc(x.dovada)}</td></tr>`).join('');
   const html = `<div style="font:14px/1.5 system-ui;color:#171717">
+<p style="font-size:18px;line-height:1.6;margin:0 0 14px"><b>E-mail:</b> <a href="mailto:${esc(email)}">${esc(email)}</a><br><b>Site:</b> <a href="${esc(url)}">${esc(url)}</a></p>
 <h2 style="margin:0 0 8px">GEO-00 · înregistrare BEFORE</h2>
 <table style="border-collapse:collapse">
 <tr><td style="padding:2px 12px 2px 0;color:#666">URL testat</td><td>${esc(url)}</td></tr>
@@ -137,15 +143,21 @@ export async function onRequestPost({ request, env }) {
 <h3>Cele 28 de criterii GEO</h3><table style="border-collapse:collapse;font-size:13px">${rows(g.semnale)}</table>
 <h3>Cele 167 de semnale (verificate)</h3><table style="border-collapse:collapse;font-size:13px">${rows(p.semnale)}</table>
 </div>`;
+  let client = null;
+  if (potTrimite && saved) {
+    const m = interpretare({ url, geo: record.rezultate.geo_28.semnale, plus: record.rezultate.semnale_167.semnale });
+    if (m) client = await trimiteEmail(env, { catre: email, subiect: m.subiect, html: m.html, raspuns_la: 'contact@aiventure.ro', expeditor: 'contact@5thelement.ai' });
+  }
+  const stareClient = client?.ok ? 'trimisă automat clientului' : 'NETRIMISĂ — răspundeți-i dumneavoastră' + (client?.eroare ? ' (' + client.eroare + ')' : '');
   const mail = await trimiteEmail(env, {
-    catre: env.LEAD_TO || 'contact@aiventure.ro',
-    subiect: `GEO-00 BEFORE · ${url} · ${g.scor_pct ?? '—'}/100`,
-    html,
+    catre: [...new Set([env.LEAD_TO || 'contact@aiventure.ro', 'aipath512@gmail.com'])],
+    subiect: `Cerere GEO-00 · ${email} · ${url} · ${g.scor_pct ?? '—'}/100`,
+    html: html.replace('</p>', `<br><b>Interpretarea:</b> ${esc(stareClient)}</p>`),
     raspuns_la: email,
   });
 
   if (!saved && !(mail && mail.ok)) return J({ ok: false, error: 'Nu am putut înregistra cererea. Scrieți-ne pe WhatsApp la +40737123540.' }, 503);
-  return J({ ok: true, message: 'Mulțumim. Am înregistrat rezultatul (BEFORE) și vă scriem pe e-mail.', id, sha256, ots: ots.ok, saved, notified: !!(mail && mail.ok) });
+  return J({ ok: true, message: 'Mulțumim. Am înregistrat rezultatul.', id, sha256, ots: ots.ok, saved, trimis_client: !!(client && client.ok), notified: !!(mail && mail.ok) });
 }
 
 export async function onRequestGet({ request, env }) {
