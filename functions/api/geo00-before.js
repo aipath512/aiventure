@@ -13,7 +13,7 @@
  * GET   /api/geo00-before?id=<uuid>&f=json|ots|html  → descarcă înregistrarea / dovada .ots.
  *       Identificatorul este un UUID aleator, cunoscut doar de cine a primit e-mailul.
  */
-import { trimiteEmail } from '../_lib/email.js';
+import { trimiteEmail, cutiaFirmei } from '../_lib/email.js';
 import { interpretare } from '../_lib/geo00-interpretare.js';
 
 const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
@@ -143,16 +143,20 @@ export async function onRequestPost({ request, env }) {
 <h3>Cele 28 de criterii GEO</h3><table style="border-collapse:collapse;font-size:13px">${rows(g.semnale)}</table>
 <h3>Cele 167 de semnale (verificate)</h3><table style="border-collapse:collapse;font-size:13px">${rows(p.semnale)}</table>
 </div>`;
-  let client = null;
+  let client = null, trimisClientului = '';
   if (potTrimite && saved) {
     const m = interpretare({ url, geo: record.rezultate.geo_28.semnale, plus: record.rezultate.semnale_167.semnale });
-    if (m) client = await trimiteEmail(env, { catre: email, subiect: m.subiect, html: m.html, raspuns_la: 'contact@aiventure.ro', expeditor: 'contact@5thelement.ai' });
+    if (m) {
+      client = await trimiteEmail(env, { fara_copie: true, catre: email, subiect: m.subiect, html: m.html, raspuns_la: 'contact@aiventure.ro', expeditor: 'contact@5thelement.ai' });
+      // Copia exactă a mesajului primit de client intră în notificarea firmei.
+      trimisClientului = `<h2 style="margin:22px 0 6px">${client?.ok ? 'Ce a primit clientul, exact' : 'Interpretarea pregătită, NETRIMISĂ'}</h2><p style="margin:0 0 8px"><b>Către:</b> ${esc(email)}<br><b>Subiect:</b> ${esc(m.subiect)}</p><div style="border:2px solid #0755a6;border-radius:10px;padding:10px;max-width:640px">${m.html}</div><h2 style="margin:26px 0 8px">Datele verificării</h2>`;
+    }
   }
   const stareClient = client?.ok ? 'trimisă automat clientului' : 'NETRIMISĂ — răspundeți-i dumneavoastră' + (client?.eroare ? ' (' + client.eroare + ')' : '');
   const mail = await trimiteEmail(env, {
-    catre: [...new Set([env.LEAD_TO || 'contact@aiventure.ro', 'aipath512@gmail.com'])],
+    catre: cutiaFirmei(env),
     subiect: `Cerere GEO-00 · ${email} · ${url} · ${g.scor_pct ?? '—'}/100`,
-    html: html.replace('</p>', `<br><b>Interpretarea:</b> ${esc(stareClient)}</p>`),
+    html: html.replace('</p>', () => `<br><b>Interpretarea:</b> ${esc(stareClient)}</p>${trimisClientului}`),
     raspuns_la: email,
   });
 
