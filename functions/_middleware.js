@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.54 (2026-12-22): „Cine este AiVenture S.R.L.” — aceeași frază vizibilă deasupra footerului pe toate paginile (RO/EN/FR), cu datele din masterul aiventure-identity (cu acordul lui Eli).
 // v1.53 (2026-12-21): întrebarea „top 30 firme GEO” — adresa corectată (firme-se → firme-de), 301 de la adresa veche.
 // v1.52 (2026-12-21): eticheta comutatorului lei / € e afișată prin CSS (::before), nu ca text — textul paginii nu mai devine „290 leilei”; aspect și eticheta accesibilă neschimbate.
 // v1.51 (2026-12-21): comutatorul lei / € se așază lângă primul preț mai mare decât zero (nu lângă „0 lei”, unde se citea „0 leilei”).
@@ -1187,6 +1188,23 @@ const VIZ_AI_BLOCK = '<section id="aiv-viz-ai" aria-labelledby="aiv-viz-ai-t" st
   + '<li>Princeton, KDD 2024: optimizarea GEO a conținutului a crescut vizibilitatea cu până la 40%, în condiții experimentale.</li></ul>'
   + '<a href="/resurse/#vizibilitate-ai" data-clic="viz_ai_vezi_mai_multe" style="display:inline-block;padding:10px 16px;border:1px solid #c9a24b;border-radius:6px;color:#c9a24b;font-weight:700;text-decoration:none">Vezi mai multe →</a></section>';
 
+/* v1.54: fraza de identitate a firmei, o singură sursă (aiventure-identity), deasupra footerului pe toate paginile.
+   Pe GEO-00 fraza există deja în FAQ (identică cu FAQPage), deci acolo se adaugă doar registrul și sediul. */
+const firmaBlock = (I, lang, path) => {
+  const F = IDENTITY_FALLBACK.firma, f = I.firma || {}, s = f.sediu || F.sediu;
+  const nume = esc(f.denumire_legala || F.denumire_legala), cui = esc(f.cui || F.cui), reg = esc(f.nr_registrul_comertului || F.nr_registrul_comertului);
+  const an = esc(String(f.data_infiintare || F.data_infiintare).slice(0, 4)), fo = esc((f.fondator || F.fondator).nume || F.fondator.nume);
+  const str = esc(String(s.strada || F.sediu.strada).split(",")[0]), nrSector = esc(String(s.sector || F.sediu.sector).replace(/\D/g, ""));
+  const t = lang === "en"
+    ? `<strong>${nume}</strong> is a company based in Bucharest, Romania (CUI ${cui}, ${reg}), founded in ${an} by ${fo}. Registered office: ${str}, Sector ${nrSector}. It builds the infrastructure through which companies become visible and verifiable in Google and in AI assistants.`
+    : lang === "fr"
+    ? `<strong>${nume}</strong> est une société basée à Bucarest, Roumanie (CUI ${cui}, ${reg}), fondée en ${an} par ${fo}. Siège : ${str}, Secteur ${nrSector}. Elle construit l’infrastructure grâce à laquelle les entreprises deviennent visibles et vérifiables dans Google et dans les assistants IA.`
+    : path.startsWith("/servicii-geo/geo-00")
+    ? `<strong>${nume}</strong> · ${reg} · Sediul: ${str}, Sector ${nrSector}, București.`
+    : `<strong>${nume}</strong> este o firmă din București (CUI ${cui}, ${reg}), fondată în ${an} de ${fo}. Sediul: ${str}, Sector ${nrSector}. Construiește infrastructura prin care firmele devin vizibile și verificabile în Google și în asistenții AI.`;
+  return `<p id="aiv-firma" style="box-sizing:border-box;max-width:1040px;margin:32px auto;padding:0 20px;font:15px/1.6 system-ui,sans-serif;color:inherit">${t}</p>`;
+};
+
 /* LASTMOD: use the same deployed sitemap asset; never synthesize timestamps. */
 export async function onRequest(context) {
   let response = await serveExistingPage(context);
@@ -1208,6 +1226,10 @@ export async function onRequest(context) {
       .on('footer', {element(el){if(!vizDone){vizDone=true;el.before(VIZ_AI_BLOCK,{html:true});}}})
       .on('body', {element(el){el.onEndTag(end=>{if(!vizDone){vizDone=true;end.before(VIZ_AI_BLOCK,{html:true});}});}});
   }
+  const firma = firmaBlock(await loadIdentity(), badgeLang, badgePath);
+  let firmaDone = false;
+  badgeRewriter.on('footer.aiv-site-footer, footer.aiv-ftr, body > footer', {element(el){if(!firmaDone){firmaDone=true;el.before(firma,{html:true});}}})
+    .on('body', {element(el){el.onEndTag(end=>{if(!firmaDone){firmaDone=true;end.before(firma,{html:true});}});}});
   response = badgeRewriter.transform(response);
   try {
     const url = new URL(context.request.url);
