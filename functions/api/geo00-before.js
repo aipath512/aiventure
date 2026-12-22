@@ -155,7 +155,8 @@ export async function onRequestPost({ request, env }) {
   const stareClient = client?.ok ? 'trimisă automat clientului' : 'NETRIMISĂ — răspundeți-i dumneavoastră' + (client?.eroare ? ' (' + client.eroare + ')' : '');
   const mail = await trimiteEmail(env, {
     catre: cutiaFirmei(env),
-    subiect: `Cerere GEO-00 · ${email} · ${url} · ${g.scor_pct ?? '—'}/100`,
+    expeditor: 'contact@5thelement.ai',   // ajunge în Inbox, nu în dosarul Notification
+    subiect: `Cerere GEO-00 · ${email} · ${url} · GEO ${g.scor_pct ?? '—'}/100`,
     html: html.replace('</p>', () => `<br><b>Interpretarea:</b> ${esc(stareClient)}</p>${trimisClientului}`),
     raspuns_la: email,
   });
