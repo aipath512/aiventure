@@ -1,3 +1,6 @@
+# GEO-01 — adresa scurtă duce direct la pagina canonică
+/geo-01/               /servicii-geo/geo-01/   301
+/geo-01                /servicii-geo/geo-01/   301
 # 2026-12-21 — un singur test gratuit: /audit/ închis, duce la GEO-00
 /audit/               /servicii-geo/geo-00/   301
 /audit                /servicii-geo/geo-00/   301

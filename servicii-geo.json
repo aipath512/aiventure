@@ -184,7 +184,7 @@
       "pret_lei": 290,
       "recurenta": "unic",
       "url": "https://aiventure.ro/servicii-geo/geo-01/",
-      "ce_face": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților.",
+      "ce_face": "Verifică dacă firma apare în răspunsurile AI, cum este prezentată și ce surse sunt citate. Datele oficiale Google și analiza comportamentului în Microsoft Clarity sunt incluse fără cost suplimentar, cu acces autorizat.",
       "input": [
         "URL",
         "CUI",
@@ -262,7 +262,7 @@
         "răspunsurile AI variază în timp și de la un utilizator la altul; observația e valabilă la data ei",
         "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ],
-      "volum": "până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore",
+      "volum": "până la 20 de întrebări, fiecare testată de 3 ori în fiecare dintre cele 4 sisteme AI (ChatGPT, Gemini, Claude și Perplexity), până la 240 de răspunsuri în total, raport în 48 de ore",
       "automatizare": {
         "procent_estimat": 90,
         "automat": "testarea întrebărilor în ChatGPT, Gemini, Claude și Perplexity și înregistrarea răspunsurilor",

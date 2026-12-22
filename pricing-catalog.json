@@ -614,7 +614,7 @@
         "@type": "Offer",
         "sku": "GEO-01",
         "name": "Verificare profesională GEO",
-        "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
+        "description": "Verifică dacă firma apare în răspunsurile AI, cum este prezentată și ce surse sunt citate. Datele oficiale Google și analiza comportamentului în Microsoft Clarity sunt incluse fără cost suplimentar, cu acces autorizat. Volum inclus: până la 20 de întrebări, fiecare testată de 3 ori în fiecare dintre cele 4 sisteme AI (ChatGPT, Gemini, Claude și Perplexity), până la 240 de răspunsuri în total, raport în 48 de ore.",
         "url": "https://aiventure.ro/servicii-geo/geo-01/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
@@ -624,7 +624,7 @@
           "@type": "Service",
           "name": "Verificare profesională GEO",
           "serviceType": "Generative Engine Optimization (GEO)",
-          "description": "Măsoară vizibilitatea actuală a firmei și a ofertei în Google, ChatGPT, Gemini, Claude, Perplexity și alte sisteme relevante, pe un set convenit de întrebări ale clienților. Volum inclus: până la 20 de întrebări, testate în ChatGPT, Gemini, Claude și Perplexity; raport în 48 de ore.",
+          "description": "Verifică dacă firma apare în răspunsurile AI, cum este prezentată și ce surse sunt citate. Datele oficiale Google și analiza comportamentului în Microsoft Clarity sunt incluse fără cost suplimentar, cu acces autorizat. Volum inclus: până la 20 de întrebări, fiecare testată de 3 ori în fiecare dintre cele 4 sisteme AI (ChatGPT, Gemini, Claude și Perplexity), până la 240 de răspunsuri în total, raport în 48 de ore.",
           "provider": {
             "@id": "https://aiventure.ro/#organization"
           },
