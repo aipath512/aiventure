@@ -1,12 +1,20 @@
 import catalog from '../../newsletter/catalog.json';
 import {trimiteEmail,cutiaFirmei} from '../_lib/email.js';
-const J=(message,status=200)=>new Response(JSON.stringify({ok:status<400,message}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+const J=(message,status=200,extra={})=>new Response(JSON.stringify({ok:status<400,message,...extra}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function onRequestPost({request,env}){
 if(request.headers.get('Origin')!==new URL(request.url).origin)return J('Origine invalidă.',403);
 let d;try{const raw=await request.text();if(raw.length>8192)return J('Cerere prea mare.',413);d=JSON.parse(raw)}catch{return J('Cerere invalidă.',400)}
 if(!d||typeof d!=='object')return J('Cerere invalidă.',400);
 if(d.companie_website)return J('Mulțumim.');
+if(d.action==='profile'){
+ if(!env.DB||!/^[a-f0-9-]{36}$/.test(String(d.profile_token||'')))return J('Cerere invalidă.',400);
+ const allowed=['visibility','clients','sales','cost','productivity','profit','competition','decisions','markets','ai'];
+ const interests=Array.isArray(d.interests)?[...new Set(d.interests.filter(x=>allowed.includes(x)))]:[];
+ const other=String(d.intent||'').slice(0,1000);
+ const result=await env.DB.prepare('UPDATE newsletter_attribution SET declared_intent=? WHERE intent_id=(SELECT id FROM newsletter_intent WHERE id=? AND ts>?)').bind(JSON.stringify({interests,other}),d.profile_token,new Date(Date.now()-86400000).toISOString()).run();
+ return result.meta?.changes?J('Preferințe salvate.'):J('Sesiune expirată.',404);
+}
 const email=String(d.email||'').trim().toLowerCase(),role=String(d.role||'').trim().slice(0,100),study=catalog.find(x=>x.id===d.study),consent=d.consent===true;
 let u;try{u=new URL(d.url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error()}catch{return J('Introduceți site-ul firmei.',400)}
 const domain=u.hostname.toLowerCase().replace(/^www\./,''),ed=email.split('@').pop();
@@ -34,7 +42,7 @@ env.DB.prepare('INSERT INTO newsletter_attribution VALUES (?,?,?)').bind(id,inte
 const base='https://aiventure.ro',html='<p>Vă mulțumim pentru interesul acordat cercetărilor AiVenture.</p>'+(study?'<p><a href="'+base+esc(study.url)+'">'+esc(study.title)+'</a></p>':'')+(consent?'<p>Confirmați abonarea: <a href="'+base+'/api/newsletter?confirm='+token+'">Confirmare Newsletter</a>. Fără confirmare nu veți fi înscris.</p>':'')+'<p>AiVenture · contact@aiventure.ro</p>';
 const mail=await trimiteEmail(env,{catre:email,fara_copie:true,subiect:'AiVenture — solicitarea dumneavoastră',html});
 await trimiteEmail(env,{catre:cutiaFirmei(env),subiect:'Newsletter · '+email,html:'<p>Firmă: '+esc(domain)+'<br>Contact: '+esc(email)+'<br>Funcție: '+esc(role)+'<br>Interes: '+esc(study?.title||'general')+'<br>Intenție: '+esc(intent)+'<br>Lead UID: '+esc(id)+'<br>UTM: '+esc(JSON.stringify(utm))+'<br>Consimțământ solicitat: '+(consent?'da, neconfirmat':'nu')+'</p>',raspuns_la:email});
-return J(mail?.ok?'Solicitarea a fost înregistrată. Verificați emailul.':'Solicitarea a fost salvată, dar emailul nu a putut fi trimis.');
+return J(mail?.ok?'Solicitarea a fost înregistrată. Verificați emailul.':'Solicitarea a fost salvată, dar emailul nu a putut fi trimis.',200,{profile_token:id});
 }
 export async function onRequestGet({request,env}){
 const t=new URL(request.url).searchParams.get('confirm')||'';
