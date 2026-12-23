@@ -4,7 +4,7 @@ const J=(message,status=200,extra={})=>new Response(JSON.stringify({ok:status<40
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function onRequestPost({request,env}){
 if(request.headers.get('Origin')!==new URL(request.url).origin)return J('Origine invalidă.',403);
-let d;try{const raw=await request.text();if(raw.length>8192)return J('Cerere prea mare.',413);d=JSON.parse(raw)}catch{return J('Cerere invalidă.',400)}
+let d;try{const raw=await request.text();if(raw.length>8192)return J('Cerere prea mare.',413);d=request.headers.get('content-type')?.includes('application/x-www-form-urlencoded')?Object.fromEntries(new URLSearchParams(raw)):JSON.parse(raw);if(d.consent==='on')d.consent=true}catch{return J('Cerere invalidă.',400)}
 if(!d||typeof d!=='object')return J('Cerere invalidă.',400);
 if(d.companie_website)return J('Mulțumim.');
 if(d.action==='profile'){
