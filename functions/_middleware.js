@@ -1171,7 +1171,8 @@ async function serveExistingPage(context) {
       let n = 0, crumbDone = false, h1Done = false;
       const hasArticle = /<article[\s>]/i.test(html);
       const rw = new HTMLRewriter()
-        .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } })
+        .on('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]', { element(el) { el.remove(); } })
+        .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); el.append("<link rel=\"icon\" href=\"/assets/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/assets/favicon-16x16.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/assets/favicon-32x32.png\"><link rel=\"apple-touch-icon\" href=\"/assets/apple-touch-icon.png\">", { html: true }); } })
         .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
         .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(el) { if (en.description) el.setAttribute("content", en.description); } })
         .on("head", { element(el) { el.append((A.hasStyle ? "" : BASE_CSS) + SITE_CSS + GLOBAL_HEADER_CSS + metaFamily(A, cur, pageUrl, title) + commonGraph(I, CAT) + articleGraph(I, A, cur, pageUrl, title, en, faqList), { html: true }); } })
@@ -1194,7 +1195,8 @@ async function serveExistingPage(context) {
   const globalHeaderEnabled = path !== "/" &&
     !/(^|\/)(preview[^/]*|[^/]*-preview|test|sandbox)(\/|$)/i.test(path) &&
     !/^\/(?:\.well-known|api|assets|_next|cdn-cgi)\//.test(path);
-  let rw = new HTMLRewriter().on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); } });
+  let rw = new HTMLRewriter().on('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]', { element(el) { el.remove(); } })
+        .on("head", { element(el) { el.prepend(GA4_CLASSIC + CLARITY, { html: true }); el.append("<link rel=\"icon\" href=\"/assets/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/assets/favicon-16x16.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/assets/favicon-32x32.png\"><link rel=\"apple-touch-icon\" href=\"/assets/apple-touch-icon.png\">", { html: true }); } });
   if (globalHeaderEnabled) {
     rw = rw
       .on("head", { element(el) { el.append(GLOBAL_HEADER_CSS, { html: true }); } })
