@@ -1,5 +1,5 @@
 /**
- * Interpretarea GEO-00 trimisă automat clientului · v1.0 · 2026-12-22
+ * Interpretarea GEO-00 trimisă automat clientului · v1.1 · 2026-12-23
  * Conține doar texte fixe de aici și scoruri recalculate din valorile 0/1/2: nimic scris liber în cerere nu ajunge în
  * e-mail (adresa poate fi a altcuiva), în afară de numele domeniului verificat.
  */
@@ -43,9 +43,11 @@ const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export function interpretare({ url, geo, plus }) {
   const host = new URL(url).hostname.replace(/^www\./, '').slice(0, 80);
   const g = scoruri(geo), p = scoruri(plus);
-  const total = pct(p) ?? pct(g), sGeo = pct(g);
-  if (total === null) return null;
-  const [culoare, zona, sens] = SCARA(total);
+  const total = pct(p), sGeo = pct(g);
+  if (total === null && sGeo === null) return null;
+  const [culoare, zona, sens] = total === null ? ['#666', 'Neevaluat', 'Scorul general nu este disponibil. Scorul GEO este raportat separat.'] : SCARA(total);
+  const puncte = (l) => l.reduce((a, x) => a + x.scor, 0);
+  const acoperire = (l, n) => (100 * l.length / n).toFixed(2).replace('.', ',') + '%';
   const nota = new Map(g.map((x) => [x.nr, x.scor]));
   const deFacut = [0, 1].flatMap((n) => SFATURI.filter(([nr]) => nota.get(nr) === n)).slice(0, 3);
   const pret = (GEO_REG.servicii.find((s) => s.id === 'GEO-01') || {}).pret_lei;
@@ -56,17 +58,19 @@ export function interpretare({ url, geo, plus }) {
   const html = `<div style="font:16px/1.55 Arial,Helvetica,sans-serif;color:#171717;max-width:600px;margin:auto;padding:8px">
 <p>Bună ziua,</p>
 <p>Ați cerut interpretarea verificării gratuite GEO-00 pentru <b>${esc(host)}</b>. Iată ce am găsit.</p>
-<p style="margin:20px 0 4px"><span style="font-size:42px;font-weight:bold;color:${culoare}">${total}</span><span style="color:#666"> / 100 · scor de ansamblu · ${zona}</span></p>
-<p style="margin:0 0 10px;color:#555">Scor GEO: ${sGeo === null ? '—' : sGeo + '/100'} · ${g.length} din 28 de criterii și ${p.length} din 167 de semnale au putut fi verificate.</p>
+<p style="margin:20px 0 4px"><span style="font-size:42px;font-weight:bold;color:${culoare}">${total === null ? "—" : total}</span><span style="color:#666"> ${total === null ? "" : "/ 100 · "}scor general preliminar · ${zona}</span></p>
+<p style="margin:0 0 10px;color:#555">Punctaj general: ${p.length ? puncte(p) + " din " + (2 * p.length) + " puncte posibile" : "indisponibil"}.<br>Acoperire generală: ${p.length} din 167 de semnale (${acoperire(p, 167)}).</p>
+<p><b>Scor specific GEO: ${sGeo === null ? "indisponibil" : sGeo + "/100"}</b><br>Punctaj GEO: ${g.length ? puncte(g) + " din " + (2 * g.length) + " puncte posibile" : "indisponibil"}.<br>Acoperire GEO: ${g.length} din 28 de criterii (${acoperire(g, 28)}).</p>
+<p>GEO-00 este o verificare preliminară gratuită, nu un audit exhaustiv. Scorurile reflectă exclusiv criteriile evaluate. Semnalele neevaluate nu sunt considerate neîndeplinite și nu penalizează scorul.</p>
 <p><b>Ce înseamnă:</b> ${sens}</p>
 ${pasi}
 <h2 style="font-size:18px;margin:26px 0 8px">Ce nu arată acest scor</h2>
-<p>GEO-00 măsoară cât de bine poate fi citit site-ul. Nu arată dacă ChatGPT, Gemini, Claude și Perplexity vă și recomandă clienților. Asta verifică <b>GEO-01</b>: până la 20 de întrebări, fiecare pusă de 3 ori, cu raport în 48 de ore.</p>
+<p>GEO-00 măsoară pregătirea tehnică și semantică observabilă, nu frecvența efectivă a mențiunilor, citărilor sau recomandărilor în Google și sistemele AI. Asta verifică <b>GEO-01</b>: până la 20 de întrebări, fiecare pusă de 3 ori, cu raport în 48 de ore.</p>
 <p style="margin:20px 0"><a href="${link}" style="display:inline-block;background:#0755a6;color:#fff;text-decoration:none;border-radius:8px;padding:13px 22px;font-weight:bold">Vedeți verificarea GEO-01${pret ? ` · ${pret} lei*` : ''}</a></p>
 <p style="font-size:13px;color:#666">* Prețul este fără TVA.</p>
 <p>Aveți o întrebare despre rezultat? Răspundeți direct la acest e-mail.</p>
 <p>Cu stimă,<br><b>Dan Ionescu</b><br>AiVenture S.R.L.<br><a href="https://aiventure.ro/">aiventure.ro</a> · WhatsApp <a href="https://wa.me/40737123540">+40 737 123 540</a></p>
 <p style="font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:10px">Primiți acest mesaj pentru că adresa dumneavoastră a fost introdusă pe aiventure.ro, la verificarea GEO-00. Dacă nu ați cerut-o, îl puteți ignora: nu vă înscriem la niciun newsletter. AiVenture S.R.L. · CUI 51415878 · București</p>
 </div>`;
-  return { subiect: `Verificarea site-ului ${host}: ${total}/100`, html };
+  return { subiect: `Verificarea site-ului ${host}: ${total === null ? "scor GEO " + sGeo : "scor general preliminar " + total}/100`, html };
 }
