@@ -36,13 +36,14 @@ await env.DB.batch([
 env.DB.prepare('INSERT OR IGNORE INTO newsletter_company VALUES (?,?,?)').bind(domain,url,ts),
 env.DB.prepare('INSERT OR IGNORE INTO newsletter_contact VALUES (?,?,?,?)').bind(email,domain,role,ts),
 env.DB.prepare('INSERT INTO newsletter_intent VALUES (?,?,?,?,?,?,NULL)').bind(id,email,study?.id||'general',ts,consent?1:0,consent?token:null),
-env.DB.prepare('INSERT INTO newsletter_attribution VALUES (?,?,?)').bind(id,intent,JSON.stringify(utm))
+env.DB.prepare('INSERT INTO newsletter_attribution VALUES (?,?,?)').bind(id,intent,JSON.stringify(utm)),
+env.DB.prepare('INSERT INTO lead (website,email,tip,obiectiv,mesaj,ua,country,ts,lead_uid,landing_page) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(url,email,'newsletter',study?.title||'Newsletter general',JSON.stringify({intent,utm,consent}),String(request.headers.get('user-agent')||'').slice(0,300),request.headers.get('cf-ipcountry')||'',ts,id,'/newsletter/')
 ]);
 }catch{return J('Nu am putut salva solicitarea.',503)}
 const base='https://aiventure.ro',html='<p>Vă mulțumim pentru interesul acordat cercetărilor AiVenture.</p>'+(study?'<p><a href="'+base+esc(study.url)+'">'+esc(study.title)+'</a></p>':'')+(consent?'<p>Confirmați abonarea: <a href="'+base+'/api/newsletter?confirm='+token+'">Confirmare Newsletter</a>. Fără confirmare nu veți fi înscris.</p>':'')+'<p>AiVenture · contact@aiventure.ro</p>';
-const mail=await trimiteEmail(env,{catre:email,fara_copie:true,subiect:'AiVenture — solicitarea dumneavoastră',html});
-await trimiteEmail(env,{catre:cutiaFirmei(env),subiect:'Newsletter · '+email,html:'<p>Firmă: '+esc(domain)+'<br>Contact: '+esc(email)+'<br>Funcție: '+esc(role)+'<br>Interes: '+esc(study?.title||'general')+'<br>Intenție: '+esc(intent)+'<br>Lead UID: '+esc(id)+'<br>UTM: '+esc(JSON.stringify(utm))+'<br>Consimțământ solicitat: '+(consent?'da, neconfirmat':'nu')+'</p>',raspuns_la:email});
-return J(mail?.ok?'Solicitarea a fost înregistrată. Verificați emailul.':'Solicitarea a fost salvată, dar emailul nu a putut fi trimis.',200,{profile_token:id});
+const mail=await trimiteEmail(env,{catre:email,fara_copie:true,expeditor:'contact@5thelement.ai',raspuns_la:'contact@aiventure.ro',subiect:'AiVenture — solicitarea dumneavoastră',html});
+const notified=await trimiteEmail(env,{catre:cutiaFirmei(env),expeditor:'contact@5thelement.ai',subiect:'Newsletter · '+email,html:'<p>Firmă: '+esc(domain)+'<br>Contact: '+esc(email)+'<br>Funcție: '+esc(role)+'<br>Interes: '+esc(study?.title||'general')+'<br>Intenție: '+esc(intent)+'<br>Lead UID: '+esc(id)+'<br>UTM: '+esc(JSON.stringify(utm))+'<br>Consimțământ solicitat: '+(consent?'da, neconfirmat':'nu')+'</p><hr><p>Mesaj client: '+(mail?.ok?'acceptat de serviciul email':'NETRIMIS')+'</p>'+html,raspuns_la:email});
+return J(mail?.ok?'Solicitarea a fost înregistrată. Verificați emailul.':'Solicitarea a fost salvată, dar emailul nu a putut fi trimis.',200,{profile_token:id,trimis_client:!!mail?.ok,notified:!!notified?.ok});
 }
 export async function onRequestGet({request,env}){
 const t=new URL(request.url).searchParams.get('confirm')||'';
