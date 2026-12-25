@@ -1,0 +1,29 @@
+name: Current FAQ generator
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'intrebari-curente/editions.json'
+      - 'scripts/generate-current-faq.py'
+      - '.github/workflows/current-faq.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: current-faq-main
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/generate-current-faq.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intrebari-curente/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Generate approved Current FAQ editions"
+          git push origin main
