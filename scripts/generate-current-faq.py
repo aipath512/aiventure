@@ -20,7 +20,7 @@ ticker=''.join(f'<a href="#q{q["id"]}" data-zoom>{esc(q["question"])} ◆ </a>' 
 replace(r'<div class="track">.*?</div>','<div class="track">'+ticker*2+'</div>')
 replace(r'<select id="number"[^>]*>.*?</select>','<select id="number" aria-label="Număr întrebare">'+''.join(f'<option value="{q["id"]}">{q["id"]}/{len(items)}</option>' for q in items)+'</select>')
 replace(r'<nav aria-label="Întrebări">.*?</nav>','<nav aria-label="Întrebări">'+''.join(f'<a href="#q{q["id"]}">{q["id"]}. {esc(q["question"])}</a>' for q in items)+'</nav>')
-sections=''.join(f'<section class="entry" id="q{q["id"]}"><h2>{esc(q["question"])}</h2>'+''.join('<p>'+esc(p)+'</p>' for p in q['answer'].split('\n\n'))+'</section>' for q in items)
+sections=''.join(f'<section class="entry" id="q{q["id"]}"><h2>{q["id"]}. {esc(q["question"])}</h2>'+''.join('<p>'+esc(p)+'</p>' for p in q['answer'].split('\n\n'))+(f'<p class="faq-next"><a href="#q{q["id"]+1}">Vezi următoarea →</a></p>' if q["id"]<len(items) else '')+'</section>' for q in items)
 replace(r'<article>.*?</article>','<article><small>Dan Ionescu &amp; AiVenture Team</small>'+sections+'</article>')
 replace(r'<div class="meta">.*?</div>','<div class="meta"><span>EDIȚIA '+esc(editions[-1]['id'])+'</span><span>'+esc(editions[-1]['date'])+'</span></div>')
 page.write_text(s)
