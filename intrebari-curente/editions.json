@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "id": "001",
+      "date": "2026-12-24",
+      "status": "approved",
+      "items": [
+        {
+          "id": 1,
+          "question": "Ce este Current FAQ?",
+          "answer": "AiVenture definește Current FAQ ca un mecanism editorial de identificare, cercetare și documentare a întrebărilor emergente. Spre deosebire de o arhivă statică, urmărește schimbările care generează noi nevoi informaționale. Fiecare răspuns trebuie să ofere context, informație suplimentară și dovezi verificabile.\n\nPublicarea zilnică urmărește întrebări identificate în conversații, solicitări comerciale și observații documentate. Edițiile săptămânale grupează răspunsurile fără să le schimbe identitatea. O întrebare nu devine reprezentativă pentru piață doar pentru că a apărut într-o conversație. Proveniența trebuie declarată.\n\nDefiniție operațională propusă."
+        },
+        {
+          "id": 2,
+          "question": "Care este diferența dintre FAQ și Current FAQ?",
+          "answer": "AiVenture distinge între Knowledge Stock și Knowledge Flow. FAQ consolidează răspunsurile recurente, iar Current FAQ urmărește întrebările emergente. Un răspuns actual poate deveni ulterior parte din FAQ, păstrând identitatea și istoricul său.\n\nCele două pagini pot trimite la aceeași adresă permanentă a răspunsului. Astfel, trecerea din actualitate în arhivă nu impune duplicarea articolului. Diferența este editorială, nu un tip nou de date structurate Schema.org.\n\nModel conceptual."
+        },
+        {
+          "id": 3,
+          "question": "Cum interpretează oamenii și AI actualitatea?",
+          "answer": "AiVenture propune exprimarea actualității prin date reale, surse, versiuni și structură semantică. Oamenii pot interpreta imediat data ediției. Sistemele AI trebuie să acceseze și să proceseze conținutul; denumirea paginii nu garantează citarea.\n\nConținutul trebuie livrat în HTML static, cu întrebarea și răspunsul reproduse în JSON-LD. Data publicării și data modificării trebuie să reflecte evenimente reale. Accesibilitatea tehnică nu demonstrează că un motor AI a consultat sau recomandat articolul.\n\nPropunere de arhitectură."
+        },
+        {
+          "id": 4,
+          "question": "Ce valoare adăugată generează Current FAQ?",
+          "answer": "AiVenture identifică valoare informațională, intelectuală și comercială potențială. Cititorul își poate reduce incertitudinea, iar firma poate acumula cunoaștere reutilizabilă. Efectul asupra vizibilității și conversiilor trebuie măsurat.\n\nValoarea se poate evalua prin timpul economisit de cititor, utilizarea răspunsului în conversații comerciale și reutilizarea sa în newsletter, studii sau cursuri. Aceste beneficii sunt obiective de măsurare, nu rezultate deja obținute.\n\nIpoteză de valoare."
+        },
+        {
+          "id": 5,
+          "question": "Ce este Time to Answer?",
+          "answer": "AiVenture propune TTA ca intervalul dintre identificarea unei întrebări emergente și publicarea răspunsului validat. TTA = data publicării minus data identificării. Indicatorul măsoară viteza editorială, nu calitatea răspunsului sau poziția în Google.\n\nPentru comparabilitate, momentul identificării trebuie înregistrat înainte de cercetare. Momentul final este publicarea efectivă, nu finalizarea unui draft. Se pot raporta mediana și distribuția TTA pentru întrebări de complexitate comparabilă.\n\nIndicator intern propus."
+        },
+        {
+          "id": 6,
+          "question": "Poate viteza cunoașterii deveni un avantaj competitiv?",
+          "answer": "AiVenture formulează ipoteza că răspunsurile documentate publicate mai devreme pot crea un avantaj temporal. Viteza nu trebuie să reducă precizia sau verificabilitatea. Avantajul comercial rămâne de demonstrat.\n\nUn răspuns rapid poate fi util atunci când cererea de informații apare înaintea unei oferte editoriale suficiente. Totuși, un răspuns neverificat poate genera costuri reputaționale. Testarea trebuie să urmărească simultan viteza, calitatea și rezultatele comerciale.\n\nIpoteză netestată."
+        },
+        {
+          "id": 7,
+          "question": "Cum demonstrăm valoarea incrementală?",
+          "answer": "AiVenture propune un experiment exploratoriu de 90 de zile, cu două grupuri de câte 30 de întrebări comparabile. Măsurătorile la D0, D7, D14, D30, D60 și D90 urmăresc indexarea, impresiile, citările AI, traficul și conversiile. Rezultatele trebuie interpretate în raport cu diferențele dintre grupuri.\n\nGrupurile trebuie comparate după intenție, cerere, concurență, calitate și promovare. Google Search Console, GA4, Microsoft Clarity, teste AI independente și CRM pot furniza observații complementare. Eșantionul propus este exploratoriu; nu garantează putere statistică suficientă.\n\nProtocol propus; fără rezultate încă."
+        },
+        {
+          "id": 8,
+          "question": "Cum transformăm întrebările în capital intelectual?",
+          "answer": "AiVenture propune un circuit de cercetare, validare, versionare și reutilizare. Fiecare răspuns devine o unitate de cunoaștere cu autor, surse și dovezi. SHA-256 și OpenTimestamps pot completa proveniența, fără a demonstra adevărul factual.\n\nUnitatea de cunoaștere păstrează întrebarea, răspunsul, afirmațiile, sursele, statutul validării și versiunea. Reutilizarea în mai multe canale trebuie să conserve legătura cu originalul. O amprentă criptografică verifică integritatea, nu corectitudinea afirmațiilor.\n\nArhitectură propusă."
+        },
+        {
+          "id": 9,
+          "question": "Reprezintă Current FAQ o inovație?",
+          "answer": "AiVenture investighează potențialul inovator al procesului editorial, metodologiei și valorificării comerciale. O pagină nouă nu demonstrează singură inovația. Sunt necesare comparații și rezultate măsurabile.\n\nInovația potențială constă în integrarea identificării cererii emergente, cercetării, măsurării vitezei editoriale și capitalizării rezultatelor. Pentru a susține diferențierea față de practicile existente este necesară o analiză comparativă documentată.\n\nIpoteză; prioritatea mondială nu este verificată."
+        },
+        {
+          "id": 10,
+          "question": "Ce este Real-Time Knowledge Marketing?",
+          "answer": "AiVenture propune RTKM ca metodologie de identificare și valorificare a cererii informaționale emergente. Circuitul include detectare, cercetare, validare, publicare, măsurare și capitalizare. Scopul este producerea de cunoaștere reutilizabilă, nu simpla multiplicare a conținutului.\n\nRTKM urmărește cererea informațională înainte de a decide ce conținut trebuie produs. Indicatorii propuși includ TTA, aportul informațional, reutilizarea cunoașterii și conversiile observate. Metodologia rămâne o propunere până la validarea empirică.\n\nMetodologie propusă."
+        }
+      ]
+    }
+  ]
+}
