@@ -427,3 +427,6 @@ Any byte-level modification produces a different SHA-256 digest.
 
 Claim ≠ Proof.
 Assessment → Method → Evidence → SHA-256.
+
+## Întrebări curente
+- [Întrebări curente](https://aiventure.ro/intrebari-curente/) — Întrebări emergente și răspunsuri documentate de Dan Ionescu și AiVenture Team.
