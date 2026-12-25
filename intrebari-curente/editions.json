@@ -57,6 +57,93 @@
           "answer": "AiVenture propune RTKM ca metodologie de identificare și valorificare a cererii informaționale emergente. Circuitul include detectare, cercetare, validare, publicare, măsurare și capitalizare. Scopul este producerea de cunoaștere reutilizabilă, nu simpla multiplicare a conținutului.\n\nRTKM urmărește cererea informațională înainte de a decide ce conținut trebuie produs. Indicatorii propuși includ TTA, aportul informațional, reutilizarea cunoașterii și conversiile observate. Metodologia rămâne o propunere până la validarea empirică.\n\nMetodologie propusă."
         }
       ]
+    },
+    {
+      "id": "002",
+      "date": "2026-12-25",
+      "status": "approved",
+      "items": [
+        {
+          "id": 11,
+          "question": "Care este diferența dintre AQI și vizibilitatea AI?",
+          "answer": "AQI (Answer Quality Index) este un indicator propus pe o scară 0–100 pentru calitatea și originalitatea răspunsului. Vizibilitatea AI măsoară prezența observată în răspunsurile motoarelor AI. Un răspuns de calitate nu garantează citarea.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-5 FAQ BLOG INTENTS",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 12,
+          "question": "Cum transformăm intents.json într-un SSOT operațional?",
+          "answer": "Registrul AiVenture V4.1 conține 740 Q&A, organizate în 37 de entități. Transformarea în SSOT presupune identificatori stabili, versionare, validare și generarea conținutului pentru fiecare canal din aceeași sursă. Conectarea tuturor canalelor nu este încă demonstrată.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-6 Capital intelectual",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 13,
+          "question": "De ce întrebările aparțin pieței, iar răspunsurile firmei?",
+          "answer": "Firmele concurente răspund unor intenții economice similare. Diferențierea provine din calitatea, originalitatea și dovezile răspunsurilor, care constituie capital intelectual reutilizabil al firmei.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-5 FAQ BLOG INTENTS",
+          "stage": "TOF",
+          "version": 1
+        },
+        {
+          "id": 14,
+          "question": "Cum măsurăm capitalul intelectual al unei firme?",
+          "answer": "AiVenture propune evaluarea prin AQI, timpul până la răspuns (T2A), reutilizarea cunoașterii și rezultatele observate. Numărul răspunsurilor singur nu demonstrează valoarea economică. Indicatorii necesită validare empirică.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-6 Capital intelectual",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 15,
+          "question": "Cum realizăm un BEFORE verificabil al unui website?",
+          "answer": "Înaintea intervențiilor se conservă o versiune de referință a site-ului, rezultatele auditului și testele AI fără brand. Compararea AFTER trebuie să reproducă protocolul inițial, inclusiv intențiile, motoarele și numărul rulărilor. Integritatea arhivei poate fi verificată prin SHA-256.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-4 Intenții și întrebări deschise",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 16,
+          "question": "Cum distribuim cunoașterea pe cele trei Web-uri?",
+          "answer": "Human Web utilizează pagini, FAQ și articole; AI Web utilizează conținut accesibil și structurat semantic; A2A Web presupune interfețe pentru schimburi între agenți. Același capital intelectual trebuie reutilizat fără contradicții între canale.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-4 Intenții și întrebări deschise",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 17,
+          "question": "Cum calibrăm Trust & Authority?",
+          "answer": "Modelul propus acordă 60–65% componentei Trust & Authority, evaluând autoritatea externă și coerența entității. SHA-256 și OTS documentează integritatea și anterioritatea dovezilor, nu autoritatea factuală a afirmațiilor. Ponderea necesită calibrare empirică.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-7 GEO-00 Plus NEW MODEL",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 18,
+          "question": "Cum calculăm indicatorul AI Visibility?",
+          "answer": "Modelul compozit propus combină GEO (35–40%) și Trust & Authority (60–65%), cu ponderi însumând 100%. Acesta estimează pregătirea pentru vizibilitate; vizibilitatea efectivă trebuie măsurată separat prin teste independente fără brand.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-7 GEO-00 Plus NEW MODEL",
+          "stage": "MOF",
+          "version": 1
+        },
+        {
+          "id": 19,
+          "question": "Cum alegem modelele AI pentru o aplicație economică?",
+          "answer": "Selecția trebuie să țină cont de cost, calitatea răspunsurilor, accesul la API și utilitatea economică. Arhitectura SCARA propune activarea selectivă a motoarelor prin comutatoare ON/OFF. Disponibilitatea și tarifele API trebuie verificate înainte de implementare.\n\nSursă editorială: 1225-1 Brave API gratuit, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-1 Brave API gratuit",
+          "stage": "BOF",
+          "version": 1
+        },
+        {
+          "id": 20,
+          "question": "Cum evoluează pâlnia de vânzări în era AI?",
+          "answer": "Modelul AiVenture organizează marketingul în TOF (descoperire), MOF (înțelegere) și BOF (evaluare și încredere). Funcția comercială continuă cu compararea, alegerea și tranzacția. Întrebările se clasifică după intenția economică, nu doar după cuvântul interogativ.\n\nSursă editorială: 1225-3 THE NEW RULES OF BUSINESS IN THE AI ERA, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "source": "1225-3 THE NEW RULES OF BUSINESS IN THE AI ERA",
+          "stage": "TOF",
+          "version": 1
+        }
+      ]
     }
   ]
 }
