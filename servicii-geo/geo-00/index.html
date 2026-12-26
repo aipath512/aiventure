@@ -257,4 +257,5 @@ if(/\/api\/3webobs-scan/.test(url))p.then(function(r){if(r.ok)r.clone().json().t
 if(/\/api\/geo00-before/.test(url))p.then(function(r){if(r.ok)E('geo00_before')}).catch(function(){});
 return p};
 })(window,document);</script>
+<script id="geo00-homepage-handoff">(function(){let item;try{const raw=sessionStorage.getItem('aiv_geo00_handoff');if(!raw)return;sessionStorage.removeItem('aiv_geo00_handoff');item=JSON.parse(raw);if(!item||Date.now()-item.at>120000||typeof item.site!=='string')return;const u=new URL(item.site);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||!u.hostname.includes('.'))return;const f=document.getElementById('form'),i=document.getElementById('url');if(!f||!i)return;i.value=u.href;f.requestSubmit(f.querySelector('button'));}catch(_){}})();</script>
 </body></html>

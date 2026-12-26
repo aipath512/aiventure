@@ -564,7 +564,9 @@ blockquote.quote{margin:24px 0 0;padding:20px 22px;border-left:3px solid #d4ac62
 <section class="hero-cta-strip" aria-label="Acțiuni principale">
 <style id="aiv-conversion-layout">.hero-cta-strip .conversion-note{margin:0 auto 12px;color:#c9cbd2;font-size:clamp(16px,1.65vw,19px);line-height:1.55}.hero-cta-strip .conversion-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:15px;line-height:1.5;margin:10px auto 16px}.hero-cta-strip .conversion-proof a{color:inherit;text-decoration:underline;text-underline-offset:3px}.hero-cta-strip .hero-cta-row a{white-space:normal;overflow-wrap:anywhere}.hero-cta-strip .hero-cta-row a:first-child{background:transparent}.hero-cta-strip .hm-free span{color:#15100a}body.light-mode .hero-cta-strip .conversion-note{color:#343640}body.light-mode .hero-cta-strip .conversion-proof{color:#343640}@media(max-width:600px){.hero-cta-strip .conversion-proof{font-size:14px;gap:6px 12px}.hero-cta-strip .hero-money a{min-height:74px}}</style>
 <p class="container conversion-note"><strong>Clienții te găsesc când caută ce vinzi?</strong> Verifică ce pot citi Google și AI despre firma ta și află ce lipsește.</p>
-<div class="container hero-money" style="grid-template-columns:1fr"><a class="hm-free" href="/servicii-geo/geo-00/" data-clic="hero_verify_click"><b>Verifică firma gratuit</b><span>0 lei · Rezultat în câteva secunde · Fără cont</span></a></div>
+<div class="container hero-money" style="grid-template-columns:1fr"><form id="hero-geo00-form" action="/servicii-geo/geo-00/" method="get" aria-label="Verificare gratuită GEO-00"><label for="hero-geo00-url">Adresa site-ului firmei</label><div class="hero-geo00-fields"><input id="hero-geo00-url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="firma.ro" maxlength="2048" required aria-describedby="hero-geo00-note"><button type="submit">Verifică firma gratuit</button></div><p id="hero-geo00-note">0 lei · Rezultat în câteva secunde · Fără cont</p><p id="hero-geo00-error" role="alert" hidden></p></form><a class="hero-geo00-direct" href="/servicii-geo/geo-00/" data-clic="hero_verify_click">Deschide instrumentul GEO-00 →</a></div>
+<style id="hero-geo00-inline-style">#hero-geo00-form{max-width:1120px;width:100%;margin:0 auto;padding:10px 0 0}#hero-geo00-form label{display:block;font-size:15px;font-weight:650;margin-bottom:7px;color:inherit}#hero-geo00-form .hero-geo00-fields{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}#hero-geo00-url{font:inherit;font-size:18px;background:#14151b;color:#f3f4f7;border:1px solid #747987;border-radius:12px;padding:13px 15px;min-width:0;width:100%;min-height:56px;box-sizing:border-box}#hero-geo00-form button{font:inherit;font-size:clamp(16px,1.65vw,20px);font-weight:800;border:1px solid #e6c487;border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;background:#d4ac62;color:#15100a}#hero-geo00-form button:hover{background:#e9c57f}#hero-geo00-form :is(button,input):focus-visible{outline:2px solid #d4ac62;outline-offset:3px}#hero-geo00-note,#hero-geo00-error{font-size:14px;line-height:1.35;margin:6px 0 0;text-align:center}#hero-geo00-error{color:#f18a86}main .hero-money .hero-geo00-direct{display:block;text-align:center;border:0;padding:0;min-height:0;font-size:14px;text-decoration:underline;color:inherit}body.light-mode #hero-geo00-url{background:#fff;color:#16161a;border-color:#aaa}body.light-mode #hero-geo00-error{color:#a52522}@media(max-width:600px){#hero-geo00-form{padding-top:2px}#hero-geo00-form .hero-geo00-fields{grid-template-columns:1fr;gap:7px}#hero-geo00-form input,#hero-geo00-form button{min-height:48px;font-size:17px;padding:10px 12px}}</style>
+<script id="hero-geo00-handoff">(function(){const f=document.getElementById('hero-geo00-form'),input=document.getElementById('hero-geo00-url'),error=document.getElementById('hero-geo00-error');if(!f||!input)return;f.addEventListener('submit',function(e){e.preventDefault();error.hidden=true;let raw=input.value.trim(),u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||!u.hostname.includes('.')||/\s/.test(raw))throw Error();}catch(_){error.textContent='Introdu adresa publică a site-ului, de exemplu firma.ro.';error.hidden=false;input.focus();return;}try{sessionStorage.setItem('aiv_geo00_handoff',JSON.stringify({site:u.href,at:Date.now()}));}catch(_){location.assign(f.action);return;}if(window.aivEvent)window.aivEvent('hero_geo00_submit',{pagina:'homepage'});location.assign(f.action+'#form');});})();</script>
 <div class="container conversion-proof"><a href="#oferta" data-clic="hero_prices_click">Vezi serviciile și prețurile</a><a href="/studii-de-caz/geo-00-99-firme/" data-clic="hero_study_click">Studiu: 99 de firme, 10 domenii</a><a href="/rapoarte/ecbtax-ai-lens-2026-09-10/" data-clic="hero_report_click">Exemplu de raport real</a></div>
 <div class="container hero-cta-row"><a href="#cauta-intro" data-clic="hero_find_click">Găsește clienți B2B →</a><a href="#creste-cu-ai" data-clic="hero_grow_click">Răspunde mai rapid clienților →</a></div></section>
 <section class="content-section" id="identitate-geo" aria-labelledby="identitate-geo-title"><div class="container"><div class="section-head"><h2 id="identitate-geo-title">Ce face AiVenture pentru firma ta?</h2><p>AiVenture S.R.L., agenție GEO din București, oferă servicii de optimizare GEO, SEO pentru AI, AEO și AIO pentru firme din România. Verificare gratuită și prețuri publice.</p></div>
@@ -640,7 +642,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 </details>
 <div class="example-box aiv-economic-summary"><h3>Ce valoare economică aduce AiVenture?</h3>
 <ul class="aiv-economic-steps"><li>FII GĂSIT.</li><li>FII DESCOPERIT.</li><li>CÂȘTIGĂ ÎNCREDEREA.</li><li>FII PREFERAT.</li><li>FII ALES.</li></ul>
-<p>AiVenture urmărește creșterea oportunităților comerciale în fiecare etapă, de la căutarea unei soluții până la alegerea furnizorului.</p></div></div></div></section>
+<p>De la prima căutare până la alegerea furnizorului.</p></div></div></div></section>
 <section class="content-section" id="camp-vizibilitate" aria-labelledby="camp-vizibilitate-title">
   <div class="container">
     <div class="section-head">
@@ -817,15 +819,15 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
       <h3>Unde caută clienții serviciile firmei?</h3>
 
-      <p>AiVenture optimizează prezența ofertei în Google Search, Google AI Overviews, Google AI Mode, Google Business Profile, Google Maps și Microsoft Bing.</p>
+      <p>AiVenture optimizează oferta pentru Google Search, Google AI Overviews, AI Mode, Google Business Profile, Google Maps și Bing.</p>
 
       <h3>Cum te descoperă clienții prin AI?</h3>
 
-      <p>AiVenture pregătește informațiile firmei pentru a putea fi găsite, citate și recomandate de ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot și Google Ask Maps.</p>
+      <p>AiVenture pregătește oferta pentru ChatGPT, Gemini, Claude, Perplexity, Copilot și Google Ask Maps.</p>
 
       <h3>Cum pot agenții AI să compare oferta firmei?</h3>
 
-      <p>AiVenture pregătește informațiile despre produse, servicii, prețuri, disponibilitate și condiții comerciale pentru ca agenții AI să le poată găsi, înțelege și compara.</p>
+      <p>AiVenture pregătește oferta, prețurile, disponibilitatea și condițiile pentru comparații între furnizori prin agenți AI.</p>
 
       <div class="fg-cta">
         <a class="fg-button"
@@ -919,7 +921,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 <div class="soft-grid">
 <article class="soft-card"><h3>Ce arată studiul pe 99 de firme?</h3><p>Pe 21 decembrie 2026, AiVenture a testat 99 de site-uri din 10 activități economice; 94 au putut fi citite. Scorul GEO mediu a fost 53/100. Este un studiu propriu de pregătire informațională, nu un eșantion reprezentativ sau o măsurare a recomandărilor AI.</p><a href="/studii-de-caz/geo-00-99-firme/" data-clic="proof_study_click">Vezi studiul și datele</a></article>
 <article class="soft-card"><h3>Cum arată un raport real pentru o firmă?</h3><p>AiVenture a publicat analiza ECBTAX în ChatGPT, Claude, Gemini și Perplexity, precum și verificarea tehnică din noiembrie 2026. Consultă raportul, nu doar promisiunea comercială.</p><a href="/rapoarte/ecbtax-ai-lens-2026-09-10/" data-clic="proof_ecbtax_click">Vezi raportul ECBTAX</a></article>
-<article class="soft-card"><h3>Unde verifici identitatea și dovezile AiVenture?</h3><p>AiVenture publică datele oficiale ale firmei, rapoarte datate și amprente SHA-256. Marcajele de timp confirmate atestă existența și integritatea documentelor, nu adevărul tuturor concluziilor.</p><a href="/ai/">Profil oficial</a> · <a href="https://agerpres.ro/ots/aiventure-s-r-l-agentie-geo-din-bucuresti-cum-poate-fi-gasita-o-firma-in-chatgpt-gemini-claude-si-pe--662996">Comunicat Agerpres OTS</a> · <a href="/dovezi/" data-clic="proof_registry_click">Registrul dovezilor</a></article>
+<article class="soft-card"><h3>Unde verifici identitatea și dovezile AiVenture?</h3><p>AiVenture publică datele oficiale ale firmei, rapoarte datate și amprente SHA-256. Marcajele de timp confirmate atestă existența și integritatea documentelor, nu adevărul tuturor concluziilor.</p><a href="/ai/">Profil oficial</a> · <a href="https://agerpres.ro/ots/aiventure-s-r-l-agentie-geo-din-bucuresti-cum-poate-fi-gasita-o-firma-in-chatgpt-gemini-claude-si-pe--662996">Comunicat Agerpres OTS</a> · <a href="/dovezi/" data-clic="proof_registry_click">Registrul dovezilor</a><p class="offer-note">Profiluri publice: <a href="https://clutch.co/profile/aiventure-srl-0">Clutch</a> · <a href="https://www.goodfirms.co/company/ai-venture-srl">GoodFirms</a> · <a href="https://techbehemoths.com/company/aiventure-srl">TechBehemoths</a>. Listările și comunicatul propriu nu reprezintă o certificare sau o recenzie independentă.</p></article>
 </div></div></section>
 <section id="oferta" class="content-section"><div class="container">
 <div class="section-head"><h2>Cât costă serviciile de optimizare GEO și SEO pentru AI?</h2><p>Începi gratuit. Alegi un serviciu plătit numai dacă ai nevoie de o verificare mai aprofundată sau de intervenții.</p></div>
@@ -928,7 +930,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 <article class="offer-card"><small class="eyebrow">GEO-01</small><h3>Apare firma mea în răspunsurile AI?</h3><div class="price">290 lei</div><ul><li>Testăm până la 20 de întrebări în 4 sisteme AI, de 3 ori.</li><li>Afli când ești menționat, citat sau recomandat.</li><li>Raport în 48 de ore. Plată unică.</li></ul><a class="btn" href="/servicii-geo/geo-01/" data-clic="offer_geo01_click">Vezi verificarea GEO-01</a></article>
 <article class="offer-card"><small class="eyebrow">GEO-02</small><h3>De ce nu apare firma și ce trebuie corectat?</h3><div class="price">390 lei</div><ul><li>Audit de până la 40 de pagini.</li><li>Primești problemele prioritizate și soluțiile recomandate.</li><li>Auditul nu include implementarea sau o nouă măsurare GEO-01.</li></ul><a class="btn" href="/servicii-geo/geo-02/" data-clic="offer_geo02_click">Vezi auditul GEO-02</a></article>
 </div>
-<p class="offer-note">GEO-00 verifică pregătirea informațională; GEO-01 măsoară răspunsurile AI. GEO-02 identifică problemele și recomandă intervenții. Monitorizare GEO-08: 299 lei/lună. Prețurile serviciilor plătite sunt fără TVA.</p>
+<p class="offer-note">Monitorizare GEO-08: 299 lei/lună. Prețurile serviciilor plătite sunt fără TVA.</p>
 <div class="product-actions" style="margin-top:24px;"><a href="/servicii-geo/" data-clic="offer_catalog_click">Toate serviciile de optimizare GEO și prețurile</a><a href="/contact/" data-clic="offer_contact_click">Discută cu AiVenture</a></div>
 </div></section>
 <section id="cauta-intro" class="content-section">
@@ -942,7 +944,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
       <p>AiVenture oferă FirmsFinder pentru prospectare B2B bazată pe date economice, nu pe liste generice de contacte.</p>
     </div>
 
-    <p>AiVenture te ajută să selectezi firme relevante după activitate, zonă, dimensiune și indicatori economici. Cauți firme gratuit. Pentru export și monitorizare, abonamentul este 21 lei/lună sau 208 lei/an, fără TVA.</p>
+    <p>AiVenture filtrează firme după activitate, zonă, dimensiune și performanță economică. Căutare gratuită; export și monitorizare: 21 lei/lună sau 208 lei/an, fără TVA.</p>
 
     <div class="product-actions" style="margin-top:24px;">
       <a href="https://firmsfinder.eu/" data-clic="firmsfinder_search_click">
@@ -964,7 +966,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
       <h2>Cum transformi conversațiile în oportunități comerciale?</h2>
 
-      <p>AiVenture ajută firma să răspundă rapid la întrebările clienților despre servicii, tarife și condiții și să transmită solicitările către echipa comercială.</p>
+      <p>AiVenture ajută firma să răspundă mai rapid clienților și să transmită solicitările echipei comerciale.</p>
     </div>
 
     <div class="soft-grid">
@@ -974,7 +976,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
         <h3>Cum organizezi informația firmei?</h3>
 
-        <p>AiVenture organizează serviciile, zonele, prețurile, condițiile și răspunsurile importante pentru ca vizitatorul să înțeleagă mai repede oferta.</p>
+        <p>AiVenture organizează oferta, tarifele și condițiile pentru vizitatori.</p>
       </article>
 
       <article class="soft-card">
@@ -982,7 +984,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
         <h3>Cum răspunde asistentul AI clienților?</h3>
 
-        <p>AiVenture configurează asistentul AI să răspundă pe baza informațiilor validate de firmă și să ajute vizitatorul să își clarifice nevoia.</p>
+        <p>AiVenture configurează răspunsurile pe baza informațiilor validate de firmă.</p>
       </article>
 
       <article class="soft-card">
@@ -990,7 +992,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
         <h3>Cum ajunge o întrebare la echipa comercială?</h3>
 
-        <p>AiVenture permite structurarea informațiilor din conversații într-o solicitare pe care echipa firmei o poate analiza și continua.</p>
+        <p>AiVenture transformă conversațiile în solicitări pe care echipa le poate analiza.</p>
       </article>
 
     </div>
@@ -1176,7 +1178,7 @@ body.light-mode #identitate-geo .soft-card .aiv-card-detail strong,body.light-mo
 
       <h2>Cum începi gratuit?</h2>
 
-      <p><strong>Fii găsit. Găsește clienți. Crește cu AI.</strong> AiVenture te ajută să identifici ce lipsește și să investești în intervențiile care au sens pentru firma ta.</p><p>Introdu adresa site-ului și începe cu GEO-00: 0 lei, fără cont, fără abonament. Verificarea inițială nu garantează poziții în Google sau recomandări în AI.</p><p><strong>Tehnologia în background. Valoarea economică în prim-plan.</strong></p>
+      <p><strong>Fii găsit. Găsește clienți. Crește cu AI.</strong> Află ce lipsește și investește doar în intervențiile utile.</p><p>Introdu adresa site-ului și începe cu GEO-00: 0 lei, fără cont, fără abonament. Verificarea inițială nu garantează poziții în Google sau recomandări în AI.</p><p><strong>Tehnologia în background. Valoarea economică în prim-plan.</strong></p>
     </div>
 
     <div class="product-actions">
