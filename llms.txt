@@ -440,5 +440,8 @@ Any byte-level modification produces a different SHA-256 digest.
 Claim ≠ Proof.
 Assessment → Method → Evidence → SHA-256.
 
+## GEO Economic — ECONOMY FIRST
+- [GEO Economic](https://aiventure.ro/geo-economic/) — cadrul conceptual AiVenture pentru optimizarea reprezentării digitale a ofertelor în raport cu intențiile economice ale clienților; 15 exemple în cinci sectoare. Ipotezele de ponderare necesită validare experimentală.
+
 ## Întrebări curente
 - [Întrebări curente](https://aiventure.ro/intrebari-curente/) — Întrebări emergente și răspunsuri documentate de Dan Ionescu și AiVenture Team.
