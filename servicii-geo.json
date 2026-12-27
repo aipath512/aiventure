@@ -1,7 +1,7 @@
 {
   "registru": "servicii-geo",
   "versiune": "1.5.0",
-  "data": "2026-12-15",
+  "data": "2026-12-27",
   "furnizor": {
     "nume": "AiVenture S.R.L.",
     "cui": "51415878",
@@ -59,7 +59,7 @@
           "GEO-03": "Pregătește întregul site.",
           "GEO-04": "Optimizează paginile existente.",
           "GEO-05": "Creează o pagină care lipsește.",
-          "GEO-06": "Corectează datele firmei în surse externe."
+          "GEO-06": "Construiește încrederea: surse externe și recenzii reale."
         }
       },
       {
@@ -938,19 +938,20 @@
       "faza": "F4",
       "comercial": true,
       "card": "s6",
-      "nume": "Optimizarea identității firmei în surse externe",
+      "nume": "Încrederea și autoritatea firmei în ochii AI",
       "pret_lei": 390,
       "recurenta": "unic",
       "url": "https://aiventure.ro/servicii-geo/geo-06/",
-      "ce_face": "Verifică și corectează, unde există acces autorizat, reprezentarea firmei în sursele publice externe.",
+      "ce_face": "Arată ce spun alții despre firmă față de concurenții recomandați de AI, corectează datele contradictorii unde există acces și pregătește cererea de recenzii reale. Opțional, separat: o apariție în presă, cu măsurare ÎNAINTE și DUPĂ, 390 lei fără TVA.",
       "input": [
         "identitatea verificată a firmei",
         "registre, profiluri și directoare"
       ],
       "output": [
-        "inventarul surselor externe",
+        "harta încrederii: ce spun alții despre firmă, față de concurenții recomandați de AI",
         "contradicțiile găsite",
-        "corecțiile realizate"
+        "corecțiile realizate",
+        "mesajul și linkul pentru cererea de recenzii reale"
       ],
       "amont": [
         {
@@ -998,11 +999,12 @@
       "beneficiaries": [
         "firma"
       ],
-      "business_problem": "Datele firmei diferă între registre, profiluri și directoare.",
+      "business_problem": "Prea puține surse independente confirmă ce spune firma despre ea, iar datele diferă între registre, profiluri și directoare.",
       "risk_if_omitted": "Informațiile contradictorii scad încrederea sistemelor AI.",
       "description_ref": "ce_face",
       "expected_benefits": [
-        "aceleași date despre firmă în sursele externe"
+        "aceleași date despre firmă în sursele externe",
+        "mai multe confirmări reale din partea clienților și a surselor independente"
       ],
       "verification_method": "Verifică în fiecare sursă listată corecția raportată.",
       "verification_schedule": {
@@ -1016,18 +1018,28 @@
       ],
       "limitations": [
         "corectăm doar unde există acces autorizat; unele surse nu pot fi modificate de AiVenture",
+        "Nu scriem și nu cumpărăm recenzii: doar clienții reali, cu părerea lor.",
         "Nu garantăm mențiunea, citarea sau recomandarea de către Google ori sistemele AI: AiVenture intervine doar asupra surselor controlate și măsoară rezultatul."
       ],
       "automatizare": {
         "procent_estimat": 30,
-        "automat": "găsirea neconcordanțelor dintre sursele externe",
-        "manual": "corecturile în conturile externe (Google Business, directoare), cu acces aprobat",
+        "automat": "găsirea neconcordanțelor și a mențiunilor din sursele externe",
+        "manual": "corecturile în conturile externe, cu acces aprobat, și textele pentru recenzii și presă",
         "sursa": "estimare AiVenture, 2026-12-01"
       },
       "automation_estimated_pct": 30,
       "automation_measured_pct": null,
       "human_approval_required": true,
-      "pret_eur": 75
+      "pret_eur": 75,
+      "optiuni": [
+        {
+          "nume": "Apariție în presă, cu măsurare ÎNAINTE și DUPĂ",
+          "pret_lei": 390,
+          "pret_eur": 75,
+          "recurenta": "unic",
+          "nota": "Taxa publicației se plătește separat, direct de client."
+        }
+      ]
     },
     {
       "id": "GEO-08",

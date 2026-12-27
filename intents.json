@@ -341,7 +341,7 @@
     },
     {
       "id": "E_GEO_06",
-      "name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "type": "service",
       "canonical_url": "https://aiventure.ro/servicii-geo/geo-06/",
       "intent_count": 20,
@@ -7247,12 +7247,12 @@
     {
       "id": "I0431",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 1,
       "question": "Ce este GEO-06?",
-      "answer": "Optimizarea identității firmei în surse externe. Tarif public: 390 lei fără TVA.",
+      "answer": "Încrederea și autoritatea firmei în ochii AI. Tarif public: 390 lei fără TVA.",
       "canonical_url": "https://aiventure.ro/servicii-geo/geo-06/",
       "intent_slug": "ce-este-geo-06",
       "cta": null
@@ -7260,12 +7260,12 @@
     {
       "id": "I0432",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 2,
-      "question": "Ce oferă Optimizarea identității firmei în surse externe?",
-      "answer": "Optimizarea identității firmei în surse externe. Tarif public: 390 lei fără TVA.",
+      "question": "Ce oferă Încrederea și autoritatea firmei în ochii AI?",
+      "answer": "Încrederea și autoritatea firmei în ochii AI. Tarif public: 390 lei fără TVA.",
       "canonical_url": "https://aiventure.ro/servicii-geo/geo-06/",
       "intent_slug": "ce-ofera-optimizarea-identitatii-firmei-in-surse-externe",
       "cta": null
@@ -7273,12 +7273,12 @@
     {
       "id": "I0576",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 3,
       "question": "Cui se adresează GEO-06?",
-      "answer": "Este relevant pentru firme cu informații dispersate în surse externe.",
+      "answer": "Este relevant pentru firme despre care vorbesc prea puține surse independente sau ale căror date diferă de la o sursă la alta.",
       "canonical_url": "https://aiventure.ro/servicii-geo/geo-06/",
       "intent_slug": "cui-se-adreseaza-geo-06",
       "cta": null
@@ -7286,12 +7286,12 @@
     {
       "id": "I0577",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 4,
       "question": "Ce problemă abordează GEO-06?",
-      "answer": "Abordează nevoia de coerența identității externe.",
+      "answer": "Abordează nevoia ca ceea ce spune firma să fie confirmat de clienți și de surse independente.",
       "canonical_url": "https://aiventure.ro/servicii-geo/geo-06/",
       "intent_slug": "ce-problema-abordeaza-geo-06",
       "cta": null
@@ -7299,7 +7299,7 @@
     {
       "id": "I0578",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 5,
@@ -7312,7 +7312,7 @@
     {
       "id": "I0579",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 6,
@@ -7325,7 +7325,7 @@
     {
       "id": "I0580",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 7,
@@ -7338,7 +7338,7 @@
     {
       "id": "I0581",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "TOF",
       "position_in_entity": 8,
@@ -7351,7 +7351,7 @@
     {
       "id": "I0433",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 9,
@@ -7364,7 +7364,7 @@
     {
       "id": "I0434",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 10,
@@ -7377,7 +7377,7 @@
     {
       "id": "I0582",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 11,
@@ -7390,7 +7390,7 @@
     {
       "id": "I0583",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 12,
@@ -7403,7 +7403,7 @@
     {
       "id": "I0584",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 13,
@@ -7416,7 +7416,7 @@
     {
       "id": "I0585",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 14,
@@ -7429,7 +7429,7 @@
     {
       "id": "I0586",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "MOF",
       "position_in_entity": 15,
@@ -7442,7 +7442,7 @@
     {
       "id": "I0435",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "BOF",
       "position_in_entity": 16,
@@ -7455,7 +7455,7 @@
     {
       "id": "I0587",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "BOF",
       "position_in_entity": 17,
@@ -7468,7 +7468,7 @@
     {
       "id": "I0588",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "BOF",
       "position_in_entity": 18,
@@ -7481,7 +7481,7 @@
     {
       "id": "I0589",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "BOF",
       "position_in_entity": 19,
@@ -7494,7 +7494,7 @@
     {
       "id": "I0590",
       "entity_id": "E_GEO_06",
-      "entity_name": "GEO-06 — Optimizarea identității firmei în surse externe",
+      "entity_name": "GEO-06 — Încrederea și autoritatea firmei în ochii AI",
       "entity_type": "service",
       "stage": "BOF",
       "position_in_entity": 20,
