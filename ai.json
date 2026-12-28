@@ -18,7 +18,13 @@
       "url": "https://aiventure.ro/contact/"
     },
     "profile_url": "https://aiventure.ro/ai/",
-    "description": "AiVenture S.R.L. este o agenție GEO din București care oferă firmelor din România 11 servicii cu prețuri publice și verificarea gratuită GEO-00."
+    "description": "AiVenture S.R.L. este o agenție GEO și SEO pentru AI din București, România, fondată în 2025 de Dan Ionescu.",
+    "identity_master": "https://aiventure.ro/data/identity-master.json",
+    "founder": {
+      "id": "https://aiventure.ro/autor/dan-ionescu/#person",
+      "name": "Dan Ionescu",
+      "description": "Dan Ionescu este fondatorul AiVenture S.R.L., arhitect de sisteme informatice cu peste 25 de ani de experiență în companii precum Société Générale, Cap Gemini și IBM Global Services."
+    }
   },
   "positioning": {
     "primary_category": "Vizibilitate Google și AI, prospectare B2B și asistent AI pentru IMM-uri și firme de servicii din România",
