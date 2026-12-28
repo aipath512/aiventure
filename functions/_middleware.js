@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.65 (2026-12-28): o singură definiție a firmei și a fondatorului pe toate paginile (schema.org + fraza de deasupra footerului, RO/EN/FR).
 // v1.64 (2026-12-27): reparații după auditul tehnic — firma are un singur @id și pe /a2a-proof; editorii (AGERPRES, Zenodo, Amazon KDP) au @id unic; #asistent există pe homepage;
 //        zona principală <main> pe paginile vechi; panoul de ajutor închis nu mai primește focus; fonturile Google nu mai blochează afișarea; e-mail fără %40; „mișcare redusă” respectată.
 // v1.63 (2026-12-22): butonul ☀ / ☾ întunecă și paginile deschise la culoare (ex. GEO-00); headerul global nu mai moștenește marginile paginii (☰ ieșea din ecran pe telefon).
@@ -312,10 +313,6 @@ function commonGraph(I, cat, path = "") {
   const graph = [orgNode(I), personNode(I), ...worksNodes(I), ...pressNodes(I), { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "aiventure.ro", alternateName: "aiventure.ro by AiVenture",
     inLanguage: "ro-RO", publisher: { "@id": ORG_ID },
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
-  // Profilul firmei folosește nodul unic din graful comun după cleanLd.
-  if (path === "/ai/" || path === "/ai") {
-    graph[0].description = "AiVenture S.R.L. este o agenție GEO din București care oferă firmelor din România 11 servicii cu prețuri publice și verificarea gratuită GEO-00.";
-  }
   if (cat) {
     const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
     const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => {
@@ -734,12 +731,15 @@ function metaFamily(A, cur, url, title) {
   return out.filter(Boolean).join("");
 }
 
+// v1.65: definiția unică a firmei și a fondatorului, aceeași în schema.org, în footer, pe site și în sursele externe. Nu se reformulează pe pagini.
+const FIRMA_DESPRE = "AiVenture S.R.L. este o agenție GEO din București, fondată în 2025 de Dan Ionescu.";
+const FONDATOR_DESPRE = "Dan Ionescu este fondatorul AiVenture S.R.L., agenție GEO din București, și arhitect de sisteme informatice cu peste 25 de ani de experiență.";
 function personNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, fo = f.fondator || {}, R = I.referinte || {}, FA = R.fondator_autor || {};
   const works = worksNodes(I).map((w) => ({ "@id": w["@id"] }));
   return { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME, alternateName: FA.nume_fr || "Dan Ionesco", url: SITE + AUTHOR_PATH,
     jobTitle: FA.rol || "Founder & CEO — AiVenture S.R.L.",
-    description: (FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"]).join(" • "),
+    description: FONDATOR_DESPRE,
     knowsAbout: FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"],
     identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0002-5498-1046" },
     worksFor: { "@id": ORG_ID }, knowsLanguage: ["ro", "fr", "en"],
@@ -783,7 +783,7 @@ function orgNode(I) {
   const press = pressNodes(I).map(n => ({ "@id": n["@id"] }));
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
-    alternateName: "AiVenture", url: SITE + "/", taxID: f.cui, areaServed: "RO",
+    alternateName: "AiVenture", description: FIRMA_DESPRE, url: SITE + "/", taxID: f.cui, areaServed: "RO",
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
@@ -1284,12 +1284,12 @@ const firmaBlock = (I, lang, path) => {
   const an = esc(String(f.data_infiintare || F.data_infiintare).slice(0, 4)), fo = esc((f.fondator || F.fondator).nume || F.fondator.nume);
   const str = esc(String(s.strada || F.sediu.strada).split(",")[0]), nrSector = esc(String(s.sector || F.sediu.sector).replace(/\D/g, ""));
   const t = lang === "en"
-    ? `<strong>${nume}</strong> is a company based in Bucharest, Romania (CUI ${cui}, ${reg}), founded in ${an} by ${fo}. Registered office: ${str}, Sector ${nrSector}. It builds the infrastructure through which companies become visible and verifiable in Google and in AI assistants.`
+    ? `<strong>${nume}</strong> is a Generative Engine Optimization (GEO) agency based in Bucharest, Romania, founded in ${an} by ${fo}. CUI ${cui}, ${reg}. Registered office: ${str}, Sector ${nrSector}. It builds the infrastructure through which companies become visible and verifiable in Google and in AI assistants.`
     : lang === "fr"
-    ? `<strong>${nume}</strong> est une société basée à Bucarest, Roumanie (CUI ${cui}, ${reg}), fondée en ${an} par ${fo}. Siège : ${str}, Secteur ${nrSector}. Elle construit l’infrastructure grâce à laquelle les entreprises deviennent visibles et vérifiables dans Google et dans les assistants IA.`
+    ? `<strong>${nume}</strong> est une agence GEO (Generative Engine Optimization) basée à Bucarest, Roumanie, fondée en ${an} par ${fo}. CUI ${cui}, ${reg}. Siège : ${str}, Secteur ${nrSector}. Elle construit l’infrastructure grâce à laquelle les entreprises deviennent visibles et vérifiables dans Google et dans les assistants IA.`
     : path.startsWith("/servicii-geo/geo-00")
     ? `<strong>${nume}</strong> · ${reg} · Sediul: ${str}, Sector ${nrSector}, București.`
-    : `<strong>${nume}</strong> este o firmă din București (CUI ${cui}, ${reg}), fondată în ${an} de ${fo}. Sediul: ${str}, Sector ${nrSector}. Construiește infrastructura prin care firmele devin vizibile și verificabile în Google și în asistenții AI.`;
+    : `<strong>${nume}</strong> este o agenție GEO din București, fondată în ${an} de ${fo}. CUI ${cui}, ${reg}. Sediul: ${str}, Sector ${nrSector}. Construiește infrastructura prin care firmele devin vizibile și verificabile în Google și în asistenții AI.`;
   return `<p id="aiv-firma" style="box-sizing:border-box;max-width:1040px;margin:32px auto;padding:0 20px;font:15px/1.6 system-ui,sans-serif;color:inherit">${t}</p>`;
 };
 
