@@ -65,19 +65,19 @@
 <h2>Cum sunt legate entitățile AiVenture?</h2>
 <p>Amprenta digitală publică a AiVenture S.R.L. este organizată ca un dicționar de entități și relații. Fiecare relație are un sens direct, un sens invers și o cardinalitate observată în profilul actual.</p>
 <!-- RELATII:START generat din aiventure-identity/identitate/aiventure-relatii.json; nu se editează aici -->
-<div style="overflow-x:auto"><table class="pr" aria-label="Relațiile dintre entitățile AiVenture"><thead><tr><th scope="col">Entitate A</th><th scope="col">Relație directă</th><th scope="col">Relație inversă</th><th scope="col">Entitate B</th><th scope="col">Câte B are un A</th><th scope="col">Câte A are un B</th></tr></thead><tbody>
-<tr><td>AiVenture S.R.L.</td><td>are sediul social la</td><td>este sediul social al</td><td><a href="#date">Adresa oficială</a></td><td>1</td><td>0..*</td></tr>
-<tr><td>AiVenture S.R.L.</td><td>este fondată de</td><td>a fondat</td><td><a href="/autor/dan-ionescu/">Dan Ionescu</a></td><td>1..*</td><td>0..*</td></tr>
-<tr><td>AiVenture S.R.L.</td><td>oferă</td><td>este oferit de</td><td><a href="#servicii">Serviciile GEO-00 – GEO-11</a></td><td>1..*</td><td>1</td></tr>
-<tr><td>Serviciu GEO</td><td>are prețul</td><td>este prețul</td><td><a href="/servicii-geo/">Preț, fără TVA</a></td><td>1</td><td>0..*</td></tr>
-<tr><td>AiVenture S.R.L.</td><td>este descrisă în</td><td>descrie</td><td><a href="#profiluri">Profiluri externe</a></td><td>0..*</td><td>1</td></tr>
-<tr><td>AiVenture S.R.L.</td><td>furnizează servicii către</td><td>beneficiază de servicii de la</td><td><a href="https://ecbtax.com/dovezi/">ECBTAX Accounting &amp; HR</a></td><td>0..*</td><td>0..*</td></tr>
-<tr><td>Dan Ionescu</td><td>este autorul</td><td>are ca autor</td><td><a href="#publicatii">Cărți</a></td><td>0..*</td><td>1..*</td></tr>
-<tr><td>Dan Ionescu</td><td>a publicat</td><td>este publicată de</td><td><a href="#publicatii">Publicații cu DOI</a></td><td>0..*</td><td>1..*</td></tr>
-<tr><td>Profilul AI</td><td>trimite la rezumatul</td><td>trimite la profilul</td><td><a href="/llms.txt">llms.txt</a></td><td>1</td><td>1</td></tr>
-<tr><td>Profilul AI</td><td>trimite la comunicatul</td><td>trimite la profilul</td><td><a href="#verificare">AGERPRES Business OTS</a></td><td>0..*</td><td>1</td></tr>
+<div style="overflow-x:auto"><table class="pr" aria-label="Relațiile dintre entitățile AiVenture"><thead><tr><th scope="col">Entitate A</th><th scope="col">Relație directă</th><th scope="col">Relație inversă</th><th scope="col">Entitate B</th><th scope="col">Permis: A → B</th><th scope="col">Permis: B → A</th><th scope="col">Constatat: A → B</th></tr></thead><tbody>
+<tr><td>AiVenture S.R.L.</td><td>are sediul social la</td><td>este sediul social al</td><td><a href="#date">Adresa oficială</a></td><td>1</td><td>0..*</td><td>1</td></tr>
+<tr><td>AiVenture S.R.L.</td><td>este fondată de</td><td>a fondat</td><td><a href="/autor/dan-ionescu/">Dan Ionescu</a></td><td>1..*</td><td>0..*</td><td>1</td></tr>
+<tr><td>AiVenture S.R.L.</td><td>oferă</td><td>este oferit de</td><td><a href="#servicii">Serviciile GEO-00 – GEO-11</a></td><td>1..*</td><td>1</td><td>12</td></tr>
+<tr><td>Serviciu GEO</td><td>are prețul</td><td>este prețul</td><td><a href="/servicii-geo/">Preț, fără TVA</a></td><td>1</td><td>0..*</td><td>1</td></tr>
+<tr><td>AiVenture S.R.L.</td><td>este descrisă în</td><td>descrie</td><td><a href="#profiluri">Profiluri externe</a></td><td>0..*</td><td>1</td><td>14</td></tr>
+<tr><td>AiVenture S.R.L.</td><td>furnizează servicii către</td><td>beneficiază de servicii de la</td><td><a href="https://ecbtax.com/dovezi/">ECBTAX Accounting &amp; HR</a></td><td>0..*</td><td>0..*</td><td>1</td></tr>
+<tr><td>Dan Ionescu</td><td>este autorul</td><td>are ca autor</td><td><a href="#publicatii">Cărți</a></td><td>0..*</td><td>1..*</td><td>2</td></tr>
+<tr><td>Dan Ionescu</td><td>a publicat</td><td>este publicată de</td><td><a href="#publicatii">Publicații cu DOI</a></td><td>0..*</td><td>1..*</td><td>2</td></tr>
+<tr><td>Profilul AI</td><td>trimite la rezumatul</td><td>trimite la profilul</td><td><a href="/llms.txt">llms.txt</a></td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Profilul AI</td><td>trimite la comunicatul</td><td>trimite la profilul</td><td><a href="#verificare">AGERPRES Business OTS</a></td><td>0..*</td><td>1</td><td>1</td></tr>
 </tbody></table></div>
-<p class="muted">1 = exact una · 1..* = una sau mai multe · 0..* = niciuna, una sau mai multe.</p>
+<p class="muted">Permis = ce admite modelul: 1 = exact una; 1..* = una sau mai multe; 0..* = niciuna, una sau mai multe. Constatat = câte există acum în registrele AiVenture.</p>
 <!-- RELATII:STOP -->
 <p class="muted">Cardinalitățile fixe reprezintă situația publicată la 28 decembrie 2026, nu o limită permanentă a modelului. Pentru datele controlate de firmă, o singură valoare canonică actuală trebuie să fie utilizată consecvent; versiunile istorice se păstrează separat.</p>
 <h3>Referințe încrucișate interne și externe</h3>

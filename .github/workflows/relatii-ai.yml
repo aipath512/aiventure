@@ -1,8 +1,14 @@
-# Relațiile dintre entități: tabelul din /ai/ se generează din masterul aiventure-identity, apoi paginile live sunt comparate cu masterul.
-# Rulează în fiecare luni dimineața și manual. Deschide un tichet (Issue) numai când găsește o contradicție.
+# Tabelul relațiilor din /ai/ se generează din masterul aiventure-identity; paginile live sunt comparate cu masterul.
+# La fiecare publicare și zilnic: toate paginile rețelei. În fiecare oră: tabelul și paginile principale. Lunea: și profilurile externe.
+# Tichet (Issue) numai la contradicții; aceeași contradicție se anunță o singură dată.
 name: relatii-ai
 on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', '*.json', '*.txt', 'functions/**', '.github/workflows/relatii-ai.yml']
   schedule:
+    - cron: '13 * * * *'
+    - cron: '43 5 * * 0,2-6'
     - cron: '43 5 * * 1'
   workflow_dispatch:
 permissions:
@@ -12,13 +18,17 @@ concurrency: relatii-ai
 jobs:
   relatii:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/checkout@v4
         with:
           repository: aipath512/aiventure-identity
           path: .master
       - name: Generează tabelul din /ai/
+        id: tabel
         run: |
           python3 .master/control/tabel_ai.py ai/index.html
           if ! git diff --quiet ai/index.html; then
@@ -27,20 +37,27 @@ jobs:
             git commit -m "/ai/: tabelul relațiilor regenerat din master" ai/index.html
             git pull --rebase -q
             git push
-            sleep 240
+            echo "asteapta=1" >> "$GITHUB_OUTPUT"
           fi
+      - name: Așteaptă publicarea
+        if: github.event_name == 'push' || steps.tabel.outputs.asteapta == '1'
+        run: sleep 240
       - name: Compară paginile live cu masterul
         id: control
+        env:
+          CRON: ${{ github.event.schedule }}
         run: |
-          set +e
-          python3 .master/control/verifica_relatii.py --json raport.json | tee raport.txt
-          test -s raport.json || { echo "Controlul nu s-a încheiat."; exit 1; }
+          case "$CRON" in
+            '13 * * * *') A="--fara-extern"; C="" ;;
+            '43 5 * * 1'|'') A="--toate"; C="complet" ;;
+            *) A="--toate --fara-extern"; C="complet" ;;
+          esac
+          [ "$GITHUB_EVENT_NAME" = "push" ] && A="--toate --fara-extern"
+          echo "complet=$C" >> "$GITHUB_OUTPUT"
+          python3 .master/control/verifica_relatii.py $A --json raport.json > raport.txt || true
+          cat raport.txt
+          test -s raport.json
       - name: Anunță contradicțiile
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          N=$(python3 -c 'import json;print(json.load(open("raport.json"))["total"]["CONTRADICTIE"])')
-          if [ "$N" = "0" ]; then echo "Nicio contradicție."; exit 0; fi
-          { echo "@aipath512 controlul săptămânal a găsit $N contradicții între paginile live și masterul de identitate:"; echo; grep '^CONTRADICTIE' raport.txt | sed -E 's/^CONTRADICTIE +/- /'; } > mesaj.md
-          NR=$(gh issue list --search "in:title Contradicții în amprenta digitală" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$NR" ]; then gh issue comment "$NR" --body-file mesaj.md; else gh issue create --title "Contradicții în amprenta digitală" --body-file mesaj.md; fi
+        run: .master/control/anunta.sh raport.json raport.txt ${{ steps.control.outputs.complet }}
