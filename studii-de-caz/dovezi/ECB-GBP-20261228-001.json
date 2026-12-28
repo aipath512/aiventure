@@ -1,0 +1,35 @@
+{
+  "id": "ECB-GBP-20261228-001",
+  "observed_date": "2026-12-28",
+  "subject": "ECB TAX ACCOUNTING & HR SRL",
+  "cui": "35136588",
+  "address": "Str. Nicolae G. Caramfil 61C, Bucuresti",
+  "place_id": "ChIJAVGHA2P_sUARmo8fJan-5hg",
+  "public_reviews": null,
+  "rating": null,
+  "reviews_dated_2026_12_04": null,
+  "previous_record": "ECB-GBP-20261221-001",
+  "review_count_delta": null,
+  "rating_delta": null,
+  "provider_reported_review_count": 1,
+  "provider_rating": 5,
+  "provider_rating_scale": 5,
+  "provider_review_count_delta": 0,
+  "provider_rating_delta": 0,
+  "limitations": "Local business lookup matched Place ID, address and phone and returned one review and 5/5. Review date unavailable. Direct Maps access failed. No causal inference about AI visibility.",
+  "sources": [
+    {
+      "url": "https://ecbtax.com/",
+      "purpose": "identity, address and phone"
+    },
+    {
+      "url": "https://termene.ro/firma/35136588-ECB-TAX-ACCOUNTING-HR-SRL",
+      "purpose": "identity corroboration"
+    },
+    {
+      "url": "https://www.google.com/maps/search/?api=1&query=ECB+Tax+Accounting+HR&query_place_id=ChIJAVGHA2P_sUARmo8fJan-5hg",
+      "purpose": "direct access failed; local lookup matched Place ID"
+    }
+  ],
+  "ots_status": "not obtained"
+}
