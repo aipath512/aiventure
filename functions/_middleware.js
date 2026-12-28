@@ -1,4 +1,6 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.66 (2026-12-28): homepage — catalogul din schema.org are doar GEO-00 … GEO-11, în ordine (tarifarul complet rămâne pe celelalte pagini); knowsAbout pe firmă, GEO pe fondator;
+//        un singur nod de logo (#logo = sigla oficială; vechiul /assets/logo.png nu există) și un singur contact pe homepage (cu acordul lui Eli).
 // v1.65 (2026-12-28): o singură definiție a firmei și a fondatorului pe toate paginile (schema.org + fraza de deasupra footerului, RO/EN/FR).
 // v1.64 (2026-12-27): reparații după auditul tehnic — firma are un singur @id și pe /a2a-proof; editorii (AGERPRES, Zenodo, Amazon KDP) au @id unic; #asistent există pe homepage;
 //        zona principală <main> pe paginile vechi; panoul de ajutor închis nu mai primește focus; fonturile Google nu mai blochează afișarea; e-mail fără %40; „mișcare redusă” respectată.
@@ -124,6 +126,8 @@ const WEBSITE_ID = SITE + "/#website";
 const BLOG_ID = SITE + "/blog/#blog";
 const OG_IMAGE = SITE + "/assets/og/aiventure-a2a-1200x630.png";
 const CATALOG_ID = SITE + "/pricing-catalog.json#catalog";
+const GEO_CATALOG_ID = SITE + "/servicii-geo/#catalog"; // v1.66: catalogul GEO de pe homepage
+const LOGO_ID = SITE + "/#logo";
 const OLD_CATALOG_ID = SITE + "/#offercatalog"; // v1.39: catalogul vechi scris de mână în pagini — scos, trimiterile duc la CATALOG_ID
 // Oferte scrise de mână cu alt @id decât cel din catalog -> @id-ul din catalog (aceeași ofertă).
 const OFFER_ALIAS = {
@@ -315,10 +319,15 @@ function commonGraph(I, cat, path = "") {
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }];
   if (cat) {
     const hasPrice = (o) => o && (o.price != null || (o.priceSpecification && o.priceSpecification.price != null));
-    const items = cat.itemListElement.filter((e) => hasPrice(e.item)).map((e, i) => {
+    // v1.66: pe homepage intră doar serviciile GEO-00 … GEO-11, în ordinea codului; prețurile vin din același tarifar.
+    const geoOnly = path === "/";
+    const geoOf = (o) => /^GEO-\d{2}$/.test(o.sku || "") ? o.sku : o["@id"] === SITE + "/#offer-verificare-vizibilitate-ai" ? "GEO-00" : "";
+    let source = cat.itemListElement.filter((e) => hasPrice(e.item));
+    if (geoOnly) source = source.filter((e) => geoOf(e.item)).sort((a, b) => geoOf(a.item).localeCompare(geoOf(b.item)));
+    const catalogId = geoOnly ? GEO_CATALOG_ID : CATALOG_ID;
+    const items = source.map((e, i) => {
       const offer = e.item;
-      const geoCode = /^GEO-\d{2}$/.test(offer.sku || "") ? offer.sku
-        : offer["@id"] === SITE + "/#offer-verificare-vizibilitate-ai" ? "GEO-00" : null;
+      const geoCode = geoOf(offer) || null;
       const linkedProductOffers = new Set([
         SITE + "/produse/3webobs/#offer-3webobs",
         SITE + "/produse/ai-lens/#offer-ai-lens",
@@ -337,9 +346,10 @@ function commonGraph(I, cat, path = "") {
         "@id": SITE + "/servicii-geo/#service-" + geoCode.toLowerCase()
       } } };
     });
-    graph.push({ "@type": "OfferCatalog", "@id": CATALOG_ID, name: cat.name || "Tarifar AiVenture", url: cat.url || SITE + "/produse/",
-      description: cat.description, numberOfItems: items.length, itemListElement: items });
-    graph[0] = { ...graph[0], hasOfferCatalog: { "@id": CATALOG_ID } }; // v1.19: provider nu există pe OfferCatalog (avertisment Google) — legătura se face din Organization
+    graph.push({ "@type": "OfferCatalog", "@id": catalogId, name: geoOnly ? "Servicii de optimizare GEO AiVenture" : cat.name || "Tarifar AiVenture",
+      url: geoOnly ? SITE + "/servicii-geo/" : cat.url || SITE + "/produse/",
+      description: geoOnly ? "Serviciile de optimizare GEO ale AiVenture S.R.L., de la verificarea gratuită GEO-00 la GEO-11. Prețurile sunt în lei (RON), fără TVA." : cat.description, numberOfItems: items.length, itemListElement: items });
+    graph[0] = { ...graph[0], hasOfferCatalog: { "@id": catalogId } }; // v1.19: provider nu există pe OfferCatalog (avertisment Google) — legătura se face din Organization
   }
   return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": imageRights(graph) }).replace(/</g, "\\u003c")}</script>`;
 }
@@ -385,7 +395,7 @@ function cleanLd(text, ids) {
     if (!n || typeof n !== "object") return n;
     const id = n["@id"];
     if (id === OLD_CATALOG_ID) return Object.keys(n).length > 1 ? null : { "@id": CATALOG_ID }; // v1.39: un singur catalog (pricing-catalog.json#catalog)
-    if ((id === ORG_ID || id === WEBSITE_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
+    if ((id === ORG_ID || id === WEBSITE_ID || id === LOGO_ID) && Object.keys(n).length > 1 && !n["@context"]) return { "@id": id };
     if (isOffer(n["@type"])) {
       let ref = OFFER_ALIAS[id] || id;
       if (!ref && /^GEO-\d\d$/.test(n.sku || "")) ref = n.sku === "GEO-00" ? "https://aiventure.ro/#offer-verificare-vizibilitate-ai" : "https://aiventure.ro/servicii-geo/#offer-" + n.sku.toLowerCase();
@@ -733,6 +743,7 @@ function metaFamily(A, cur, url, title) {
 
 // v1.65: definiția unică a firmei și a fondatorului, aceeași în schema.org, în footer, pe site și în sursele externe. Nu se reformulează pe pagini.
 const FIRMA_DESPRE = "AiVenture S.R.L. este o agenție GEO din București, fondată în 2025 de Dan Ionescu.";
+const FIRMA_DOMENII = ["Generative Engine Optimization (GEO)", "SEO pentru AI", "Answer Engine Optimization (AEO)", "AI Optimization (AIO)"];
 const FONDATOR_DESPRE = "Dan Ionescu este fondatorul AiVenture S.R.L., agenție GEO din București, și arhitect de sisteme informatice cu peste 25 de ani de experiență.";
 function personNode(I) {
   const f = I.firma || {}, p = I.profiluri || {}, fo = f.fondator || {}, R = I.referinte || {}, FA = R.fondator_autor || {};
@@ -740,7 +751,7 @@ function personNode(I) {
   return { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME, alternateName: FA.nume_fr || "Dan Ionesco", url: SITE + AUTHOR_PATH,
     jobTitle: FA.rol || "Founder & CEO — AiVenture S.R.L.",
     description: FONDATOR_DESPRE,
-    knowsAbout: FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"],
+    knowsAbout: [...new Set(["Generative Engine Optimization (GEO)", ...(FA.domenii || ["AI Infrastructure", "AI-Ready Websites", "AI Discovery"])])],
     identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0002-5498-1046" },
     worksFor: { "@id": ORG_ID }, knowsLanguage: ["ro", "fr", "en"],
     workLocation: { "@type": "Place", name: "București, România", address: { "@type": "PostalAddress", addressLocality: "București", addressCountry: "RO" } },
@@ -783,12 +794,12 @@ function orgNode(I) {
   const press = pressNodes(I).map(n => ({ "@id": n["@id"] }));
   const f = I.firma || {}, p = I.profiluri || {}, s = f.sediu || {};
   return { "@type": "Organization", "@id": ORG_ID, name: f.denumire_legala || "AiVenture S.R.L.", legalName: f.denumire_legala || "AiVenture S.R.L.",
-    alternateName: "AiVenture", description: FIRMA_DESPRE, url: SITE + "/", taxID: f.cui, areaServed: "RO",
+    alternateName: "AiVenture", description: FIRMA_DESPRE, knowsAbout: FIRMA_DOMENII, url: SITE + "/", taxID: f.cui, areaServed: "RO",
     disambiguatingDescription: `${f.denumire_legala || "AiVenture S.R.L."} — societate cu răspundere limitată din România (București), CUI ${f.cui || "51415878"}, EUID ${f.euid || "ROONRC.J2025016406000"}; nu este aceeași entitate cu alte firme sau domenii numite „AiVenture”.`,
     foundingDate: f.data_infiintare || undefined, foundingLocation: { "@type": "Place", name: "București, România" },
     identifier: [{ "@type": "PropertyValue", propertyID: "CUI", value: f.cui }, { "@type": "PropertyValue", propertyID: "EUID", value: f.euid }, { "@type": "PropertyValue", propertyID: "ONRC", value: f.nr_registrul_comertului }],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: (I.contact || {}).email || "contact@aiventure.ro", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email, telephone: (I.contact || {}).telefon || "+40 737 123 540",
-    logo: { "@type": "ImageObject", url: SITE + "/icon-512.png", width: 512, height: 512 },
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: (I.contact || {}).telefon || "+40 737 123 540", email: (I.contact || {}).email || "contact@aiventure.ro", url: SITE + "/contact/", areaServed: "RO", availableLanguage: ["ro", "fr", "en"] }, vatID: f.cod_tva, email: (I.contact || {}).email, telephone: (I.contact || {}).telefon || "+40 737 123 540",
+    logo: { "@type": "ImageObject", "@id": LOGO_ID, url: SITE + "/assets/brand/logo_512w.png", width: 512, height: 512 },
     address: { "@type": "PostalAddress", streetAddress: s.strada, addressRegion: s.sector, addressLocality: s.localitate, postalCode: s.cod_postal, addressCountry: s.tara || "RO" },
     founder: { "@id": PERSON_ID },
     subjectOf: press.length ? press : undefined,
