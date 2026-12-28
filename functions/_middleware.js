@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.67 (2026-12-28): codul poștal al sediului este 014042 (Drumul Pădurea Pustnicu); 014044 era al adresei vechi, Pădurea Neagră.
 // v1.66 (2026-12-28): homepage — catalogul din schema.org are doar GEO-00 … GEO-11, în ordine (tarifarul complet rămâne pe celelalte pagini); knowsAbout pe firmă, GEO pe fondator;
 //        un singur nod de logo (#logo = sigla oficială; vechiul /assets/logo.png nu există) și un singur contact pe homepage (cu acordul lui Eli).
 // v1.65 (2026-12-28): o singură definiție a firmei și a fondatorului pe toate paginile (schema.org + fraza de deasupra footerului, RO/EN/FR).
@@ -149,7 +150,7 @@ const IDENTITY_FALLBACK = {
     denumire_legala: "AiVenture S.R.L.", site_principal: "https://5thelement.ai/",
     cui: "51415878", cod_tva: "RO51415878", euid: "ROONRC.J2025016406000", nr_registrul_comertului: "J2025016406000",
     data_infiintare: "2025-03-07", caen_principal: "6210",
-    sediu: { strada: "Drumul Pădurea Pustnicu nr. 141C, Corp A, Etaj 2, Ap. 5", localitate: "București", sector: "Sector 1", cod_postal: "014044", tara: "RO" },
+    sediu: { strada: "Drumul Pădurea Pustnicu nr. 141C, Corp A, Etaj 2, Ap. 5", localitate: "București", sector: "Sector 1", cod_postal: "014042", tara: "RO" },
     fondator: { nume: "Dan Ionescu", orcid: "https://orcid.org/0009-0002-5498-1046", linkedin: "https://ro.linkedin.com/in/dan-ionesco-a856082a0" }
   },
   contact: { email: "contact@aiventure.ro", whatsapp: "https://api.whatsapp.com/send/?phone=40737123540" },

@@ -162,7 +162,7 @@ def contact():
 <p>Write to us about your company's visibility in Google and in AI answers. We reply in English, Romanian or French.</p>
 <ul><li>E-mail: <a href="mailto:contact@aiventure.ro">contact@aiventure.ro</a></li>
 <li>WhatsApp and phone: <a href="https://wa.me/40737123540">+40 737 123 540</a></li>
-<li>AiVenture S.R.L. · Drumul Pădurea Pustnicu 141C, Corp A, Floor 2, Apt. 5, 014044 Bucharest, Romania · VAT RO51415878</li></ul>
+<li>AiVenture S.R.L. · Drumul Pădurea Pustnicu 141C, Corp A, Floor 2, Apt. 5, 014042 Bucharest, Romania · VAT RO51415878</li></ul>
 <h2>Send us a message</h2>{form('contact')}</main>"""
     return page('/en/contact/', 'Contact AiVenture — GEO and AI visibility | AiVenture', 'Contact AiVenture S.R.L., Bucharest: e-mail contact@aiventure.ro, WhatsApp +40 737 123 540.', '/contact/', ld, main)
 
