@@ -269,16 +269,19 @@
       "date_issued_declared": "2026-09-12",
       "sha256_declared": "31aa7a564ad93f21752e6c8d1b31f105688156182cfb1bcd6fb65ef1c756bc36",
       "manifest_hash_declared": "82c79d0e82e678cdbc4f3d3990f73a7ac5f3452ca02706f99779ff2c8cd1df30",
-      "ots_reference_declared": "ai-delivery-infrastructure_canonical_txt.ots",
-      "status": "DECLARED_NOT_CRYPTOGRAPHICALLY_VERIFIED_IN_THIS_BUILD",
+      "ots_reference_declared": "ai-delivery-infrastructure_canonical.txt.ots",
+      "status": "FILES_VERIFIED_CERTIFICATE_TEXT_NOT_THIRD_PARTY",
       "verification": {
-        "sha256_exact_file_verified": false,
-        "manifest_hash_verified": false,
-        "ots_file_present_in_this_build": false,
-        "ots_verified": false,
-        "bitcoin_block_confirmed": false
+        "sha256_exact_file_verified": true,
+        "manifest_hash_verified": true,
+        "ots_file_present_in_this_build": true,
+        "ots_verified": true,
+        "bitcoin_block_confirmed": true,
+        "bitcoin_blocks": {"definition": 943487, "manifest": 943631},
+        "verified_at": "2026-12-28",
+        "note": "Verification covers the two files and their timestamps only. The text declared as issued by Gemini is not an official certificate issued by Google."
       },
-      "source_surface": "https://aiventure.ro/#testimoniale",
+      "source_surface": "https://aiventure.ro/dovezi/#dovezi-adi",
       "principle": "Claim != Proof"
     }
   ]

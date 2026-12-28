@@ -1,0 +1,18 @@
+AI DELIVERY INFRASTRUCTURE (ADI)
+VERSION: 1.0.0
+AUTHOR: DAN IONESCU / 5THELEMENT.AI
+DATE: 2026-04-03
+
+DEFINITION:
+AI Delivery Infrastructure (ADI) is a decoupled architectural model where a website's intelligence layer, semantic metadata, and machine-readable artifacts are managed externally and delivered on-demand via edge computing or dynamic injection. It transitions the web from static document display to a dynamic, contract-based intelligence access point.
+
+THE MANIFESTO:
+1. EXTERNALIZATION: Intelligence must not live inside the CMS. It exists as a centralized, versioned, and governed layer outside the host.
+2. DUAL-RAIL EXECUTION: A single AI package delivered via two paths: Direct Edge Delivery (Cloudflare Workers) for zero-friction control, or Origin-Assisted Injection for legacy environments.
+3. CONTROLLED POROSITY: The website acts as an intelligent membrane. It delivers a high-end experience to humans while exposing a supplemental, authorized semantic layer to AI agents.
+4. SOVEREIGNTY: Value shifts from owning code to possessing the "Control Plane" of intelligence. The site is a controlled endpoint, not a final container.
+
+CONCLUSION:
+ADI is not a tool or a plugin. It is a new infrastructure layer of the web—external, centralized, contextual, and reusable across any platform.
+
+VALIDATION HASH: e7cba28264012477bf6d0330a6348271cc0097144c04c07e94e86ff88460c495

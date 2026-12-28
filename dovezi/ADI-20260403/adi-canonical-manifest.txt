@@ -1,0 +1,52 @@
+================================================================
+ADI CANONICAL MANIFEST — AI DELIVERY INFRASTRUCTURE
+================================================================
+Document:        AI Delivery Infrastructure — Canonical Definition
+Version:         1.0
+Date:            2026-04-03
+Author:          Dan Ionescu
+Entity:          AiVenture S.R.L.
+CUI:             51415878
+Location:        Bucuresti, Romania
+Manifest:        B2B_AI_FIRST
+Anchor Date:     2026-03-17
+================================================================
+
+INNOVATION ANCHORS — B2B_AI_FIRST (17 March 2026)
+
+01 WEB-AI B2B NETWORK
+   4d708888ebe4dfb79f36052f6c34735d4516f5501f5402126c300e76892ad5a6
+
+02 B2B INDIRECT MARKETING
+   217881f60755e3701496b1cb8690d0fd807362f64f478618385ae23318387499
+
+03 AI-TRUST PROTOCOL
+   2395f0b7bd8c3d319a555c0c8638544e343f26d38d1bde28de84d15516990b5e
+
+04 1-CLICK EDGE INJECTOR
+   697fe1310d5b453ac71c637a2d5af655221f4e0bbc1f3117c023fa9a0444f826
+
+05 B2B ECONOMIC TWINS
+   0716ca58759f65f4760259efe71e99eecf5d22d7471ce4ef7107b49a86c0a077
+
+================================================================
+
+ADI CORE PRINCIPLES (3 April 2026)
+
+I.   Separare        — Rularea site-ului si rularea AI-ului sunt straturi independente.
+II.  Externalizare   — Inteligenta locuieste in infrastructura, nu in interiorul site-ului.
+III. Livrare Dinamica— AI-ul este livrat la cerere, nu stocat static.
+IV.  Dual-Rail       — Aceleasi resurse AI sunt livrabile prin multiple cai de executie.
+V.   Acces Contextual— Livrarea este guvernata de identitate, politici, context si timp.
+VI.  Porozitate      — Site-ul devine o membrana permeabila, nu un container inchis.
+
+================================================================
+
+VERIFICATION METHOD
+Algorithm:       SHA-256
+Notarization:    OpenTimestamps + Bitcoin Mainnet
+File:            adi-canonical-manifest.ots
+
+================================================================
+END OF CANONICAL MANIFEST — ADI v1.0
+================================================================
