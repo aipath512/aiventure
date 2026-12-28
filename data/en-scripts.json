@@ -156,5 +156,55 @@
    "<td>în colectare (FirmsFinder)</td>",
    "<td>being collected (FirmsFinder)</td>"
   ]
+ ],
+ "en": [
+  [
+   "Introdu adresa publică a site-ului, de exemplu firma.ro.",
+   "Enter the public website address, for example company.com."
+  ],
+  [
+   "Activează modul întunecat",
+   "Switch to dark mode"
+  ],
+  [
+   "Activează modul luminos",
+   "Switch to light mode"
+  ],
+  [
+   "Închide ajutorul AiVenture",
+   "Close AiVenture help"
+  ],
+  [
+   "Deschide ajutorul AiVenture",
+   "Open AiVenture help"
+  ],
+  [
+   "Înapoi la începutul paginii",
+   "Back to top"
+  ],
+  [
+   "Mergi la finalul paginii",
+   "Go to the end of the page"
+  ],
+  [
+   "'La începutul paginii'",
+   "'To the top of the page'"
+  ],
+  [
+   "'La finalul paginii'",
+   "'To the end of the page'"
+  ],
+  [
+   ">0 lei<",
+   ">€0<"
+  ],
+  [
+   ">290 lei<",
+   ">€56<"
+  ],
+  [
+   ">390 lei<",
+   ">€75<"
+  ]
  ]
 }
