@@ -9,52 +9,52 @@
         {
           "id": 1,
           "question": "Ce este Current FAQ?",
-          "answer": "AiVenture definește Current FAQ ca un mecanism editorial de identificare, cercetare și documentare a întrebărilor emergente. Spre deosebire de o arhivă statică, urmărește schimbările care generează noi nevoi informaționale. Fiecare răspuns trebuie să ofere context, informație suplimentară și dovezi verificabile.\n\nPublicarea zilnică urmărește întrebări identificate în conversații, solicitări comerciale și observații documentate. Edițiile săptămânale grupează răspunsurile fără să le schimbe identitatea. O întrebare nu devine reprezentativă pentru piață doar pentru că a apărut într-o conversație. Proveniența trebuie declarată.\n\nDefiniție operațională propusă."
+          "answer": "AiVenture definește Current FAQ ca un mecanism editorial de identificare, cercetare și documentare a întrebărilor emergente. Spre deosebire de o arhivă statică, urmărește schimbările care generează noi nevoi informaționale. Fiecare răspuns trebuie să ofere context, informație suplimentară și dovezi verificabile.\n\nPublicarea zilnică urmărește întrebări identificate în conversații, solicitări comerciale și observații documentate. Edițiile săptămânale grupează răspunsurile fără să le schimbe identitatea. O întrebare nu devine reprezentativă pentru piață doar pentru că a apărut într-o conversație. Proveniența trebuie declarată.\n\nDefiniție operațională propusă.\n\nExemplu: o întrebare despre o schimbare a unui motor AI intră în Current FAQ după verificarea documentației și a impactului asupra firmelor. Registrul trebuie să distingă observația inițială de concluzia validată."
         },
         {
           "id": 2,
           "question": "Care este diferența dintre FAQ și Current FAQ?",
-          "answer": "AiVenture distinge între Knowledge Stock și Knowledge Flow. FAQ consolidează răspunsurile recurente, iar Current FAQ urmărește întrebările emergente. Un răspuns actual poate deveni ulterior parte din FAQ, păstrând identitatea și istoricul său.\n\nCele două pagini pot trimite la aceeași adresă permanentă a răspunsului. Astfel, trecerea din actualitate în arhivă nu impune duplicarea articolului. Diferența este editorială, nu un tip nou de date structurate Schema.org.\n\nModel conceptual."
+          "answer": "AiVenture distinge între Knowledge Stock și Knowledge Flow. FAQ consolidează răspunsurile recurente, iar Current FAQ urmărește întrebările emergente. Un răspuns actual poate deveni ulterior parte din FAQ, păstrând identitatea și istoricul său.\n\nCele două pagini pot trimite la aceeași adresă permanentă a răspunsului. Astfel, trecerea din actualitate în arhivă nu impune duplicarea articolului. Diferența este editorială, nu un tip nou de date structurate Schema.org.\n\nModel conceptual.\n\nRegula de migrare: o întrebare recurentă poate fi promovată în FAQ după revizuire, fără schimbarea identificatorului. Se păstrează istoricul versiunilor și se evită răspunsurile contradictorii."
         },
         {
           "id": 3,
           "question": "Cum interpretează oamenii și AI actualitatea?",
-          "answer": "AiVenture propune exprimarea actualității prin date reale, surse, versiuni și structură semantică. Oamenii pot interpreta imediat data ediției. Sistemele AI trebuie să acceseze și să proceseze conținutul; denumirea paginii nu garantează citarea.\n\nConținutul trebuie livrat în HTML static, cu întrebarea și răspunsul reproduse în JSON-LD. Data publicării și data modificării trebuie să reflecte evenimente reale. Accesibilitatea tehnică nu demonstrează că un motor AI a consultat sau recomandat articolul.\n\nPropunere de arhitectură."
+          "answer": "AiVenture propune exprimarea actualității prin date reale, surse, versiuni și structură semantică. Oamenii pot interpreta imediat data ediției. Sistemele AI trebuie să acceseze și să proceseze conținutul; denumirea paginii nu garantează citarea.\n\nConținutul trebuie livrat în HTML static, cu întrebarea și răspunsul reproduse în JSON-LD. Data publicării și data modificării trebuie să reflecte evenimente reale. Accesibilitatea tehnică nu demonstrează că un motor AI a consultat sau recomandat articolul.\n\nPropunere de arhitectură.\n\nTest de acceptanță: extragerea HTML și JSON-LD trebuie să producă același text, iar data afișată trebuie să corespundă versiunii publicate. Indexarea și citarea se verifică separat."
         },
         {
           "id": 4,
           "question": "Ce valoare adăugată generează Current FAQ?",
-          "answer": "AiVenture identifică valoare informațională, intelectuală și comercială potențială. Cititorul își poate reduce incertitudinea, iar firma poate acumula cunoaștere reutilizabilă. Efectul asupra vizibilității și conversiilor trebuie măsurat.\n\nValoarea se poate evalua prin timpul economisit de cititor, utilizarea răspunsului în conversații comerciale și reutilizarea sa în newsletter, studii sau cursuri. Aceste beneficii sunt obiective de măsurare, nu rezultate deja obținute.\n\nIpoteză de valoare."
+          "answer": "AiVenture identifică valoare informațională, intelectuală și comercială potențială. Cititorul își poate reduce incertitudinea, iar firma poate acumula cunoaștere reutilizabilă. Efectul asupra vizibilității și conversiilor trebuie măsurat.\n\nValoarea se poate evalua prin timpul economisit de cititor, utilizarea răspunsului în conversații comerciale și reutilizarea sa în newsletter, studii sau cursuri. Aceste beneficii sunt obiective de măsurare, nu rezultate deja obținute.\n\nIpoteză de valoare.\n\nExemplu ipotetic: dacă un răspuns economisește 10 minute în fiecare dintre 60 de conversații, economia brută este de 10 ore. Valoarea monetară depinde de costul orar și de utilizarea efectivă."
         },
         {
           "id": 5,
           "question": "Ce este Time to Answer?",
-          "answer": "AiVenture propune TTA ca intervalul dintre identificarea unei întrebări emergente și publicarea răspunsului validat. TTA = data publicării minus data identificării. Indicatorul măsoară viteza editorială, nu calitatea răspunsului sau poziția în Google.\n\nPentru comparabilitate, momentul identificării trebuie înregistrat înainte de cercetare. Momentul final este publicarea efectivă, nu finalizarea unui draft. Se pot raporta mediana și distribuția TTA pentru întrebări de complexitate comparabilă.\n\nIndicator intern propus."
+          "answer": "AiVenture propune TTA ca intervalul dintre identificarea unei întrebări emergente și publicarea răspunsului validat. TTA = data publicării minus data identificării. Indicatorul măsoară viteza editorială, nu calitatea răspunsului sau poziția în Google.\n\nPentru comparabilitate, momentul identificării trebuie înregistrat înainte de cercetare. Momentul final este publicarea efectivă, nu finalizarea unui draft. Se pot raporta mediana și distribuția TTA pentru întrebări de complexitate comparabilă.\n\nIndicator intern propus.\n\nExemplu: identificare la ora 09:00 și publicare validată la 15:00 în aceeași zi înseamnă T2A de șase ore. Se utilizează aceeași definiție pentru toate edițiile."
         },
         {
           "id": 6,
           "question": "Poate viteza cunoașterii deveni un avantaj competitiv?",
-          "answer": "AiVenture formulează ipoteza că răspunsurile documentate publicate mai devreme pot crea un avantaj temporal. Viteza nu trebuie să reducă precizia sau verificabilitatea. Avantajul comercial rămâne de demonstrat.\n\nUn răspuns rapid poate fi util atunci când cererea de informații apare înaintea unei oferte editoriale suficiente. Totuși, un răspuns neverificat poate genera costuri reputaționale. Testarea trebuie să urmărească simultan viteza, calitatea și rezultatele comerciale.\n\nIpoteză netestată."
+          "answer": "AiVenture formulează ipoteza că răspunsurile documentate publicate mai devreme pot crea un avantaj temporal. Viteza nu trebuie să reducă precizia sau verificabilitatea. Avantajul comercial rămâne de demonstrat.\n\nUn răspuns rapid poate fi util atunci când cererea de informații apare înaintea unei oferte editoriale suficiente. Totuși, un răspuns neverificat poate genera costuri reputaționale. Testarea trebuie să urmărească simultan viteza, calitatea și rezultatele comerciale.\n\nIpoteză netestată.\n\nComparația trebuie să controleze calitatea și distribuția: publicarea mai devreme nu dovedește singură avantajul. Se măsoară diferența de rezultate între grupuri comparabile."
         },
         {
           "id": 7,
           "question": "Cum demonstrăm valoarea incrementală?",
-          "answer": "AiVenture propune un experiment exploratoriu de 90 de zile, cu două grupuri de câte 30 de întrebări comparabile. Măsurătorile la D0, D7, D14, D30, D60 și D90 urmăresc indexarea, impresiile, citările AI, traficul și conversiile. Rezultatele trebuie interpretate în raport cu diferențele dintre grupuri.\n\nGrupurile trebuie comparate după intenție, cerere, concurență, calitate și promovare. Google Search Console, GA4, Microsoft Clarity, teste AI independente și CRM pot furniza observații complementare. Eșantionul propus este exploratoriu; nu garantează putere statistică suficientă.\n\nProtocol propus; fără rezultate încă."
+          "answer": "AiVenture propune un experiment exploratoriu de 90 de zile, cu două grupuri de câte 30 de întrebări comparabile. Măsurătorile la D0, D7, D14, D30, D60 și D90 urmăresc indexarea, impresiile, citările AI, traficul și conversiile. Rezultatele trebuie interpretate în raport cu diferențele dintre grupuri.\n\nGrupurile trebuie comparate după intenție, cerere, concurență, calitate și promovare. Google Search Console, GA4, Microsoft Clarity, teste AI independente și CRM pot furniza observații complementare. Eșantionul propus este exploratoriu; nu garantează putere statistică suficientă.\n\nProtocol propus; fără rezultate încă.\n\nÎnaintea experimentului se fixează întrebările, criteriile de evaluare și regulile de atribuire. Se raportează inclusiv rezultatele nule și datele indisponibile."
         },
         {
           "id": 8,
           "question": "Cum transformăm întrebările în capital intelectual?",
-          "answer": "AiVenture propune un circuit de cercetare, validare, versionare și reutilizare. Fiecare răspuns devine o unitate de cunoaștere cu autor, surse și dovezi. SHA-256 și OpenTimestamps pot completa proveniența, fără a demonstra adevărul factual.\n\nUnitatea de cunoaștere păstrează întrebarea, răspunsul, afirmațiile, sursele, statutul validării și versiunea. Reutilizarea în mai multe canale trebuie să conserve legătura cu originalul. O amprentă criptografică verifică integritatea, nu corectitudinea afirmațiilor.\n\nArhitectură propusă."
+          "answer": "AiVenture propune un circuit de cercetare, validare, versionare și reutilizare. Fiecare răspuns devine o unitate de cunoaștere cu autor, surse și dovezi. SHA-256 și OpenTimestamps pot completa proveniența, fără a demonstra adevărul factual.\n\nUnitatea de cunoaștere păstrează întrebarea, răspunsul, afirmațiile, sursele, statutul validării și versiunea. Reutilizarea în mai multe canale trebuie să conserve legătura cu originalul. O amprentă criptografică verifică integritatea, nu corectitudinea afirmațiilor.\n\nArhitectură propusă.\n\nO unitate de cunoaștere trebuie să aibă identificator stabil și istoric de revizuire. O corecție factuală produce o versiune nouă, fără ștergerea dovezii anterioare."
         },
         {
           "id": 9,
           "question": "Reprezintă Current FAQ o inovație?",
-          "answer": "AiVenture investighează potențialul inovator al procesului editorial, metodologiei și valorificării comerciale. O pagină nouă nu demonstrează singură inovația. Sunt necesare comparații și rezultate măsurabile.\n\nInovația potențială constă în integrarea identificării cererii emergente, cercetării, măsurării vitezei editoriale și capitalizării rezultatelor. Pentru a susține diferențierea față de practicile existente este necesară o analiză comparativă documentată.\n\nIpoteză; prioritatea mondială nu este verificată."
+          "answer": "AiVenture investighează potențialul inovator al procesului editorial, metodologiei și valorificării comerciale. O pagină nouă nu demonstrează singură inovația. Sunt necesare comparații și rezultate măsurabile.\n\nInovația potențială constă în integrarea identificării cererii emergente, cercetării, măsurării vitezei editoriale și capitalizării rezultatelor. Pentru a susține diferențierea față de practicile existente este necesară o analiză comparativă documentată.\n\nIpoteză; prioritatea mondială nu este verificată.\n\nCriteriul de diferențiere este un proces reproductibil, nu denumirea produsului. Se compară practicile editoriale existente și se publică metodologia înaintea concluziilor."
         },
         {
           "id": 10,
           "question": "Ce este Real-Time Knowledge Marketing?",
-          "answer": "AiVenture propune RTKM ca metodologie de identificare și valorificare a cererii informaționale emergente. Circuitul include detectare, cercetare, validare, publicare, măsurare și capitalizare. Scopul este producerea de cunoaștere reutilizabilă, nu simpla multiplicare a conținutului.\n\nRTKM urmărește cererea informațională înainte de a decide ce conținut trebuie produs. Indicatorii propuși includ TTA, aportul informațional, reutilizarea cunoașterii și conversiile observate. Metodologia rămâne o propunere până la validarea empirică.\n\nMetodologie propusă."
+          "answer": "AiVenture propune RTKM ca metodologie de identificare și valorificare a cererii informaționale emergente. Circuitul include detectare, cercetare, validare, publicare, măsurare și capitalizare. Scopul este producerea de cunoaștere reutilizabilă, nu simpla multiplicare a conținutului.\n\nRTKM urmărește cererea informațională înainte de a decide ce conținut trebuie produs. Indicatorii propuși includ TTA, aportul informațional, reutilizarea cunoașterii și conversiile observate. Metodologia rămâne o propunere până la validarea empirică.\n\nMetodologie propusă.\n\nExemplu operațional: o întrebare detectată este atribuită unui responsabil, verificată, publicată și apoi urmărită prin indicatori. Fără aceste evenimente nu se poate calcula durata procesului."
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "id": 11,
           "question": "Care este diferența dintre AQI și vizibilitatea AI?",
-          "answer": "AQI (Answer Quality Index) este un indicator propus pe o scară 0–100 pentru calitatea și originalitatea răspunsului. Vizibilitatea AI măsoară prezența observată în răspunsurile motoarelor AI. Un răspuns de calitate nu garantează citarea.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "AQI (Answer Quality Index) este un indicator propus pe o scară 0–100 pentru calitatea și originalitatea răspunsului. Vizibilitatea AI măsoară prezența observată în răspunsurile motoarelor AI. Un răspuns de calitate nu garantează citarea.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.\n\nAQI poate evalua relevanța, precizia, originalitatea și verificabilitatea. Vizibilitatea se raportează separat ca proporție de răspunsuri AI în care apare firma, în condiții de test declarate.",
           "source": "1225-5 FAQ BLOG INTENTS",
           "stage": "MOF",
           "version": 1
@@ -74,7 +74,7 @@
         {
           "id": 12,
           "question": "Cum transformăm intents.json într-un SSOT operațional?",
-          "answer": "Registrul AiVenture V4.1 conține 740 Q&A, organizate în 37 de entități. Transformarea în SSOT presupune identificatori stabili, versionare, validare și generarea conținutului pentru fiecare canal din aceeași sursă. Conectarea tuturor canalelor nu este încă demonstrată.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Registrul AiVenture V4.1 conține 740 Q&A, organizate în 37 de entități. Transformarea în SSOT presupune identificatori stabili, versionare, validare și generarea conținutului pentru fiecare canal din aceeași sursă. Conectarea tuturor canalelor nu este încă demonstrată.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.\n\nTest de acceptanță SSOT: o modificare aprobată în registru trebuie să genereze aceeași versiune textuală în HTML și JSON-LD. Divergențele trebuie să blocheze publicarea.",
           "source": "1225-6 Capital intelectual",
           "stage": "MOF",
           "version": 1
@@ -82,7 +82,7 @@
         {
           "id": 13,
           "question": "De ce întrebările aparțin pieței, iar răspunsurile firmei?",
-          "answer": "Firmele concurente răspund unor intenții economice similare. Diferențierea provine din calitatea, originalitatea și dovezile răspunsurilor, care constituie capital intelectual reutilizabil al firmei.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Firmele concurente răspund unor intenții economice similare. Diferențierea provine din calitatea, originalitatea și dovezile răspunsurilor, care constituie capital intelectual reutilizabil al firmei.\n\nSursă editorială: 1225-5 FAQ BLOG INTENTS, 25.12.2026. Sinteză, nu transcriere integrală.\n\nExemplu: două firme pot răspunde la aceeași întrebare despre costul unui serviciu. Diferența verificabilă rezultă din prețuri, condiții, exemple și dovezi, nu din reformularea întrebării.",
           "source": "1225-5 FAQ BLOG INTENTS",
           "stage": "TOF",
           "version": 1
@@ -90,7 +90,7 @@
         {
           "id": 14,
           "question": "Cum măsurăm capitalul intelectual al unei firme?",
-          "answer": "AiVenture propune evaluarea prin AQI, timpul până la răspuns (T2A), reutilizarea cunoașterii și rezultatele observate. Numărul răspunsurilor singur nu demonstrează valoarea economică. Indicatorii necesită validare empirică.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "AiVenture propune evaluarea prin AQI, timpul până la răspuns (T2A), reutilizarea cunoașterii și rezultatele observate. Numărul răspunsurilor singur nu demonstrează valoarea economică. Indicatorii necesită validare empirică.\n\nSursă editorială: 1225-6 Capital intelectual, 25.12.2026. Sinteză, nu transcriere integrală.\n\nIndicatorii trebuie separați: volum de cunoaștere, calitate, viteză și rezultate economice. Nu se adună unități incompatibile fără normalizare și ponderi documentate.",
           "source": "1225-6 Capital intelectual",
           "stage": "MOF",
           "version": 1
@@ -98,7 +98,7 @@
         {
           "id": 15,
           "question": "Cum realizăm un BEFORE verificabil al unui website?",
-          "answer": "Înaintea intervențiilor se conservă o versiune de referință a site-ului, rezultatele auditului și testele AI fără brand. Compararea AFTER trebuie să reproducă protocolul inițial, inclusiv intențiile, motoarele și numărul rulărilor. Integritatea arhivei poate fi verificată prin SHA-256.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Înaintea intervențiilor se conservă o versiune de referință a site-ului, rezultatele auditului și testele AI fără brand. Compararea AFTER trebuie să reproducă protocolul inițial, inclusiv intențiile, motoarele și numărul rulărilor. Integritatea arhivei poate fi verificată prin SHA-256.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.\n\nUn BEFORE trebuie să includă data, URL-ul, configurația testului, rezultatele brute și amprenta fișierelor. AFTER se compară cu același protocol; schimbările externe se declară.",
           "source": "1225-4 Intenții și întrebări deschise",
           "stage": "MOF",
           "version": 1
@@ -106,7 +106,7 @@
         {
           "id": 16,
           "question": "Cum distribuim cunoașterea pe cele trei Web-uri?",
-          "answer": "Human Web utilizează pagini, FAQ și articole; AI Web utilizează conținut accesibil și structurat semantic; A2A Web presupune interfețe pentru schimburi între agenți. Același capital intelectual trebuie reutilizat fără contradicții între canale.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Human Web utilizează pagini, FAQ și articole; AI Web utilizează conținut accesibil și structurat semantic; A2A Web presupune interfețe pentru schimburi între agenți. Același capital intelectual trebuie reutilizat fără contradicții între canale.\n\nSursă editorială: 1225-4 Intenții și întrebări deschise, 25.12.2026. Sinteză, nu transcriere integrală.\n\nUn identificator comun permite legarea paginii publice de reprezentarea semantică și de interfața agentică. Fiecare canal păstrează propriile reguli de acces și prezentare.",
           "source": "1225-4 Intenții și întrebări deschise",
           "stage": "MOF",
           "version": 1
@@ -114,7 +114,7 @@
         {
           "id": 17,
           "question": "Cum calibrăm Trust & Authority?",
-          "answer": "Modelul propus acordă 60–65% componentei Trust & Authority, evaluând autoritatea externă și coerența entității. SHA-256 și OTS documentează integritatea și anterioritatea dovezilor, nu autoritatea factuală a afirmațiilor. Ponderea necesită calibrare empirică.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Modelul propus acordă 60–65% componentei Trust & Authority, evaluând autoritatea externă și coerența entității. SHA-256 și OTS documentează integritatea și anterioritatea dovezilor, nu autoritatea factuală a afirmațiilor. Ponderea necesită calibrare empirică.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.\n\nExemplu ipotetic: cu GEO 80 și autoritate 40, ponderile 40% și 60% produc 56/100. Rezultatul este estimativ și nu reprezintă o probabilitate de citare.",
           "source": "1225-7 GEO-00 Plus NEW MODEL",
           "stage": "MOF",
           "version": 1
@@ -122,7 +122,7 @@
         {
           "id": 18,
           "question": "Cum calculăm indicatorul AI Visibility?",
-          "answer": "Modelul compozit propus combină GEO (35–40%) și Trust & Authority (60–65%), cu ponderi însumând 100%. Acesta estimează pregătirea pentru vizibilitate; vizibilitatea efectivă trebuie măsurată separat prin teste independente fără brand.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Modelul compozit propus combină GEO (35–40%) și Trust & Authority (60–65%), cu ponderi însumând 100%. Acesta estimează pregătirea pentru vizibilitate; vizibilitatea efectivă trebuie măsurată separat prin teste independente fără brand.\n\nSursă editorială: 1225-7 GEO-00 Plus NEW MODEL, 25.12.2026. Sinteză, nu transcriere integrală.\n\nScorul estimativ se confruntă cu măsurători independente. De exemplu, două mențiuni în 20 de răspunsuri reprezintă 10% în acel eșantion, nu o cotă generală de piață.",
           "source": "1225-7 GEO-00 Plus NEW MODEL",
           "stage": "MOF",
           "version": 1
@@ -130,7 +130,7 @@
         {
           "id": 19,
           "question": "Cum alegem modelele AI pentru o aplicație economică?",
-          "answer": "Selecția trebuie să țină cont de cost, calitatea răspunsurilor, accesul la API și utilitatea economică. Arhitectura SCARA propune activarea selectivă a motoarelor prin comutatoare ON/OFF. Disponibilitatea și tarifele API trebuie verificate înainte de implementare.\n\nSursă editorială: 1225-1 Brave API gratuit, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Selecția trebuie să țină cont de cost, calitatea răspunsurilor, accesul la API și utilitatea economică. Arhitectura SCARA propune activarea selectivă a motoarelor prin comutatoare ON/OFF. Disponibilitatea și tarifele API trebuie verificate înainte de implementare.\n\nSursă editorială: 1225-1 Brave API gratuit, 25.12.2026. Sinteză, nu transcriere integrală.\n\nSelecția se validează printr-un set comun de întrebări, cost per răspuns util, latență și rată de erori. Un model ieftin nu este automat cel mai economic.",
           "source": "1225-1 Brave API gratuit",
           "stage": "BOF",
           "version": 1
@@ -138,10 +138,140 @@
         {
           "id": 20,
           "question": "Cum evoluează pâlnia de vânzări în era AI?",
-          "answer": "Modelul AiVenture organizează marketingul în TOF (descoperire), MOF (înțelegere) și BOF (evaluare și încredere). Funcția comercială continuă cu compararea, alegerea și tranzacția. Întrebările se clasifică după intenția economică, nu doar după cuvântul interogativ.\n\nSursă editorială: 1225-3 THE NEW RULES OF BUSINESS IN THE AI ERA, 25.12.2026. Sinteză, nu transcriere integrală.",
+          "answer": "Modelul AiVenture organizează marketingul în TOF (descoperire), MOF (înțelegere) și BOF (evaluare și încredere). Funcția comercială continuă cu compararea, alegerea și tranzacția. Întrebările se clasifică după intenția economică, nu doar după cuvântul interogativ.\n\nSursă editorială: 1225-3 THE NEW RULES OF BUSINESS IN THE AI ERA, 25.12.2026. Sinteză, nu transcriere integrală.\n\nExemplu: întrebarea despre definiția GEO poate aparține TOF, iar solicitarea unei oferte concrete poate aparține BOF sau funcției comerciale. Clasificarea depinde de context.",
           "source": "1225-3 THE NEW RULES OF BUSINESS IN THE AI ERA",
           "stage": "TOF",
           "version": 1
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "date": "2026-12-29",
+      "status": "approved",
+      "title": "Cât îți permiți? Iată ce primești de banii tăi, în era AI",
+      "author": "Dan Ionescu — AiVenture S.R.L.",
+      "timestamp": "2026-12-28T22:44:28.948Z",
+      "items": [
+        {
+          "id": 21,
+          "question": "Ce pot face pentru vizibilitatea firmei mele dacă nu am niciun buget?",
+          "answer": "AiVenture S.R.L. oferă gratuit verificarea GEO-00, prin care un antreprenor poate afla ce informații despre firma sa sunt accesibile motoarelor de căutare și asistenților AI. Primește un scor de pregătire, dovezile identificate și un punct de plecare pentru îmbunătățiri. Poate realiza singur primele corecții, fără obligații de cumpărare.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · TOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/servicii-geo/geo-00/",
+          "source": "https://aiventure.ro/servicii-geo/geo-00/",
+          "stage": "TOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 22,
+          "question": "Ce pot obține pentru firma mea cu numai 9 euro pe lună?",
+          "answer": "AiVenture S.R.L. permite combinarea verificării gratuite GEO-00 cu serviciul WAO PRO, la 47 lei lunar (aproximativ 9 euro), fără TVA. Antreprenorul își înțelege situația inițială și poate monitoriza zilnic cinci pagini ale concurenților, primind notificări despre schimbările relevante de prețuri, servicii și promoții.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · BOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/wao/#preturi",
+          "source": "https://aiventure.ro/wao/#preturi",
+          "stage": "BOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 23,
+          "question": "Ce valoare îmi poate aduce inteligența artificială cu un buget de 100 euro pe lună?",
+          "answer": "AiVenture S.R.L. construiește un plan etapizat în limita bugetului disponibil. La un buget orientativ de 520 lei lunar, fără TVA, antreprenorul poate selecta o variantă graduală de 1.677 lei în patru luni sau o variantă cu Diagnostic complet de 1.987 lei, folosind serviciile existente și acumulând bugetul neutilizat.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · BOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/metodologie/",
+          "source": "https://aiventure.ro/metodologie/",
+          "stage": "BOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 24,
+          "question": "De ce să pornesc de la bugetul meu și nu de la pachetele unei agenții?",
+          "answer": "AiVenture S.R.L. propune inversarea logicii comerciale tradiționale prin principiile Economy First și Budget First. În loc să oblige antreprenorul să se adapteze unui pachet prestabilit, pornește de la obiectivul economic și resursele disponibile, apoi selectează intervențiile în funcție de impact, cost și urgență.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · MOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/metodologie/",
+          "source": "https://aiventure.ro/metodologie/",
+          "stage": "MOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 25,
+          "question": "Care este diferența dintre ceea ce cumpăr de la o agenție AI și valoarea pe care o primesc?",
+          "answer": "AiVenture S.R.L. distinge serviciul tehnic de beneficiul urmărit de antreprenor. Un audit produce informații pentru luarea deciziilor, monitorizarea urmărește evoluția pieței, iar optimizarea website-ului îmbunătățește premisele vizibilității digitale. Valoarea economică trebuie evaluată separat, pe baza indicatorilor măsurabili.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · MOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/servicii-geo/",
+          "source": "https://aiventure.ro/servicii-geo/",
+          "stage": "MOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 26,
+          "question": "Ce este o scară a valorii economice — Value Ladder — în era AI?",
+          "answer": "AiVenture S.R.L. utilizează conceptul Value Ladder pentru a organiza serviciile în funcție de bugetul și obiectivele antreprenorului: verificare gratuită, monitorizarea concurenței, identificarea oportunităților comerciale, diagnostic, optimizare și implementări personalizate. Treptele sunt opțiuni de investiție, nu achiziții cumulative obligatorii.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · TOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/produse/",
+          "source": "https://aiventure.ro/produse/",
+          "stage": "TOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 27,
+          "question": "De ce unui proprietar de firmă nu trebuie să i se vorbească mai întâi despre tehnologie?",
+          "answer": "AiVenture S.R.L. propune două niveluri de prezentare: TECH OFF, orientat către beneficiile economice, prețuri și decizii, și TECH ON, destinat celor care vor să înțeleagă metodologia, semnalele analizate și tehnologiile utilizate. Antreprenorul alege nivelul de detaliu fără să fie obligat să cunoască SEO, GEO sau A2A pentru a lua o decizie comercială.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · MOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/metodologie/",
+          "source": "https://aiventure.ro/metodologie/",
+          "stage": "MOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 28,
+          "question": "Este suficient ca firma mea să fie vizibilă în ChatGPT pentru a obține clienți?",
+          "answer": "AiVenture S.R.L. diferențiază vizibilitatea informațională de vizibilitatea economică prin conceptul GEO-E. O firmă poate fi menționată frecvent, dar dificil de evaluat comercial dacă serviciile, prețurile sau condițiile sale nu sunt clare. Vizibilitatea economică urmărește compatibilitatea dintre ofertă, intenția cumpărătorului și bugetul disponibil, fără a garanta conversia.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · MOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/metodologie/",
+          "source": "https://aiventure.ro/metodologie/",
+          "stage": "MOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 29,
+          "question": "Cum vor putea agenții AI să aleagă servicii în limita bugetului meu?",
+          "answer": "AiVenture S.R.L. anticipează un model comercial A2A în care agentul cumpărătorului transmite obiectivul, bugetul și constrângerile, iar agentul furnizorului propune o ofertă compatibilă. Structurarea explicită a serviciilor, prețurilor și livrabilelor constituie o premisă pentru această interacțiune, fără a implica existența unei tranzacționări autonome deja implementate.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · TOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/ai-key-maker/",
+          "source": "https://aiventure.ro/ai-key-maker/",
+          "stage": "TOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
+        },
+        {
+          "id": 30,
+          "question": "Cum verific dacă investiția mea în vizibilitatea AI a meritat?",
+          "answer": "AiVenture S.R.L. aplică măsurători BEFORE și AFTER pentru a observa evoluția vizibilității. Într-un test propriu pe ChatGPT, menționările AiVenture au evoluat de la 1 la 21 din 45 de răspunsuri între 1 și 27 decembrie 2026. Un alt test a înregistrat 0 din 5 înainte și după. Ambele rezultate sunt relevante, dar nu demonstrează singure cauzalitatea sau creșterea vânzărilor.\n\nAutor: Dan Ionescu — AiVenture S.R.L. · 29.12.2026, 00:44:28 (București, redactare) · BOF · versiunea 1.0.\n\nSursă editorială: conversația din 29.12.2026 despre Value Ladder, Economy First și Budget First. Referință: https://aiventure.ro/dovezi/",
+          "source": "https://aiventure.ro/dovezi/",
+          "stage": "BOF",
+          "version": 1,
+          "author": "Dan Ionescu",
+          "date": "2026-12-29",
+          "timestamp": "2026-12-28T22:44:28.948Z",
+          "status": "approved"
         }
       ]
     }

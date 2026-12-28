@@ -14,7 +14,7 @@ def replace(pattern,value):
  s,n=re.subn(pattern,lambda m:value,s,count=1,flags=re.S)
  assert n==1,pattern
 schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)[1])
-schema['mainEntity']=[{'@type':'Question','@id':schema['url']+'#q'+str(q['id']),'name':q['question'],'acceptedAnswer':{'@type':'Answer','text':q['answer']}} for q in items]
+schema['mainEntity']=[{'@type':'Question','@id':schema['url']+'#q'+str(q['id']),'name':q['question'],'acceptedAnswer':{'@type':'Answer','@id':schema['url']+'#q'+str(q['id'])+'-answer','text':q['answer']}} for q in items]
 replace(r'<script type="application/ld\+json">.*?</script>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script>')
 ticker=''.join(f'<a href="#q{q["id"]}" data-zoom>{esc(q["question"])} ◆ </a>' for q in items[-10:])
 replace(r'<div class="track">.*?</div>','<div class="track">'+ticker*2+'</div>')
