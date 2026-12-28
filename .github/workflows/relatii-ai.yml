@@ -1,0 +1,46 @@
+# Relațiile dintre entități: tabelul din /ai/ se generează din masterul aiventure-identity, apoi paginile live sunt comparate cu masterul.
+# Rulează în fiecare luni dimineața și manual. Deschide un tichet (Issue) numai când găsește o contradicție.
+name: relatii-ai
+on:
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: relatii-ai
+jobs:
+  relatii:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: aipath512/aiventure-identity
+          path: .master
+      - name: Generează tabelul din /ai/
+        run: |
+          python3 .master/control/tabel_ai.py ai/index.html
+          if ! git diff --quiet ai/index.html; then
+            git config user.name "relatii-bot"
+            git config user.email "contact@aiventure.ro"
+            git commit -m "/ai/: tabelul relațiilor regenerat din master" ai/index.html
+            git pull --rebase -q
+            git push
+            sleep 240
+          fi
+      - name: Compară paginile live cu masterul
+        id: control
+        run: |
+          set +e
+          python3 .master/control/verifica_relatii.py --json raport.json | tee raport.txt
+          test -s raport.json || { echo "Controlul nu s-a încheiat."; exit 1; }
+      - name: Anunță contradicțiile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python3 -c 'import json;print(json.load(open("raport.json"))["total"]["CONTRADICTIE"])')
+          if [ "$N" = "0" ]; then echo "Nicio contradicție."; exit 0; fi
+          { echo "@aipath512 controlul săptămânal a găsit $N contradicții între paginile live și masterul de identitate:"; echo; grep '^CONTRADICTIE' raport.txt | sed -E 's/^CONTRADICTIE +/- /'; } > mesaj.md
+          NR=$(gh issue list --search "in:title Contradicții în amprenta digitală" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$NR" ]; then gh issue comment "$NR" --body-file mesaj.md; else gh issue create --title "Contradicții în amprenta digitală" --body-file mesaj.md; fi
