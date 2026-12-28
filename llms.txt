@@ -17,6 +17,10 @@ Date de identificare:
 - Limbi: română, engleză, franceză
 - Nu este aceeași firmă cu alte companii numite „AiVenture” sau „AI Venture”.
 
+## Metodologie
+
+- [Metodologia AiVenture](https://aiventure.ro/metodologie/): obiective, buget, diagnostic, intervenții și măsurarea vizibilității. Separă rezultatele măsurate de obiectivele economice nedovedite.
+
 ## Servicii și prețuri
 
 Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
