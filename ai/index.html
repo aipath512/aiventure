@@ -67,6 +67,7 @@
 <!-- RELATII:START generat din aiventure-identity/identitate/aiventure-relatii.json; nu se editează aici -->
 <div style="overflow-x:auto"><table class="pr" aria-label="Relațiile dintre entitățile AiVenture"><thead><tr><th scope="col">Entitate A</th><th scope="col">Relație directă</th><th scope="col">Relație inversă</th><th scope="col">Entitate B</th><th scope="col">Permis: A → B</th><th scope="col">Permis: B → A</th><th scope="col">Constatat: A → B</th></tr></thead><tbody>
 <tr><td>AiVenture S.R.L.</td><td>are sediul social la</td><td>este sediul social al</td><td><a href="#date">Adresa oficială</a></td><td>1</td><td>0..*</td><td>1</td></tr>
+<tr><td>AiVenture S.R.L.</td><td>are activitatea principală</td><td>este activitatea principală a</td><td><a href="#date">CAEN 6210</a></td><td>1</td><td>0..*</td><td>1</td></tr>
 <tr><td>AiVenture S.R.L.</td><td>este fondată de</td><td>a fondat</td><td><a href="/autor/dan-ionescu/">Dan Ionescu</a></td><td>1..*</td><td>0..*</td><td>1</td></tr>
 <tr><td>AiVenture S.R.L.</td><td>oferă</td><td>este oferit de</td><td><a href="#servicii">Serviciile GEO-00 – GEO-11</a></td><td>1..*</td><td>1</td><td>12</td></tr>
 <tr><td>Serviciu GEO</td><td>are prețul</td><td>este prețul</td><td><a href="/servicii-geo/">Preț, fără TVA</a></td><td>1</td><td>0..*</td><td>1</td></tr>
