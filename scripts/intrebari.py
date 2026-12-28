@@ -222,7 +222,8 @@ def build(dom):
         bc_ld(crumb)]}
     intro = f'<main class="qa-main"><div class="eyebrow">GHID {e(label.upper())}</div><h1>{e(title)}</h1>' + \
         f'<div class="qa-ans"><p>Alegeți o întrebare din cuprins. Fiecare răspuns are pagina lui, scris de Dan Ionescu și publicat de AiVenture S.R.L., cu trimitere la articolul sau la sursa din care provine.</p>' + \
-        f'<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p></div>' + \
+        f'<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p>' + \
+        ('<p>Căutați un furnizor? Vedeți <a href="/agentie-geo-romania/">cum alegeți o agenție GEO în România</a>.</p>' if dom == 'geo' else '') + '</div>' + \
         (f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="/intrebari/{dom}/{qs[0]["slug"]}/">Începeți cu prima întrebare ›</a></div>' if qs else '') + '</main>'
     body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs) + intro + '</div>' + chat(dom, True) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
     (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, robots, ld, None, 'ro', f'{SITE}/en/questions/{dom}/' if any(q.get('en') for q in qs) else None) + body)
