@@ -5,7 +5,7 @@
       "@type": "Organization",
       "@id": "https://aiventure.ro/#organization",
       "name": "AiVenture S.R.L.",
-      "url": "https://5thelement.ai/",
+      "url": "https://aiventure.ro/",
       "email": "contact@aiventure.ro",
       "telephone": "+40 737 123 540",
       "brand": {
@@ -67,7 +67,11 @@
         "https://www.trustpilot.com/review/aiventure.ro",
         "https://themanifest.com/company/aiventure-srl-0",
         "https://radarfirme.ro/bucuresti/sectorul-1/aiventure-srl-51415878"
-      ]
+      ],
+      "description": "AiVenture S.R.L. este o agenție GEO și SEO pentru AI din București, România, fondată în 2025 de Dan Ionescu.",
+      "subjectOf": {
+        "@id": "https://agerpres.ro/ots/aiventure-s-r-l-agentie-geo-din-bucuresti-cum-poate-fi-gasita-o-firma-in-chatgpt-gemini-claude-si-pe--662996#article"
+      }
     },
     {
       "@type": "Brand",
@@ -110,7 +114,8 @@
       },
       "worksFor": {
         "@id": "https://aiventure.ro/#organization"
-      }
+      },
+      "description": "Dan Ionescu este fondatorul AiVenture S.R.L., arhitect de sisteme informatice cu peste 25 de ani de experiență în companii precum Société Générale, Cap Gemini și IBM Global Services."
     },
     {
       "@type": "Book",
@@ -185,6 +190,24 @@
       },
       "version": "0.2.5",
       "creativeWorkStatus": "Preprint"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://agerpres.ro/ots/aiventure-s-r-l-agentie-geo-din-bucuresti-cum-poate-fi-gasita-o-firma-in-chatgpt-gemini-claude-si-pe--662996#article",
+      "url": "https://agerpres.ro/ots/aiventure-s-r-l-agentie-geo-din-bucuresti-cum-poate-fi-gasita-o-firma-in-chatgpt-gemini-claude-si-pe--662996",
+      "headline": "AiVenture S.R.L., agenție GEO din București: cum poate fi găsită o firmă în ChatGPT, Gemini, Claude și Perplexity, cu verificare gratuită și prețuri publice",
+      "datePublished": "2026-12-22",
+      "author": {
+        "@id": "https://aiventure.ro/#organization"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AGERPRES"
+      },
+      "about": {
+        "@id": "https://aiventure.ro/#organization"
+      },
+      "genre": "Comunicat de presă"
     }
   ]
 }
