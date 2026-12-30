@@ -193,9 +193,11 @@ def build(dom):
             srcline = f'<p class="qa-src">Detalii în articolul complet: <a href="{e(src)}">{e(src.replace("https://", ""))}</a></p>'
         elif src and not src.startswith('https://aiventure.ro/'):
             srcline = f'<p class="qa-src">Sursă: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
+        lo = q.get('link_oferta')  # link opțional spre pagina care vinde, sus, înainte de răspuns
+        oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
         body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + nav + f'<div class="qa-ans">{para(q["a"])}</div>' + srcline + nav + \
+            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'

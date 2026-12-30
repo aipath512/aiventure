@@ -993,6 +993,11 @@
     "q": "How does GEO optimisation work in general?",
     "a": "GEO means making your company and content easy to find, understand and cite in the answers of ChatGPT, Perplexity, Gemini, Google AI Mode or Claude. The model itself cannot be changed, so you influence what it reads when it builds the answer.;;Most engines that cite sources work in five stages: they decide whether to search, turn the question into searches, retrieve the relevant pages, choose the passages that support each claim, and write the answer with citations. A page can drop out at any stage, for example if a passage is vague or contradicted by other sources.;;In practice, what matters is: clear passages that make sense on their own; verifiable facts, with figures and named sources; the same name and the same company details everywhere on the web; mentions on other websites (reviews, press, directories); technical access for crawlers and structured data; and repeated measurement of the questions in which the company appears.;;GEO, AEO and AIO overlap a great deal, and good SEO remains the foundation. AiVenture nevertheless measures them separately, because each has a different result to track. The term GEO comes from the academic study “GEO: Generative Engine Optimization” (arXiv 2311.09735).",
     "slug": "how-does-geo-optimisation-work-in-general"
+   },
+   "link_oferta": {
+    "text": "Servicii de optimizare GEO și prețuri",
+    "url": "/servicii-geo/",
+    "intro": "Căutați servicii?"
    }
   },
   {
@@ -1092,6 +1097,11 @@
     "q": "What is GEO optimisation and how can it help my company?",
     "a": "GEO (Generative Engine Optimization) is a process that improves how visible your company is, and how it is represented, in artificial intelligence systems such as ChatGPT, Gemini, Claude and Perplexity. With this optimisation, your company can become more visible and easier to find for potential customers.",
     "slug": "what-is-geo-optimisation-and-how-can-it-help-my-company"
+   },
+   "link_oferta": {
+    "text": "Servicii de optimizare GEO și prețuri",
+    "url": "/servicii-geo/",
+    "intro": "Căutați servicii?"
    }
   },
   {
@@ -1259,6 +1269,11 @@
     "q": "What are the top 25 GEO agencies in Romania?",
     "a": "I interpret the question as the 'most important 25 GEO agencies' (Generative Engine Optimization). There is no independent and credible ranking. Such a ranking only exists in international promotional sources. For Romania, the sources are even fewer. Top 25 international (B2B) The list below comes from the blog of Directive agency, which ranks itself first. Consider it as marketing material, not an objective ranking. The order in the list is: Directive, Foundation Marketing, Firebrand, iPullRank, Omniscient Digital, Intero Digital, WebFX, First Page Sage, Growth Plays, Single Grain, Siege Media, RevenueZen, MarketMuse, ClearVoice, Fractl, Victorious, Codeless, Content Allies, Animalz, Relevance, Brafton, Verblio, Column Five, Kuno Creative, MarketSmiths;; GEO agencies in Romania For Romania, there are no 25 names with solid evidence. An article on gr-ai.ro states that the field is very new and there is no independent ranking. The same site is from a GEO agency, so it has its own interest. The names that appear most often are: Large agencies that have added GEO to their services: Zitec and TargetWeb. Agencies explicitly positioned on GEO: gr.AI (Bucharest) and GEOAgency.net. Other names: Pronet Design, The Markers, SEO-AI, Fujix Optimization and WebSEM. Names recommended by ChatGPT in a test: Upswing, iAgency, WebSEM, AI Engine Optim and AimUp Agency. The same site published in September 2026 a table measuring how often agencies are mentioned by AI assistants. It includes, among others, Upswing, WebSEM, AgentieGEO and Agenție SEO București.",
     "slug": "what-are-the-top-25-geo-agencies-in-romania"
+   },
+   "link_oferta": {
+    "text": "Agenție GEO în România",
+    "url": "/agentie-geo-romania/",
+    "intro": "Căutați o agenție?"
    }
   },
   {
@@ -1786,6 +1801,11 @@
     "q": "What are the top 30 GEO optimization service companies in Romania?",
     "a": "There is no independent and verifiable ranking of GEO agencies in Romania. The field is new, and published lists usually come from agencies promoting themselves.;;Below is a list of 30 names, gathered from inventories and public lists. The order does not indicate quality.;;Agencies specialised in or positioned on GEO:;;1. gr.AI, which works exclusively on GEO;;2. Upswing;;3. GEO Agency (GEOAgency.net);;4. AI Engine Optim (REBEL GEO);;5. AiVenture;;6. FastApp, which calls itself “Regii GEO” (the Kings of GEO);;7. OptimizareAI;;8. ARPAI GEO;;9. SEO AI / SEO-AI;;10. Fujix Optimization;;11. Citabil;;12. Outglow, with GEO services at fixed prices;;SEO and full-service agencies offering GEO:;;13. Servicii SEO București / Growwwise;;14. Agenție SEO București;;15. Five Elements Digital;;16. iAgency;;17. TargetWeb;;18. WebSEM;;19. Marketing Lab;;20. Zitec;;21. DWF (Digital Web Fast);;22. TUYA Digital;;23. Limitless Agency;;24. Pronet Design;;25. The Markers;;26. Danco Vision;;27. Arteum;;28. Trifu Media;;29. Digital Craft;;30. TheFactory, a digital transformation agency rated 5.0 on Google Maps;;Be careful with the sources of such lists:;;• The AppLabx “Top 10” places AppLabx itself first, followed by TUYA Digital, DWF and AI Engine Optim (REBEL GEO).;;• The guide on Wall-Street.ro recommends Upswing, which presents itself as the first agency in Romania with a dedicated GEO framework.;;• The AiVenture Barometer is produced by a GEO provider that also appears in the inventory.;;Other useful sources:;;• The gr-ai.ro study analysed 46 agencies on two criteria: what the website states and how often AI assistants mention them.;;• WebSEM checked 11 AEO/GEO agencies on 25 August 2026 and states that it is not a ranking.;;• Aiso lists 25 agencies based on Google Maps ratings, but it is not a performance ranking.;;Before you choose, ask for case studies, verifiable clients and the measurement methodology.",
     "slug": "what-are-the-top-30-geo-optimization-service-companies-in-romania"
+   },
+   "link_oferta": {
+    "text": "Agenție GEO în România",
+    "url": "/agentie-geo-romania/",
+    "intro": "Căutați o agenție?"
    }
   }
  ]
