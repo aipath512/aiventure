@@ -347,9 +347,9 @@ function commonGraph(I, cat, path = "") {
         "@id": SITE + "/servicii-geo/#service-" + geoCode.toLowerCase()
       } } };
     });
-    graph.push({ "@type": "OfferCatalog", "@id": catalogId, name: geoOnly ? "Servicii de optimizare GEO AiVenture" : cat.name || "Tarifar AiVenture",
+    graph.push({ "@type": "OfferCatalog", "@id": catalogId, name: geoOnly ? "Servicii de optimizare pentru AI (GEO) AiVenture" : cat.name || "Tarifar AiVenture",
       url: geoOnly ? SITE + "/servicii-geo/" : cat.url || SITE + "/produse/",
-      description: geoOnly ? "Serviciile de optimizare GEO ale AiVenture S.R.L., de la verificarea gratuită GEO-00 la GEO-11. Prețurile sunt în lei (RON), fără TVA." : cat.description, numberOfItems: items.length, itemListElement: items });
+      description: geoOnly ? "Serviciile de optimizare pentru AI (GEO) ale AiVenture S.R.L., de la verificarea gratuită GEO-00 la GEO-11. Prețurile sunt în lei (RON), fără TVA." : cat.description, numberOfItems: items.length, itemListElement: items });
     graph[0] = { ...graph[0], hasOfferCatalog: { "@id": catalogId } }; // v1.19: provider nu există pe OfferCatalog (avertisment Google) — legătura se face din Organization
   }
   return `<script type="application/ld+json" id="aiv-schema-comun">${JSON.stringify({ "@context": "https://schema.org", "@graph": imageRights(graph) }).replace(/</g, "\\u003c")}</script>`;
@@ -606,7 +606,7 @@ body.aiv-nav-locked{overflow:hidden}
 // Sursa unică de navigație pentru ambele prezentări: mega-menu și drawer.
 const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
-    {title:"Servicii de optimizare GEO",href:"/servicii-geo/"},
+    {title:"Servicii de optimizare pentru AI (GEO)",href:"/servicii-geo/"},
     {title:"SEO · Google",href:"/seo/"},
     {title:"Servicii optimizare AEO",href:"/aeo/"},
     {title:"AIO · AI Optimization",href:"/aio/"},
@@ -627,7 +627,7 @@ const SERVICES_BLOCK = `<section class="aiv-nav-branch aiv-nav-servicii"><div cl
 const GLOBAL_RESOURCES = [["/produse/","Prețuri"],["/studii-de-caz/","Studii de caz"],["/contact/","Contact"]];
 // v1.48: un singur footer pentru toate paginile RO (fără dubluri); înlocuiește footerele vechi scrise în pagini.
 const FOOTER_COLS = [
-  ["Servicii",[["/servicii-geo/","Servicii de optimizare GEO"],["/seo/","SEO · Google"],["/aeo/","Servicii optimizare AEO"],["/aio/","AIO · AI Optimization"],["/wao/","WAO™ · Agenți pe web"],["https://firmsfinder.eu/","FirmsFinder"],["/servicii/","Toate serviciile"],["/produse/","Prețuri"],["/servicii-geo/geo-00/","Test gratuit"]]],
+  ["Servicii",[["/servicii-geo/","Servicii de optimizare pentru AI (GEO)"],["/seo/","SEO · Google"],["/aeo/","Servicii optimizare AEO"],["/aio/","AIO · AI Optimization"],["/wao/","WAO™ · Agenți pe web"],["https://firmsfinder.eu/","FirmsFinder"],["/servicii/","Toate serviciile"],["/produse/","Prețuri"],["/servicii-geo/geo-00/","Test gratuit"]]],
   ["Soluții",[["/solutii/ai-lens/","AI LENS"],["/solutii/ai-audit/","AI AUDIT"],["/solutii/ai-edge/","AI EDGE"],["/solutii/agent-ready/","AGENT READY"],["/solutii/a2a/","A2A READY"],["/niveluri/","Nivelurile AI"],["/use-cases/","Pentru cine"],["/standard/","Standard"]]],
   ["Resurse",[["/intrebari/geo/","Ghid GEO"],["/intrebari/","Banca de întrebări"],["/servicii-geo/barometrul-geo/","Barometrul GEO"],["/studii-de-caz/","Studii de caz"],["/exemple/","Exemple"],["/exemplu-ecbtax/","Exemplu ECBTAX"],["/rezultate/","Rezultate"],["/dovezi/","Dovezi"],["/blog/","Blog"],["/faq/","FAQ"],["/intentii/","Intenții și cuvinte-cheie"]]],
   ["AiVenture",[["/despre/","Despre"],["/echipa/","Echipa"],["/viziune/","Viziune"],["/cum/","Cum funcționează"],["/de-ce-ai/","De ce AI?"],["/de-ce-acum/","De ce acum?"],["/arhitectura/","Arhitectură"],["/tehnologie/","Tehnologie"],["/three-webs/","3 Webs"],["/eu-ai-act-ready/","EU AI Act"],["/presa/","Presă"],["/autor/dan-ionescu/","Autor"],["/ai/#profiluri","Profiluri verificate"],["/presa/#profiluri","Trust &amp; Authority"],["/contact/","Contact"],["/legal/","Informații legale"]]]
