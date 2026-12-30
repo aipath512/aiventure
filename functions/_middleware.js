@@ -1035,8 +1035,6 @@ const REDIRECTS_301 = {
 "/pil-ai": "/servicii/",
 "/blog-ai/": "/blog/",
 "/blog-ai": "/blog/",
-"/audit-ai/": "/servicii-geo/geo-00/",
-"/audit-ai": "/servicii-geo/geo-00/",
 "/ready-ai/": "/servicii-geo/geo-00/",
 "/ready-ai": "/servicii-geo/geo-00/",
 "/funnel-ai/": "/servicii/",
