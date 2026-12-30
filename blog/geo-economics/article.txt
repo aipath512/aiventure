@@ -1,0 +1,68 @@
+# GEO-ECONOMICS — De la vizibilitatea informațională la selectabilitatea economică
+
+Autor: Dan Ionescu — Fondator AiVenture S.R.L.
+
+Apariția ofertei unei firme în citările și recomandările asistenților AI — ChatGPT, Gemini, Claude, Perplexity etc. — poate fi comparată cu o tragere la sorți. Analogia ilustrează incertitudinea selecției, nu existența unor probabilități fixe.
+
+Pentru a crește șansele de apariție, informațiile despre firmă și oferta acesteia trebuie să fie accesibile și inteligibile pentru sistemele AI, asemenea codurilor de bare citite de scanerul de la casa de marcat a unui supermarket.
+
+În mediul digital, această lizibilitate este facilitată de conținutul structurat și de standarde precum Schema.org (Product, Service, Offer), implementate prin JSON-LD.
+
+Prezentarea coerentă a aceleiași oferte în mai multe formate și surse poate facilita identificarea, interpretarea și verificarea acesteia.
+
+Numim acest proces optimizare. Prin teste repetate, înainte și după intervenție, măsurăm evoluția frecvenței de apariție a firmei și a ofertei sale.
+
+Generative Engine Optimization (GEO) urmărește ameliorarea vizibilității în răspunsurile generate de AI. Însă vizibilitatea informațională, oricât de bună ar fi, nu este suficientă pentru a asigura selecția economică.
+
+## De la logica informațională la logica economică
+
+Una este să întrebi un asistent AI ce firme de contabilitate există în București și alta este să-i ceri să recomande o firmă de contabilitate pentru un buget de 500 de lei pe lună.
+
+În primul caz, AI identifică entități.
+
+În al doilea caz, AI trebuie să identifice și să compare oferte comerciale.
+
+Prețul, caracteristicile serviciilor, condițiile comerciale, calitatea și compatibilitatea cu bugetul cumpărătorului devin criterii esențiale.
+
+Această dimensiune economică riscă să fie neglijată atunci când optimizarea GEO se concentrează exclusiv asupra menționării și citării firmei.
+
+## Ce am măsurat pe propria firmă
+
+Pe 30 decembrie 2026 am pus două întrebări în Google AI Overviews și AI Mode, fără să numim firma.
+
+La „Ce agenții GEO există în România?”, AiVenture nu a apărut.
+
+La „Ce agenție GEO îmi recomanzi pentru un buget de 500 lei?”, AiVenture a fost prima recomandare în ambele. AI Overviews a explicat alegerea prin prețurile publice potrivite acestui buget.
+
+În ChatGPT, firma a apărut la ambele întrebări. Este o observație pe o singură firmă, cu o singură rulare în Google și trei în ChatGPT, nu o regulă generală.
+
+## Prețul și diferențierea economică
+
+Dacă firmele concurente practică prețuri mai mici, nu trebuie să vă temeți, atât timp cât furnizați o valoare suplimentară, concretă, măsurabilă și controlabilă, care justifică diferența de preț.
+
+Clienții dumneavoastră pot afla prețul pieței consultând asistenții AI.
+
+Afișarea clară a prețurilor, chiar și orientativ, sub forma „de la…”, facilitează compararea ofertelor. Prețurile trebuie însă însoțite de criterii de calitate, beneficii, condiții și dovezi, pentru ca selecția să nu se reducă la identificarea celui mai ieftin furnizor.
+
+În absența acestor informații, riscați să fiți cunoscut, citat, dar să nu fiți ales, oricât de competent ați fi.
+
+## GEO-ECONOMICS
+
+AiVenture propune conceptul GEO-ECONOMICS ca extensie economică a optimizării GEO:
+
+* GEO: optimizează vizibilitatea informațională.
+* GEO-ECONOMICS: optimizează vizibilitatea, comparabilitatea și selectabilitatea economică a ofertei.
+
+GEO-ECONOMICS nu desemnează domeniul academic AI Economics și nu se limitează la E-GEO, în accepțiunea sa orientată către comerțul electronic. Conceptul privește ansamblul activităților economice, indiferent dacă tranzacția se realizează online sau offline.
+
+## Concluzie
+
+A fi găsit nu înseamnă a fi citat.
+
+A fi citat nu înseamnă a fi recomandat.
+
+A fi recomandat nu înseamnă a fi cumpărat.
+
+Pentru o firmă, obiectivul final al vizibilității în era AI este crearea de valoare economică, nu simpla notorietate informațională.
+
+GEO-ECONOMICS în practică: 15 exemple din cinci sectoare

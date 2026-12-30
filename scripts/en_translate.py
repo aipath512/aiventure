@@ -64,6 +64,7 @@ PAGES = {  # pagina RO → pagina EN
     'blog/aio-inter-ai-daily-before-after': 'en/blog/aio-inter-ai-daily-before-after',
     'blog/audit-aio-aiventure-ce-functioneaza-ce-corectam': 'en/blog/audit-aio-aiventure-ce-functioneaza-ce-corectam',
     'blog/blog-ai-knowledge-corpus': 'en/blog/blog-ai-knowledge-corpus',
+    'blog/geo-economics': 'en/blog/geo-economics',
     'blog/cat-costa-seo-aeo-geo-serviciile-ai': 'en/blog/cat-costa-seo-aeo-geo-serviciile-ai',
     'blog/ce-face-aiventure-diferit-control-loop-crestere-digitala': 'en/blog/ce-face-aiventure-diferit-control-loop-crestere-digitala',
     'blog/ce-inseamna-aio-assessment-98-08-100': 'en/blog/ce-inseamna-aio-assessment-98-08-100',
