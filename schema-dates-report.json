@@ -1,0 +1,4120 @@
+{
+  "mode": "source",
+  "pages": 495,
+  "pages_verified": 495,
+  "profile_pages": [
+    "autor/dan-ionescu/index.html"
+  ],
+  "fields": 673,
+  "failed_pages": 0,
+  "schema_errors": 0,
+  "fetch_errors": 0,
+  "sitemap_error": null,
+  "warning_pages": 48,
+  "warnings": 78,
+  "results": [
+    {
+      "page": "3webobs-test/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "404.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "a2a-proof.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "agentie-geo-romania/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "ai/index.html",
+      "profiles": 0,
+      "fields": 3,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "ai-key-maker/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "ai-signals/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "aio/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "arhitectura/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "TechArticle"
+          ],
+          "field": "dateModified",
+          "value": "2026-11-26",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "TechArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-11-26",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "assets/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "audit-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "audit-vizibilitate-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "automatizari/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "autor/dan-ionescu/index.html",
+      "profiles": 1,
+      "fields": 4,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-06-28",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-11",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/ai-lens-cadru-comun-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/ai-lens-daily-multi-model-observability/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/ai-lens-site-industrie/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/ai-signals-perplexity-taxonomy-versioning/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/aio-ai-optimization-26-signals/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/aio-inter-ai-daily-before-after/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/all-categories-multi-model-same-kpi/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/audit-aio-aiventure-ce-functioneaza-ce-corectam/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/blog-ai-knowledge-corpus/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/cat-costa-seo-aeo-geo-serviciile-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/ce-face-aiventure-diferit-control-loop-crestere-digitala/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/ce-inseamna-aio-assessment-98-08-100/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/ce-inseamna-geo-readiness-100-100/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/cine-cumpara-de-la-firma-ta-in-era-ai-umani-agentii/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/cum-ajunge-site-ul-firmei-in-google-si-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/cum-apare-firma-in-google-ai-overviews-ai-mode-gemini/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/cum-interpretezi-corect-scorul-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/cum-se-calculeaza-scorul-geo-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/daily-aio-audit-26-signals/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/de-la-chatbot-simplu-vs-top-cum-alegi-nivel-potrivit-de-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/geo-28-perplexity-scor-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/geo-economics/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-30",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/geo-gold-readiness-92-98-100-verified/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "dateModified",
+          "value": "2026-10-20",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-29",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/geo-princeton-cum-creste-vizibilitatea-in-raspunsuri-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/implementare-web-ai-firma/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/instrumente-externe-audit-aeo-geo-aio-ai-seo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/instrumentul-nostru-ne-a-dat-100-din-100-l-am-contrazis/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/llms-txt-geo-ai-agents/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/masurare-vizibilitate-ai-ghid/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/metodologia-ai-lens-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/misiunea-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/optimizare-site-ai-search/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/prima-verificare-aio-chatgpt-aiventure-ro/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/prompt-a2a-audit-aio-live-26-semne/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/search-console-masoara-vizibilitatea-in-ai-1-dec-2026/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/seo-pentru-ai-firma-recomandata-de-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/servicii-bugete-orientative-agent-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/serviciu-b2b-agent-ready/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/site-gasit-in-google-si-in-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "blog/test-repetabil-vizibilitate-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "blog/verificare-robots-txt-google-ai-crawlers/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "bot-96/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "bot96/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "bot96/multumim/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "buyer-agent/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cerinte/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "contabili/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "contact/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cum/a2a/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cum/actiune/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cum/descoperire/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cum/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "cum/intelegere/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "de-ce-acum/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "de-ce-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "demo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "descopera/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "despre/index.html",
+      "profiles": 0,
+      "fields": 6,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-06-28",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-11",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "dovezi/BEFORE-T0-20261201/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/DUPA-T1-20261227/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/EXP-GEO-0001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/OBS-001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/OBS-002/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/OBS-003/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/OBS-004/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/OBS-WEB-20261226/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "dovezi/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "echipa/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/about/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/accountants/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/aeo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/ai-key-maker/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/ai-signals/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/aio/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/author/dan-ionescu/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/automation/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/ai-lens-cadru-comun-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/ai-lens-daily-multi-model-observability/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/ai-lens-site-industrie/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/ai-signals-perplexity-taxonomy-versioning/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/aio-ai-optimization-26-signals/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/aio-inter-ai-daily-before-after/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/all-categories-multi-model-same-kpi/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/audit-aio-aiventure-ce-functioneaza-ce-corectam/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/blog-ai-knowledge-corpus/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/cat-costa-seo-aeo-geo-serviciile-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/ce-face-aiventure-diferit-control-loop-crestere-digitala/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/ce-inseamna-aio-assessment-98-08-100/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/ce-inseamna-geo-readiness-100-100/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/cine-cumpara-de-la-firma-ta-in-era-ai-umani-agentii/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/cum-ajunge-site-ul-firmei-in-google-si-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/cum-interpretezi-corect-scorul-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/cum-se-calculeaza-scorul-geo-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/daily-aio-audit-26-signals/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/de-la-chatbot-simplu-vs-top-cum-alegi-nivel-potrivit-de-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/geo-28-perplexity-scor-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/geo-economics/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-30",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/geo-gold-readiness-92-98-100-verified/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/geo-princeton-cum-creste-vizibilitatea-in-raspunsuri-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/implementare-web-ai-firma/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/instrumente-externe-audit-aeo-geo-aio-ai-seo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/llms-txt-geo-ai-agents/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/masurare-vizibilitate-ai-ghid/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/metodologia-ai-lens-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/misiunea-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/blog/optimizare-site-ai-search/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/prima-verificare-aio-chatgpt-aiventure-ro/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/prompt-a2a-audit-aio-live-26-semne/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/search-console-masoara-vizibilitatea-in-ai-1-dec-2026/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/servicii-bugete-orientative-agent-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/serviciu-b2b-agent-ready/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/site-gasit-in-google-si-in-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/test-repetabil-vizibilitate-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/blog/verificare-robots-txt-google-ai-crawlers/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "en/bot96/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/case-studies/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/contact/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/evidence/EXP-GEO-0001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/evidence/OBS-001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/evidence/OBS-002/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/evidence/OBS-003/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/evidence/OBS-004/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/examples/car-service/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/examples/ecbtax-before/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/examples/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/examples/plumbing-no-hot-water/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/examples/where-companies-lose-customers-on-google/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/geo-services/geo-barometer/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/geo-services/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/how/a2a/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/how/action/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/how/discovery/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/how/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/how/understanding/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/intents/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/levels/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/press/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/3webobs/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/ai-lens/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/ai-ready-edge/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/ai-ready-injector/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/company-intelligence/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/eu-ai-act-ready/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/products/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/does-aeo-change-the-commercial-offer/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/does-aeo-guarantee-appearing-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/how-are-aeo-answers-verified/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/is-an-intents-json-file-enough/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-do-tof-mof-and-bof-mean/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-does-intents-json-contain/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-does-the-aeo-ai-agent-do/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-is-a-search-intent-in-aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-is-aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/what-is-the-difference-between-seo-aeo-and-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/aeo/where-does-the-aeo-process-start/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/can-anyone-guarantee-that-chatgpt-will-recommend-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/can-i-check-a-competitors-website/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/do-i-need-a-new-website-for-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/do-i-need-an-account-for-geo-00/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-a-100-100-score-guarantee-citations-or-traffic/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-chatgpt-s-crawler-visiting-my-site-prove-i-am-cited/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-geo-guarantee-citation/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-geo-optimisation-work/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-impression-share-mean-google-recommends-me/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-keyword-stuffing-work-for-ai-answers/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-schema-org-guarantee-appearing-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/does-visibility-in-ai-mean-sales/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-can-i-check-whether-my-company-is-found-in-google-and/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-can-i-get-a-free-check-of-my-company-s-visibility/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-i-check-whether-ai-finds-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-i-check-whether-chatgpt-recommends-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-i-choose-a-geo-optimisation-provider-for-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-i-get-my-company-to-appear-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-i-implement-geo-in-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-you-check-that-geo-has-been-implemented-correctly/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-do-you-correctly-check-a-company-s-visibility-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-does-an-ai-engine-build-an-answer-and-what-does-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-does-geo-compare-with-simpler-alternatives/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-does-geo-optimisation-work-in-general/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-does-geo-relate-to-the-three-webs/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-does-geo-work-in-practice/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-is-geo-performance-measured/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-is-visibility-in-ai-engines-monitored/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-is-visibility-in-ai-search-measured/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-long-before-the-effect-is-visible/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-long-does-a-geo-implementation-take/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-long-does-the-geo-00-check-take/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-much-can-visibility-increase-according-to-the-geo-research/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-much-does-a-geo-check-cost-at-aiventure/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-much-does-seo-for-ai-cost/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-much-traffic-do-ai-assistants-bring-to-a-website/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/how-should-a-service-company-structure-its-website-to-be-chosen-by/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/if-ai-cites-my-article-does-it-mean-it-recommends-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/is-100-100-a-performance-score-in-google-or-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/is-llms-txt-required-for-google-s-ai-features/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/is-the-geo-score-the-same-as-what-perplexity-sees/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-are-the-risks-of-a-superficial-geo-implementation/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-are-the-top-25-geo-agencies-in-romania/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-are-the-top-30-geo-optimization-service-companies-in-romania/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-automated-tools-exist-for-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-can-a-company-gain-from-visibility-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-can-llms-txt-contain/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-data-does-aiventure-read-at-level-2/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-do-found-partial-not-found-and-nv-mean/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-a-founder-get-on-google-and-what-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-a-score-from-an-ai-audit-show/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-chatgpt-check-before-recommending-a-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-geo-readiness-100-100-mean/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-google-recommend-for-appearing-in-ai-answers/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-does-seo-for-ai-mean/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-evidence-should-be-kept-for-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-information-is-needed-for-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-geo-generative-engine-optimization/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-geo-optimisation-and-how-can-it-help-my-company/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-llms-txt-for/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-monthly-geo-management-and-optimisation-and-what-are-its-benefits/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-core-idea-behind-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-difference-between-geo-readiness-and-geo-performance/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-difference-between-mention-rate-and-citation-rate/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-difference-between-oai-searchbot-and-gptbot/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-difference-between-seo-and-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-geo-score/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-professional-geo-check-and-what-are-its-benefits/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-is-the-risk-of-an-outdated-llms-txt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-problem-does-geo-solve/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-result-does-geo-aim-for/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-should-i-start-with-before-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-took-the-geo-page-from-92-100-to-98-100/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/what-value-does-llms-txt-have-in-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/which-companies-is-geo-00-for/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/which-geo-optimisation-services-does-aiventure-s-r-l-offer/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/which-methods-worked-best-in-the-geo-study/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/which-tools-check-schema-markup-and-ai-visibility/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/who-is-geo-relevant-for/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/why-does-geo-have-28-of-the-167-signals/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/why-does-geo-matter-now/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/questions/geo/why-does-my-website-appear-on-google-but-not-in-ai-answers/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/reports/ecbtax-3webobs-2026-11-23/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/reports/ecbtax-ai-lens-2026-09-10/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/reports/ecbtax-ai-technical-check-2026-11-23/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/reports/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/results/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/seo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/a2a/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/agent-ready/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/ai-audit/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/ai-edge/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/ai-lens/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/solutions/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/strategy/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/technology/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/three-webs/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/vision/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/wao/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/why-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "en/why-now/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "eu-ai-act-ready/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemple/ecbtax-inainte/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemple/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemple/instalatii-apa-calda/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemple/service-auto/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemple/unde-pierd-clienti-google/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "exemplu-ecbtax/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "faq/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "faq-hub.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/audit/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/blog/ai-lens-cadru-comun-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/ai-lens-daily-multi-model-observability/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/ai-lens-site-industrie/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/all-categories-multi-model-same-kpi/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/cat-costa-seo-aeo-geo-serviciile-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-30",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/daily-aio-audit-26-signals/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/geo-28-perplexity-scor-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/geo-economics/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-30",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/blog/llms-txt-geo-ai-agents/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/metodologia-ai-lens-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/misiunea-web-om-web-ai-web-a2a/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/blog/optimizare-site-ai-search/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/blog/verificare-robots-txt-google-ai-crawlers/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "BlogPosting"
+          ],
+          "field": "datePublished",
+          "value": "2026-09-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "fr/etudes-de-cas/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/preuves/EXP-GEO-0001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/preuves/OBS-001/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/preuves/OBS-002/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/preuves/OBS-003/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "fr/preuves/OBS-004/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "gbp-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "gemeni-economici/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "geo-00-plus/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "geo-economic/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "dateModified",
+          "value": "2026-12-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-27",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "harta-firmei-preview/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intentii/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intentii-preview/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/aeo-modifica-oferta-comerciala/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/care-este-diferenta-dintre-seo-aeo-si-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/ce-contine-intents-json/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/ce-este-aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/ce-este-o-intentie-de-cautare/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/ce-face-aeo-ai-agent/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/ce-inseamna-tof-mof-si-bof/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/cum-se-verifica-raspunsurile-aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/de-unde-incepe-procesul-aeo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/este-suficient-un-fisier-intents-json/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/garanteaza-aeo-aparitia-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/aeo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-agent-to-agent-pentru-servicii-b2b/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/clientul-firmei-poate-fi-un-agent-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/cum-gaseste-un-agent-ai-un-furnizor-de-servicii/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-cumpara-si-servicii-nu-doar-produse/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-deveni-un-nou-canal-de-vanzare-pentru-firme/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-sa-recomande-servicii-b2b/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/agenti-ai-si-vanzarea-de-servicii/pot-vinde-acelasi-serviciu-si-oamenilor-si-agentilor-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/accesul-robotului-chatgpt-dovedeste-citarea/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/am-nevoie-de-un-site-nou-pentru-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-e-diferenta-dintre-geo-readiness-si-geo-performance/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-e-diferenta-dintre-oai-searchbot-si-gptbot/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-e-diferenta-dintre-rata-de-mentionare-si-rata-de-citare/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-este-diferenta-dintre-seo-si-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-este-ideea-esentiala-din-spatele-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-este-riscul-unui-llms-txt-vechi/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-sunt-top-25-agentii-geo-din-romania/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-costa-o-verificare-geo-in-bucuresti/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-costa-seo-pentru-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-dureaza-implementarea-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-dureaza-verificarea-geo-00/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-poate-creste-vizibilitatea-dupa-cercetarea-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cat-trafic-aduc-asistentii-ai-pe-un-site/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-a-adus-pagina-geo-de-la-92-100-la-98-100/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-arata-un-scor-dintr-un-audit-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-date-citeste-aiventure-la-nivelul-2/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-dovezi-ar-trebui-pastrate-pentru-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-este-administrarea-si-optimizarea-geo-lunara-si-ce-beneficii-ofera/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-este-geo-generative-engine-optimization/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-este-scorul-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-este-verificarea-profesionala-geo-si-ce-beneficii-ofera/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-informatii-sunt-necesare-pentru-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-inseamna-gasit-partial-negasit-si-nv/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-inseamna-geo-readiness-100-100/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-inseamna-seo-pentru-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-instrumente-automate-exista-pentru-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-metode-au-functionat-cel-mai-bine-in-studiul-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-poate-castiga-o-firma-din-vizibilitatea-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-poate-contine-llms-txt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-primeste-un-fondator-pe-google-si-ce-primeste-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-problema-rezolva-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-recomanda-google-pentru-a-aparea-in-raspunsurile-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-rezultat-urmareste-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-riscuri-apar-daca-geo-este-implementat-superficial/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-servicii-de-optimizare-geo-ofera-aiventure-s-r-l/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-valoare-are-llms-txt-in-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/ce-verifica-chatgpt-inainte-sa-recomande-o-firma/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cota-de-afisari-inseamna-ca-google-ma-recomanda/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cu-ce-ar-trebui-sa-incep-inainte-de-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cu-ce-se-verifica-schema-si-vizibilitatea-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-fac-ca-firma-mea-sa-apara-in-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-functioneaza-geo-in-practica/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-functioneaza-optimizarea-geo-in-general/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-functioneaza-optimizarea-geo-in-general-2/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-implementez-geo-in-firma-mea/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-pot-alege-o-firma-de-optimizare-geo-pentru-chatgpt-in-romania/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-pot-obtine-o-verificare-gratuita-a-vizibilitatii-firmei-mele/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-pot-verifica-daca-firma-mea-este-gasita-in-google-si-in-sistemele/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-compara-geo-cu-alternativele-mai-simple/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-leaga-geo-de-the-three-webs/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-masoara-performanta-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-masoara-vizibilitatea-in-ai-search/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-realizeaza-monitorizarea-vizibilitatii-in-motoarele-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-se-verifica-daca-geo-este-implementat-corect/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-structurez-site-ul-unei-firme-de-servicii-ca-sa-fie-ales-de-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-verific-daca-ai-ul-imi-gaseste-firma/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-verific-daca-chatgpt-imi-recomanda-firma/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/cum-verifici-corect-vizibilitatea-unei-firme-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/daca-ai-ul-imi-citeaza-articolul-inseamna-ca-imi-recomanda-firma/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/de-ce-conteaza-geo-acum/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/de-ce-geo-are-28-din-cele-167-de-semnale/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/de-ce-site-ul-meu-apare-pe-google-dar-nu-in-raspunsurile-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/este-100-100-un-scor-de-performanta-in-google-sau-chatgpt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/este-llms-txt-obligatoriu-pentru-functiile-ai-din-google/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/functioneaza-keyword-stuffing-pentru-raspunsurile-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/functioneaza-optimizarea-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/garanteaza-geo-citarea/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/in-cat-timp-se-vede-efectul/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/la-ce-foloseste-llms-txt/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/pentru-ce-firme-este-geo-00/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/pentru-cine-este-relevant-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/poate-cineva-garanta-ca-chatgpt-imi-recomanda-firma/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/pot-verifica-site-ul-unui-concurent/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/schema-org-garanteaza-aparitia-in-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/scorul-100-100-garanteaza-citare-sau-trafic/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/scorul-geo-este-acelasi-cu-ce-vede-perplexity/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/trebuie-cont-pentru-geo-00/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/geo/vizibilitatea-in-ai-inseamna-vanzari/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "intrebari-curente/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "legal/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "metodologie/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "multumim-geo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "newsletter/economic-disruptive/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "newsletter/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "newsletter/uber-reloaded-keez/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "newsletter/vizibilitatea-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "niveluri/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "niveluri/misiune/legal/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "presa/index.html",
+      "profiles": 0,
+      "fields": 6,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-06-28",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-11",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "preview-a2a.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "preview-actiune.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "preview-cum.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "preview-descoperire.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "preview-intelegere.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "preview-metro/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/3webobs/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/ai-lens/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/ai-ready-edge/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/ai-ready-injector/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/company-intelligence/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/eu-ai-act-ready/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "produse/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "prospectare/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "rapoarte/ecbtax-3webobs-2026-11-23/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "rapoarte/ecbtax-ai-lens-2026-09-10/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "rapoarte/ecbtax-verificare-tehnica-ai-2026-11-23/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "rapoarte/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "resurse/index.html",
+      "profiles": 0,
+      "fields": 26,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2024-08-24",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2026-10-10",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2025-12-12",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2025-05-26",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2026-02",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2009",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2023",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2024",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2025",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2025",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2025",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2025",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2025",
+          "reason": "reduced_precision_verify_source_if_available"
+        },
+        {
+          "type": [],
+          "field": "datePublished",
+          "value": "2026",
+          "reason": "reduced_precision_verify_source_if_available"
+        }
+      ]
+    },
+    {
+      "page": "rezultate/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "seo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "seo-chatgpt-bucuresti/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/barometrul-geo/2026-12/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/barometrul-geo/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-00/index.html",
+      "profiles": 0,
+      "fields": 29,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "ScholarlyArticle"
+          ],
+          "field": "datePublished",
+          "value": "2024-08-24",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2026-03-02",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2026-06-18",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "servicii-geo/geo-01/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-02/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-03/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-04/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-05/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-06/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-07/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-08/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-09/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-10/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/geo-11/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "servicii-geo/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/a2a/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/agent-ready/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/ai-audit/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/ai-edge/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/ai-lens/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "solutii/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "standard/index.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "strategie/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": [
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "dateModified",
+          "value": "2026-12-07",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        },
+        {
+          "type": [
+            "Article"
+          ],
+          "field": "datePublished",
+          "value": "2026-12-07",
+          "reason": "date_valid_time_and_timezone_recommended_if_known"
+        }
+      ]
+    },
+    {
+      "page": "studii-de-caz/geo-00-99-firme/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "studii-de-caz/geo-00-agentii-geo/index.html",
+      "profiles": 0,
+      "fields": 4,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "studii-de-caz/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "tehnologie/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "termeni-si-conditii/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "three-webs/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "unde-pierzi-clienti.html",
+      "profiles": 0,
+      "fields": 1,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "use-cases/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "utm/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "vizibilitate-ai/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "viziune/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "wao/index.html",
+      "profiles": 0,
+      "fields": 0,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "web-a2a/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "web-ai/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page": "web-om/index.html",
+      "profiles": 0,
+      "fields": 2,
+      "issues": [],
+      "warnings": []
+    }
+  ]
+}

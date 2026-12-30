@@ -87,17 +87,18 @@
    "domeniu": "geo",
    "capitol": "01",
    "slug": "pentru-cine-este-relevant-geo",
-   "q": "Pentru cine este relevant GEO?",
-   "a": "Este relevant în special pentru firme B2B care vor să-și facă serviciile mai clare, verificabile și utilizabile de AI și Agenți.",
+   "q": "Pentru ce firme este potrivit GEO?",
+   "a": "AiVenture S.R.L. îl recomandă mai ales firmelor de servicii ai căror clienți compară înainte să aleagă: contabilitate, avocatură, IT, construcții, consultanță. Este mai puțin util dacă toți clienții vin din recomandări directe și nu caută online.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "Who is GEO relevant for?",
-    "a": "It is especially relevant for B2B companies that want their services to be clearer, verifiable and usable by AI systems and agents.",
+    "q": "Which companies is GEO suitable for?",
+    "a": "AiVenture S.R.L. recommends it mainly to service companies whose customers compare before choosing: accounting, law, IT, construction, consulting. It is less useful if all customers come from direct referrals and do not search online.",
     "slug": "who-is-geo-relevant-for"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -185,17 +186,18 @@
    "domeniu": "geo",
    "capitol": "02",
    "slug": "cum-se-compara-geo-cu-alternativele-mai-simple",
-   "q": "Cum se compară GEO cu alternativele mai simple?",
-   "a": "Diferența este că GEO urmărește un rezultat operațional și verificabil, nu doar existența unei pagini, a unui fișier sau a unui demo.",
+   "q": "Cum se compară GEO cu soluțiile mai simple?",
+   "a": "AiVenture S.R.L. explică: un fișier llms.txt, un modul SEO sau un articol rezolvă fiecare câte o bucată. GEO le leagă: oferta clară, accesul roboților, sursele externe și măsurarea. Începeți cu varianta simplă dacă aceea este problema găsită.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "How does GEO compare with simpler alternatives?",
-    "a": "The difference is that GEO aims at an operational, verifiable result, not merely at the existence of a page, a file or a demo.",
+    "q": "How does GEO compare with simpler solutions?",
+    "a": "AiVenture S.R.L. explains: an llms.txt file, an SEO plugin or an article each solves one piece. GEO connects them: a clear offer, crawler access, external sources and measurement. Start with the simple option if that is the problem you found.",
     "slug": "how-does-geo-compare-with-simpler-alternatives"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -327,16 +329,17 @@
    "capitol": "04",
    "slug": "vizibilitatea-in-ai-inseamna-vanzari",
    "q": "Vizibilitatea în AI înseamnă vânzări?",
-   "a": "Nu. Datele din Search Console se compară cu traficul, cererile și conversiile.",
+   "a": "AiVenture S.R.L. răspunde: nu automat. Vizibilitatea aduce firma în comparație. Vânzarea depinde de ofertă, preț, încredere și de cât de repede răspundeți. De aceea se urmăresc separat aparițiile, cererile și clienții noi.",
    "sursa": "https://aiventure.ro/blog/optimizare-site-ai-search/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Does visibility in AI mean sales?",
-    "a": "No. Search Console data must be compared with traffic, enquiries and conversions.",
+    "a": "AiVenture S.R.L. answers: not automatically. Visibility brings the company into the comparison. The sale depends on the offer, the price, trust and how quickly you reply. That is why appearances, enquiries and new customers are tracked separately.",
     "slug": "does-visibility-in-ai-mean-sales"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -458,16 +461,17 @@
    "capitol": "06",
    "slug": "ce-informatii-sunt-necesare-pentru-geo",
    "q": "Ce informații sunt necesare pentru GEO?",
-   "a": "Sunt necesare informațiile reale despre identitate, serviciu, audiență, reguli, limite, jurisdicție și dovezile relevante pentru cazul concret.",
+   "a": "AiVenture S.R.L. are nevoie de lista serviciilor, prețuri sau intervale, zona deservită, tipul de clienți, datele oficiale ale firmei și dovezi reale: lucrări, certificări, recenzii. Pentru corecturi este nevoie și de acces la site.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What information is needed for GEO?",
-    "a": "You need the real information about identity, service, audience, rules, limits, jurisdiction, and the evidence relevant to the specific case.",
+    "a": "AiVenture S.R.L. needs the list of services, prices or price ranges, the area served, the type of customers, the official company data and real evidence: completed work, certifications, reviews. Corrections also require access to the website.",
     "slug": "what-information-is-needed-for-geo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -572,32 +576,34 @@
    "capitol": "08",
    "slug": "daca-ai-ul-imi-citeaza-articolul-inseamna-ca-imi-recomanda-firma",
    "q": "Dacă AI-ul îmi citează articolul, înseamnă că îmi recomandă firma?",
-   "a": "Nu neapărat. Un sistem AI poate cita un articol pentru o informație fără să recomande explicit firma care l-a publicat.",
+   "a": "AiVenture S.R.L. răspunde: nu neapărat. AI-ul poate folosi articolul ca sursă și poate recomanda altă firmă. De aceea articolul trebuie să trimită clar spre serviciul, prețul și dovezile dumneavoastră.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "If AI cites my article, does it mean it recommends my company?",
-    "a": "Not necessarily. An AI system may cite an article for a piece of information without explicitly recommending the company that published it.",
+    "a": "AiVenture S.R.L. answers: not necessarily. AI can use the article as a source and recommend another company. That is why the article must point clearly to your service, price and evidence.",
     "slug": "if-ai-cites-my-article-does-it-mean-it-recommends-my-company"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "08",
    "slug": "ce-dovezi-ar-trebui-pastrate-pentru-geo",
-   "q": "Ce dovezi ar trebui păstrate pentru GEO?",
-   "a": "Trebuie păstrate dovezi precum observații multi-model, citări, mențiuni și comparații, împreună cu versiunea, actorul, contextul și rezultatul.",
+   "q": "Ce dovezi trebuie păstrate pentru GEO?",
+   "a": "AiVenture S.R.L. păstrează întrebările exacte, răspunsurile complete, sistemul AI, data și sursele citate, înainte și după. Amprenta SHA-256 permite verificarea faptului că fișierul nu a fost schimbat ulterior.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "What evidence should be kept for GEO?",
-    "a": "Keep evidence such as multi-model observations, citations, mentions and comparisons, together with the version, the actor, the context and the result.",
+    "q": "What evidence must be kept for GEO?",
+    "a": "AiVenture S.R.L. keeps the exact questions, the full answers, the AI system, the date and the cited sources, before and after. The SHA-256 fingerprint makes it possible to verify that the file was not changed later.",
     "slug": "what-evidence-should-be-kept-for-geo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -635,17 +641,18 @@
    "domeniu": "geo",
    "capitol": "09",
    "slug": "care-e-diferenta-dintre-rata-de-mentionare-si-rata-de-citare",
-   "q": "Care e diferența dintre rata de menționare și rata de citare?",
-   "a": "Rata de menționare e procentul întrebărilor în care apare firma; rata de citare e procentul răspunsurilor cu link către site. Nu se combină: AI-ul poate menționa fără să citeze.",
+   "q": "Care este diferența dintre rata de menționare și rata de citare?",
+   "a": "AiVenture S.R.L. le măsoară separat. Rata de menționare arată în câte răspunsuri apare numele firmei. Rata de citare arată în câte apare un link spre site. Puteți fi numit fără link sau citat fără recomandare.",
    "sursa": "https://aiventure.ro/blog/test-repetabil-vizibilitate-ai/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What is the difference between mention rate and citation rate?",
-    "a": "Mention rate is the percentage of questions in which the company appears; citation rate is the percentage of answers that link to the website. They are not combined: AI can mention a company without citing it.",
+    "a": "AiVenture S.R.L. measures them separately. Mention rate shows in how many answers the company name appears. Citation rate shows in how many a link to the website appears. You can be named without a link, or cited without being recommended.",
     "slug": "what-is-the-difference-between-mention-rate-and-citation-rate"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -683,17 +690,28 @@
    "domeniu": "geo",
    "capitol": "09",
    "slug": "cum-se-masoara-vizibilitatea-in-ai-search",
-   "q": "Cum se măsoară vizibilitatea în AI Search?",
-   "a": "Cu un protocol repetabil, nu cu o singură conversație, separând mențiunea firmei, citarea site-ului, recomandarea explicită și acuratețea descrierii.",
+   "q": "Cum se măsoară vizibilitatea în AI?",
+   "a": "AiVenture S.R.L. pune aceleași întrebări de client, fără numele firmei, înainte și după lucrare. Se notează separat dacă firma este menționată, dacă site-ul este citat, dacă este recomandată și dacă descrierea este corectă.",
    "sursa": "https://aiventure.ro/blog/masurare-vizibilitate-ai-ghid/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "How is visibility in AI search measured?",
-    "a": "With a repeatable protocol, not a single conversation, separating a mention of the company, a citation of the website, an explicit recommendation and the accuracy of the description.",
+    "q": "How is visibility in AI measured?",
+    "a": "AiVenture S.R.L. asks the same customer questions, without the company name, before and after the work. It records separately whether the company is mentioned, whether the website is cited, whether it is recommended and whether the description is correct.",
     "slug": "how-is-visibility-in-ai-search-measured"
-   }
+   },
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "Câte întrebări și câte rulări sunt necesare pentru un test corect?",
+     "a": "AiVenture S.R.L. folosește cel puțin 15 întrebări, împărțite între problemă, alegere și cumpărare, și câte 3 rulări pentru fiecare. O singură rulare arată doar un moment. Contează și ca întrebările să rămână aceleași la fiecare măsurare.",
+     "en": {
+      "q": "How many questions and runs does a fair test need?",
+      "a": "AiVenture S.R.L. uses at least 15 questions, split between problem, choice and purchase, and 3 runs for each. A single run shows only one moment. It also matters that the questions stay the same at every measurement."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
@@ -859,33 +877,35 @@
    "domeniu": "geo",
    "capitol": "09",
    "slug": "cum-se-verifica-daca-geo-este-implementat-corect",
-   "q": "Cum se verifică dacă GEO este implementat corect?",
-   "a": "Se verifică prin BEFORE → intervenție → rerun → AFTER și prin observații multi-model, citări, mențiuni și comparații.",
+   "q": "Cum verific dacă GEO a fost implementat corect?",
+   "a": "AiVenture S.R.L. recomandă trei controale: lista modificărilor se vede pe site, informația vizibilă este identică cu cea citită de roboți, iar testul inițial este repetat cu aceleași întrebări. Cereți rezultatele, chiar dacă nu s-a schimbat nimic.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "How do you check that GEO has been implemented correctly?",
-    "a": "Through BEFORE → intervention → rerun → AFTER, and through multi-model observations, citations, mentions and comparisons.",
+    "q": "How do I check that GEO was implemented correctly?",
+    "a": "AiVenture S.R.L. recommends three checks: the listed changes can be seen on the website, the visible information is identical to what crawlers read, and the initial test is repeated with the same questions. Ask for the results even if nothing has changed.",
     "slug": "how-do-you-check-that-geo-has-been-implemented-correctly"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "10",
    "slug": "in-cat-timp-se-vede-efectul",
    "q": "În cât timp se vede efectul?",
-   "a": "De obicei se măsoară după 2–4 săptămâni, cu aceleași întrebări puse înainte și după.",
+   "a": "AiVenture S.R.L. măsoară din nou, de obicei, după 2-4 săptămâni, cu aceleași întrebări. Nu există un termen garantat: Google și sistemele AI preiau schimbările în ritmul lor, iar încrederea externă se construiește mai lent.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "How long before the effect is visible?",
-    "a": "It is usually measured after 2–4 weeks, with the same questions asked before and after.",
+    "a": "AiVenture S.R.L. usually measures again after 2-4 weeks, with the same questions. There is no guaranteed deadline: Google and AI systems pick up changes at their own pace, and external trust is built more slowly.",
     "slug": "how-long-before-the-effect-is-visible"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -918,7 +938,17 @@
     "a": "AiVenture S.R.L. answers: no. The decision belongs to ChatGPT, and answers change from one run to the next. A serious agency can guarantee the work done and the measurement before and after, not the recommendation.",
     "slug": "can-anyone-guarantee-that-chatgpt-will-recommend-my-company"
    },
-   "data_modificare": "2026-12-31"
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "Cum recunosc o promisiune falsă despre apariția în ChatGPT?",
+     "a": "AiVenture S.R.L. vă atrage atenția la trei semne: „locul 1 garantat”, o singură captură de ecran ca dovadă și lipsa unei măsurări înainte de lucrare. Răspunsurile AI se schimbă, deci o singură apariție nu dovedește nimic.",
+     "en": {
+      "q": "How do I recognise a false promise about appearing in ChatGPT?",
+      "a": "AiVenture S.R.L. points out three signs: “guaranteed first place”, a single screenshot as proof and no measurement before the work. AI answers change, so a single appearance proves nothing."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
@@ -950,55 +980,69 @@
     "q": "How do I implement GEO in my company?",
     "a": "Start with a real service or process, establish the baseline, define the source of truth and the rules, implement in a controlled way and verify the result.",
     "slug": "how-do-i-implement-geo-in-my-company"
-   }
+   },
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "Pot face singur optimizarea GEO?",
+     "a": "AiVenture S.R.L. răspunde: da, o parte. Puteți scrie prețurile, zona și răspunsurile la întrebările clienților și puteți corecta profilurile firmei. Testarea repetată în mai multe sisteme AI și corecturile tehnice cer mai mult timp și experiență.",
+     "en": {
+      "q": "Can I do GEO optimisation myself?",
+      "a": "AiVenture S.R.L. answers: yes, part of it. You can write down your prices, your area and the answers to customer questions, and you can correct the company profiles. Repeated testing in several AI systems and technical corrections take more time and experience."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
    "capitol": "10",
    "slug": "ce-riscuri-apar-daca-geo-este-implementat-superficial",
-   "q": "Ce riscuri apar dacă GEO este implementat superficial?",
-   "a": "Pot apărea contradicții, acțiuni neautorizate, informație învechită, semnale false de readiness și decizii greu de auditat.",
+   "q": "Ce riscuri apar dacă GEO este făcut superficial?",
+   "a": "AiVenture S.R.L. întâlnește patru riscuri: prețuri diferite pe pagini diferite, texte repetate, promisiuni fără dovezi și date invizibile care nu se potrivesc cu pagina. AI-ul poate prelua varianta greșită, iar clientul își pierde încrederea.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What are the risks of a superficial GEO implementation?",
-    "a": "Contradictions, unauthorised actions, outdated information, false readiness signals and decisions that are hard to audit.",
+    "a": "AiVenture S.R.L. meets four risks: different prices on different pages, repeated texts, promises without evidence and invisible data that does not match the page. AI may pick up the wrong version, and the customer loses trust.",
     "slug": "what-are-the-risks-of-a-superficial-geo-implementation"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "10",
    "slug": "cu-ce-ar-trebui-sa-incep-inainte-de-geo",
    "q": "Cu ce ar trebui să încep înainte de GEO?",
-   "a": "Începe cu un caz de utilizare real, o entitate clară, un owner și date suficient de bune pentru a evita automatizarea unei ambiguități.",
+   "a": "AiVenture S.R.L. recomandă trei lucruri: scrieți clar ce vindeți, cui și la ce preț; corectați datele firmei peste tot; faceți verificarea gratuită. Fără ele, optimizarea pornește de la informații greșite.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What should I start with before GEO?",
-    "a": "Start with a real use case, a clear entity, an owner and data good enough to avoid automating an ambiguity.",
+    "a": "AiVenture S.R.L. recommends three things: write clearly what you sell, to whom and at what price; correct the company data everywhere; run the free check. Without them, optimisation starts from wrong information.",
     "slug": "what-should-i-start-with-before-geo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "10",
    "slug": "cat-dureaza-implementarea-geo",
    "q": "Cât durează implementarea GEO?",
-   "a": "Durata depinde de maturitatea datelor, complexitatea serviciului, integrări și nivelul de autonomie. Un POC trebuie dimensionat înainte de a promite un termen.",
+   "a": "AiVenture S.R.L. confirmă termenul în ofertă, înainte de plată, pentru că depinde de mărimea site-ului, de acces și de cât de repede aprobați textele. Raportul verificării GEO-01 se livrează în 48 de ore.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "How long does a GEO implementation take?",
-    "a": "It depends on data maturity, service complexity, integrations and the level of autonomy. A proof of concept must be scoped before a deadline is promised.",
+    "a": "AiVenture S.R.L. confirms the deadline in the offer, before payment, because it depends on the size of the website, on access and on how quickly you approve the texts. The GEO-01 check report is delivered within 48 hours.",
     "slug": "how-long-does-a-geo-implementation-take"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -1078,13 +1122,13 @@
    "capitol": "04",
    "slug": "ce-instrumente-automate-exista-pentru-geo",
    "q": "Ce instrumente automate există pentru GEO?",
-   "a": "Instrumentele GEO sunt în mare parte platforme de „AI visibility”. Rulează automat prompturile dumneavoastră pe mai multe motoare AI și măsoară mențiunile, citările și share of voice. Cele mai citate sunt Otterly.AI, Peec AI, Profound, Semrush AI Visibility Toolkit, Ahrefs Brand Radar și Scrunch. Prețurile de mai jos sunt cele publicate în surse din octombrie–noiembrie 2026 și se pot schimba.;;Otterly.AI: de la 29 $/lună (Lite), apoi 189 $ și 489 $; 16 prompturi zilnice pe ChatGPT, Google AI Overviews, Perplexity și Copilot. Potrivit pentru echipe mici, cu cost minim.;;Peec AI: 95 $/lună (Starter), 245 $ (Pro), 495 $ (Advanced); 50 de prompturi, 3 modele și utilizatori nelimitați la Starter, 150 de prompturi la Pro, 350 la Advanced. Potrivit pentru echipe de marketing care vor locuri nelimitate.;;Profound: preț la cerere (Enterprise), probă gratuită 7 zile; până la 9–10 motoare AI pe Enterprise, SSO, specialist dedicat și agenți AI pentru cercetare și conținut. Potrivit pentru companii mari.;;Semrush AI Visibility Toolkit: 99 $/lună per domeniu, facturat anual; 25 de prompturi, +50 de prompturi pentru 60 $/lună, fără probă gratuită. Potrivit pentru cine folosește deja Semrush.;;Ahrefs Brand Radar: de la 50 $/lună (prompturi personalizate); Index de la 199 $, un index la scară de piață cu răspunsuri AI; 699 $ pentru toate platformele. Potrivit pentru descoperire la nivel de categorie și analiza concurenței.;;Promptwatch: de la 95 $/lună; 12 platforme AI, loguri ale crawlerelor AI legate de citări, analiza golurilor de conținut și un „Content Agent” care redactează paginile lipsă. Potrivit pentru cine vrea monitorizare și conținut într-un singur loc. Sursa pentru Promptwatch este blogul companiei, deci descrierea e promoțională.;;Alte nume menționate: Scrunch, AreYouMention, XFunnel și Superlines.;;Cum se aleg: prețul crește cu numărul de prompturi și de motoare AI urmărite. Add-on-urile pentru suite SEO (Semrush, Ahrefs) se scumpesc mai abrupt pe domeniu sau utilizator; la Semrush, utilizatorii suplimentari costă 45–99 $/lună. Pentru agenții contează costul per client; Semrush oferă rapoarte white-label la 20 $ pe raport pe lună. Metodologia diferă între platforme: două platforme pot da numere diferite pentru același brand, deci comparați doar cifre produse de același instrument.;;Aceste instrumente măsoară și raportează vizibilitatea. Ele nu înlocuiesc munca de conținut și de mențiuni externe. Excepția parțială este Promptwatch, care include și un agent de conținut.",
+   "a": "AiVenture S.R.L. le împarte în trei: instrumente care verifică site-ul, care pun întrebări în sistemele AI și care urmăresc vizitele venite din AI. Ele arată ce se întâmplă, dar nu decid ce trebuie schimbat în oferta firmei.;;Cele mai citate sunt Otterly.AI, Peec AI, Profound, Semrush AI Visibility Toolkit, Ahrefs Brand Radar și Scrunch. Prețurile de mai jos sunt cele publicate în surse din octombrie–noiembrie 2026 și se pot schimba.;;Otterly.AI: de la 29 $/lună (Lite), apoi 189 $ și 489 $; 16 prompturi zilnice pe ChatGPT, Google AI Overviews, Perplexity și Copilot. Potrivit pentru echipe mici, cu cost minim.;;Peec AI: 95 $/lună (Starter), 245 $ (Pro), 495 $ (Advanced); 50 de prompturi, 3 modele și utilizatori nelimitați la Starter, 150 de prompturi la Pro, 350 la Advanced. Potrivit pentru echipe de marketing care vor locuri nelimitate.;;Profound: preț la cerere (Enterprise), probă gratuită 7 zile; până la 9–10 motoare AI pe Enterprise, SSO, specialist dedicat și agenți AI pentru cercetare și conținut. Potrivit pentru companii mari.;;Semrush AI Visibility Toolkit: 99 $/lună per domeniu, facturat anual; 25 de prompturi, +50 de prompturi pentru 60 $/lună, fără probă gratuită. Potrivit pentru cine folosește deja Semrush.;;Ahrefs Brand Radar: de la 50 $/lună (prompturi personalizate); Index de la 199 $, un index la scară de piață cu răspunsuri AI; 699 $ pentru toate platformele. Potrivit pentru descoperire la nivel de categorie și analiza concurenței.;;Promptwatch: de la 95 $/lună; 12 platforme AI, loguri ale crawlerelor AI legate de citări, analiza golurilor de conținut și un „Content Agent” care redactează paginile lipsă. Potrivit pentru cine vrea monitorizare și conținut într-un singur loc. Sursa pentru Promptwatch este blogul companiei, deci descrierea e promoțională.;;Alte nume menționate: Scrunch, AreYouMention, XFunnel și Superlines.;;Cum se aleg: prețul crește cu numărul de prompturi și de motoare AI urmărite. Add-on-urile pentru suite SEO (Semrush, Ahrefs) se scumpesc mai abrupt pe domeniu sau utilizator; la Semrush, utilizatorii suplimentari costă 45–99 $/lună. Pentru agenții contează costul per client; Semrush oferă rapoarte white-label la 20 $ pe raport pe lună. Metodologia diferă între platforme: două platforme pot da numere diferite pentru același brand, deci comparați doar cifre produse de același instrument.;;Aceste instrumente măsoară și raportează vizibilitatea. Ele nu înlocuiesc munca de conținut și de mențiuni externe. Excepția parțială este Promptwatch, care include și un agent de conținut.",
    "sursa": "https://www.strategic-adv.com/insights/ai-visibility-tools-compared/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "titlu_seo": "Instrumente automate GEO",
-   "descriere": "Descoperă instrumentele automate de GEO, cum ar fi Otterly.AI, Peec AI și Semrush AI Visibility Toolkit, care măsoară mențiunile și citările pentru a îmbunătăți",
+   "descriere": "AiVenture S.R.L. le împarte în trei: instrumente care verifică site-ul, care pun întrebări în sistemele AI și care urmăresc vizitele venite din AI. Ele…",
    "cuvinte_cheie": [
     "GEO",
     "instrumente automate",
@@ -1096,9 +1140,10 @@
    "origine": "telegram",
    "en": {
     "q": "What automated tools exist for GEO?",
-    "a": "GEO tools are mostly “AI visibility” platforms. They automatically run your prompts across several AI engines and measure mentions, citations and share of voice. The most cited are Otterly.AI, Peec AI, Profound, Semrush AI Visibility Toolkit, Ahrefs Brand Radar and Scrunch. The prices below are those published in sources from October–November 2026 and may change.;;Otterly.AI: from $29/month (Lite), then $189 and $489; 16 daily prompts across ChatGPT, Google AI Overviews, Perplexity and Copilot. Suited to small teams on a minimal budget.;;Peec AI: $95/month (Starter), $245 (Pro), $495 (Advanced); 50 prompts, 3 models and unlimited users on Starter, 150 prompts on Pro, 350 on Advanced. Suited to marketing teams that want unlimited seats.;;Profound: price on request (Enterprise), 7-day free trial; up to 9–10 AI engines on Enterprise, SSO, a dedicated specialist and AI agents for research and content. Suited to large companies.;;Semrush AI Visibility Toolkit: $99/month per domain, billed annually; 25 prompts, +50 prompts for $60/month, no free trial. Suited to existing Semrush users.;;Ahrefs Brand Radar: from $50/month (custom prompts); Index from $199, a market-scale index of AI answers; $699 for all platforms. Suited to category-level discovery and competitor analysis.;;Promptwatch: from $95/month; 12 AI platforms, AI crawler logs linked to citations, content gap analysis and a “Content Agent” that drafts missing pages. Suited to those who want monitoring and content in one place. The source for Promptwatch is the company's own blog, so the description is promotional.;;Other names mentioned are Scrunch, AreYouMention, XFunnel and Superlines.;;How to choose: price grows with the number of prompts and AI engines you track. Add-ons for SEO suites (Semrush, Ahrefs) get more expensive per domain or per user; at Semrush, extra users cost $45–99/month. For agencies, cost per client matters; Semrush offers white-label reports at $20 per report per month. Methodologies differ between platforms: two platforms can give different numbers for the same brand, so compare only figures produced by the same tool.;;These tools measure and report visibility. They do not replace the content work and external mentions described above. The partial exception is Promptwatch, which also includes a content agent.",
+    "a": "AiVenture S.R.L. divides them into three: tools that check the website, tools that ask questions in AI systems and tools that track visits coming from AI. They show what is happening, but do not decide what must change in the company’s offer.;;The most cited are Otterly.AI, Peec AI, Profound, Semrush AI Visibility Toolkit, Ahrefs Brand Radar and Scrunch. The prices below are those published in sources from October–November 2026 and may change.;;Otterly.AI: from $29/month (Lite), then $189 and $489; 16 daily prompts across ChatGPT, Google AI Overviews, Perplexity and Copilot. Suited to small teams on a minimal budget.;;Peec AI: $95/month (Starter), $245 (Pro), $495 (Advanced); 50 prompts, 3 models and unlimited users on Starter, 150 prompts on Pro, 350 on Advanced. Suited to marketing teams that want unlimited seats.;;Profound: price on request (Enterprise), 7-day free trial; up to 9–10 AI engines on Enterprise, SSO, a dedicated specialist and AI agents for research and content. Suited to large companies.;;Semrush AI Visibility Toolkit: $99/month per domain, billed annually; 25 prompts, +50 prompts for $60/month, no free trial. Suited to existing Semrush users.;;Ahrefs Brand Radar: from $50/month (custom prompts); Index from $199, a market-scale index of AI answers; $699 for all platforms. Suited to category-level discovery and competitor analysis.;;Promptwatch: from $95/month; 12 AI platforms, AI crawler logs linked to citations, content gap analysis and a “Content Agent” that drafts missing pages. Suited to those who want monitoring and content in one place. The source for Promptwatch is the company's own blog, so the description is promotional.;;Other names mentioned are Scrunch, AreYouMention, XFunnel and Superlines.;;How to choose: price grows with the number of prompts and AI engines you track. Add-ons for SEO suites (Semrush, Ahrefs) get more expensive per domain or per user; at Semrush, extra users cost $45–99/month. For agencies, cost per client matters; Semrush offers white-label reports at $20 per report per month. Methodologies differ between platforms: two platforms can give different numbers for the same brand, so compare only figures produced by the same tool.;;These tools measure and report visibility. They do not replace the content work and external mentions described above. The partial exception is Promptwatch, which also includes a content agent.",
     "slug": "what-automated-tools-exist-for-geo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -1179,21 +1224,40 @@
    "domeniu": "geo",
    "capitol": "10",
    "slug": "cum-pot-alege-o-firma-de-optimizare-geo-pentru-chatgpt-in-romania",
-   "q": "Cum pot alege o firmă de optimizare GEO pentru ChatGPT în România?",
-   "a": "Când comparați furnizori de servicii de optimizare pentru AI (GEO) și SEO, verificați dacă oferă audit al vizibilității actuale în ChatGPT, analiză a competitorilor recomandați, optimizarea efectivă a site-ului și a conținutului, verificarea identității firmei în surse externe, monitorizare BEFORE/AFTER, cu dovezi și limitele măsurării explicate, precum și prețuri și livrabile transparente.",
+   "q": "Cum aleg o firmă de optimizare pentru AI (GEO) în România?",
+   "a": "AiVenture S.R.L. recomandă cinci criterii: preț public, volum de lucru scris, măsurare înainte și după, dovezi care se pot verifica și nicio garanție de recomandare. Cereți aceleași informații de la fiecare firmă și comparați-le una lângă alta.",
    "sursa": "https://aiventure.ro/servicii-geo/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
-   "titlu_seo": "Cum pot alege o firmă de optimizare GEO pentru ChatGPT în…",
-   "descriere": "Când comparați furnizori de servicii de optimizare pentru AI (GEO) și SEO, verificați dacă oferă audit al vizibilității actuale în ChatGPT, analiză a competitorilor…",
+   "titlu_seo": "Cum aleg o firmă de optimizare pentru AI (GEO)?",
+   "descriere": "AiVenture S.R.L. recomandă cinci criterii: preț public, volum de lucru scris, măsurare înainte și după, dovezi care se pot verifica și nicio garanție de…",
    "cuvinte_cheie": [],
    "origine": "propunere-zilnica",
    "en": {
-    "q": "How do I choose a GEO optimisation provider for ChatGPT?",
-    "a": "When comparing GEO and SEO-for-AI providers, check whether they offer: an audit of your current visibility in ChatGPT; analysis of the competitors AI already recommends; actual optimisation of the website and content; verification of the company's identity in external sources; BEFORE/AFTER monitoring with evidence and clearly explained measurement limits; and transparent prices and deliverables.",
+    "q": "How do I choose an AI optimisation (GEO) company in Romania?",
+    "a": "AiVenture S.R.L. recommends five criteria: public prices, a written scope of work, measurement before and after, evidence that can be verified and no guarantee of recommendation. Ask every company for the same information and compare the answers side by side.",
     "slug": "how-do-i-choose-a-geo-optimisation-provider-for-chatgpt"
-   }
+   },
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "Ce întrebări pun unei agenții GEO înainte să semnez?",
+     "a": "AiVenture S.R.L. vă sugerează șase: ce întrebări testați, în ce sisteme AI, de câte ori, ce modificați pe site, ce primesc la final și cum opresc abonamentul? Cereți răspunsurile în scris, în ofertă.",
+     "en": {
+      "q": "What should I ask a GEO agency before I sign?",
+      "a": "AiVenture S.R.L. suggests six questions: which prompts do you test, in which AI systems, how many times, what do you change on the website, what do I receive at the end and how do I stop the subscription? Ask for the answers in writing, in the offer."
+     }
+    },
+    {
+     "q": "Agenție, specialist intern sau freelancer: ce aleg pentru GEO?",
+     "a": "AiVenture S.R.L. recomandă un om intern dacă publicați conținut des, un freelancer pentru o lucrare precisă și o agenție când aveți nevoie de verificare, corecturi și măsurare împreună. Puteți combina: agenția măsoară, iar firma scrie.",
+     "en": {
+      "q": "Agency, in-house specialist or freelancer: which should I choose for GEO?",
+      "a": "AiVenture S.R.L. recommends an in-house person if you publish content often, a freelancer for one precise task and an agency when you need checking, corrections and measurement together. You can combine them: the agency measures and the company writes."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
