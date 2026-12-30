@@ -877,12 +877,14 @@ function articleBlocks(I, all, slug, pageUrl) {
 <p><strong>${esc(AUTHOR_NAME)}</strong> este fondatorul ${esc((I.firma || {}).denumire_legala || "AiVenture S.R.L.")}, arhitect de sisteme informatice, cu peste 25 de ani de experiență (IBM Global Services, Cap Gemini, Société Générale). ORCID ${lnk("https://orcid.org/0009-0002-5498-1046", "0009-0002-5498-1046")} · ${lnk(((I.profiluri || {}).linkedin_personal) || "https://ro.linkedin.com/in/dan-ionesco-a856082a0", "LinkedIn")} · ${lnk(AUTHOR_PATH, "toate articolele")}.</p>
 <h2 style="font-size:17px;margin-top:16px">Publicat de</h2>
 ${legalList(I)}</section>`;
+  // 2026-12-30: butoanele LinkedIn și WhatsApp pun singure UTM-ul canalului (campanie = articolul, conținut = etapa TOF, limba, buton)
+  const shareUrl = (src) => `${pageUrl}?utm_source=${src}&utm_medium=social&utm_campaign=${encodeURIComponent(slug)}&utm_content=tof-ro-buton`;
   const share = `<section class="aiv-box" aria-label="Distribuiți"><h2>Distribuiți</h2>
 <div class="aiv-row">
 <button class="aiv-btn" type="button" data-copy="${esc(pageUrl)}">📋 Copiază linkul articolului</button>
 <button class="aiv-btn" type="button" data-copy="${esc(authorUrl)}">📋 Copiază linkul autorului</button>
-<a class="aiv-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener">LinkedIn</a>
-<a class="aiv-btn" href="https://wa.me/?text=${encodeURIComponent((title ? title + " — " : "") + pageUrl)}" target="_blank" rel="noopener">WhatsApp</a>
+<a class="aiv-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl("linkedin"))}" target="_blank" rel="noopener">LinkedIn</a>
+<a class="aiv-btn" href="https://wa.me/?text=${encodeURIComponent((title ? title + " — " : "") + shareUrl("whatsapp"))}" target="_blank" rel="noopener">WhatsApp</a>
 </div><div class="aiv-ok" aria-live="polite"></div>
 <p style="font-size:13px;color:#9298a4;margin:4px 0 0">Articol: ${esc(pageUrl)}<br>Autor: ${esc(authorUrl)}</p></section>`;
   const funnel = `<section class="aiv-box" aria-label="Pasul următor"><h2>Pasul următor: vă găsește AI-ul firma?</h2>
