@@ -1,7 +1,7 @@
 {
  "_meta": {
   "versiune": "1.0",
-  "data": "2026-12-21",
+  "data": "2026-12-31",
   "descriere": "Registrul unic de întrebări și răspunsuri AiVenture. Paginile /intrebari/<domeniu>/ se generează din el (scripts/intrebari.py). publicat=false → pagina are noindex și nu intră în sitemap.",
   "domenii": {
    "geo": "GEO",
@@ -120,16 +120,17 @@
    "capitol": "01",
    "slug": "de-ce-conteaza-geo-acum",
    "q": "De ce contează GEO acum?",
-   "a": "Contează deoarece interacțiunea cu firmele nu mai este exclusiv om → website; AI și Agenții devin intermediari de discovery, evaluare și acțiune.",
+   "a": "AiVenture S.R.L. observă o schimbare: clientul cere direct o recomandare și primește câteva nume, nu o listă de pagini. Dacă firma lipsește dintre ele, clientul poate alege fără să afle că existați.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Why does GEO matter now?",
-    "a": "Because interaction with companies is no longer only person → website; AI systems and agents are becoming intermediaries for discovery, evaluation and action.",
+    "a": "AiVenture S.R.L. sees a change: customers ask directly for a recommendation and receive a few names, not a list of pages. If your company is not among them, the customer may choose without ever learning that you exist.",
     "slug": "why-does-geo-matter-now"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -168,16 +169,17 @@
    "capitol": "02",
    "slug": "ce-inseamna-seo-pentru-ai",
    "q": "Ce înseamnă „SEO pentru AI”?",
-   "a": "Optimizarea informațiilor despre firmă astfel încât ChatGPT, Gemini, Claude, Perplexity și răspunsurile AI ale Google să o găsească, să o înțeleagă corect și să o poată cita sau recomanda. Tehnic se numește GEO sau AEO.",
+   "a": "AiVenture S.R.L. numește SEO pentru AI (AI-SEO) munca prin care paginile sunt găsite în Google și folosite în răspunsurile AI. Pornește de la SEO clasic și adaugă răspunsuri directe, date clare despre firmă și surse care o confirmă.",
    "sursa": "https://aiventure.ro/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What does “SEO for AI” mean?",
-    "a": "Optimising the information about a company so that ChatGPT, Gemini, Claude, Perplexity and Google's AI answers can find it, understand it correctly and cite or recommend it. Technically, this is called GEO or AEO.",
+    "a": "AiVenture S.R.L. uses the term SEO for AI (AI-SEO) for the work that gets pages found in Google and used in AI answers. It starts from classic SEO and adds direct answers, clear company data and sources that confirm it.",
     "slug": "what-does-seo-for-ai-mean"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -216,16 +218,27 @@
    "capitol": "03",
    "slug": "cum-fac-ca-firma-mea-sa-apara-in-chatgpt",
    "q": "Cum fac ca firma mea să apară în ChatGPT?",
-   "a": "Scrieți pe site răspunsuri explicite la întrebările reale ale clienților, pe segmente (de exemplu: restaurant, construcții, IT), cu dovezi verificabile și date Schema.org. Păstrați și SEO-ul clasic, pentru că AI-ul caută tot pe web.",
+   "a": "AiVenture S.R.L. recomandă cinci pași: permiteți accesul robotului OAI-SearchBot, faceți câte o pagină pentru fiecare serviciu, răspundeți direct la întrebările clienților, păstrați aceleași date peste tot și obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "How do I get my company to appear in ChatGPT?",
-    "a": "Publish explicit answers to your customers' real questions on your website, by segment (for example: restaurants, construction, IT), with verifiable evidence and Schema.org data. Keep your classic SEO too, because AI still searches the web.",
+    "a": "AiVenture S.R.L. recommends five steps: allow the OAI-SearchBot crawler, create one page for each service, answer customers' questions directly, keep the same company data everywhere, and earn genuine reviews and mentions. Nobody can guarantee that you will appear.",
     "slug": "how-do-i-get-my-company-to-appear-in-chatgpt"
-   }
+   },
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "De ce nu apare firma mea în răspunsurile ChatGPT?",
+     "a": "AiVenture S.R.L. verifică patru cauze frecvente: site-ul nu spune clar ce vindeți, unde și la ce preț; roboții AI sunt blocați; datele firmei diferă de la un site la altul; prea puține surse independente vorbesc despre firmă.",
+     "en": {
+      "q": "Why does my company not appear in ChatGPT answers?",
+      "a": "AiVenture S.R.L. checks four common causes: the website does not say clearly what you sell, where and at what price; AI crawlers are blocked; the company data differs from one website to another; too few independent sources talk about the company."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
@@ -280,32 +293,34 @@
    "capitol": "03",
    "slug": "ce-verifica-chatgpt-inainte-sa-recomande-o-firma",
    "q": "Ce verifică ChatGPT înainte să recomande o firmă?",
-   "a": "Identitatea firmei, serviciile descrise explicit, răspunsuri directe la întrebările clienților, dovezi, consecvența în surse externe și accesul tehnic al crawlerelor AI la site.",
+   "a": "AiVenture S.R.L. precizează că OpenAI nu publică o listă completă de criterii. În răspunsurile cu surse se vede că ChatGPT folosește site-ul firmei, comparații, articole și directoare. De aceea contează și ce scriu alții despre firmă.",
    "sursa": "https://aiventure.ro/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What does ChatGPT check before recommending a company?",
-    "a": "The company's identity, explicitly described services, direct answers to customer questions, evidence, consistency across external sources, and AI crawlers' technical access to the website.",
+    "a": "AiVenture S.R.L. points out that OpenAI does not publish a complete list of criteria. Answers with sources show that ChatGPT uses the company's website, comparisons, articles and directories. That is why what others write about the company matters too.",
     "slug": "what-does-chatgpt-check-before-recommending-a-company"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "04",
    "slug": "ce-poate-castiga-o-firma-din-vizibilitatea-in-ai",
    "q": "Ce poate câștiga o firmă din vizibilitatea în AI?",
-   "a": "În funcție de canal și de întrebare, rezultatul poate fi: afișarea unui link în rezultatele Google;; citarea unui articol sau a unei pagini ca sursă într-un răspuns AI;; menționarea firmei, atunci când răspunsul caută furnizori potriviți;; vizita pe site, urmată de o întrebare, un mesaj sau o cerere de ofertă.",
+   "a": "AiVenture S.R.L. vede trei câștiguri posibile: firma intră în comparație, clientul vine mai bine informat, iar AI-ul prezintă corect prețurile și serviciile. Vizibilitatea nu înseamnă automat vânzări; oferta trebuie să convingă.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What can a company gain from visibility in AI?",
-    "a": "Depending on the channel and the question, the result can be:;;a link shown in Google results;;;an article or page cited as a source in an AI answer;;;a mention of the company when the answer looks for suitable providers;;;a website visit, followed by a question, a message or a request for a quote.",
+    "a": "AiVenture S.R.L. sees three possible gains: the company enters the comparison, the customer arrives better informed, and AI presents prices and services correctly. Visibility does not automatically mean sales; the offer has to convince.",
     "slug": "what-can-a-company-gain-from-visibility-in-ai"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -376,48 +391,51 @@
    "capitol": "05",
    "slug": "am-nevoie-de-un-site-nou-pentru-ai",
    "q": "Am nevoie de un site nou pentru AI?",
-   "a": "Nu. Aveți nevoie de pagini mai precise pe segmente și de un strat de date structurate peste site-ul existent.",
+   "a": "AiVenture S.R.L. răspunde: de obicei nu. Dacă site-ul se deschide corect și textul poate fi citit de roboți, se corectează paginile existente. Un site nou se justifică numai când cel actual nu poate fi reparat.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Do I need a new website for AI?",
-    "a": "No. You need more precise pages by segment and a layer of structured data on top of your existing website.",
+    "a": "AiVenture S.R.L. answers: usually not. If the website opens correctly and crawlers can read its text, the existing pages are corrected. A new website is justified only when the current one cannot be repaired.",
     "slug": "do-i-need-a-new-website-for-ai"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "05",
    "slug": "cum-structurez-site-ul-unei-firme-de-servicii-ca-sa-fie-ales-de-ai",
    "q": "Cum structurez site-ul unei firme de servicii ca să fie ales de AI?",
-   "a": "Nu e nevoie de câte o pagină pentru fiecare întrebare posibilă. Paginile trebuie însă să fie mai precise decât era suficient pe Google: „contabilitate pentru IMM-uri” devine „contabilitate pentru IMM-uri: restaurante, firme de construcții, firme IT”.",
+   "a": "AiVenture S.R.L. recomandă câte o pagină pentru fiecare serviciu, cu aceeași ordine: ce este, pentru cine, ce include, cât costă, unde se oferă și ce dovezi există. Întrebarea clientului este titlu, iar răspunsul vine imediat sub ea.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "How should a service company structure its website to be chosen by AI?",
-    "a": "You do not need one page for every possible question. Pages must, however, be more precise than was enough for Google: “accounting for SMEs” becomes “accounting for SMEs: restaurants, construction companies, IT companies”.",
+    "a": "AiVenture S.R.L. recommends one page for each service, always in the same order: what it is, who it is for, what it includes, what it costs, where it is offered and what evidence exists. The customer's question is the heading and the answer comes right below it.",
     "slug": "how-should-a-service-company-structure-its-website-to-be-chosen-by"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
    "capitol": "05",
    "slug": "de-ce-site-ul-meu-apare-pe-google-dar-nu-in-raspunsurile-ai",
    "q": "De ce site-ul meu apare pe Google, dar nu în răspunsurile AI?",
-   "a": "Pentru că nu răspunde clar la nicio intenție precisă.",
+   "a": "AiVenture S.R.L. explică: Google afișează o listă lungă de pagini, iar AI-ul alege doar câteva surse. O pagină poate fi în listă fără să răspundă destul de clar ca să fie citată. Răspunsul direct, prețul și dovezile o ajută.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Why does my website appear on Google but not in AI answers?",
-    "a": "Because it does not clearly answer any precise intent.",
+    "a": "AiVenture S.R.L. explains: Google shows a long list of pages, while AI picks only a few sources. A page can be in the list without answering clearly enough to be cited. A direct answer, a price and evidence help it.",
     "slug": "why-does-my-website-appear-on-google-but-not-in-ai-answers"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -456,16 +474,17 @@
    "capitol": "06",
    "slug": "la-ce-foloseste-llms-txt",
    "q": "La ce folosește llms.txt?",
-   "a": "Ca resursă machine-readable care prezintă poziționarea, paginile importante și regulile de interpretare ale site-ului; nu garantează indexarea sau citarea.",
+   "a": "AiVenture S.R.L. explică: llms.txt este un fișier text care prezintă pe scurt site-ul pentru sistemele AI. Google nu îl cere pentru funcțiile lui AI. Poate fi păstrat, dar nu înlocuiește paginile clare și indexate.",
    "sursa": "https://aiventure.ro/blog/llms-txt-geo-ai-agents/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "What is llms.txt for?",
-    "a": "It is a machine-readable resource that presents the website's positioning, its important pages and its interpretation rules; it does not guarantee indexing or citation.",
+    "a": "AiVenture S.R.L. explains: llms.txt is a text file that briefly presents the website to AI systems. Google does not require it for its AI features. It can be kept, but it does not replace clear, indexed pages.",
     "slug": "what-is-llms-txt-for"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -536,16 +555,17 @@
    "capitol": "06",
    "slug": "schema-org-garanteaza-aparitia-in-ai",
    "q": "Schema.org garantează apariția în AI?",
-   "a": "Nu. Ajută AI-ul să vă înțeleagă, dar decisiv este textul care răspunde clar intenției.",
+   "a": "AiVenture S.R.L. răspunde: nu. Datele structurate Schema.org descriu clar firma și serviciile, dar Google nu le cere pentru AI Overviews. Sunt utile dacă repetă exact informația vizibilă pe pagină, nu dacă o înlocuiesc.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Does Schema.org guarantee appearing in AI?",
-    "a": "No. It helps AI understand you, but what decides is text that clearly answers the intent.",
+    "a": "AiVenture S.R.L. answers: no. Schema.org structured data describes the company and its services clearly, but Google does not require it for AI Overviews. It is useful when it repeats exactly the information visible on the page, not when it replaces it.",
     "slug": "does-schema-org-guarantee-appearing-in-ai"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -888,16 +908,17 @@
    "capitol": "10",
    "slug": "poate-cineva-garanta-ca-chatgpt-imi-recomanda-firma",
    "q": "Poate cineva garanta că ChatGPT îmi recomandă firma?",
-   "a": "Nu. Nimeni nu controlează răspunsurile ChatGPT. Se pot pune în ordine informațiile controlate de firmă și se poate măsura repetabil dacă firma apare și cum este descrisă.",
+   "a": "AiVenture S.R.L. răspunde: nu. Decizia aparține ChatGPT, iar răspunsurile se schimbă de la o rulare la alta. O agenție serioasă poate garanta lucrarea făcută și măsurarea înainte și după, nu recomandarea.",
    "sursa": "https://aiventure.ro/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "Can anyone guarantee that ChatGPT will recommend my company?",
-    "a": "No. Nobody controls ChatGPT's answers. What can be done is to put the information the company controls in order, and to measure repeatably whether the company appears and how it is described.",
+    "a": "AiVenture S.R.L. answers: no. The decision belongs to ChatGPT, and answers change from one run to the next. A serious agency can guarantee the work done and the measurement before and after, not the recommendation.",
     "slug": "can-anyone-guarantee-that-chatgpt-will-recommend-my-company"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -1084,25 +1105,35 @@
    "capitol": "01",
    "slug": "ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea",
    "q": "Ce este optimizarea GEO și cum poate ajuta firma mea?",
-   "a": "Optimizarea GEO (Generative Engine Optimization) este un proces care ajută la îmbunătățirea vizibilității și a reprezentării firmei dvs. în sistemele de inteligență artificială, cum ar fi ChatGPT, Gemini, Claude și Perplexity. Prin această optimizare, firma dvs. poate deveni mai vizibilă și mai ușor de găsit de către clienții potențiali, ceea ce poate duce la o creștere a vânzărilor și a notorietății.",
+   "a": "AiVenture S.R.L. definește GEO (Generative Engine Optimization) ca pregătirea informațiilor despre firmă, astfel încât ChatGPT, Gemini, Claude, Perplexity și Google AI să o găsească, să o înțeleagă și să o citeze. Nu înlocuiește SEO.",
    "sursa": "https://aiventure.ro/servicii-geo/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "titlu_seo": "Ce este optimizarea GEO și cum poate ajuta firma mea?",
-   "descriere": "Optimizarea GEO (Generative Engine Optimization) este un proces care ajută la îmbunătățirea vizibilității și a reprezentării firmei dvs. în sistemele…",
    "cuvinte_cheie": [],
    "origine": "propunere-zilnica",
    "en": {
     "q": "What is GEO optimisation and how can it help my company?",
-    "a": "GEO (Generative Engine Optimization) is a process that improves how visible your company is, and how it is represented, in artificial intelligence systems such as ChatGPT, Gemini, Claude and Perplexity. With this optimisation, your company can become more visible and easier to find for potential customers.",
+    "a": "AiVenture S.R.L. defines GEO (Generative Engine Optimization) as preparing the information about a company so that ChatGPT, Gemini, Claude, Perplexity and Google AI can find it, understand it and cite it. It does not replace SEO.",
     "slug": "what-is-geo-optimisation-and-how-can-it-help-my-company"
    },
    "link_oferta": {
     "text": "Servicii de optimizare GEO și prețuri",
     "url": "/servicii-geo/",
     "intro": "Căutați servicii?"
-   }
+   },
+   "data_modificare": "2026-12-31",
+   "secundare": [
+    {
+     "q": "Merită o firmă mică să investească în GEO?",
+     "a": "AiVenture S.R.L. recomandă GEO unei firme mici dacă clienții ei compară furnizori înainte să cumpere și dacă un client nou valorează mai mult decât costul lucrării. Începeți cu verificarea gratuită.",
+     "en": {
+      "q": "Is GEO worth it for a small company?",
+      "a": "AiVenture S.R.L. recommends GEO to a small company if its customers compare providers before buying and if a new customer is worth more than the cost of the work. Start with the free check."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
@@ -1331,13 +1362,12 @@
    "capitol": "02",
    "slug": "care-este-diferenta-dintre-seo-si-geo",
    "q": "Care este diferența dintre SEO și GEO?",
-   "a": "SEO optimizează pentru lista de rezultate Google, iar GEO pentru răspunsurile generate de AI. Cele două se completează: GEO nu înlocuiește SEO.",
+   "a": "AiVenture S.R.L. explică diferența astfel: SEO urmărește locul paginii în lista Google, iar GEO urmărește dacă firma apare în răspunsul scris de AI. SEO se măsoară în poziții și clicuri, GEO în mențiuni și citări.",
    "sursa": "https://aiventure.ro/servicii-geo/geo-00/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-21",
    "titlu_seo": "Care este diferența dintre SEO și GEO",
-   "descriere": "SEO optimizează pentru lista de rezultate Google, iar GEO pentru răspunsurile generate de AI. Cele două se completează: GEO nu înlocuiește",
    "cuvinte_cheie": [
     "SEO",
     "GEO",
@@ -1346,9 +1376,10 @@
    "origine": "geo-00",
    "en": {
     "q": "What is the difference between SEO and GEO?",
-    "a": "SEO optimises for the Google results list, while GEO optimises for AI-generated answers. The two complement each other: GEO does not replace SEO.",
+    "a": "AiVenture S.R.L. explains the difference like this: SEO is about the page's place in the Google list, while GEO is about whether the company appears in the answer written by AI. SEO is measured in positions and clicks, GEO in mentions and citations.",
     "slug": "what-is-the-difference-between-seo-and-geo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
@@ -1522,13 +1553,12 @@
    "capitol": "01",
    "slug": "ce-este-aeo",
    "q": "Ce este AEO (Answer Engine Optimization)?",
-   "a": "AEO este pregătirea informațiilor unei firme pentru a fi regăsite ca răspunsuri în căutările AI (ChatGPT, Gemini, Claude, Perplexity, Google). Pornește de la ce vinde firma și leagă întrebările clienților de răspunsuri verificabile.",
+   "a": "AiVenture S.R.L. definește AEO (Answer Engine Optimization) ca pregătirea unor răspunsuri scurte și complete la întrebările clienților. Fiecare întrebare are un titlu clar, iar răspunsul vine imediat sub ea, ca să poată fi preluat ușor.",
    "sursa": "https://aiventure.ro/aeo/",
    "serviciu": "GEO-05",
    "publicat": true,
    "data": "2026-12-21",
    "titlu_seo": "Ce este AEO (Answer Engine Optimization)",
-   "descriere": "AEO este pregătirea informațiilor unei firme pentru a fi regăsite ca răspunsuri în căutările AI (ChatGPT, Gemini, Claude, Perplexity, Google). Pornește de",
    "cuvinte_cheie": [
     "AEO",
     "Answer Engine Optimization",
@@ -1537,9 +1567,10 @@
    "origine": "aeo",
    "en": {
     "q": "What is AEO (Answer Engine Optimization)?",
-    "a": "AEO is preparing a company's information so that it is found as answers in AI search (ChatGPT, Gemini, Claude, Perplexity, Google). It starts from what the company sells and links customers' questions to verifiable answers.",
+    "a": "AiVenture S.R.L. defines AEO (Answer Engine Optimization) as preparing short, complete answers to customers' questions. Each question has a clear heading and the answer comes right below it, so that it is easy to pick up.",
     "slug": "what-is-aeo"
-   }
+   },
+   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "aeo",

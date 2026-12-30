@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v1.3 · 2026-12-13). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
+"""Generator ghid întrebări AiVenture (v1.4 · 2026-12-31). v1.4: întrebări secundare pe aceeași pagină (câmpul „secundare”: H2 + răspuns + FAQPage) și data reală a modificării (câmpul „data_modificare”). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
   /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
@@ -32,6 +32,23 @@ def valid_web_date(value):
     except ValueError:
         return {}
     return {"datePublished": value, "dateModified": value}
+
+def date_pagina(q):
+    """datePublished = data; dateModified = data_modificare, dacă există."""
+    d = valid_web_date(q.get('data'))
+    m = valid_web_date(q.get('data_modificare'))
+    return {**d, "dateModified": m["dateModified"]} if d and m else d
+
+def secundare(q, lang='ro'):
+    """Întrebările secundare ale paginii, ca perechi (întrebare, răspuns), în limba cerută."""
+    src = [x if lang == 'ro' else x.get('en') for x in q.get('secundare', [])]
+    return [(x['q'], x['a']) for x in src if x]
+
+def sec_html(q, lang='ro'):
+    return ''.join(f'<h2 style="font-size:clamp(23px,2.6vw,30px);line-height:1.2;margin:30px 0 12px">{e(sq)}</h2>{para(sa)}' for sq, sa in secundare(q, lang))
+
+def sec_ld(q, lang='ro'):
+    return [{"@type": "Question", "name": sq, "acceptedAnswer": {"@type": "Answer", "text": plain(sa)}} for sq, sa in secundare(q, lang)]
 
 
 CSS = """<style>
@@ -179,9 +196,9 @@ def build(dom):
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": q['q'], "inLanguage": "ro-RO",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             **valid_web_date(q.get('data')), "isAccessibleForFree": True},
+             **date_pagina(q), "isAccessibleForFree": True},
             {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": q['q'],
-             "acceptedAnswer": {"@type": "Answer", "text": plain(q['a'])}}]},
+             "acceptedAnswer": {"@type": "Answer", "text": plain(q['a'])}}] + sec_ld(q)},
             bc_ld(crumb)]}
         prev = qs[i - 1] if i > 0 else None
         nxt = qs[i + 1] if i < len(qs) - 1 else None
@@ -197,7 +214,7 @@ def build(dom):
         oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
         body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}</div>' + srcline + nav + \
+            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{sec_html(q)}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
@@ -298,10 +315,10 @@ def build_en(dom):
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": E['q'], "inLanguage": "en",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             **valid_web_date(q.get('data')), "isAccessibleForFree": True,
+             **date_pagina(q), "isAccessibleForFree": True,
              "translationOfWork": {"@id": ro_url + '#webpage'}},
             {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": E['q'],
-             "acceptedAnswer": {"@type": "Answer", "text": pa}}]},
+             "acceptedAnswer": {"@type": "Answer", "text": pa}}] + sec_ld(q, 'en')},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(crumb)]}]}
         prev = qs[i - 1] if i > 0 else None
         nxt = qs[i + 1] if i < len(qs) - 1 else None
@@ -315,7 +332,7 @@ def build_en(dom):
             srcline = f'<p class="qa-src">Source: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
         body = EN_HEADER + crumbs(crumb) + '<div class="qa">' + side_en(q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · question {i + 1} of {len(qs)}</div>' + \
-            f'<h1>{e(E["q"])}</h1>' + nav + f'<div class="qa-ans">{para(E["a"])}</div>' + srcline + \
+            f'<h1>{e(E["q"])}</h1>' + nav + f'<div class="qa-ans">{para(E["a"])}{sec_html(q, "en")}</div>' + srcline + \
             f'<p class="qa-src">Also in Romanian: <a href="{ro_url}" hreflang="ro" lang="ro">{e(q["q"])}</a></p>' + nav + \
             '<div class="qa-cta"><div>Would you like to know whether AI recommends your company?</div>' + \
             f'<a class="btn btn-primary" href="/en/geo-services/?service={s["id"][-2:]}&amp;utm_source=questions&amp;utm_medium=guide&amp;utm_campaign={dom}-en#request">Professional GEO check · {eur(s.get("pret_lei") or 49)}*</a></div>' + \
