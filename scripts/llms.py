@@ -86,7 +86,7 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 
 - [SEO pentru AI: firma ta găsită în Google și recomandată de ChatGPT](https://aiventure.ro/blog/seo-pentru-ai-firma-recomandata-de-chatgpt/)
 - [Cum ajunge site-ul firmei în Google și AI?](https://aiventure.ro/blog/cum-ajunge-site-ul-firmei-in-google-si-ai/)
-- [Cât costă SEO, AEO, GEO și serviciile AI?](https://aiventure.ro/blog/cat-costa-seo-aeo-geo-serviciile-ai/)
+- [Cât costă optimizarea SEO pentru ChatGPT în România? Prețuri 2026](https://aiventure.ro/blog/cat-costa-seo-aeo-geo-serviciile-ai/)
 - [Cum măsori vizibilitatea firmei în AI Search](https://aiventure.ro/blog/masurare-vizibilitate-ai-ghid/)
 - [Contabil pentru restaurant, construcții sau IT: cum te găsește AI-ul](https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/)
 - [Ghidul GEO: întrebări și răspunsuri](https://aiventure.ro/intrebari/geo/)

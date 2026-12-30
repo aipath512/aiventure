@@ -206,5 +206,23 @@
    ">390 lei<",
    ">€75<"
   ]
+ ],
+ "en/blog/cat-costa-seo-aeo-geo-serviciile-ai": [
+  [
+   "href=\"/servicii-geo/geo-00/\"",
+   "href=\"/en/geo-services/?service=00#request\""
+  ],
+  [
+   "hreflang=\"en\" rel=\"alternate\"/>",
+   "hreflang=\"en\" rel=\"alternate\"/><link href=\"https://aiventure.ro/fr/blog/cat-costa-seo-aeo-geo-serviciile-ai/\" hreflang=\"fr\" rel=\"alternate\"/>"
+  ],
+  [
+   "<a href=\"https://aiventure.ro/blog/\">Blog</a>",
+   "<a href=\"https://aiventure.ro/en/blog/\">Blog</a>"
+  ],
+  [
+   "<a href=\"https://aiventure.ro/\">Home</a>",
+   "<a href=\"https://aiventure.ro/en/\">Home</a>"
+  ]
  ]
 }
