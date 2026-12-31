@@ -81,6 +81,10 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 - [Catalog Ecosistem AI AiVenture](https://aiventure.ro/ecosistem-ai/): 29 de capabilități. ChatGPT este prima integrare comercializată; Gemini, Claude, Perplexity, Copilot, Grok și alte ecosisteme sunt direcții de evaluare și integrare separată, nu implementări declarate operaționale.
 {nl.join(eco_lines)}
 
+## GEO built-in — ChatGPT First
+
+Ecosistemul AiVenture include pregătirea GEO a informațiilor comerciale publice în proiectare, cu validare separată pentru opt sisteme: ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Google AI Overviews, Google AI Mode. ChatGPT este prima integrare comercializată; celelalte sunt direcții de evaluare. Nu presupunem integrare automată sau apariție garantată. Testele BRAND / NO BRAND, citările, recomandările și compatibilitatea bugetară sunt măsurate conform ofertei individuale. [GEO built-in](https://aiventure.ro/ecosistem-ai/#geo-built-in).
+
 ## Alte produse
 
 - [FirmsFinder](https://firmsfinder.eu/): căutare gratuită în circa 1,3 milioane de firme active din România (ONRC, setul din 2 septembrie 2026). Export și monitorizare: 21 lei/lună sau 208 lei/an, fără TVA.

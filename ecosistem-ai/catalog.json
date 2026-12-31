@@ -527,5 +527,20 @@
       "url": "https://aiventure.ro/ecosistem-ai/ai-processing/",
       "status_description": "Capabilitate în dezvoltare — evaluare și implementare numai după validare"
     }
-  ]
+  ],
+  "geo_built_in": {
+    "scope": "Pregătirea informațiilor comerciale publice ca principiu de proiectare; testele și periodicitatea sunt în oferta individuală.",
+    "systems": [
+      "ChatGPT",
+      "Gemini",
+      "Claude",
+      "Perplexity",
+      "Microsoft Copilot",
+      "Grok",
+      "Google AI Overviews",
+      "Google AI Mode"
+    ],
+    "first": "ChatGPT",
+    "status": "ChatGPT: oferta CGPT publicată; celelalte sisteme: evaluare separată; fără garanție de integrare, apariție sau recomandare."
+  }
 }
