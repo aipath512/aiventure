@@ -608,16 +608,20 @@ const GLOBAL_MENU = [
   { id:"fii", title:"FII GĂSIT", href:"/#fii-gasit-intro", children:[
     {title:"Servicii de optimizare pentru AI (GEO)",href:"/servicii-geo/"},
     {title:"Servicii ChatGPT",href:"/servicii-chatgpt/"},
+    {title:"Ecosistem AI AiVenture",href:"/ecosistem-ai/#fii-gasit"},
     {title:"SEO · Google",href:"/seo/"},
     {title:"Servicii optimizare AEO",href:"/aeo/"},
     {title:"AIO · AI Optimization",href:"/aio/"},
     {title:"Barometrul GEO",href:"/servicii-geo/barometrul-geo/"}
   ]},
   {id:"gaseste",title:"GĂSEȘTE CLIENȚI",href:"/#cauta-intro",children:[
-    {title:"FirmsFinder",href:"https://firmsfinder.eu/"}
+    {title:"FirmsFinder",href:"https://firmsfinder.eu/"},
+    {title:"Capabilități de prospectare AI",href:"/ecosistem-ai/#gaseste-clienti"}
   ]},
   {id:"creste",title:"CREȘTE CU GOOGLE & AI",href:"/#creste-cu-ai",children:[
-    {title:"WAO™ · Agenți pe web",href:"/wao/"}
+    {title:"WAO™ · Agenți pe web",href:"/wao/"},
+    {title:"Productivitate și agenți AI",href:"/ecosistem-ai/#creste-workspace"},
+    {title:"Dezvoltare și infrastructură AI",href:"/ecosistem-ai/#creste-dezvoltare"}
   ]}
 ];
 // v1.59: serviciile plătite, în ordinea codului, cu prețul din registrul oficial (servicii-geo.json).
@@ -628,7 +632,7 @@ const SERVICES_BLOCK = `<section class="aiv-nav-branch aiv-nav-servicii"><div cl
 const GLOBAL_RESOURCES = [["/produse/","Prețuri"],["/studii-de-caz/","Studii de caz"],["/contact/","Contact"]];
 // v1.48: un singur footer pentru toate paginile RO (fără dubluri); înlocuiește footerele vechi scrise în pagini.
 const FOOTER_COLS = [
-  ["Servicii",[["/servicii-geo/","Servicii de optimizare pentru AI (GEO)"],["/servicii-chatgpt/","Servicii ChatGPT"],["/seo/","SEO · Google"],["/aeo/","Servicii optimizare AEO"],["/aio/","AIO · AI Optimization"],["/wao/","WAO™ · Agenți pe web"],["https://firmsfinder.eu/","FirmsFinder"],["/servicii/","Toate serviciile"],["/produse/","Prețuri"],["/servicii-geo/geo-00/","Test gratuit"]]],
+  ["Servicii",[["/servicii-geo/","Servicii de optimizare pentru AI (GEO)"],["/servicii-chatgpt/","Servicii ChatGPT"],["/ecosistem-ai/","Ecosistem AI AiVenture"],["/seo/","SEO · Google"],["/aeo/","Servicii optimizare AEO"],["/aio/","AIO · AI Optimization"],["/wao/","WAO™ · Agenți pe web"],["https://firmsfinder.eu/","FirmsFinder"],["/servicii/","Toate serviciile"],["/produse/","Prețuri"],["/servicii-geo/geo-00/","Test gratuit"]]],
   ["Soluții",[["/solutii/ai-lens/","AI LENS"],["/solutii/ai-audit/","AI AUDIT"],["/solutii/ai-edge/","AI EDGE"],["/solutii/agent-ready/","AGENT READY"],["/solutii/a2a/","A2A READY"],["/niveluri/","Nivelurile AI"],["/use-cases/","Pentru cine"],["/standard/","Standard"]]],
   ["Resurse",[["/intrebari/geo/","Ghid GEO"],["/intrebari/","Banca de întrebări"],["/servicii-geo/barometrul-geo/","Barometrul GEO"],["/studii-de-caz/","Studii de caz"],["/exemple/","Exemple"],["/exemplu-ecbtax/","Exemplu ECBTAX"],["/rezultate/","Rezultate"],["/dovezi/","Dovezi"],["/blog/","Blog"],["/faq/","FAQ"],["/intentii/","Intenții și cuvinte-cheie"]]],
   ["AiVenture",[["/despre/","Despre"],["/echipa/","Echipa"],["/viziune/","Viziune"],["/cum/","Cum funcționează"],["/de-ce-ai/","De ce AI?"],["/de-ce-acum/","De ce acum?"],["/arhitectura/","Arhitectură"],["/tehnologie/","Tehnologie"],["/three-webs/","3 Webs"],["/eu-ai-act-ready/","EU AI Act"],["/presa/","Presă"],["/autor/dan-ionescu/","Autor"],["/ai/#profiluri","Profiluri verificate"],["/presa/#profiluri","Trust &amp; Authority"],["/contact/","Contact"],["/legal/","Informații legale"]]]

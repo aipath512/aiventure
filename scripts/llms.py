@@ -31,6 +31,9 @@ for s in cgpt['services']:
         pret = f"{prima} lei prima lună · apoi {s['price']} lei/lună"
     cgpt_lines.append(f"- [{s['id']} · {s['name']}]({s['url']}): {s['desc']} Preț: {pret}, fără TVA.")
 
+ecosistem = json.loads((R / 'ecosistem-ai/catalog.json').read_text(encoding='utf-8'))
+eco_lines = [f"- [{s['name']}]({s['url']}): {s['description']} Statut: {s['status_description']}." for s in ecosistem['items']]
+
 faq = []
 for g in re.findall(r'<script type="application/ld\+json">(.*?)</script>', ai, re.S):
     for n in json.loads(g).get('@graph', []):
@@ -72,6 +75,11 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 - [Catalog Servicii ChatGPT](https://aiventure.ro/servicii-chatgpt/): servicii individuale, separate de GEO; activarea produselor platformei depinde de eligibilitate.
 {nl.join(cgpt_lines)}
 - [Tablou de bord](https://aiventure.ro/servicii-chatgpt/tablou-de-bord/): măsurători reale introduse manual și export CSV local. CGPT-06 include CGPT-05. Reducerea de 70% se aplică primei luni plătite, o reducere per firmă pentru abonamentul ales; repornire la tarif normal.
+
+## Ecosistem AI AiVenture — independent de furnizor
+
+- [Catalog Ecosistem AI AiVenture](https://aiventure.ro/ecosistem-ai/): 29 de capabilități. ChatGPT este prima integrare comercializată; Gemini, Claude, Perplexity, Copilot, Grok și alte ecosisteme sunt direcții de evaluare și integrare separată, nu implementări declarate operaționale.
+{nl.join(eco_lines)}
 
 ## Alte produse
 

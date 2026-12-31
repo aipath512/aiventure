@@ -1,1 +1,1 @@
-(()=>{const v=new URLSearchParams(location.search).get("serviciu"),e=document.getElementById("mesaj");if(e&&v&&/^CGPT-0[0-7]$/.test(v)&&!e.value)e.value="Doresc informații despre serviciul "+v+"."})();
+(()=>{const v=new URLSearchParams(location.search).get("serviciu"),e=document.getElementById("mesaj");if(e&&v&&(/^(CGPT-0[0-7]|AIV-(FII-GASIT|GASESTE-CLIENTI|CRESTE-WORKSPACE|CRESTE-DEZVOLTARE)-\d{2})$/).test(v)&&!e.value)e.value="Doresc informații despre serviciul "+v+"."})();
