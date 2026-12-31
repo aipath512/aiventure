@@ -8,7 +8,7 @@
     {
       "id": "CGPT-00",
       "n": "00",
-      "name": "Verifică dacă firma ta poate avea un profil în ChatGPT",
+      "name": "AiVenture Business Center — Verificare eligibilitate",
       "price": 0,
       "period": "gratuit",
       "tech": "Business Hub",
@@ -18,12 +18,15 @@
       "benefit": "Afli ce poți utiliza înainte de a investi.",
       "measure": "Statusul opțiunilor din cont și dovada verificării.",
       "limit": "Nu este un al doilea audit GEO. Nu garantează eligibilitatea sau aprobarea OpenAI.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-00/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-00/",
+      "name_original": "Verifică dacă firma ta poate avea un profil în ChatGPT",
+      "family": "AiVenture Business Center",
+      "platform_reference": "Business Hub"
     },
     {
       "id": "CGPT-01",
       "n": "01",
-      "name": "Auditul prezenței firmei în ChatGPT",
+      "name": "AiVenture AI Visibility Analytics — Audit de prezență",
       "price": 149,
       "period": "unic",
       "tech": "Brand Insights + testare ChatGPT",
@@ -33,12 +36,15 @@
       "benefit": "Afli unde oferta este găsită, unde lipsește și ce trebuie îmbunătățit.",
       "measure": "Mențiuni și citări observate în testele declarate, acuratețea ofertei, status profil.",
       "limit": "Nu include implementare și nu garantează recomandări sau vânzări.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-01/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-01/",
+      "name_original": "Auditul prezenței firmei în ChatGPT",
+      "family": "AiVenture AI Visibility Analytics",
+      "platform_reference": "Brand Insights + testare ChatGPT"
     },
     {
       "id": "CGPT-02",
       "n": "02",
-      "name": "Crearea profilului comercial al firmei în ChatGPT",
+      "name": "AiVenture Business Identity — Profil comercial",
       "price": 290,
       "period": "unic",
       "tech": "Business Profile",
@@ -48,12 +54,15 @@
       "benefit": "O identitate comercială gestionabilă în ecosistemul ChatGPT.",
       "measure": "Profil revendicat, date corecte și stadiul verificării în cont.",
       "limit": "Aprobarea este decisă de OpenAI; facturarea configurării se raportează la livrabilul confirmat.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-02/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-02/",
+      "name_original": "Crearea profilului comercial al firmei în ChatGPT",
+      "family": "AiVenture Business Identity",
+      "platform_reference": "Business Profile"
     },
     {
       "id": "CGPT-03",
       "n": "03",
-      "name": "Crearea agentului comercial al firmei în ChatGPT",
+      "name": "AiVenture Commercial Agent — Agent comercial",
       "price": 490,
       "period": "unic",
       "tech": "Business Agent",
@@ -63,12 +72,15 @@
       "benefit": "Clienții pot întreba despre servicii și condiții fără intervenția permanentă a echipei.",
       "measure": "Acuratețea răspunsurilor la întrebări de test, status publicare și link valid.",
       "limit": "Nu garantează publicarea, accesul la CRM, preluarea comenzilor sau vânzări; sincronizarea automată nu este confirmată.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-03/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-03/",
+      "name_original": "Crearea agentului comercial al firmei în ChatGPT",
+      "family": "AiVenture Commercial Agent",
+      "platform_reference": "Business Agent"
     },
     {
       "id": "CGPT-04",
       "n": "04",
-      "name": "Structurarea catalogului comercial pentru ChatGPT",
+      "name": "AiVenture Smart Catalog — Catalog comercial",
       "price": 390,
       "period": "unic",
       "tech": "Business Info / Product Feed, dacă eligibil",
@@ -78,12 +90,15 @@
       "benefit": "Clientul și AI-ul pot înțelege mai ușor serviciile, tarifele și condițiile de cumpărare.",
       "measure": "Proporția ofertelor acoperite, concordanța prețurilor și linkurilor, testarea răspunsurilor.",
       "limit": "Catalogul intern de servicii nu este automat un Product Feed acceptat. Importul depinde de eligibilitate.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-04/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-04/",
+      "name_original": "Structurarea catalogului comercial pentru ChatGPT",
+      "family": "AiVenture Smart Catalog",
+      "platform_reference": "Product Feed / Business Info"
     },
     {
       "id": "CGPT-05",
       "n": "05",
-      "name": "Monitorizarea vizibilității firmei în ChatGPT",
+      "name": "AiVenture AI Visibility Analytics — Monitorizare lunară",
       "price": 99,
       "period": "lunar",
       "tech": "Brand Insights",
@@ -93,12 +108,15 @@
       "benefit": "Vezi dacă prezența și interesul se modifică înainte să decizi următoarea investiție.",
       "measure": "Mențiuni și clicuri din Brand Insights, dacă disponibile; teste datate distinct.",
       "limit": "Nu modifică oferta. API/export oficial Brand Insights indisponibil; preluarea datelor poate fi manuală.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-05/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-05/",
+      "name_original": "Monitorizarea vizibilității firmei în ChatGPT",
+      "family": "AiVenture AI Visibility Analytics",
+      "platform_reference": "Brand Insights"
     },
     {
       "id": "CGPT-06",
       "n": "06",
-      "name": "Administrarea prezenței comerciale în ChatGPT",
+      "name": "AiVenture Agent Analytics — Administrare și monitorizare",
       "price": 149,
       "period": "lunar",
       "tech": "Business Hub + Business Agent",
@@ -108,12 +126,15 @@
       "benefit": "Informații comerciale întreținute, fără a administra singur toate câmpurile.",
       "measure": "Corectitudinea ofertelor testate, data modificărilor, interacțiuni și clicuri unde disponibile.",
       "limit": "Sincronizarea automată a Business Info nu este validată; actualizările pot necesita intervenție manuală.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-06/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-06/",
+      "name_original": "Administrarea prezenței comerciale în ChatGPT",
+      "family": "AiVenture Agent Analytics",
+      "platform_reference": "Agent Insights, dacă este disponibil"
     },
     {
       "id": "CGPT-07",
       "n": "07",
-      "name": "Promovarea plătită a firmei în ChatGPT",
+      "name": "AiVenture AI Advertising — Campanii publicitare",
       "price": 390,
       "period": "de la",
       "tech": "ChatGPT Ads",
@@ -123,7 +144,24 @@
       "benefit": "Canal plătit suplimentar pentru atragerea clienților.",
       "measure": "Afișări, clicuri, costuri și conversii dacă urmărirea este implementată.",
       "limit": "Bugetul publicitar se plătește separat; accesul și livrarea în România trebuie confirmate. Nu garantăm rezultate.",
-      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-07/"
+      "url": "https://aiventure.ro/servicii-chatgpt/cgpt-07/",
+      "name_original": "Promovarea plătită a firmei în ChatGPT",
+      "family": "AiVenture AI Advertising",
+      "platform_reference": "ChatGPT Ads"
     }
-  ]
+  ],
+  "geo_built_in": {
+    "systems": [
+      "ChatGPT",
+      "Gemini",
+      "Claude",
+      "Perplexity",
+      "Microsoft Copilot",
+      "Grok",
+      "Google AI Overviews",
+      "Google AI Mode"
+    ],
+    "first": "ChatGPT",
+    "scope": "Pregătirea informațiilor comerciale publice; validare separată pe fiecare sistem, fără garanții de recomandare."
+  }
 }
