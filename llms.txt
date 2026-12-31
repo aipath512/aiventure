@@ -5,7 +5,7 @@
 GEO (Generative Engine Optimization) înseamnă pregătirea informațiilor despre o firmă, astfel încât sistemele AI să o găsească, să o înțeleagă corect și să o poată cita.
 
 Site: https://aiventure.ro/ · Profil oficial: https://aiventure.ro/ai/ · Contact: contact@aiventure.ro · Telefon și WhatsApp: +40 737 123 540
-Updated: 2026-12-28
+Updated: 2026-12-31
 
 Date de identificare:
 - Denumire juridică: AiVenture S.R.L.
@@ -38,6 +38,19 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 - [GEO-10 · Administrare și optimizare GEO lunară](https://aiventure.ro/servicii-geo/geo-10/): GEO-08, plus până la 3 pagini lucrate pe lună. Preț: 349 lei/lună.
 - [GEO-11 · Optimizare SEO + GEO integrată](https://aiventure.ro/servicii-geo/geo-11/): GEO-10, plus partea de SEO. Preț: 390 lei/lună.
 - [Toate serviciile](https://aiventure.ro/servicii-geo/): GEO-08 este inclus în GEO-10 și GEO-11.
+
+## Servicii ChatGPT
+
+- [Catalog Servicii ChatGPT](https://aiventure.ro/servicii-chatgpt/): servicii individuale, separate de GEO; activarea produselor platformei depinde de eligibilitate.
+- [CGPT-00 · Verifică dacă firma ta poate avea un profil în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-00/): Verificare preliminară a accesului la profil și la agentul comercial. Preț: 0 lei, fără TVA.
+- [CGPT-01 · Auditul prezenței firmei în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-01/): Evaluăm prezența firmei în răspunsuri și profilul disponibil. Preț: 149 lei, fără TVA.
+- [CGPT-02 · Crearea profilului comercial al firmei în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-02/): Pregătim și configurăm profilul comercial al firmei, fără refacerea site-ului. Preț: 290 lei, fără TVA.
+- [CGPT-03 · Crearea agentului comercial al firmei în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-03/): Configurăm informațiile, regulile și întrebările unui asistent AI care explică oferta firmei. Preț: 490 lei, fără TVA.
+- [CGPT-04 · Structurarea catalogului comercial pentru ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-04/): Normalizăm oferta din sursele existente într-un catalog structurat și verificăm prețurile. Preț: 390 lei, fără TVA.
+- [CGPT-05 · Monitorizarea vizibilității firmei în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-05/): Urmărim lunar datele disponibile din cont și măsurătorile comparabile de vizibilitate. Preț: 29,70 lei prima lună · apoi 99 lei/lună, fără TVA.
+- [CGPT-06 · Administrarea prezenței comerciale în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-06/): Actualizăm profilul și agentul, verificăm răspunsurile și monitorizăm datele disponibile. Preț: 44,70 lei prima lună · apoi 149 lei/lună, fără TVA.
+- [CGPT-07 · Promovarea plătită a firmei în ChatGPT](https://aiventure.ro/servicii-chatgpt/cgpt-07/): Pregătim și configurăm o campanie publicitară, dacă firma și țara sunt eligibile. Preț: De la 390 lei, fără TVA.
+- [Tablou de bord](https://aiventure.ro/servicii-chatgpt/tablou-de-bord/): măsurători reale introduse manual și export CSV local. CGPT-06 include CGPT-05. Reducerea de 70% se aplică primei luni plătite, o reducere per firmă pentru abonamentul ales; repornire la tarif normal.
 
 ## Alte produse
 

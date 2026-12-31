@@ -22,6 +22,15 @@ for s in sorted(reg['servicii'], key=lambda s: s['id']):
     servicii.append(f"- [{s['id']} · {s['nume']}]({s['url']}): {desc[s['id']]}. Preț: {pret}.")
 assert len(servicii) == 12
 
+cgpt = json.loads((R / 'servicii-chatgpt/catalog.json').read_text(encoding='utf-8'))
+cgpt_lines = []
+for s in cgpt['services']:
+    pret = (f"De la {s['price']} lei" if s['period'] == 'de la' else f"{s['price']} lei")
+    if s['period'] == 'lunar':
+        prima = f"{s['price'] * 0.3:.2f}".replace('.', ',')
+        pret = f"{prima} lei prima lună · apoi {s['price']} lei/lună"
+    cgpt_lines.append(f"- [{s['id']} · {s['name']}]({s['url']}): {s['desc']} Preț: {pret}, fără TVA.")
+
 faq = []
 for g in re.findall(r'<script type="application/ld\+json">(.*?)</script>', ai, re.S):
     for n in json.loads(g).get('@graph', []):
@@ -57,6 +66,12 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 
 {nl.join(servicii)}
 - [Toate serviciile](https://aiventure.ro/servicii-geo/): GEO-08 este inclus în GEO-10 și GEO-11.
+
+## Servicii ChatGPT
+
+- [Catalog Servicii ChatGPT](https://aiventure.ro/servicii-chatgpt/): servicii individuale, separate de GEO; activarea produselor platformei depinde de eligibilitate.
+{nl.join(cgpt_lines)}
+- [Tablou de bord](https://aiventure.ro/servicii-chatgpt/tablou-de-bord/): măsurători reale introduse manual și export CSV local. CGPT-06 include CGPT-05. Reducerea de 70% se aplică primei luni plătite, o reducere per firmă pentru abonamentul ales; repornire la tarif normal.
 
 ## Alte produse
 

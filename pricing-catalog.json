@@ -1027,6 +1027,300 @@
         "@id": "https://aiventure.ro/servicii-geo/#offer-geo-11"
       },
       "position": 32
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-00/#offer",
+        "sku": "CGPT-00",
+        "name": "Verifică dacă firma ta poate avea un profil în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-00/",
+        "description": "Verificare preliminară a accesului la profil și la agentul comercial. Nu este un al doilea audit GEO. Nu garantează eligibilitatea sau aprobarea OpenAI.",
+        "priceCurrency": "RON",
+        "price": 0,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 0,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "serviciu"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Verifică dacă firma ta poate avea un profil în ChatGPT",
+          "identifier": "CGPT-00",
+          "description": "Verificare preliminară a accesului la profil și la agentul comercial.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-01/#offer",
+        "sku": "CGPT-01",
+        "name": "Auditul prezenței firmei în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-01/",
+        "description": "Evaluăm prezența firmei în răspunsuri și profilul disponibil. Nu include implementare și nu garantează recomandări sau vânzări.",
+        "priceCurrency": "RON",
+        "price": 149,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 149,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "serviciu"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Auditul prezenței firmei în ChatGPT",
+          "identifier": "CGPT-01",
+          "description": "Evaluăm prezența firmei în răspunsuri și profilul disponibil.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-02/#offer",
+        "sku": "CGPT-02",
+        "name": "Crearea profilului comercial al firmei în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-02/",
+        "description": "Pregătim și configurăm profilul comercial al firmei, fără refacerea site-ului. Aprobarea este decisă de OpenAI; facturarea configurării se raportează la livrabilul confirmat.",
+        "priceCurrency": "RON",
+        "price": 290,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 290,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "serviciu"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Crearea profilului comercial al firmei în ChatGPT",
+          "identifier": "CGPT-02",
+          "description": "Pregătim și configurăm profilul comercial al firmei, fără refacerea site-ului.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-03/#offer",
+        "sku": "CGPT-03",
+        "name": "Crearea agentului comercial al firmei în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-03/",
+        "description": "Configurăm informațiile, regulile și întrebările unui asistent AI care explică oferta firmei. Nu garantează publicarea, accesul la CRM, preluarea comenzilor sau vânzări; sincronizarea automată nu este confirmată.",
+        "priceCurrency": "RON",
+        "price": 490,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 490,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "serviciu"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Crearea agentului comercial al firmei în ChatGPT",
+          "identifier": "CGPT-03",
+          "description": "Configurăm informațiile, regulile și întrebările unui asistent AI care explică oferta firmei.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-04/#offer",
+        "sku": "CGPT-04",
+        "name": "Structurarea catalogului comercial pentru ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-04/",
+        "description": "Normalizăm oferta din sursele existente într-un catalog structurat și verificăm prețurile. Catalogul intern de servicii nu este automat un Product Feed acceptat. Importul depinde de eligibilitate.",
+        "priceCurrency": "RON",
+        "price": 390,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 390,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "serviciu"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Structurarea catalogului comercial pentru ChatGPT",
+          "identifier": "CGPT-04",
+          "description": "Normalizăm oferta din sursele existente într-un catalog structurat și verificăm prețurile.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-05/#offer",
+        "sku": "CGPT-05",
+        "name": "Monitorizarea vizibilității firmei în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-05/",
+        "description": "Urmărim lunar datele disponibile din cont și măsurătorile comparabile de vizibilitate. Nu modifică oferta. API/export oficial Brand Insights indisponibil; preluarea datelor poate fi manuală. 29,70 lei prima lună · apoi 99 lei/lună",
+        "priceCurrency": "RON",
+        "price": 99,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 99,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monitorizarea vizibilității firmei în ChatGPT",
+          "identifier": "CGPT-05",
+          "description": "Urmărim lunar datele disponibile din cont și măsurătorile comparabile de vizibilitate.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-06/#offer",
+        "sku": "CGPT-06",
+        "name": "Administrarea prezenței comerciale în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-06/",
+        "description": "Actualizăm profilul și agentul, verificăm răspunsurile și monitorizăm datele disponibile. Sincronizarea automată a Business Info nu este validată; actualizările pot necesita intervenție manuală. 44,70 lei prima lună · apoi 149 lei/lună",
+        "priceCurrency": "RON",
+        "price": 149,
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 149,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false,
+          "unitText": "lună"
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Administrarea prezenței comerciale în ChatGPT",
+          "identifier": "CGPT-06",
+          "description": "Actualizăm profilul și agentul, verificăm răspunsurile și monitorizăm datele disponibile.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "item": {
+        "@type": "Offer",
+        "@id": "https://aiventure.ro/servicii-chatgpt/cgpt-07/#offer",
+        "sku": "CGPT-07",
+        "name": "Promovarea plătită a firmei în ChatGPT",
+        "url": "https://aiventure.ro/servicii-chatgpt/cgpt-07/",
+        "description": "Pregătim și configurăm o campanie publicitară, dacă firma și țara sunt eligibile. Bugetul publicitar se plătește separat; accesul și livrarea în România trebuie confirmate. Nu garantăm rezultate.",
+        "priceCurrency": "RON",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 390,
+          "priceCurrency": "RON",
+          "valueAddedTaxIncluded": false
+        },
+        "seller": {
+          "@id": "https://aiventure.ro/#organization"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Promovarea plătită a firmei în ChatGPT",
+          "identifier": "CGPT-07",
+          "description": "Pregătim și configurăm o campanie publicitară, dacă firma și țara sunt eligibile.",
+          "provider": {
+            "@id": "https://aiventure.ro/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "România"
+          }
+        }
+      }
     }
   ]
 }
