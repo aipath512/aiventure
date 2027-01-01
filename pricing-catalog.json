@@ -1168,7 +1168,7 @@
         "@type": "Offer",
         "sku": "GEO-06",
         "name": "Încrederea și autoritatea firmei în ochii AI",
-        "description": "Arată ce spun alții despre firmă față de concurenții recomandați de AI, corectează datele contradictorii unde există acces și pregătește cererea de recenzii reale. Opțional, separat: o apariție în presă, cu măsurare ÎNAINTE și DUPĂ, 390 lei fără TVA.",
+        "description": "Analizăm sursele externe care confirmă firma și cele citate pentru concurenți, identificăm lacunele și neconcordanțele, corectăm datele unde avem acces autorizat și pregătim solicitarea de recenzii reale. Opțional, separat: o apariție în presă, cu măsurare ÎNAINTE și DUPĂ, 390 lei fără TVA. Taxa publicației se achită separat.",
         "url": "https://aiventure.ro/servicii-geo/geo-06/",
         "seller": {
           "@id": "https://aiventure.ro/#organization"
@@ -1178,7 +1178,7 @@
           "@type": "Service",
           "name": "Încrederea și autoritatea firmei în ochii AI",
           "serviceType": "Generative Engine Optimization (GEO)",
-          "description": "Arată ce spun alții despre firmă față de concurenții recomandați de AI, corectează datele contradictorii unde există acces și pregătește cererea de recenzii reale. Opțional, separat: o apariție în presă, cu măsurare ÎNAINTE și DUPĂ, 390 lei fără TVA.",
+          "description": "Analizăm sursele externe care confirmă firma și cele citate pentru concurenți, identificăm lacunele și neconcordanțele, corectăm datele unde avem acces autorizat și pregătim solicitarea de recenzii reale. Opțional, separat: o apariție în presă, cu măsurare ÎNAINTE și DUPĂ, 390 lei fără TVA. Taxa publicației se achită separat.",
           "provider": {
             "@id": "https://aiventure.ro/#organization"
           },
