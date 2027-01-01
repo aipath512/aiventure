@@ -109,6 +109,7 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .g-tab th,.g-tab td{border:1px solid #333;padding:10px 12px;text-align:left;vertical-align:top}
 .g-tab thead th{color:var(--gold)}
 .qa-ans a:not(.btn),.qa-main .qa-src a,.qa-main .qa-oferta a{color:var(--gold)}
+.qa-ans .g-srv{display:block;margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gold);font-size:16px;line-height:1.45}
 .qa-ans .g-surse{font-size:15px;overflow-wrap:anywhere}
 </style>"""
 
@@ -201,6 +202,12 @@ def ghid_html(q):
         return f'<a class="cit" href="{e(x["url"])}" target="_blank" rel="noopener" title="{e(x["autor"])}: {e(x["titlu"])}" aria-label="Sursa {n}: {e(x["autor"])}">[{n}]</a>'
     # {{pret:GEO-01}} → prețul din registrul servicii-geo.json, ca ghidul să nu rămână cu un preț vechi
     t = re.sub(r'\{\{pret:(GEO-\d\d)\}\}', lambda m: f"{SERV[m.group(1)]['pret_lei']} lei*", (ROOT / q['ghid']).read_text())
+    # {{srv:GEO-03|ce facem}} → rândul comercial de sub un pas: serviciul, prețul din registru și pagina de comandă
+    def srv(m):
+        x = SERV[m.group(1)]
+        pret = 'gratuit' if not x['pret_lei'] else f"{x['pret_lei']} lei*" + ('/lună' if x.get('recurenta') == 'lunar' else '')
+        return f'<span class="g-srv"><strong>Facem noi:</strong> {m.group(2)}. <a href="/servicii-geo/{m.group(1).lower()}/">{m.group(1)} · {pret}</a></span>'
+    t = re.sub(r'\{\{srv:(GEO-\d\d)\|([^}]+)\}\}', srv, t)
     return re.sub(r'\s?\[\[(\d+)\]\]', cit, t)
 
 LUNI = 'ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split()
