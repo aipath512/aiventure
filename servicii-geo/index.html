@@ -117,6 +117,7 @@ d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
 <p class="eyebrow">Ghid de alegere</p>
 <h2 id="titlu-parcurs">Ce vrei să afli sau să schimbi?</h2>
 <p>Alege serviciul de care ai nevoie. Poți începe cu propriul raport, audit sau plan, dacă datele sunt suficiente. Prețurile sunt fără TVA.</p>
+<div class="actions"><a class="btn primary" href="/servicii-geo/buget/">Ce pot obține cu bugetul meu?</a></div>
 <!--geo-steps--><ol class="geo-steps"><li><h3><span>01</span> Verifică</h3><p>Ce pot citi motoarele și ce îi răspund clientului?</p><ul><li><a href="/servicii-geo/geo-00/"><b>GEO-00</b> · 0 lei</a> Vezi gratuit ce pot citi motoarele pe site.</li><li><a href="/servicii-geo/geo-01/"><b>GEO-01</b> · 290 lei</a> Verifică ce răspund efectiv cele patru sisteme AI.</li></ul></li><li><h3><span>02</span> Înțelege</h3><p>De ce lipsește firma și cine apare în locul ei?</p><ul><li><a href="/servicii-geo/geo-02/"><b>GEO-02</b> · 390 lei</a> Află cauzele și ce ai de remediat.</li><li><a href="/servicii-geo/geo-07/"><b>GEO-07</b> · 390 lei</a> Compară firma cu până la 6 concurenți.</li></ul></li><li><h3><span>03</span> Planifică</h3><p>Ce merită făcut mai întâi, cu ce buget și în ce termen?</p><ul><li><a href="/servicii-geo/geo-09/"><b>GEO-09</b> · 390 lei</a> Primești un plan cu priorități, termene și buget.</li></ul></li><li><h3><span>04</span> Corectează</h3><p>Unde trebuie să intervii?</p><ul><li><a href="/servicii-geo/geo-03/"><b>GEO-03</b> · 499 lei</a> Pregătește întregul site.</li><li><a href="/servicii-geo/geo-04/"><b>GEO-04</b> · 149 lei</a> Optimizează paginile existente.</li><li><a href="/servicii-geo/geo-05/"><b>GEO-05</b> · 199 lei</a> Creează o pagină care lipsește.</li><li><a href="/servicii-geo/geo-06/"><b>GEO-06</b> · 390 lei</a> Construiește încrederea: surse externe și recenzii reale.</li></ul></li><li><h3><span>05</span> Măsoară</h3><p>Cum s-au schimbat răspunsurile de la o lună la alta?</p><ul><li><a href="/servicii-geo/geo-08/"><b>GEO-08</b> · 299 lei/lună</a> Compară rezultatele și urmărește schimbările.</li></ul></li><li><h3><span>06</span> Crește</h3><p>Cine aplică îmbunătățirile în fiecare lună?</p><ul><li><a href="/servicii-geo/geo-10/"><b>GEO-10</b> · 349 lei/lună</a> Monitorizare și intervenții GEO pe maximum 3 pagini lunar.</li><li><a href="/servicii-geo/geo-11/"><b>GEO-11</b> · 390 lei/lună</a> Tot ce include GEO-10, plus SEO pentru Google.</li></ul></li></ol><!--/geo-steps-->
 <div id="raport-initial">
 <h3>Ai deja un raport de vizibilitate?</h3>
@@ -262,7 +263,9 @@ d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
     const raw=new URLSearchParams(location.search).get('serviciu')||'';
     const code=/^\d{1,2}$/.test(raw)?raw.padStart(2,'0'):'';
     preselect(code);
-    const hit=choices.find(x=>x.checkbox.checked);
+    if(/^\d{1,2}(,\d{1,2})+$/.test(raw)){const set=raw.split(',').map(x=>x.padStart(2,'0'));choices.forEach(x=>x.checkbox.checked=set.includes(x.name.slice(0,2)));recommendCheck.checked=false;refresh()}
+    try{const m=JSON.parse(sessionStorage.getItem('aiv_buget_cerere')||'null');if(raw&&m&&Date.now()-m.at<36e5&&!form.elements.mesaj.value)form.elements.mesaj.value=String(m.m).slice(0,300)}catch(_){}
+    const hit=code&&choices.find(x=>x.checkbox.checked);
     if(hit){
       const intro=document.createElement('p');
       intro.id='geo-preselect';

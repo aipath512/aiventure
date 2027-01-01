@@ -37,6 +37,7 @@ Prețurile sunt în lei, fără TVA. Fiecare serviciu poate fi comandat separat.
 - [GEO-09 · Strategie GEO și SEO pentru AI](https://aiventure.ro/servicii-geo/geo-09/): Plan cu obiective, priorități și măsurare. Preț: 390 lei.
 - [GEO-10 · Administrare și optimizare GEO lunară](https://aiventure.ro/servicii-geo/geo-10/): GEO-08, plus până la 3 pagini lucrate pe lună. Preț: 349 lei/lună.
 - [GEO-11 · Optimizare SEO + GEO integrată](https://aiventure.ro/servicii-geo/geo-11/): GEO-10, plus partea de SEO. Preț: 390 lei/lună.
+- [Ce pot obține cu bugetul meu?](https://aiventure.ro/servicii-geo/buget/): Configurator: rezultatul dorit și bugetul dau serviciile potrivite, totalul și ce rămâne nerezolvat. Gratuit.
 - [Toate serviciile](https://aiventure.ro/servicii-geo/): GEO-08 este inclus în GEO-10 și GEO-11.
 
 ## Servicii ChatGPT
