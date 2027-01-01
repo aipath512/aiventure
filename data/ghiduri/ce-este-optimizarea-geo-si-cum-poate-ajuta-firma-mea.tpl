@@ -36,7 +36,7 @@
 <tr><th>Întrebarea</th><td>Sunt găsit?</td><td>Răspund clar?</td><td>Sunt ales ca sursă?</td></tr>
 <tr><th>Exemplu</th><td>Locul 3 la „contabil Cluj”</td><td>Un paragraf despre „cât costă un contabil”</td><td>„Vă recomand cabinetul X, pentru că…”</td></tr>
 </tbody></table></div>
-<p>Cele trei se completează. Google spune că optimizarea pentru funcțiile sale AI rămâne tot SEO [[6]]. Pe larg: <a href="/intrebari/geo/care-este-diferenta-dintre-seo-si-geo/">diferența dintre SEO și GEO</a>.</p>
+<p>Cele trei se completează. Google spune că optimizarea pentru funcțiile sale AI rămâne tot SEO [[6]]. Pe larg: <a href="/intrebari/geo/seo-sau-geo/#care-este-diferenta-dintre-seo-si-geo">diferența dintre SEO și GEO</a>.</p>
 <p><strong>O confuzie frecventă:</strong> uneori „GEO” înseamnă optimizare geografică, adică apariția în căutările locale. O firmă locală are nevoie de ambele.</p>
 <h2>Ce puteți face, în ordinea importanței?</h2>
 <ol>

@@ -77,7 +77,7 @@
     const answer = (x) => {
       const first = x.a.split(';;')[0];
       const short = first.length > 420 ? first.slice(0, 410).replace(/\s+\S*$/, '') + '…' : first;
-      const d = say(`<b>${esc(x.q)}</b><br>${esc(short)}<br><a href="${base}${x.slug}/">${T.full}</a>` + (TTS ? ` <button type="button" class="gc-say" aria-label="${T.listenAria}">${T.listen}</button>` : '') + chips([['menu', T.other]]));
+      const d = say(`<b>${esc(x.q)}</b><br>${esc(short)}<br><a href="${x.url || base + x.slug + "/"}">${T.full}</a>` + (TTS ? ` <button type="button" class="gc-say" aria-label="${T.listenAria}">${T.listen}</button>` : '') + chips([['menu', T.other]]));
       const sb = d.querySelector('.gc-say');
       if (sb) sb.addEventListener('click', () => speak(x.q + '. ' + x.a.replace(/;;/g, ' '), sb));
     };

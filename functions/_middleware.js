@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.70 (2027-01-01): întrebările scurte strânse pe câteva pagini; adresele vechi → secțiunea nouă (functions/_lib/redirects-intrebari.js, generat).
 // v1.69 (2027-01-01): o singură pagină pentru „agenție GEO România” = /agentie-geo-romania/; „Top 25” și „Top 30” → 301 spre ea (cu acordul lui Eli).
 // v1.68 (2027-01-01): „Ce este GEO?” — o singură pagină; cele două adrese scurte (RO, EN) → 301 spre ghidul complet.
 // v1.67 (2026-12-28): codul poștal al sediului este 014042 (Drumul Pădurea Pustnicu); 014044 era al adresei vechi, Pădurea Neagră.
@@ -109,6 +110,7 @@
 // Butonul WhatsApp se adaugă automat la fiecare pagină HTML, inclusiv paginile noi; restul fișierelor trec neatinse.
 
 import GEO_REG from "../servicii-geo.json";
+import REDIRECTS_INTREBARI from "./_lib/redirects-intrebari.js";
 const SITE = "https://aiventure.ro";
 const AUTHOR_NAME = "Dan Ionescu";
 const AUTHOR_PATH = "/autor/dan-ionescu/";
@@ -1014,6 +1016,22 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
 
 // v1.22: redirecționări 301 mutate din _redirects (Pages respectă doar primele 100 de reguli acolo).
 const REDIRECTS_301 = {
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-agent-to-agent-pentru-servicii-b2b/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#ce-inseamna-agent-to-agent-pentru-servicii-b2b",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-agent-to-agent-pentru-servicii-b2b": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#ce-inseamna-agent-to-agent-pentru-servicii-b2b",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#ce-inseamna-ca-un-agent-ai-poate-cumpara-servicii",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/clientul-firmei-poate-fi-un-agent-ai/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#clientul-firmei-poate-fi-un-agent-ai",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/clientul-firmei-poate-fi-un-agent-ai": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#clientul-firmei-poate-fi-un-agent-ai",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/cum-gaseste-un-agent-ai-un-furnizor-de-servicii/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#cum-gaseste-un-agent-ai-un-furnizor-de-servicii",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/cum-gaseste-un-agent-ai-un-furnizor-de-servicii": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#cum-gaseste-un-agent-ai-un-furnizor-de-servicii",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-cumpara-si-servicii-nu-doar-produse/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-cumpara-si-servicii-nu-doar-produse",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-cumpara-si-servicii-nu-doar-produse": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-cumpara-si-servicii-nu-doar-produse",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-deveni-un-nou-canal-de-vanzare-pentru-firme/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-deveni-un-nou-canal-de-vanzare-pentru-firme",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-deveni-un-nou-canal-de-vanzare-pentru-firme": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-deveni-un-nou-canal-de-vanzare-pentru-firme",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-sa-recomande-servicii-b2b/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-sa-recomande-servicii-b2b",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-agentii-ai-sa-recomande-servicii-b2b": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-agentii-ai-sa-recomande-servicii-b2b",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-vinde-acelasi-serviciu-si-oamenilor-si-agentilor-ai/": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-vinde-acelasi-serviciu-si-oamenilor-si-agentilor-ai",
+"/intrebari/agenti-ai-si-vanzarea-de-servicii/pot-vinde-acelasi-serviciu-si-oamenilor-si-agentilor-ai": "/intrebari/agenti-ai-si-vanzarea-de-servicii/ce-este-agentic-commerce/#pot-vinde-acelasi-serviciu-si-oamenilor-si-agentilor-ai",
 "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/": "/agentie-geo-romania/",
 "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania": "/agentie-geo-romania/",
 "/intrebari/geo/care-sunt-top-25-agentii-geo-din-romania/": "/agentie-geo-romania/",
@@ -1151,7 +1169,7 @@ async function serveExistingPage(context) {
       /^\/monitorizare\/dovezi\/monitorizare(?:\/|$)/i.test(legacyPath)) {
     return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "cache-control": "public, max-age=300" } });
   }
-  const r301 = REDIRECTS_301[u0.pathname] || (LEGACY_WP_301.find(([re]) => re.test(u0.pathname)) || [])[1];
+  const r301 = REDIRECTS_301[u0.pathname] || REDIRECTS_INTREBARI[u0.pathname] || (LEGACY_WP_301.find(([re]) => re.test(u0.pathname)) || [])[1];
   if (r301) {
     const [dpath, frag] = r301.split("#");
     const dest = new URL(dpath, SITE); dest.search = u0.search; if (frag) dest.hash = frag;

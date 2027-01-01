@@ -153,6 +153,6 @@ Disallow: /</pre>
 <h2>Citiți și</h2>
 <ul>
 <li><a href="/intrebari/geo/ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea/">Ce este optimizarea GEO?</a></li>
-<li><a href="/intrebari/geo/ce-verifica-chatgpt-inainte-sa-recomande-o-firma/">Ce verifică ChatGPT înainte să recomande o firmă?</a></li>
-<li><a href="/intrebari/geo/poate-cineva-garanta-ca-chatgpt-imi-recomanda-firma/">Poate cineva garanta că ChatGPT îmi recomandă firma?</a></li>
+<li><a href="/intrebari/geo/cum-fac-ca-firma-mea-sa-apara-in-chatgpt/#ce-verifica-chatgpt-inainte-sa-recomande-o-firma">Ce verifică ChatGPT înainte să recomande o firmă?</a></li>
+<li><a href="/intrebari/geo/cat-costa-si-cat-dureaza-geo/#poate-cineva-garanta-ca-chatgpt-imi-recomanda-firma">Poate cineva garanta că ChatGPT îmi recomandă firma?</a></li>
 </ul>

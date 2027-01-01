@@ -48,6 +48,137 @@
   "domenii_en": {
    "geo": "GEO",
    "aeo": "AEO"
+  },
+  "pagini": {
+   "geo": [
+    {
+     "gazda": "ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea",
+     "capitole": [
+      "01"
+     ],
+     "meniu": "Ce este GEO?",
+     "en": {
+      "meniu": "What is GEO?"
+     }
+    },
+    {
+     "gazda": "cum-fac-ca-firma-mea-sa-apara-in-chatgpt",
+     "capitole": [
+      "03"
+     ],
+     "meniu": "Cum apar în ChatGPT?",
+     "en": {
+      "meniu": "How do I appear in ChatGPT?"
+     }
+    },
+    {
+     "slug": "seo-sau-geo",
+     "capitole": [
+      "02"
+     ],
+     "meniu": "SEO sau GEO?",
+     "titlu": "SEO sau GEO: care este diferența și ce vă trebuie?",
+     "intro": "SEO vă ajută să apăreți în lista Google. GEO vă ajută să fiți citat sau recomandat în răspunsul scris de AI. Cele două se completează. Mai jos găsiți diferențele și cum se compară cu soluțiile mai simple.",
+     "desc": "Care este diferența dintre SEO și GEO, ce înseamnă SEO pentru AI și cum construiește un motor AI răspunsul. Explicat pentru firme din România.",
+     "en": {
+      "slug": "seo-or-geo",
+      "meniu": "SEO or GEO?",
+      "titlu": "SEO or GEO: what is the difference and which do you need?",
+      "intro": "SEO helps you appear in the Google list. GEO helps you get cited or recommended in the answer an AI writes. The two complement each other.",
+      "desc": "The difference between SEO and GEO, what SEO for AI means, and how an AI engine builds its answer."
+     }
+    },
+    {
+     "slug": "ce-castiga-firma-din-vizibilitatea-in-ai",
+     "capitole": [
+      "04"
+     ],
+     "meniu": "Ce câștigă firma?",
+     "titlu": "Ce câștigă firma din vizibilitatea în AI?",
+     "intro": "Vizibilitatea în AI vă poate aduce în fața unui client care este aproape de decizie, dar nu este același lucru cu o vânzare. Mai jos vedeți ce puteți câștiga, cât trafic aduc asistenții AI și cum verificați gratuit unde sunteți.",
+     "desc": "Ce poate câștiga o firmă din vizibilitatea în AI, cât trafic aduc asistenții, ce instrumente există și cum verificați gratuit.",
+     "en": {
+      "slug": "what-a-company-gains-from-ai-visibility",
+      "meniu": "What does a company gain?",
+      "titlu": "What does a company gain from AI visibility?",
+      "intro": "AI visibility can put you in front of a customer who is close to a decision, but it is not the same as a sale.",
+      "desc": "What a company can gain from AI visibility, how much traffic AI assistants bring, which tools exist and how to check for free."
+     }
+    },
+    {
+     "slug": "cum-pregatiti-site-ul-pentru-ai",
+     "capitole": [
+      "05",
+      "06",
+      "07"
+     ],
+     "meniu": "Cum pregătiți site-ul?",
+     "titlu": "Cum pregătiți site-ul pentru AI?",
+     "intro": "De obicei nu aveți nevoie de un site nou. Aveți nevoie de răspunsuri directe, de date corecte despre firmă și de pagini pe care roboții le pot citi. Mai jos găsiți ce ajută, ce nu ajută și la ce folosesc llms.txt și Schema.org.",
+     "desc": "Cum pregătiți site-ul firmei pentru ChatGPT, Gemini și Google AI: structură, metode dovedite, llms.txt și Schema.org, explicate simplu.",
+     "en": {
+      "slug": "how-to-prepare-your-website-for-ai",
+      "meniu": "How do I prepare my website?",
+      "titlu": "How do you prepare your website for AI?",
+      "intro": "You usually do not need a new website. You need direct answers, correct company data and pages that crawlers can read.",
+      "desc": "How to prepare your company website for ChatGPT, Gemini and Google AI: structure, proven methods, llms.txt and Schema.org."
+     }
+    },
+    {
+     "slug": "cum-masurati-vizibilitatea-in-ai",
+     "capitole": [
+      "08",
+      "09"
+     ],
+     "meniu": "Cum măsurați rezultatul?",
+     "titlu": "Cum măsurați vizibilitatea firmei în AI?",
+     "intro": "Puneți aceleași întrebări, de mai multe ori, în mai multe sisteme AI și notați separat mențiunile, citările și recomandările. Mai jos găsiți cum faceți testul, ce înseamnă scorurile și ce arată verificarea gratuită GEO-00.",
+     "desc": "Cum verificați dacă AI-ul găsește și recomandă firma, ce înseamnă scorul GEO, menționarea și citarea și ce arată verificarea GEO-00.",
+     "en": {
+      "slug": "how-to-measure-ai-visibility",
+      "meniu": "How do I measure the result?",
+      "titlu": "How do you measure your company’s visibility in AI?",
+      "intro": "Ask the same questions several times, in several AI systems, and record mentions, citations and recommendations separately.",
+      "desc": "How to check whether AI finds and recommends your company, what the GEO score, mention rate and citation rate mean, and what GEO-00 shows."
+     }
+    },
+    {
+     "slug": "cat-costa-si-cat-dureaza-geo",
+     "capitole": [
+      "10"
+     ],
+     "meniu": "Cât costă și cât durează?",
+     "titlu": "Cât costă GEO, cât durează și ce nu se poate garanta?",
+     "intro": "Prețurile AiVenture sunt publice, iar verificarea de pornire este gratuită. Nimeni nu poate garanta însă o recomandare din partea AI-ului. Mai jos găsiți costurile, termenele, riscurile și cum alegeți o firmă.",
+     "desc": "Cât costă optimizarea GEO, în cât timp se vede efectul, ce nu se poate garanta și cum alegeți o firmă GEO în România.",
+     "en": {
+      "slug": "geo-cost-duration-and-guarantees",
+      "meniu": "Cost and duration",
+      "titlu": "What does GEO cost, how long does it take and what cannot be guaranteed?",
+      "intro": "AiVenture prices are public and the first check is free. Nobody can guarantee an AI recommendation.",
+      "desc": "What GEO costs, how long it takes to see an effect, what cannot be guaranteed and how to choose a provider."
+     }
+    }
+   ],
+   "aeo": [
+    {
+     "slug": "",
+     "capitole": [
+      "01",
+      "02",
+      "03"
+     ],
+     "titlu": "AEO: întrebări și răspunsuri pentru firme",
+     "intro": "AEO (Answer Engine Optimization) înseamnă să pregătiți răspunsuri scurte și complete la întrebările clienților, ca să poată fi preluate ușor de Google și de asistenții AI.",
+     "desc": "Ce este AEO, cu ce se deosebește de SEO și GEO, ce este o intenție de căutare, ce înseamnă TOF, MOF și BOF și cum se verifică răspunsurile.",
+     "en": {
+      "slug": "",
+      "titlu": "AEO: questions and answers for companies",
+      "intro": "AEO (Answer Engine Optimization) means preparing short, complete answers to customer questions, so that Google and AI assistants can reuse them easily.",
+      "desc": "What AEO is, how it differs from SEO and GEO, what search intent, TOF, MOF and BOF mean, and how answers are checked."
+     }
+    }
+   ]
   }
  },
  "intrebari": [

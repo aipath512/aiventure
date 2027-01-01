@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v1.5 · 2027-01-01). v1.5: ghid complet (câmpul „ghid”) și referințe externe numerotate [n] cu listă de surse (câmpul „surse”). v1.4: întrebări secundare pe aceeași pagină (câmpul „secundare”: H2 + răspuns + FAQPage) și data reală a modificării (câmpul „data_modificare”). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
+"""Generator ghid întrebări AiVenture (v1.6 · 2027-01-01). v1.6: întrebările scurte stau pe câteva pagini consistente (_meta.pagini), nu câte una pe pagină; adresele vechi → functions/_lib/redirects-intrebari.js. v1.5: ghid complet (câmpul „ghid”) și referințe externe numerotate [n] cu listă de surse (câmpul „surse”). v1.4: întrebări secundare pe aceeași pagină (câmpul „secundare”: H2 + răspuns + FAQPage) și data reală a modificării (câmpul „data_modificare”). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
-  /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
+  /intrebari/<domeniu>/<pagină>/index.html   paginile din _meta.pagini, cu întrebările lor ca secțiuni (#slug)
+  functions/_lib/redirects-intrebari.js      adresele vechi, una pe întrebare → pagina și secțiunea nouă
 Antetul și subsolul se iau din /intrebari/index.html, ca să rămână identice cu restul site-ului.
 publicat=false → <meta robots noindex>; sitemap.py le exclude singur.
 Rulat automat de .github/workflows/intrebari.yml la orice modificare a registrului."""
-import json, re, html, pathlib, unicodedata, datetime
+import json, re, html, pathlib, unicodedata, datetime, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://aiventure.ro'
@@ -110,7 +111,7 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .g-tab thead th{color:var(--gold)}
 .qa-ans a:not(.btn),.qa-main .qa-src a,.qa-main .qa-oferta a{color:var(--gold)}
 .qa-ans h3{font-size:20px;margin:24px 0 8px}
-.qa-ans h2[id]{scroll-margin-top:84px}
+.qa-ans h2[id],.qa-ans h3[id]{scroll-margin-top:84px}
 .qa-ans .g-cod{background:#161616;border:1px solid #333;padding:14px;font:14px/1.6 var(--mono);white-space:pre-wrap}
 .g-sus{border:1px solid var(--gold);padding:18px;margin:16px 0 22px;max-width:80ch}
 .g-sus p{font-size:18px;line-height:1.5;margin:0 0 12px}
@@ -167,20 +168,6 @@ def crumbs(items):
 def bc_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
-def side(dom, caps, qs, cur=None):
-    out = [f'<aside class="qa-side" id="qa-side" aria-label="Cuprins {e(REG["_meta"]["domenii"][dom])}">',
-           f'<input class="qa-filter" type="search" placeholder="Caută în {len(qs)} întrebări…" aria-label="Caută în cuprins">']
-    for code, name in caps.items():
-        out.append(f'<h2>{code} · {e(name)}</h2>')
-        sub = [q for q in qs if q['capitol'] == code]
-        if not sub:
-            out.append('<div class="gol">În lucru</div>')
-        for q in sub:
-            ac = ' aria-current="page"' if cur is q else ''
-            out.append(f'<a href="/intrebari/{dom}/{q["slug"]}/"{ac}>{e(q["q"])}</a>')
-    out.append('</aside>')
-    return ''.join(out)
-
 def chat(dom, auto, lang='ro'):
     label = REG['_meta']['domenii'][dom]
     if lang == 'en':
@@ -189,13 +176,13 @@ def chat(dom, auto, lang='ro'):
                 f'<div class="gc-head"><div>{e(label)} guide · AiVenture<small>Answers written by Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Close">×</button></div>'
                 '<div class="gc-log" aria-live="polite"></div>'
                 '<form class="gc-form"><button type="button" class="gc-mic" aria-label="Speak your question" hidden>🎤</button><input class="gc-in" type="text" placeholder="Type or speak your question…" aria-label="Your question" maxlength="300"><button class="gc-go" aria-label="Send">➤</button></form></section>'
-                '<script src="/assets/ghid-chat.js?v=1.3" defer></script>')
+                '<script src="/assets/ghid-chat.js?v=1.4" defer></script>')
     return (f'<button type="button" class="gc-bar gc-open">💬 Întrebați ghidul</button>'
             f'<section id="gc" data-dom="{dom}" data-label="{e(label)}" data-send="/api/intrebare-vizitator" data-auto="{1 if auto else 0}" aria-label="Chat ghid {e(label)}">'
             f'<div class="gc-head"><div>Ghid {e(label)} · AiVenture<small>Răspunsuri scrise de Dan Ionescu</small></div><button type="button" class="gc-close" aria-label="Închide">×</button></div>'
             '<div class="gc-log" aria-live="polite"></div>'
             '<form class="gc-form"><button type="button" class="gc-mic" aria-label="Vorbiți întrebarea" hidden>🎤</button><input class="gc-in" type="text" placeholder="Scrieți sau vorbiți întrebarea…" aria-label="Întrebarea" maxlength="300"><button class="gc-go" aria-label="Trimite">➤</button></form></section>'
-            '<script src="/assets/ghid-chat.js?v=1.3" defer></script>')
+            '<script src="/assets/ghid-chat.js?v=1.4" defer></script>')
 
 SCRIPT = ""
 
@@ -234,80 +221,6 @@ def surse_html(q):
 def citation_ld(q):
     return {"citation": [{"@type": "CreativeWork", "name": x['titlu'], "url": x['url'], "author": x['autor']} for x in q['surse']]} if q.get('surse') else {}
 
-def build(dom):
-    caps = dict(sorted(REG['_meta']['capitole'][dom].items()))
-    label = REG['_meta']['domenii'][dom]
-    qs = sorted([q for q in REG['intrebari'] if q['domeniu'] == dom], key=lambda q: q['capitol'])
-    base = ROOT / 'intrebari' / dom
-    written = []
-    # pagini pe întrebare
-    for i, q in enumerate(qs):
-        url = f'{SITE}/intrebari/{dom}/{q["slug"]}/'
-        robots = 'index, follow, max-snippet:-1' if q.get('publicat') else 'noindex, follow'
-        s = SERV.get(q.get('serviciu', 'GEO-01'), SERV['GEO-01'])
-        price = s.get('pret_lei')
-        sname = s.get('alternate') or s['nume']
-        crumb = [('Acasă', '/'), ('Întrebări', '/intrebari/'), (label, f'/intrebari/{dom}/'), (q['q'], f'/intrebari/{dom}/{q["slug"]}/')]
-        desc = q.get('descriere') or (plain(q['a'])[:155].rsplit(' ', 1)[0] + '…' if len(plain(q['a'])) > 158 else plain(q['a']))
-        ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": q['q'], "inLanguage": "ro-RO",
-             "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
-             "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             **date_pagina(q), "isAccessibleForFree": True, **citation_ld(q)},
-            {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": q['q'],
-             "acceptedAnswer": {"@type": "Answer", "text": plain(q['a'])}}] + sec_ld(q)},
-            bc_ld(crumb)]}
-        prev = qs[i - 1] if i > 0 else None
-        nxt = qs[i + 1] if i < len(qs) - 1 else None
-        nav = '<div class="qa-nav">' + (f'<a class="btn qa-prev" href="/intrebari/{dom}/{prev["slug"]}/">‹ Anterioara</a>' if prev else '<span></span>') + \
-              (f'<a class="btn btn-primary" href="/intrebari/{dom}/{nxt["slug"]}/">Următoarea ›</a>' if nxt else '') + '</div>'
-        src = q.get('sursa', '')
-        srcline = ''
-        if src.startswith('https://aiventure.ro/blog/'):
-            srcline = f'<p class="qa-src">Detalii în articolul complet: <a href="{e(src)}">{e(src.replace("https://", ""))}</a></p>'
-        elif src and not src.startswith('https://aiventure.ro/'):
-            srcline = f'<p class="qa-src">Sursă: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
-        lo = q.get('link_oferta')  # link opțional spre pagina care vinde, sus, înainte de răspuns
-        oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
-        body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
-            f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + q.get('primul_ecran', '') + ('' if q.get('primul_ecran') else nav) + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}{autor_html(q)}</div>' + srcline + nav + \
-            f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
-            f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
-            '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
-        p = base / q['slug'] / 'index.html'
-        p.parent.mkdir(parents=True, exist_ok=True)
-        if q.get('cuvinte_cheie'):
-            ld['@graph'][0]['keywords'] = ', '.join(q['cuvinte_cheie'])
-        alt = f'{SITE}/en/questions/{dom}/{q["en"]["slug"]}/' if q.get('en') and q.get('publicat') else None
-        p.write_text(head(f'{q.get("titlu_seo") or q["q"]} | Ghid {label} AiVenture', desc, url, robots, ld, q.get('cuvinte_cheie'), 'ro', alt) + body)
-        written.append(p)
-    # cuprinsul domeniului
-    url = f'{SITE}/intrebari/{dom}/'
-    anypub = any(q.get('publicat') for q in qs)
-    robots = 'index, follow, max-snippet:-1' if anypub else 'noindex, follow'
-    crumb = [('Acasă', '/'), ('Întrebări', '/intrebari/'), (label, f'/intrebari/{dom}/')]
-    nq = f'{len(qs)} de' if len(qs) % 100 >= 20 or (len(qs) and len(qs) % 100 == 0) else str(len(qs))
-    title = f'{label}: {nq} întrebări și răspunsuri pentru firme din România'
-    desc = f'Ghidul {label} AiVenture: {nq} întrebări și răspunsuri despre cum este găsită, citată și recomandată o firmă de ChatGPT, Gemini, Perplexity și Google AI.'
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": url + '#webpage', "url": url, "name": title, "inLanguage": "ro-RO",
-         "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
-         "mainEntity": {"@type": "ItemList", "numberOfItems": len(qs), "itemListElement": [
-             {"@type": "ListItem", "position": i + 1, "name": q['q'], "url": f'{SITE}/intrebari/{dom}/{q["slug"]}/'} for i, q in enumerate(qs)]}},
-        bc_ld(crumb)]}
-    intro = f'<main class="qa-main"><div class="eyebrow">GHID {e(label.upper())}</div><h1>{e(title)}</h1>' + \
-        f'<div class="qa-ans"><p>Alegeți o întrebare din cuprins. Fiecare răspuns are pagina lui, scris de Dan Ionescu și publicat de AiVenture S.R.L., cu trimitere la articolul sau la sursa din care provine.</p>' + \
-        f'<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p>' + \
-        ('<p>Căutați un furnizor? Vedeți <a href="/agentie-geo-romania/">cum alegeți o agenție GEO în România</a>.</p>' if dom == 'geo' else '') + '</div>' + \
-        (f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="/intrebari/{dom}/{qs[0]["slug"]}/">Începeți cu prima întrebare ›</a></div>' if qs else '') + '</main>'
-    body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs) + intro + '</div>' + chat(dom, True) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
-    (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, robots, ld, None, 'ro', f'{SITE}/en/questions/{dom}/' if any(q.get('en') for q in qs) else None) + body)
-    (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in caps.items()], 'intrebari': [
-        {'slug': q['slug'], 'q': q['q'], 'a': q['a'], 'c': q['capitol']} for q in qs if q.get('publicat')]}, ensure_ascii=False))
-    written.append(base / 'index.html')
-    return written
-
 # ---------------------------------------------------------------- versiunea engleză (v1.3)
 CURS = json.loads((ROOT / 'servicii-geo.json').read_text()).get('curs_afisare_eur', 5.2)
 EN_HEADER = """<header><div class="wrap">
@@ -338,92 +251,152 @@ def eur(lei):
     # 13.12.2026: prețurile EN sunt în euro întregi (pret_eur din servicii-geo.json), nu conversii cu zecimale
     return f'€{round(lei / CURS)}'
 
-def build_en(dom):
-    caps = dict(sorted(REG['_meta']['capitole_en'][dom].items()))
-    label = REG['_meta'].get('domenii_en', {}).get(dom) or REG['_meta']['domenii'][dom]
-    qs = sorted([q for q in REG['intrebari'] if q['domeniu'] == dom and q.get('en') and q.get('publicat')], key=lambda q: q['capitol'])
-    if not qs:
-        return []
-    base = ROOT / 'en' / 'questions' / dom
-    burl = f'/en/questions/{dom}/'
-    written = []
-    def side_en(cur=None):
-        out = [f'<aside class="qa-side" id="qa-side" aria-label="{e(label)} contents">',
-               f'<input class="qa-filter" type="search" placeholder="Search {len(qs)} questions…" aria-label="Search the contents">']
-        for code, name in caps.items():
-            out.append(f'<h2>{code} · {e(name)}</h2>')
-            sub = [q for q in qs if q['capitol'] == code]
-            if not sub:
-                out.append('<div class="gol">In progress</div>')
-            for q in sub:
-                ac = ' aria-current="page"' if cur is q else ''
-                out.append(f'<a href="{burl}{q["en"]["slug"]}/"{ac}>{e(q["en"]["q"])}</a>')
-        out.append('</aside>')
-        return ''.join(out)
-    for i, q in enumerate(qs):
-        E = q['en']
-        url = f'{SITE}{burl}{E["slug"]}/'
-        ro_url = f'{SITE}/intrebari/{dom}/{q["slug"]}/'
-        s = SERV.get(q.get('serviciu', 'GEO-01'), SERV['GEO-01'])
-        crumb = [('Home', '/en/'), (f'{label} guide', burl), (E['q'], f'{burl}{E["slug"]}/')]
-        pa = plain(E['a'])
-        desc = pa[:155].rsplit(' ', 1)[0] + '…' if len(pa) > 158 else pa
-        ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": E['q'], "inLanguage": "en",
+# ---------------------------------------------------------------- pagini de grup (v1.6)
+# Întrebările fără ghid propriu nu mai au pagină separată: stau pe pagina capitolului lor (_meta.pagini), cu ancoră.
+TXT = {
+ 'ro': dict(home=[('Acasă', '/'), ('Întrebări', '/intrebari/')], base='/intrebari/{}/', prev='‹ Anterioara', next='Următoarea ›', toc='Pe această pagină', alte='Alte întrebări pe această temă',
+            det='Detalii în articolul complet', src='Sursă', cta='Vreți să știți dacă AI-ul recomandă firma dumneavoastră?', vat='* Prețurile sunt fără TVA.', cup='Cuprins', pag='pagina {} din {}'),
+ 'en': dict(home=[('Home', '/en/')], base='/en/questions/{}/', prev='‹ Previous', next='Next ›', toc='On this page', alte='More questions on this topic',
+            det='Details in the full article (Romanian)', src='Source', cta='Would you like to know whether AI recommends your company?', vat='* Prices exclude VAT.', cup='Contents', pag='page {} of {}')}
+
+def L(q, lang):
+    """Întrebarea în limba cerută: (slug, întrebare, răspuns)."""
+    x = q if lang == 'ro' else q['en']
+    return x['slug'], x['q'], x['a']
+
+def intrebari(dom, lang):
+    qs = [q for q in REG['intrebari'] if q['domeniu'] == dom and (lang == 'ro' or (q.get('en') and q.get('publicat')))]
+    qs = [q for q in qs if q.get('publicat')]
+    return sorted(qs, key=lambda q: q['capitol'])
+
+def pagini(dom, lang):
+    """Paginile domeniului: [{url, titlu, intro, desc, gazda, intrebari}]. Capitol nemenționat în _meta.pagini → eroare, nu întrebare pierdută."""
+    qs, base, out, pus = intrebari(dom, lang), TXT[lang]['base'].format(dom), [], set()
+    for p in REG['_meta']['pagini'][dom]:
+        g = next((q for q in qs if q['slug'] == p.get('gazda')), None)
+        x = p if lang == 'ro' else p['en']
+        sub = [q for q in qs if q['capitol'] in p['capitole'] and q is not g and not (q.get('ghid'))]
+        pus |= {id(q) for q in sub} | ({id(g)} if g else set())
+        slug = L(g, lang)[0] if g else x['slug']
+        out.append(dict(url=f'{base}{slug}/' if slug else base, slug=slug, titlu=L(g, lang)[1] if g else x['titlu'], meniu=x.get('meniu') or x.get('titlu'), intro=x.get('intro', ''), desc=x.get('desc', ''), gazda=g, intrebari=sub))
+    lipsa = [q['slug'] for q in qs if id(q) not in pus]
+    assert not lipsa, f'întrebări fără pagină: {lipsa}'
+    return out
+
+def harta(dom, lang):
+    """adresa întrebării: slug → pagină sau pagină#ancoră."""
+    return {L(q, lang)[0]: (p['url'] if q is p['gazda'] else f"{p['url']}#{L(q, lang)[0]}") for p in pagini(dom, lang) for q in ([p['gazda']] if p['gazda'] else []) + p['intrebari']}
+
+def lateral(dom, lang, ps, cur):
+    out = [f'<aside class="qa-side" id="qa-side" aria-label="{TXT[lang]["cup"]}">', f'<h2>{e(REG["_meta"]["domenii"][dom])}</h2>']
+    for p in ps:
+        out.append(f'<a href="{p["url"]}"{" aria-current=" + chr(34) + "page" + chr(34) if p is cur else ""}>{e(p["meniu"])}</a>')
+    return ''.join(out) + '</aside>'
+
+def raspuns(q, lang, h):
+    slug, qq, a = L(q, lang)
+    lo = q.get('link_oferta') if lang == 'ro' else None
+    src = q.get('sursa', '')
+    extra = f'<p>{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
+    extra += ''.join(f'<h{h + 1}>{e(sq)}</h{h + 1}>{para(sa)}' for sq, sa in secundare(q, lang))
+    if src.startswith('https://aiventure.ro/blog/'):
+        extra += f'<p class="qa-src"><a href="{e(src)}">{TXT[lang]["det"]} →</a></p>'
+    elif src and not src.startswith('https://aiventure.ro/'):
+        extra += f'<p class="qa-src">{TXT[lang]["src"]}: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
+    return f'<h{h} id="{slug}">{e(qq)}</h{h}>{para(a)}{extra}'
+
+def intreb_ld(q, lang):
+    _, qq, a = L(q, lang)
+    return [{"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}] + sec_ld(q, lang)
+
+def scurt(t):
+    return t[:155].rsplit(' ', 1)[0] + '…' if len(t) > 158 else t
+
+def construieste(dom, lang):
+    T, label = TXT[lang], REG['_meta']['domenii'][dom]
+    ps = pagini(dom, lang)
+    are_en = bool(intrebari(dom, 'en')); altl = 'en' if lang == 'ro' else 'ro'
+    ap = pagini(dom, altl) if are_en else []
+    base = ROOT / T['base'].format(dom).strip('/')
+    antet, subsol = (HEADER, FOOTER + SCRIPT) if lang == 'ro' else (EN_HEADER, EN_FOOTER)
+    written, cuprins = [], T['base'].format(dom)
+    for i, p in enumerate(ps):
+        g, url, este_index = p['gazda'], SITE + p['url'], p['url'] == cuprins
+        toate = ([g] if g else []) + p['intrebari']
+        d = max((q.get('data_modificare') or q['data'] for q in toate), default='')
+        dd = min(q['data'] for q in toate)
+        s = SERV.get((g or {}).get('serviciu', 'GEO-05' if dom == 'aeo' else 'GEO-01'), SERV['GEO-01'])
+        crumb = T['home'] + ([] if este_index else [(label, cuprins)]) + [(p['titlu'], p['url'])]
+        desc = (g.get('descriere') if g and lang == 'ro' else None) or p['desc'] or scurt(plain(L(g, lang)[2]) if g else p['intro'])
+        w = {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": p['titlu'], "inLanguage": "ro-RO" if lang == 'ro' else "en",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             **date_pagina(q), "isAccessibleForFree": True,
-             "translationOfWork": {"@id": ro_url + '#webpage'}},
-            {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": E['q'],
-             "acceptedAnswer": {"@type": "Answer", "text": pa}}] + sec_ld(q, 'en')},
-            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(crumb)]}]}
-        prev = qs[i - 1] if i > 0 else None
-        nxt = qs[i + 1] if i < len(qs) - 1 else None
-        nav = '<div class="qa-nav">' + (f'<a class="btn qa-prev" href="{burl}{prev["en"]["slug"]}/">‹ Previous</a>' if prev else '<span></span>') + \
-              (f'<a class="btn btn-primary" href="{burl}{nxt["en"]["slug"]}/">Next ›</a>' if nxt else '') + '</div>'
-        src = q.get('sursa', '')
-        srcline = ''
-        if src.startswith('https://aiventure.ro/blog/'):
-            srcline = f'<p class="qa-src">Details in the full article (Romanian): <a href="{e(src)}" hreflang="ro">{e(src.replace("https://", ""))}</a></p>'
-        elif src and not src.startswith('https://aiventure.ro/'):
-            srcline = f'<p class="qa-src">Source: <a href="{e(src)}" rel="noopener">{e(src.replace("https://", ""))}</a></p>'
-        body = EN_HEADER + crumbs(crumb) + '<div class="qa">' + side_en(q) + \
-            f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · question {i + 1} of {len(qs)}</div>' + \
-            f'<h1>{e(E["q"])}</h1>' + nav + f'<div class="qa-ans">{para(E["a"])}{sec_html(q, "en")}</div>' + srcline + \
-            f'<p class="qa-src">Also in Romanian: <a href="{ro_url}" hreflang="ro" lang="ro">{e(q["q"])}</a></p>' + nav + \
-            '<div class="qa-cta"><div>Would you like to know whether AI recommends your company?</div>' + \
-            f'<a class="btn btn-primary" href="/en/geo-services/?service={s["id"][-2:]}&amp;utm_source=questions&amp;utm_medium=guide&amp;utm_campaign={dom}-en#request">Professional GEO check · {eur(s.get("pret_lei") or 49)}*</a></div>' + \
-            '<p class="qa-vat">* Prices exclude VAT.</p></main></div>' + chat(dom, False, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
-        pth = base / E['slug'] / 'index.html'
-        pth.parent.mkdir(parents=True, exist_ok=True)
-        pth.write_text(head(f'{E["q"]} | AiVenture {label} guide', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', ro_url) + body)
-        written.append(pth)
-    url = f'{SITE}{burl}'
-    crumb = [('Home', '/en/'), (f'{label} guide', burl)]
-    title = f'{label}: {len(qs)} questions and answers on being found by AI'
-    desc = f'The AiVenture {label} guide: {len(qs)} questions and answers on how a company is found, cited and recommended by ChatGPT, Gemini, Perplexity and Google AI.'
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": url + '#webpage', "url": url, "name": title, "inLanguage": "en",
-         "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
-         "mainEntity": {"@type": "ItemList", "numberOfItems": len(qs), "itemListElement": [
-             {"@type": "ListItem", "position": k + 1, "name": q['en']['q'], "url": f'{SITE}{burl}{q["en"]["slug"]}/'} for k, q in enumerate(qs)]}},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(crumb)]}]}
-    intro = f'<main class="qa-main"><div class="eyebrow">{e(label.upper())} GUIDE</div><h1>{e(title)}</h1>' + \
-        '<div class="qa-ans"><p>Choose a question from the contents. Each answer has its own page, written by Dan Ionescu and published by AiVenture S.R.L., with a reference to the article or source it comes from. New questions are added every day.</p>' + \
-        '<p>On your phone, the guide is a chat: type or speak your question 🎤, and listen to the answer 🔊.</p>' + \
-        '<p>Your question is not here? Message us on <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) and we will add it to the guide.</p></div>' + \
-        f'<div class="qa-nav"><span></span><a class="btn btn-primary" href="{burl}{qs[0]["en"]["slug"]}/">Start with the first question ›</a></div></main>'
-    body = EN_HEADER + crumbs(crumb) + '<div class="qa">' + side_en() + intro + '</div>' + chat(dom, True, 'en') + EN_FOOTER + '<script src="/assets/site.js"></script>\n</body></html>\n'
-    (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, 'index, follow, max-snippet:-1', ld, None, 'en', f'{SITE}/intrebari/{dom}/') + body)
-    (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in caps.items()], 'intrebari': [
-        {'slug': q['en']['slug'], 'q': q['en']['q'], 'a': q['en']['a'], 'c': q['capitol']} for q in qs]}, ensure_ascii=False))
-    written.append(base / 'index.html')
+             **date_pagina({'data': dd, 'data_modificare': d}), "isAccessibleForFree": True, **(citation_ld(g) if g and lang == 'ro' else {})}
+        kw = g.get('cuvinte_cheie') if g and lang == 'ro' else None
+        if kw: w['keywords'] = ', '.join(kw)
+        ld = {"@context": "https://schema.org", "@graph": [w, {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [x for q in toate for x in intreb_ld(q, lang)]}, bc_ld(crumb)]}
+        pv, nx = (ps[i - 1] if i else None), (ps[i + 1] if i < len(ps) - 1 else None)
+        nav = '' if len(ps) < 2 else '<div class="qa-nav">' + (f'<a class="btn qa-prev" href="{pv["url"]}">{T["prev"]}</a>' if pv else '<span></span>') + (f'<a class="btn btn-primary" href="{nx["url"]}">{T["next"]}</a>' if nx else '') + '</div>'
+        if g:
+            ro_g = lang == 'ro'
+            lo = g.get('link_oferta') if ro_g else None
+            oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
+            sus = (g.get('primul_ecran', '') if ro_g else '') + oferta
+            corp = para(L(g, lang)[2]) + (ghid_html(g) if ro_g else '') + sec_html(g, lang) + (f'<h2>{T["alte"]}</h2>' + ''.join(raspuns(q, lang, 3) for q in p['intrebari']) if p['intrebari'] else '') + (surse_html(g) + autor_html(g) if ro_g else '')
+        else:
+            sus = ''
+            corp = f'<p>{e(p["intro"])}</p><h2>{T["toc"]}</h2><ul>' + ''.join(f'<li><a href="#{L(q, lang)[0]}">{e(L(q, lang)[1])}</a></li>' for q in p['intrebari']) + '</ul>' + ''.join(raspuns(q, lang, 2) for q in p['intrebari'])
+        if lang == 'ro':
+            cta = f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(s.get("alternate") or s["nume"])} · {s.get("pret_lei")} lei*</a>'
+        else:
+            cta = f'<a class="btn btn-primary" href="/en/geo-services/?service={s["id"][-2:]}&amp;utm_source=questions&amp;utm_medium=guide&amp;utm_campaign={dom}-en#request">Professional GEO check · {eur(SERV["GEO-01"]["pret_lei"])}*</a>'
+        sup = f'{e(label)} · ' + T['pag'].format(i + 1, len(ps)) if len(ps) > 1 else e(label)
+        body = antet + crumbs(crumb) + '<div class="qa">' + lateral(dom, lang, ps, p) + f'<main class="qa-main"><div class="eyebrow">{sup}</div><h1>{e(p["titlu"])}</h1>{sus}<div class="qa-ans">{corp}</div>{nav}' + \
+            f'<div class="qa-cta"><div>{T["cta"]}</div>{cta}</div><p class="qa-vat">{T["vat"]}</p></main></div>' + chat(dom, False, lang) + subsol + '<script src="/assets/site.js"></script>\n</body></html>\n'
+        alturl = SITE + ap[i]['url'] if ap else None
+        f = ROOT / p['url'].strip('/') / 'index.html'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        titlu = (g.get('titlu_seo') if g and lang == 'ro' else None) or p['titlu']
+        f.write_text(head(f'{titlu} | AiVenture', desc, url, 'index, follow, max-snippet:-1', ld, kw, lang, alturl) + body)
+        written.append(f)
+    nq, H = sum(len(p['intrebari']) + bool(p['gazda']) for p in ps), harta(dom, lang)
+    if not any(p['url'] == cuprins for p in ps):   # cuprinsul domeniului
+        url = SITE + cuprins
+        crumb = T['home'] + [(label, cuprins)]
+        if lang == 'ro':
+            nt = f'{nq} de' if nq % 100 >= 20 or nq % 100 == 0 else str(nq)
+            title, desc = f'{label}: {nt} întrebări și răspunsuri pentru firme din România', f'Ghidul {label} AiVenture: {nt} întrebări și răspunsuri despre cum este găsită, citată și recomandată o firmă de ChatGPT, Gemini, Perplexity și Google AI.'
+            intro = f'<p>{len(ps)} pagini, scrise de Dan Ionescu și publicate de AiVenture S.R.L. Începeți cu întrebarea care vă doare.</p>'
+            final = '<p>Întrebarea dumneavoastră nu e aici? Scrieți-ne pe <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) și o adăugăm în ghid.</p><p>Căutați un furnizor? Vedeți <a href="/agentie-geo-romania/">cum alegeți o agenție GEO în România</a>.</p>'
+        else:
+            title, desc = f'{label}: {nq} questions and answers on being found by AI', f'The AiVenture {label} guide: {nq} questions and answers on how a company is found, cited and recommended by ChatGPT, Gemini, Perplexity and Google AI.'
+            intro = f'<p>{len(ps)} pages, written by Dan Ionescu and published by AiVenture S.R.L.</p>'
+            final = '<p>Your question is not here? Message us on <a href="https://wa.me/40737123540">WhatsApp</a> (+40 737 123 540) and we will add it to the guide.</p>'
+        lista = ''.join(f'<h2><a href="{p["url"]}">{e(p["titlu"])}</a></h2><ul>' + ''.join(f'<li><a href="{H[L(q, lang)[0]]}">{e(L(q, lang)[1])}</a></li>' for q in p['intrebari']) + '</ul>' for p in ps)
+        ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": url + '#webpage', "url": url, "name": title, "inLanguage": "ro-RO" if lang == 'ro' else "en",
+              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
+              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ps), "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": p['titlu'], "url": SITE + p['url']} for k, p in enumerate(ps)]}}, bc_ld(crumb)]}
+        body = antet + crumbs(crumb) + '<div class="qa">' + lateral(dom, lang, ps, None) + f'<main class="qa-main"><h1>{e(title)}</h1><div class="qa-ans">{intro}{lista}{final}</div></main></div>' + chat(dom, True, lang) + subsol + '<script src="/assets/site.js"></script>\n</body></html>\n'
+        (base / 'index.html').write_text(head(title + ' | AiVenture', desc, url, 'index, follow, max-snippet:-1', ld, None, lang, SITE + TXT[altl]['base'].format(dom) if are_en else None) + body)
+        written.append(base / 'index.html')
+    (base / 'index.json').write_text(json.dumps({'domeniu': dom, 'capitole': [[k, v] for k, v in sorted(REG['_meta']['capitole' if lang == 'ro' else 'capitole_en'][dom].items())], 'intrebari': [
+        {'slug': L(q, lang)[0], 'url': H[L(q, lang)[0]], 'q': L(q, lang)[1], 'a': L(q, lang)[2], 'c': q['capitol']} for q in intrebari(dom, lang) if q.get('publicat')]}, ensure_ascii=False))
+    for d in base.iterdir():   # paginile vechi, una pe întrebare, dispar; adresele lor trec în redirecționări
+        if d.is_dir() and d / 'index.html' not in written:
+            shutil.rmtree(d)
     return written
 
-if __name__ == '__main__':
-    n = 0
+def redirectionari():
+    R = {}
     for dom in REG['_meta']['domenii']:
-        n += len(build(dom))
-        if REG['_meta'].get('capitole_en', {}).get(dom):
-            n += len(build_en(dom))
-    print(n, 'pagini generate')
+        for lang in ('ro', 'en'):
+            for slug, tinta in harta(dom, lang).items():
+                veche = f"{TXT[lang]['base'].format(dom)}{slug}"
+                if tinta != veche + '/':
+                    R[veche + '/'] = R[veche] = tinta
+    (ROOT / 'functions/_lib/redirects-intrebari.js').write_text('// Generat de scripts/intrebari.py din data/intrebari.json. Nu se editează manual.\nexport default ' + json.dumps(R, ensure_ascii=False, indent=0) + ';\n')
+    return len(R) // 2
+
+if __name__ == '__main__':
+    n = sum(len(construieste(dom, lang)) for dom in REG['_meta']['domenii'] for lang in ('ro', 'en') if intrebari(dom, lang))
+    print(n, 'pagini generate,', redirectionari(), 'adrese vechi redirecționate')
