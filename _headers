@@ -63,3 +63,7 @@ https://:version.:project.pages.dev/*
 /intrebari/*
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
+
+# Fragmente interne din care se generează ghidurile: nu sunt pagini
+/data/ghiduri/*
+  X-Robots-Tag: noindex
