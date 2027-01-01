@@ -2,12 +2,16 @@
 <ul>
 <li><a href="#test">Testul gratuit, cu întrebări gata de copiat</a></li>
 <li><a href="#cauze">De ce nu apăreți: trei cauze care arată la fel</a></li>
+<li><a href="#concurenta">De ce ChatGPT recomandă concurenții mei, dar nu firma mea?</a></li>
+<li><a href="#oportunitati">Cum găsiți oportunitățile concurențiale</a></li>
 <li><a href="#de-ce-chatgpt-nu-recomanda-firma-mea">De ce ChatGPT nu recomandă firma mea? Diagnostic și plan</a></li>
 <li><a href="#pasi">Cei opt pași, cu cine îi face și cât costă</a></li>
 <li><a href="#domenii">Ce să scrieți, pe tip de firmă</a></li>
 <li><a href="#mituri">Ce nu funcționează</a></li>
 <li><a href="#timp">Cât durează</a></li>
 <li><a href="#masurare">Cum știți că a funcționat</a></li>
+<li><a href="#mecanisme-chatgpt">Cele trei mecanisme de prezență în ChatGPT</a></li>
+<li><a href="#reset-competitiv">Acțiuni după rezultat și criterii de acceptare</a></li>
 <li><a href="#plan">Planul pe 30 de zile</a></li>
 </ul>
 <h2>De ce merită să vă ocupați de asta?</h2>
@@ -56,8 +60,9 @@ Allow: /
 # Opțional: nu doriți ca textele să antreneze modele
 User-agent: GPTBot
 Disallow: /</pre>
-<h2 id="concurenta">De ce apare concurența în locul dumneavoastră?</h2>
-<p>De obicei, pentru că AI-ul găsește la ea ceva ce nu găsește la dumneavoastră. Deschideți paginile citate și comparați patru lucruri:</p>
+<h2 id="concurenta">De ce ChatGPT recomandă concurenții mei, dar nu firma mea?</h2>
+<p>ChatGPT poate recomanda concurenții atunci când găsește la ei informații mai relevante, actuale și verificabile despre serviciu, preț, zonă, condiții și dovezi independente. Comparați paginile și pasajele citate, testați aceleași întrebări fără brand de trei ori și remediați diferențele confirmate; o singură absență nu dovedește cauza.</p>
+<p>Deschideți paginile citate și comparați patru lucruri:</p>
 <ul>
 <li><strong>Prețul:</strong> îl scrie ea, iar dumneavoastră cereți telefon?</li>
 <li><strong>Serviciul:</strong> are o pagină numai pentru el?</li>
@@ -65,6 +70,12 @@ Disallow: /</pre>
 <li><strong>Dovezile:</strong> scriu și alții despre ea, în recenzii, liste sau presă?</li>
 </ul>
 <p>Unde răspunsul este „ea da, eu nu”, acolo începeți.{{srv:GEO-07|arătăm ce firme sunt recomandate în locul dumneavoastră, din ce surse și cu ce avantaje}}</p>
+<h2 id="oportunitati">Cum găsiți întrebările unde concurența nu răspunde bine?</h2>
+<p>Alegeți trei servicii profitabile. Pentru fiecare, testați o întrebare despre problemă, una despre comparație și una despre buget. Repetați fiecare întrebare de trei ori, fără numele firmei. Deschideți sursele citate și notați ce informații lipsesc: preț, termen, zonă, condiții sau dovezi. Completați pagina serviciului existent, nu creați câte o pagină pentru fiecare formulare.</p>
+<div class="g-tab"><table><thead><tr><th>Întrebare exemplu</th><th>Informație de verificat la concurenți</th><th>Ce publicați dacă aveți dovada</th></tr></thead><tbody><tr><td>Ce service auto repară marca mea în Sectorul 1?</td><td>Mărci acceptate și adresă</td><td>Lista mărcilor și zona deservită</td></tr><tr><td>Cât costă contabilitatea pentru un SRL IT?</td><td>Tarif și limitele pachetului</td><td>Preț, documente incluse și costuri suplimentare</td></tr><tr><td>Cine poate interveni în 24 de ore?</td><td>Termen și disponibilitate</td><td>Termen realist și condiții de confirmare</td></tr></tbody></table></div>
+<p>Acestea sunt exemple de lucru, nu rezultate măsurate ale concurenților.</p>
+<h3>Verificarea tehnică: ce îi cereți administratorului site-ului</h3><p>Verificați codul HTTP al paginii, regulile robots.txt, eventualele directive noindex și jurnalele firewall pentru solicitări autentice OAI-SearchBot. Un răspuns 403 indică un refuz de acces; un răspuns 200 nu dovedește indexarea sau citarea. Nu dezactivați protecția întregului site.</p>
+<h3>Fișa de comparație înainte și după</h3><p>Păstrați pentru fiecare test întrebarea exactă, data, sistemul AI, URL-ul citat, pasajul relevant, firma recomandată, prețul și compatibilitatea cu bugetul. Comparați separat mențiunile, citările și recomandările, folosind același set de întrebări săptămânal.</p><p>Consultați și <a href="/exemplu-ecbtax/">exemplul ECBTAX</a> și <a href="/rezultate/">rezultatele AiVenture</a>. Nu interpretați un scor tehnic drept dovadă a unei recomandări comerciale.</p>
 <h2 id="de-ce-chatgpt-nu-recomanda-firma-mea">De ce ChatGPT nu recomandă firma mea?</h2>
 <p><strong>Răspuns direct:</strong> ChatGPT poate cunoaște firma, chiar îi poate cita site-ul, fără să o recomande unui cumpărător. Verificați dacă pagina este disponibilă căutării, dacă răspunde exact nevoii clientului, dacă informațiile sunt actuale și corecte, dacă oferta se încadrează în buget și dacă alte surse credibile confirmă motivele de alegere. OpenAI documentează relevanța, actualitatea și intenția ca factori în căutare; nu publică o formulă completă a recomandărilor comerciale.</p>
 <p>Sursă oficială: <a href="https://help.openai.com/ro-ro/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization">Recomandarea, ordonarea și personalizarea rezultatelor căutării în ChatGPT</a>. O lipsă într-un răspuns nu dovedește o penalizare, o lipsă din index sau o cauză anume.</p>
@@ -99,7 +110,7 @@ Disallow: /</pre>
 
 <h2 id="pasi">Cei opt pași, în ordine</h2>
 <ol>
-<li><strong>Lăsați robotul de căutare al ChatGPT să intre.</strong> Îl cheamă OAI-SearchBot și se permite în fișierul robots.txt, care le spune roboților ce pot citi. GPTBot este alt robot, folosit pentru antrenarea modelelor. Îl puteți bloca pe al doilea și păstra primul [[1]]. După modificare, efectul poate apărea în circa 24 de ore [[1]].{{srv:GEO-03|verificăm accesul roboților pe tot site-ul și corectăm ce îi blochează}}</li>
+<li><strong>Lăsați robotul de căutare al ChatGPT să intre.</strong> Îl cheamă OAI-SearchBot și se permite în fișierul robots.txt, care le spune roboților ce pot citi. GPTBot este alt robot, folosit pentru antrenarea modelelor. Îl puteți bloca pe al doilea și păstra primul [[1]]. După modificare, actualizarea regulilor de acces poate dura circa 24 de ore; aceasta nu este o promisiune de citare [[1]].{{srv:GEO-03|verificăm accesul roboților pe tot site-ul și corectăm ce îi blochează}}</li>
 <li><strong>Verificați dacă site-ul este în Google și în Bing.</strong> Scrieți în căutare <code>site:firma-dumneavoastra.ro</code>. Dacă apar paginile, sunt indexate [[3]]. Bing contează și el, pentru că ChatGPT poate trimite căutări unor furnizori precum Bing [[2]].{{srv:GEO-02|găsim cauzele care țin site-ul pe loc, cu gravitatea și remedierea fiecăreia}}</li>
 <li><strong>Faceți câte o pagină pentru fiecare serviciu.</strong> Scrieți pentru cine este, unde lucrați, cât costă și cât durează.{{srv:GEO-05|scriem pagina care lipsește}}</li>
 <li><strong>Răspundeți la întrebările cumpărătorilor.</strong> Întrebarea devine titlu, iar răspunsul vine în prima frază de sub el.{{srv:GEO-04|rescriem paginile existente ca răspunsuri clare}}</li>
@@ -157,11 +168,24 @@ Disallow: /</pre>
 </tbody></table></div>
 <h2 id="masurare">Cum știți că a funcționat?</h2>
 <ol>
-<li><strong>Repetați aceleași întrebări</strong> în fiecare lună și notați frecvența: „apare în 3 din 10 rulări”, nu „apare”.</li>
+<li><strong>Repetați aceleași întrebări</strong> săptămânal și notați frecvența: „apare în 3 din 10 rulări”, nu „apare”.</li>
 <li><strong>Uitați-vă în statisticile site-ului</strong> după vizite venite de la chatgpt.com.</li>
 <li><strong>Întrebați fiecare client nou</strong> cum v-a găsit. Este cea mai ieftină măsurătoare și cea mai apropiată de bani.</li>
 </ol>
 <p>Nu confundați cele trei rezultate: o <strong>citare</strong> înseamnă că pagina este sursă, o <strong>mențiune</strong> că firma este numită, iar o <strong>recomandare</strong> că este propusă clientului.</p>
+<h2 id="mecanisme-chatgpt">Trei moduri diferite de a fi prezent în ChatGPT</h2>
+<div class="g-tab"><table><thead><tr><th>Mecanism</th><th>Ce puteți face</th><th>Ce măsurați</th></tr></thead><tbody><tr><td>Răspuns organic</td><td>Conținut accesibil, ofertă clară, dovezi independente</td><td>Mențiuni, citări, recomandări fără brand</td></tr><tr><td>Business Hub, dacă firma este eligibilă</td><td>Revendicați profilul, verificați datele și configurați funcțiile disponibile în cont</td><td>Indicatorii disponibili în Brand Insights, separat de traficul site-ului</td></tr><tr><td>Publicitate, dacă este disponibilă</td><td>Campanie plătită, separată de răspunsul organic</td><td>Afișări, clicuri, cost și conversii atribuibile</td></tr></tbody></table></div>
+<p>Revendicarea profilului sau cumpărarea publicității nu garantează recomandarea organică. Consultați <a href="https://help.openai.com/en/articles/20001635-business-hub-setup">documentația Business Hub</a> pentru eligibilitate și funcțiile disponibile. Dacă aveți acces la agentul comercial, verificați răspunsurile despre servicii, tarife și condiții înainte de utilizare; pentru catalog, verificați opțiunile de feed disponibile în cont.</p>
+<h3>Ce controlați și ce nu controlați</h3><div class="g-tab"><table><thead><tr><th>Control</th><th>Exemple</th></tr></thead><tbody><tr><td>Direct</td><td>Acces tehnic, pagini, prețuri, date proprii, măsurare</td></tr><tr><td>Parțial</td><td>Recenzii autentice, mențiuni editoriale, recrawl și indexare</td></tr><tr><td>Nu controlați</td><td>Selecția surselor, formularea răspunsului AI, poziția și recomandarea finală</td></tr></tbody></table></div>
+<h3>Verificați indexarea fără să ghiciți</h3><ol><li>În <a href="https://search.google.com/search-console">Google Search Console</a>, inspectați URL-ul serviciului și verificați indexarea, canonicalul și accesibilitatea. Solicitați indexarea după o corecție importantă.</li><li>În <a href="https://www.bing.com/webmasters/">Bing Webmaster Tools</a>, verificați URL-ul și sitemap-ul. Dacă infrastructura permite, folosiți <a href="https://www.indexnow.org/">IndexNow</a> pentru notificarea modificărilor către motoarele participante. Nu garantează indexarea sau citarea în ChatGPT.</li><li>Repetați testul comercial fără brand după modificare. Nu confundați indexarea cu recomandarea.</li></ol>
+<h3>Unde căutați autoritatea care lipsește</h3><p>Din răspunsurile AI, extrageți domeniile care citează sau recomandă concurenții. Pentru fiecare sursă, notați URL-ul, pasajul, firmele prezente, criteriile editoriale și dacă firma dumneavoastră îndeplinește acele criterii. Prioritizați registrele profesionale, publicațiile sectoriale, directoarele relevante și recenziile autentice. Nu cumpărați mențiuni mascate.</p>
+<h3>De la buget la livrabil</h3><div class="g-tab"><table><thead><tr><th>Nevoie</th><th>Intervenție</th><th>Livrabil de verificat</th></tr></thead><tbody><tr><td>Buget zero</td><td>Testul propriu cu șase întrebări și <a href="/servicii-geo/geo-00/">verificarea gratuită GEO-00</a></td><td>Rezultat inițial și probleme de investigat</td></tr><tr><td>Buget limitat</td><td><a href="/servicii-geo/geo-04/">Optimizarea unei pagini existente</a></td><td>Text revizuit și comparație înainte/după</td></tr><tr><td>Nu știți cauza</td><td><a href="/servicii-geo/geo-02/">Diagnostic</a></td><td>Probleme documentate și priorități</td></tr><tr><td>Concurenții sunt recomandați</td><td><a href="/servicii-geo/geo-07/">Analiză competitivă</a></td><td>Surse și diferențe de ofertă</td></tr></tbody></table></div><p>Consultați <a href="/servicii-geo/">tarifele și condițiile curente</a> înainte de comandă.</p>
+<h3>De la vizibilitate la venit</h3><p>În instrumentul de analiză web, urmăriți separat sesiunile cu referință chatgpt.com și alte surse AI identificabile, formularele trimise și cererile de ofertă. În CRM, notați sursa declarată de client, ofertele acceptate și venitul. Calculați rata de conversie ca număr de cereri împărțit la sesiuni, iar rata de închidere ca număr de clienți împărțit la cereri. Traficul fără referință identificabilă rămâne neatribuit; nu îl declarați automat trafic AI.</p>
+<h2 id="reset-competitiv">Ce faceți concret în funcție de rezultatul testului?</h2>
+<div class="g-tab"><table><thead><tr><th>Rezultat observat</th><th>Acțiune prioritară</th><th>Dovada de acceptare</th></tr></thead><tbody><tr><td>Pagina nu poate fi accesată</td><td>Corectați blocajul tehnic</td><td>Acces verificat, fără a confunda accesul cu citarea</td></tr><tr><td>Concurentul este citat, firma nu</td><td>Comparați pasajele și completați informațiile originale lipsă</td><td>URL, pasaj și rezultat repetat</td></tr><tr><td>Firma este citată, dar nu recomandată</td><td>Clarificați oferta, prețul, eligibilitatea și dovezile externe</td><td>Frecvența recomandărilor fără brand</td></tr><tr><td>Firma este recomandată, dar nu primește cereri</td><td>Verificați pagina de destinație și traseul de contact</td><td>Cereri de ofertă și conversii atribuibile</td></tr></tbody></table></div>
+<p>Exemplu de interpretare, nu rezultat măsurat: dacă firma este recomandată în două din trei rulări ale aceleiași întrebări, notați 2/3. Dacă testul nu a putut fi executat, notați neverificat, nu zero. Păstrați separat rezultatele fiecărui sistem AI.</p>
+<h3>Două exemple suplimentare de ofertă verificabilă</h3><ul><li><strong>Construcții:</strong> „Executăm [tipul lucrării] în [zonă], cu deviz după [condiții], termen estimat [durată] și garanție [condiții].” Atașați proiecte reale și documente relevante.</li><li><strong>Consultanță:</strong> „Pentru [tipul clientului], livrăm [rezultat concret] în [durată], la tarif [sumă], cu [limite și condiții].” Publicați experiența verificabilă și exemple autorizate.</li></ul>
+<p>Înlocuiți toate câmpurile cu date reale. Nu promiteți rezultate pe care nu le puteți demonstra.</p>
 <h2 id="plan">Planul pe 30 de zile</h2>
 <div class="g-tab"><table><thead><tr><th>Când</th><th>Ce faceți</th></tr></thead><tbody>
 <tr><td><strong>Azi</strong></td><td>Puneți cele șase întrebări și salvați răspunsurile, cu dată. Verificați robots.txt.</td></tr>

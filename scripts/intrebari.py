@@ -46,7 +46,9 @@ def secundare(q, lang='ro'):
     return [(x['q'], x['a']) for x in src if x]
 
 def sec_html(q, lang='ro'):
-    return ''.join(f'<h2 style="font-size:clamp(23px,2.6vw,30px);line-height:1.2;margin:30px 0 12px">{e(sq)}</h2>{para(sa)}' for sq, sa in secundare(q, lang))
+    # Întrebările deja prezente în șablonul RO rămân în FAQ JSON-LD, fără repetare vizibilă.
+    in_ghid = {x['q'] for x in q.get('secundare', []) if x.get('in_ghid')} if lang == 'ro' and q.get('ghid') else set()
+    return ''.join(f'<h2 style="font-size:clamp(23px,2.6vw,30px);line-height:1.2;margin:30px 0 12px">{e(sq)}</h2>{para(sa)}' for sq, sa in secundare(q, lang) if sq not in in_ghid)
 
 def sec_ld(q, lang='ro'):
     return [{"@type": "Question", "name": sq, "acceptedAnswer": {"@type": "Answer", "text": plain(sa)}} for sq, sa in secundare(q, lang)]
