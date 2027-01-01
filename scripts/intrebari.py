@@ -112,6 +112,11 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .qa-ans h3{font-size:20px;margin:24px 0 8px}
 .qa-ans h2[id]{scroll-margin-top:84px}
 .qa-ans .g-cod{background:#161616;border:1px solid #333;padding:14px;font:14px/1.6 var(--mono);white-space:pre-wrap}
+.g-sus{border:1px solid var(--gold);padding:18px;margin:16px 0 22px;max-width:80ch}
+.g-sus p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.g-sus .btn{display:block;text-align:center;margin:0 0 14px}
+.g-sus ul{list-style:none;padding:0;margin:0}
+.g-sus li a{display:block;padding:13px 2px;border-top:1px solid #333;color:var(--gold);font-size:17px;text-decoration:none}
 .qa-ans .g-srv{display:block;margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gold);font-size:16px;line-height:1.45}
 .qa-ans .g-surse{font-size:15px;overflow-wrap:anywhere}
 </style>"""
@@ -266,7 +271,7 @@ def build(dom):
         oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
         body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}{autor_html(q)}</div>' + srcline + nav + \
+            f'<h1>{e(q["q"])}</h1>' + q.get('primul_ecran', '') + ('' if q.get('primul_ecran') else nav) + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}{autor_html(q)}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'

@@ -47,6 +47,7 @@
 <tr><td><strong>3. Citește tot și alege pe altcineva</strong></td><td>Întrebați ChatGPT de ce a recomandat firma respectivă și deschideți paginile citate.</td><td>Conținutul și dovezile</td></tr>
 </tbody></table></div>
 <p><strong>Capcana primei cauze:</strong> fișierul robots.txt poate permite robotul, în timp ce protecția site-ului îl blochează. OpenAI recomandă să permiteți și <a href="https://openai.com/searchbot.json" target="_blank" rel="noopener">adresele publicate ale robotului</a>, nu doar numele lui [[1]].</p>
+<p>{{srv:GEO-02|găsim care dintre cele trei cauze este a dumneavoastră și cum se remediază}}</p>
 <h3>Textul de pus în robots.txt</h3>
 <pre class="g-cod">User-agent: OAI-SearchBot
 Allow: /
@@ -54,6 +55,15 @@ Allow: /
 # Opțional: nu doriți ca textele să antreneze modele
 User-agent: GPTBot
 Disallow: /</pre>
+<h2 id="concurenta">De ce apare concurența în locul dumneavoastră?</h2>
+<p>De obicei, pentru că AI-ul găsește la ea ceva ce nu găsește la dumneavoastră. Deschideți paginile citate și comparați patru lucruri:</p>
+<ul>
+<li><strong>Prețul:</strong> îl scrie ea, iar dumneavoastră cereți telefon?</li>
+<li><strong>Serviciul:</strong> are o pagină numai pentru el?</li>
+<li><strong>Zona:</strong> spune clar unde lucrează?</li>
+<li><strong>Dovezile:</strong> scriu și alții despre ea, în recenzii, liste sau presă?</li>
+</ul>
+<p>Unde răspunsul este „ea da, eu nu”, acolo începeți.{{srv:GEO-07|arătăm ce firme sunt recomandate în locul dumneavoastră, din ce surse și cu ce avantaje}}</p>
 <h2 id="pasi">Cei opt pași, în ordine</h2>
 <ol>
 <li><strong>Lăsați robotul de căutare al ChatGPT să intre.</strong> Îl cheamă OAI-SearchBot și se permite în fișierul robots.txt, care le spune roboților ce pot citi. GPTBot este alt robot, folosit pentru antrenarea modelelor. Îl puteți bloca pe al doilea și păstra primul [[1]]. După modificare, efectul poate apărea în circa 24 de ore [[1]].{{srv:GEO-03|verificăm accesul roboților pe tot site-ul și corectăm ce îi blochează}}</li>
@@ -127,7 +137,7 @@ Disallow: /</pre>
 <tr><td><strong>Săptămâna 4</strong></td><td>Repetați întrebările din prima zi și comparați. Abia apoi treceți la serviciul următor.</td></tr>
 </tbody></table></div>
 <h2>Întrebări frecvente</h2>
-<h3>De ce spune ChatGPT lucruri greșite despre firma mea?</h3>
+<h3 id="gresit">De ce spune ChatGPT lucruri greșite despre firma mea?</h3>
 <p>De obicei, pentru că găsește date vechi sau contradictorii. Corectați sursa, apoi repetați întrebarea.{{srv:GEO-06|căutăm sursa greșelii și o corectăm unde ne dați acces}}</p>
 <h3>Trebuie să scriu altfel pentru AI decât pentru oameni?</h3>
 <p>Nu. Google spune că nu este nevoie să rescrieți textele pentru AI [[8]]. Un text clar pentru client este clar și pentru asistent.</p>
@@ -136,7 +146,6 @@ Disallow: /</pre>
 <h2>Ce urmează după cei opt pași?</h2>
 <ul>
 <li><strong>Vreți o măsurătoare serioasă, nu o impresie?</strong>{{srv:GEO-01|până la 20 de întrebări, câte 3 rulări, în ChatGPT, Gemini, Claude și Perplexity}}</li>
-<li><strong>Apare concurența în locul dumneavoastră?</strong>{{srv:GEO-07|arătăm ce firme sunt recomandate, din ce surse și cu ce avantaje}}</li>
 <li><strong>Vreți să știți în ce ordine să cheltuiți?</strong>{{srv:GEO-09|plan cu priorități, buget și calendar}}</li>
 <li><strong>Vreți să vedeți dacă se schimbă ceva?</strong>{{srv:GEO-08|repetăm măsurătoarea și comparăm rezultatele de la o lună la alta}}</li>
 </ul>

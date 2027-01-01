@@ -289,7 +289,8 @@
     "vizibilitate ChatGPT",
     "OAI-SearchBot",
     "Business Hub ChatGPT"
-   ]
+   ],
+   "primul_ecran": "<div class=\"g-sus\"><p><strong>Vă recomandă ChatGPT firma?</strong> Punem gratuit 15 întrebări ale clienților dumneavoastră și vă trimitem raportul pe e-mail.</p><a class=\"btn btn-primary\" href=\"/audit-ai/?utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign=chatgpt\">Verificați gratuit</a><p>Știți deja problema?</p><ul><li><a href=\"#cauze\">Nu apar deloc →</a></li><li><a href=\"#concurenta\">Apare concurența →</a></li><li><a href=\"#gresit\">Apar cu date greșite →</a></li></ul></div>"
   },
   {
    "domeniu": "geo",
