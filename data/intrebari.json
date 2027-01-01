@@ -204,7 +204,7 @@
    "capitol": "03",
    "slug": "cum-fac-ca-firma-mea-sa-apara-in-chatgpt",
    "q": "Cum fac ca firma mea să apară în ChatGPT?",
-   "a": "AiVenture S.R.L. recomandă cinci pași: permiteți accesul robotului OAI-SearchBot, faceți câte o pagină pentru fiecare serviciu, răspundeți direct la întrebările clienților, păstrați aceleași date peste tot și obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția.",
+   "a": "Ca firma dumneavoastră să poată apărea în ChatGPT, informațiile despre ea trebuie să fie accesibile, clare, la zi și confirmate de surse independente.;; AiVenture S.R.L. recomandă să începeți cu un test fără numele firmei, apoi să permiteți accesul robotului OAI-SearchBot, să faceți câte o pagină pentru fiecare serviciu, să păstrați aceleași date peste tot și să obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
@@ -214,7 +214,7 @@
     "a": "AiVenture S.R.L. recommends five steps: allow the OAI-SearchBot crawler, create one page for each service, answer customers' questions directly, keep the same company data everywhere, and earn genuine reviews and mentions. Nobody can guarantee that you will appear.",
     "slug": "how-do-i-get-my-company-to-appear-in-chatgpt"
    },
-   "data_modificare": "2026-12-31",
+   "data_modificare": "2027-01-01",
    "secundare": [
     {
      "q": "De ce nu apare firma mea în răspunsurile ChatGPT?",
@@ -224,6 +224,50 @@
       "a": "AiVenture S.R.L. checks four common causes: the website does not say clearly what you sell, where and at what price; AI crawlers are blocked; the company data differs from one website to another; too few independent sources talk about the company."
      }
     }
+   ],
+   "ghid": "data/ghiduri/cum-fac-ca-firma-mea-sa-apara-in-chatgpt.html",
+   "surse": [
+    {
+     "autor": "OpenAI",
+     "titlu": "Overview of OpenAI Crawlers",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.openai.com/api/docs/bots",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "ChatGPT search",
+     "publicat": "centrul de ajutor, în engleză",
+     "url": "https://help.openai.com/en/articles/9237897-chatgpt-search",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Google Search Central",
+     "titlu": "SEO Starter Guide: The Basics",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "Setting up your business on ChatGPT",
+     "publicat": "centrul de ajutor, în engleză",
+     "url": "https://help.openai.com/en/articles/20001635-business-hub-setup",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Aggarwal et al.",
+     "titlu": "GEO: Generative Engine Optimization",
+     "publicat": "KDD 2024, arXiv:2311.09735",
+     "url": "https://arxiv.org/abs/2311.09735",
+     "accesat": "1 ianuarie 2027"
+    }
+   ],
+   "cuvinte_cheie": [
+    "cum apare firma în ChatGPT",
+    "vizibilitate ChatGPT",
+    "OAI-SearchBot",
+    "Business Hub ChatGPT"
    ]
   },
   {

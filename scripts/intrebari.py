@@ -108,7 +108,7 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .g-tab table{border-collapse:collapse;width:100%;max-width:900px;font-size:16px;line-height:1.45}
 .g-tab th,.g-tab td{border:1px solid #333;padding:10px 12px;text-align:left;vertical-align:top}
 .g-tab thead th{color:var(--gold)}
-.qa-ans a:not(.btn),.qa-main .qa-oferta a{color:var(--gold)}
+.qa-ans a:not(.btn),.qa-main .qa-src a,.qa-main .qa-oferta a{color:var(--gold)}
 .qa-ans .g-surse{font-size:15px;overflow-wrap:anywhere}
 </style>"""
 
@@ -199,7 +199,16 @@ def ghid_html(q):
         n = int(m.group(1))
         x = src[n - 1]   # o trimitere fără sursă oprește generarea
         return f'<a class="cit" href="{e(x["url"])}" target="_blank" rel="noopener" title="{e(x["autor"])}: {e(x["titlu"])}" aria-label="Sursa {n}: {e(x["autor"])}">[{n}]</a>'
-    return re.sub(r'\s?\[\[(\d+)\]\]', cit, (ROOT / q['ghid']).read_text())
+    # {{pret:GEO-01}} → prețul din registrul servicii-geo.json, ca ghidul să nu rămână cu un preț vechi
+    t = re.sub(r'\{\{pret:(GEO-\d\d)\}\}', lambda m: f"{SERV[m.group(1)]['pret_lei']} lei*", (ROOT / q['ghid']).read_text())
+    return re.sub(r'\s?\[\[(\d+)\]\]', cit, t)
+
+LUNI = 'ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split()
+def autor_html(q):
+    if not q.get('ghid'):
+        return ''
+    a, l, z = q.get('data_modificare', q['data']).split('-')
+    return f'<p class="qa-src">Scris de <a href="/autor/dan-ionescu/">Dan Ionescu</a>, AiVenture S.R.L. · actualizat la {int(z)} {LUNI[int(l) - 1]} {a}</p>'
 
 def surse_html(q):
     if not q.get('surse'):
@@ -247,7 +256,7 @@ def build(dom):
         oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
         body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}</div>' + srcline + nav + \
+            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}{autor_html(q)}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
