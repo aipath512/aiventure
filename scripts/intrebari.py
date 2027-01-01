@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator ghid întrebări AiVenture (v1.4 · 2026-12-31). v1.4: întrebări secundare pe aceeași pagină (câmpul „secundare”: H2 + răspuns + FAQPage) și data reală a modificării (câmpul „data_modificare”). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
+"""Generator ghid întrebări AiVenture (v1.5 · 2027-01-01). v1.5: ghid complet (câmpul „ghid”) și referințe externe numerotate [n] cu listă de surse (câmpul „surse”). v1.4: întrebări secundare pe aceeași pagină (câmpul „secundare”: H2 + răspuns + FAQPage) și data reală a modificării (câmpul „data_modificare”). v1.3: versiunea engleză /en/questions/<domeniu>/ din câmpul „en” al fiecărei întrebări, cu hreflang ro↔en și prețuri în euro. v1.2: desktop 1/4–3/4 cu filtru în cuprins; pe telefon chat (assets/ghid-chat.js) + index.json. v1.1: folosește titlu_seo, descriere, cuvinte_cheie din registru (le pune botul Telegram).
 Citește data/intrebari.json (registrul unic) și scrie:
   /intrebari/<domeniu>/index.html            cuprinsul domeniului
   /intrebari/<domeniu>/<slug>/index.html     o pagină pe întrebare (cuprins 1/3 stânga, răspuns 2/3 dreapta)
@@ -97,6 +97,19 @@ body.gc-on{overflow:hidden}body.gc-on #aiv-contact-float,body.gc-on #aiv-global-
 .gc-send textarea,.gc-send input{font:16px var(--sans);padding:10px;border-radius:10px;border:1px solid #333;background:#0b0b0b;color:#fff}
 .gc-send button{min-height:46px;border:0;border-radius:23px;background:var(--gold);color:#111;font:600 16px var(--sans)}
 .gc-send small{color:#888}
+.qa-ans h2{font-size:clamp(23px,2.6vw,30px);line-height:1.2;margin:34px 0 12px}
+.qa-ans ul,.qa-ans ol{font-size:18px;line-height:1.6;max-width:80ch;padding-left:22px;margin:0 0 16px}
+.qa-ans li{margin:0 0 10px}
+.qa-ans .cit{font:600 12px/1 var(--mono);vertical-align:super;color:var(--gold);text-decoration:none;padding:4px 1px 4px 2px}
+.qa-ans .cit:hover,.qa-ans .cit:focus{text-decoration:underline}
+.qa-main{min-width:0}
+.qa-ans{overflow-wrap:break-word}
+.g-tab{overflow-x:auto;margin:0 0 18px}
+.g-tab table{border-collapse:collapse;width:100%;max-width:900px;font-size:16px;line-height:1.45}
+.g-tab th,.g-tab td{border:1px solid #333;padding:10px 12px;text-align:left;vertical-align:top}
+.g-tab thead th{color:var(--gold)}
+.qa-ans a:not(.btn),.qa-main .qa-oferta a{color:var(--gold)}
+.qa-ans .g-surse{font-size:15px;overflow-wrap:anywhere}
 </style>"""
 
 def para(a):
@@ -177,6 +190,26 @@ def chat(dom, auto, lang='ro'):
 
 SCRIPT = ""
 
+def ghid_html(q):
+    """Ghidul complet: fragment HTML cu marcaje [[n]] → trimitere numerotată care deschide direct sursa n."""
+    if not q.get('ghid'):
+        return ''
+    src = q.get('surse', [])
+    def cit(m):
+        n = int(m.group(1))
+        x = src[n - 1]   # o trimitere fără sursă oprește generarea
+        return f'<a class="cit" href="{e(x["url"])}" target="_blank" rel="noopener" title="{e(x["autor"])}: {e(x["titlu"])}" aria-label="Sursa {n}: {e(x["autor"])}">[{n}]</a>'
+    return re.sub(r'\s?\[\[(\d+)\]\]', cit, (ROOT / q['ghid']).read_text())
+
+def surse_html(q):
+    if not q.get('surse'):
+        return ''
+    li = ''.join(f'<li id="sursa-{n}">{e(x["autor"])}, <a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["titlu"])}</a>, {e(x["publicat"])}. Consultat la {e(x["accesat"])}.</li>' for n, x in enumerate(q['surse'], 1))
+    return f'<h2 id="surse">Surse</h2><ol class="g-surse">{li}</ol>'
+
+def citation_ld(q):
+    return {"citation": [{"@type": "CreativeWork", "name": x['titlu'], "url": x['url'], "author": x['autor']} for x in q['surse']]} if q.get('surse') else {}
+
 def build(dom):
     caps = dict(sorted(REG['_meta']['capitole'][dom].items()))
     label = REG['_meta']['domenii'][dom]
@@ -196,7 +229,7 @@ def build(dom):
             {"@type": "WebPage", "@id": url + '#webpage', "url": url, "name": q['q'], "inLanguage": "ro-RO",
              "isPartOf": {"@id": "https://aiventure.ro/#website"}, "publisher": {"@id": ORG},
              "author": {"@type": "Person", "name": "Dan Ionescu", "url": "https://aiventure.ro/autor/dan-ionescu/"},
-             **date_pagina(q), "isAccessibleForFree": True},
+             **date_pagina(q), "isAccessibleForFree": True, **citation_ld(q)},
             {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [{"@type": "Question", "name": q['q'],
              "acceptedAnswer": {"@type": "Answer", "text": plain(q['a'])}}] + sec_ld(q)},
             bc_ld(crumb)]}
@@ -214,7 +247,7 @@ def build(dom):
         oferta = f'<p class="qa-oferta">{e(lo["intro"])} Vedeți <a href="{e(lo["url"])}">{e(lo["text"])}</a>.</p>' if lo else ''
         body = HEADER + crumbs(crumb) + '<div class="qa">' + side(dom, caps, qs, q) + \
             f'<main class="qa-main"><div class="eyebrow">{q["capitol"]} · {e(caps[q["capitol"]])} · întrebarea {i + 1} din {len(qs)}</div>' + \
-            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{sec_html(q)}</div>' + srcline + nav + \
+            f'<h1>{e(q["q"])}</h1>' + nav + oferta + f'<div class="qa-ans">{para(q["a"])}{ghid_html(q)}{sec_html(q)}{surse_html(q)}</div>' + srcline + nav + \
             f'<div class="qa-cta"><div>Vreți să știți dacă AI-ul recomandă firma dumneavoastră?</div>' + \
             f'<a class="btn btn-primary" href="/servicii-geo/?serviciu={s["id"][-2:]}&amp;utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign={dom}#cerere">{e(sname)} · {price} lei*</a></div>' + \
             '<p class="qa-vat">* Prețurile sunt fără TVA.</p></main></div>' + chat(dom, False) + FOOTER + SCRIPT + '<script src="/assets/site.js"></script>\n</body></html>\n'
