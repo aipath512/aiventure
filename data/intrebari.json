@@ -54,22 +54,6 @@
   {
    "domeniu": "geo",
    "capitol": "01",
-   "slug": "ce-este-geo-generative-engine-optimization",
-   "q": "Ce este GEO (Generative Engine Optimization)?",
-   "a": "Pregătirea conținutului pentru motoare care răspund cu texte sintetizate și citări, nu doar cu liste de linkuri.",
-   "sursa": "https://aiventure.ro/blog/geo-princeton-cum-creste-vizibilitatea-in-raspunsuri-ai/",
-   "serviciu": "GEO-01",
-   "publicat": true,
-   "data": "2026-12-13",
-   "en": {
-    "q": "What is GEO (Generative Engine Optimization)?",
-    "a": "Preparing content for engines that answer with synthesised text and citations, not just with lists of links.",
-    "slug": "what-is-geo-generative-engine-optimization"
-   }
-  },
-  {
-   "domeniu": "geo",
-   "capitol": "01",
    "slug": "ce-problema-rezolva-geo",
    "q": "Ce problemă rezolvă GEO?",
    "a": "GEO răspunde problemei că modelele generative pot omite, confunda sau sub-reprezenta o firmă chiar când site-ul este indexat.",
@@ -220,7 +204,7 @@
    "capitol": "03",
    "slug": "cum-fac-ca-firma-mea-sa-apara-in-chatgpt",
    "q": "Cum fac ca firma mea să apară în ChatGPT?",
-   "a": "AiVenture S.R.L. recomandă cinci pași: permiteți accesul robotului OAI-SearchBot, faceți câte o pagină pentru fiecare serviciu, răspundeți direct la întrebările clienților, păstrați aceleași date peste tot și obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția.",
+   "a": "Ca firma dumneavoastră să poată apărea în ChatGPT, informațiile despre ea trebuie să fie accesibile, clare, la zi și confirmate de surse independente.;; AiVenture S.R.L. recomandă să începeți cu un test fără numele firmei, apoi să permiteți accesul robotului OAI-SearchBot, să faceți câte o pagină pentru fiecare serviciu, să păstrați aceleași date peste tot și să obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
@@ -230,7 +214,7 @@
     "a": "AiVenture S.R.L. recommends five steps: allow the OAI-SearchBot crawler, create one page for each service, answer customers' questions directly, keep the same company data everywhere, and earn genuine reviews and mentions. Nobody can guarantee that you will appear.",
     "slug": "how-do-i-get-my-company-to-appear-in-chatgpt"
    },
-   "data_modificare": "2026-12-31",
+   "data_modificare": "2027-01-01",
    "secundare": [
     {
      "q": "De ce nu apare firma mea în răspunsurile ChatGPT?",
@@ -240,7 +224,73 @@
       "a": "AiVenture S.R.L. checks four common causes: the website does not say clearly what you sell, where and at what price; AI crawlers are blocked; the company data differs from one website to another; too few independent sources talk about the company."
      }
     }
-   ]
+   ],
+   "ghid": "data/ghiduri/cum-fac-ca-firma-mea-sa-apara-in-chatgpt.html",
+   "surse": [
+    {
+     "autor": "OpenAI",
+     "titlu": "Overview of OpenAI Crawlers",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.openai.com/api/docs/bots",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "ChatGPT search",
+     "publicat": "centrul de ajutor, în engleză",
+     "url": "https://help.openai.com/en/articles/9237897-chatgpt-search",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Google Search Central",
+     "titlu": "SEO Starter Guide: The Basics",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "Setting up your business on ChatGPT",
+     "publicat": "centrul de ajutor, în engleză",
+     "url": "https://help.openai.com/en/articles/20001635-business-hub-setup",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Aggarwal et al.",
+     "titlu": "GEO: Generative Engine Optimization",
+     "publicat": "KDD 2024, arXiv:2311.09735",
+     "url": "https://arxiv.org/abs/2311.09735",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Pew Research Center",
+     "titlu": "Google users are less likely to click on links when an AI summary appears in the results",
+     "publicat": "22 iulie 2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Damian Rollison, Search Engine Land",
+     "titlu": "How does ChatGPT conduct local searches?",
+     "publicat": "2 mai 2025",
+     "url": "https://searchengineland.com/how-does-chatgpt-conduct-local-searches-454894",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Google Search Central",
+     "titlu": "Optimizing your website for generative AI features on Google Search",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+     "accesat": "1 ianuarie 2027"
+    }
+   ],
+   "cuvinte_cheie": [
+    "cum apare firma în ChatGPT",
+    "vizibilitate ChatGPT",
+    "OAI-SearchBot",
+    "Business Hub ChatGPT"
+   ],
+   "primul_ecran": "<div class=\"g-sus\"><p><strong>Vă recomandă ChatGPT firma?</strong> Punem gratuit 15 întrebări ale clienților dumneavoastră și vă trimitem raportul pe e-mail.</p><a class=\"btn btn-primary\" href=\"/audit-ai/?utm_source=intrebari&amp;utm_medium=ghid&amp;utm_campaign=chatgpt\">Verificați gratuit</a><p>Știți deja problema?</p><ul><li><a href=\"#cauze\">Nu apar deloc →</a></li><li><a href=\"#concurenta\">Apare concurența →</a></li><li><a href=\"#gresit\">Apar cu date greșite →</a></li></ul></div>"
   },
   {
    "domeniu": "geo",
@@ -1150,13 +1200,18 @@
    "capitol": "01",
    "slug": "ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea",
    "q": "Ce este optimizarea GEO și cum poate ajuta firma mea?",
-   "a": "AiVenture S.R.L. definește GEO (Generative Engine Optimization) ca pregătirea informațiilor despre firmă, astfel încât ChatGPT, Gemini, Claude, Perplexity și Google AI să o găsească, să o înțeleagă și să o citeze. Nu înlocuiește SEO.",
+   "a": "Optimizarea GEO (Generative Engine Optimization) este munca prin care o firmă ajunge să fie găsită, înțeleasă și citată în răspunsurile date de ChatGPT, Gemini, Claude, Perplexity și Google AI.;; AiVenture S.R.L., din București, o face pentru firme din toată România: pregătește informațiile despre firmă ca să fie clare, accesibile și confirmate de alții. GEO nu înlocuiește SEO și nu cumpără un loc în răspuns.",
    "sursa": "https://aiventure.ro/servicii-geo/",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "titlu_seo": "Ce este optimizarea GEO și cum poate ajuta firma mea?",
-   "cuvinte_cheie": [],
+   "cuvinte_cheie": [
+    "optimizare GEO",
+    "Generative Engine Optimization",
+    "GEO România",
+    "SEO pentru AI"
+   ],
    "origine": "propunere-zilnica",
    "en": {
     "q": "What is GEO optimisation and how can it help my company?",
@@ -1168,7 +1223,7 @@
     "url": "/servicii-geo/",
     "intro": "Căutați servicii?"
    },
-   "data_modificare": "2026-12-31",
+   "data_modificare": "2027-01-01",
    "secundare": [
     {
      "q": "Merită o firmă mică să investească în GEO?",
@@ -1177,6 +1232,58 @@
       "q": "Is GEO worth it for a small company?",
       "a": "AiVenture S.R.L. recommends GEO to a small company if its customers compare providers before buying and if a new customer is worth more than the cost of the work. Start with the free check."
      }
+    }
+   ],
+   "ghid": "data/ghiduri/ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea.html",
+   "surse": [
+    {
+     "autor": "Digi24, după Eurostat",
+     "titlu": "Eurostat: Patru din zece români au folosit inteligența artificială generativă în 2026",
+     "publicat": "17 decembrie 2026",
+     "url": "https://www.digi24.ro/stiri/sci-tech/eurostat-patru-din-zece-romani-au-folosit-inteligenta-artificiala-generativa-in-2026-media-ue-se-apropie-de-50-4084375",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Jurnalul, după Eurostat",
+     "titlu": "România, penultima în UE la folosirea inteligenței artificiale. Doar italienii sunt mai în urmă",
+     "publicat": "18 decembrie 2026",
+     "url": "https://jurnalul.ro/stiri/observator/romania-penultima-ue-folosirea-inteligentei-artificiale-doar-italienii-mai-in-urma-1052469.html",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Aggarwal, Murahari, Rajpurohit, Kalyan, Narasimhan, Deshpande",
+     "titlu": "GEO: Generative Engine Optimization (rezumat)",
+     "publicat": "KDD 2024, arXiv:2311.09735",
+     "url": "https://arxiv.org/abs/2311.09735",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Aggarwal et al.",
+     "titlu": "GEO: Generative Engine Optimization (textul complet, tabelele 1 și 2)",
+     "publicat": "KDD 2024",
+     "url": "https://arxiv.org/pdf/2311.09735",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "Overview of OpenAI Crawlers",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.openai.com/api/docs/bots",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Google Search Central",
+     "titlu": "Optimizing your website for generative AI features on Google Search",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+     "accesat": "1 ianuarie 2027"
+    },
+    {
+     "autor": "Profit.ro",
+     "titlu": "ChatGPT intră tot mai serios pe terenul Google",
+     "publicat": "14 noiembrie 2026",
+     "url": "https://www.profit.ro/romania-conectata/chatgpt-intra-tot-mai-serios-pe-terenul-google-22985498",
+     "accesat": "1 ianuarie 2027"
     }
    ]
   },

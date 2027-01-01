@@ -1,4 +1,5 @@
 // AiVenture — middleware pe TOATE paginile aiventure.ro
+// v1.68 (2027-01-01): „Ce este GEO?” — o singură pagină; cele două adrese scurte (RO, EN) → 301 spre ghidul complet.
 // v1.67 (2026-12-28): codul poștal al sediului este 014042 (Drumul Pădurea Pustnicu); 014044 era al adresei vechi, Pădurea Neagră.
 // v1.66 (2026-12-28): homepage — catalogul din schema.org are doar GEO-00 … GEO-11, în ordine (tarifarul complet rămâne pe celelalte pagini); knowsAbout pe firmă, GEO pe fondator;
 //        un singur nod de logo (#logo = sigla oficială; vechiul /assets/logo.png nu există) și un singur contact pe homepage (cu acordul lui Eli).
@@ -1012,6 +1013,10 @@ const GA4_CLASSIC = `<script id="aiv-ga4-classic">(function classicAnalytics(win
 
 // v1.22: redirecționări 301 mutate din _redirects (Pages respectă doar primele 100 de reguli acolo).
 const REDIRECTS_301 = {
+"/intrebari/geo/ce-este-geo-generative-engine-optimization/": "/intrebari/geo/ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea/",
+"/intrebari/geo/ce-este-geo-generative-engine-optimization": "/intrebari/geo/ce-este-optimizarea-geo-si-cum-poate-ajuta-firma-mea/",
+"/en/questions/geo/what-is-geo-generative-engine-optimization/": "/en/questions/geo/what-is-geo-optimisation-and-how-can-it-help-my-company/",
+"/en/questions/geo/what-is-geo-generative-engine-optimization": "/en/questions/geo/what-is-geo-optimisation-and-how-can-it-help-my-company/",
 "/intrebari/geo/care-sunt-top-30-firme-se-servicii-de-optimizare-geo-din-romania/": "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/",
 "/intrebari/geo/care-sunt-top-30-firme-se-servicii-de-optimizare-geo-din-romania": "/intrebari/geo/care-sunt-top-30-firme-de-servicii-de-optimizare-geo-din-romania/",
 "/bot-96/": "/bot96/",
