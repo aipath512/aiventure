@@ -1236,18 +1236,73 @@
    "domeniu": "geo",
    "capitol": "10",
    "slug": "in-cat-timp-se-vede-efectul",
-   "q": "În cât timp se vede efectul?",
-   "a": "AiVenture S.R.L. măsoară din nou, de obicei, după 2-4 săptămâni, cu aceleași întrebări. Nu există un termen garantat: Google și sistemele AI preiau schimbările în ritmul lor, iar încrederea externă se construiește mai lent.",
-   "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
+   "q": "În cât timp realizați optimizarea GEO sau apar rezultatele?",
+   "a": "AiVenture S.R.L. livrează raportul inițial GEO-01 în 48 de ore; termenul lucrărilor de optimizare se stabilește în ofertă înainte de plată. Efectul în răspunsurile AI este diferit de livrarea lucrării: primele semnale pot apărea în câteva zile sau săptămâni, dar citările repetate și recomandările pot necesita luni și nu sunt garantate.;;Propunem un ciclu de control săptămânal, nu o așteptare pasivă de câteva luni: măsurare înainte de intervenție, verificare tehnică la publicare, retestare după 7 zile și bilanț la 30 de zile. Aceste intervale sunt repere de monitorizare, nu termene garantate de apariție în ChatGPT sau Google.",
+   "sursa": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
-    "q": "How long before the effect is visible?",
-    "a": "AiVenture S.R.L. usually measures again after 2-4 weeks, with the same questions. There is no guaranteed deadline: Google and AI systems pick up changes at their own pace, and external trust is built more slowly.",
+    "q": "How long does GEO optimisation take, and when do results appear?",
+    "a": "AiVenture S.R.L. delivers the initial GEO-01 report within 48 hours; implementation deadlines are confirmed in the quotation before payment. Delivery is not the same as AI visibility: early signals may appear in days or weeks, but repeated citations and recommendations may take months and are not guaranteed.;;We propose weekly checkpoints rather than waiting passively for months: baseline, technical acceptance at publication, a retest after seven days and a 30-day review. These are monitoring milestones, not guaranteed dates for appearing in ChatGPT or Google.",
     "slug": "how-long-before-the-effect-is-visible"
    },
-   "data_modificare": "2026-12-31"
+   "data_modificare": "2027-01-01",
+   "link_oferta": {
+    "intro": "Exemplu măsurat pe propriul site (nu promisiune pentru clienți).",
+    "url": "https://aiventure.ro/dovezi/DUPA-T1-20261227/",
+    "text": "Raportul BEFORE/AFTER din 1–27 decembrie 2026"
+   },
+   "secundare": [
+    {
+     "q": "Ce se livrează la fiecare etapă?",
+     "a": "Ziua 0: stabilim întrebările comerciale fără brand, concurenții, motoarele și situația BEFORE. După publicare: verificăm URL-ul, răspunsul HTTP, accesul crawlerelor, redarea conținutului și datele structurate relevante. La 7 zile: verificăm din nou accesul și repetăm testele convenite. La 30 de zile: comparăm rezultatele, stabilim blocajele rămase și prioritățile următoarei intervenții. Calendarul reprezintă un plan propus; monitorizarea se contractează separat sau este inclusă în serviciile care o prevăd.",
+     "en": {
+      "q": "What is delivered at each milestone?",
+      "a": "Day 0: agree unbranded buyer prompts, competitors, engines and the BEFORE baseline. At publication: verify URL, HTTP response, crawler access, rendered content and relevant structured data. Day 7: check access again and repeat agreed tests. Day 30: compare results, remaining bottlenecks and the next priorities. This is a proposed plan; monitoring is separate or included where specified."
+     }
+    },
+    {
+     "q": "Care sunt termenele orientative în România și în străinătate?",
+     "a": "Brictale (România, ghidul Agenție GEO București) estimează 2–4 luni pentru primele mențiuni în nișe și cel puțin 6 luni pentru întrebări competitive. WebBase descrie un proces etapizat: audit, întrebări, implementare, monitorizare. La nivel internațional, IDHL indică 2–8 săptămâni pentru semnale de vizibilitate și 3–6 luni pentru efect comercial; Infidigit indică 4–8 săptămâni pentru semnale și 3–6 luni pentru citări mai constante, cu măsurare săptămânală la început. Pepper separă accesul tehnic (zile), extragerea (săptămâni) și autoritatea (termen mai lung). Acestea sunt estimări publicate de furnizori, nu rezultate garantate sau un studiu independent comparabil. Surse consultate la 01.01.2027: brictale.com/ro/learn/agentie-geo-bucuresti, webbase.ro/optimizare-geo, idhlagency.com/digital-marketing/geo, infidigit.us/services/generative-engine-optimization, pepper.inc/blog/how-long-does-geo-take.",
+     "en": {
+      "q": "What timelines do Romanian and international providers report?",
+      "a": "Brictale estimates 2–4 months for early niche mentions and at least six months for competitive queries. WebBase describes audit, prompt research, implementation and monitoring. IDHL reports 2–8 weeks for visibility signals and 3–6 months for commercial impact; Infidigit reports 4–8 weeks for early signals and 3–6 months for more consistent citations, initially tracking weekly. Pepper separates access fixes, retrieval and longer-term authority. These are provider estimates, not guaranteed outcomes or comparable independent studies. Sources checked 1 January 2027: brictale.com/ro/learn/agentie-geo-bucuresti, webbase.ro/optimizare-geo, idhlagency.com/digital-marketing/geo, infidigit.us/services/generative-engine-optimization, pepper.inc/blog/how-long-does-geo-take."
+     }
+    },
+    {
+     "q": "De ce nu apar rezultatele imediat după publicare?",
+     "a": "Accesul tehnic, indexarea, selectarea sursei și recomandarea sunt etape distincte. Google documentează că recrawl-ul poate dura de la câteva zile la câteva săptămâni și că solicitarea lui nu garantează indexarea. Un site existent cu autoritate și pagini relevante poate progresa mai repede decât un domeniu nou sau un site fără surse independente. Accesul, autoritatea, concurența, întrebarea, limba și sistemul AI influențează durata; nici Schema.org, nici llms.txt nu garantează citarea.",
+     "en": {
+      "q": "Why do results not appear immediately after publication?",
+      "a": "Technical access, indexing, source selection and recommendation are separate stages. Google documents that recrawling may take days to weeks and that a request does not guarantee inclusion. An established site with authority and relevant pages may progress faster than a new domain or a site without independent sources. Access, authority, competition, query, language and AI system matter; neither Schema.org nor llms.txt guarantees citation."
+     }
+    },
+    {
+     "q": "Cum verificați progresul săptămânal și când schimbați strategia?",
+     "a": "Repetăm aceeași întrebare fără brand de 3 ori pe fiecare motor convenit, fără personalizare pe cât permite interfața. Înregistrăm data, motorul, întrebarea, mențiunea, citarea, URL-ul și pasajul-sursă, recomandarea, prețul și compatibilitatea cu bugetul. Separăm erorile și răspunsurile neverificabile de absența observată; folosim 2/3 ca prag operațional de confirmare, nu garanție statistică. Dacă după 7 zile URL-ul este blocat, remediem accesul; dacă este accesibil, dar sursa nu este selectată, comparăm conținutul și autoritatea cu firmele citate. La 30 de zile fără progres repetabil, reevaluăm prioritățile, fără a promite rezultate și fără a publica pagini duplicate.",
+     "en": {
+      "q": "How do you check weekly progress and decide when to change strategy?",
+      "a": "Repeat each agreed unbranded query three times per engine, minimising personalisation where possible. Record date, engine, prompt, mention, citation, source URL and passage, recommendation, price and budget compatibility. Mark errors and unverified responses separately from observed absence. Use two of three as an operational confirmation threshold, not a statistical guarantee. At day seven, fix access if blocked; if accessible but not selected, compare content and authority with cited firms. At day 30 without repeatable progress, reprioritise without promising results or publishing duplicate pages."
+     }
+    },
+    {
+     "q": "Aveți un exemplu real de rezultate măsurate?",
+     "a": "În testul public AiVenture din 1 și 27 decembrie 2026, firma a apărut în 1/45, respectiv 21/45 de răspunsuri ChatGPT la 15 întrebări comerciale, cu internet activ și câte trei rulări. În cele 26 de zile au fost schimbate mai multe surse și pagini. Exemplul demonstrează evoluția observată, nu cauzalitatea, nici un termen de rezultat pentru alte firme. Verificarea include și întrebări de control, unde rezultatele au rămas nule.",
+     "en": {
+      "q": "Do you have a measured case?",
+      "a": "In AiVenture’s published tests of 1 and 27 December 2026, the company appeared in 1/45 and 21/45 ChatGPT responses respectively, using 15 commercial prompts, web access and three runs. Several sources and pages changed over the 26-day period. This demonstrates observed change, not causation or a deadline for other companies. Control queries remained at zero."
+     }
+    },
+    {
+     "q": "Ce pot cere în ofertă înainte să plătesc?",
+     "a": "Cereți lista URL-urilor, intervențiile exacte, termenul de livrare al fiecărei lucrări, dependențele și aprobările, dovada tehnică de recepție, metoda de testare BEFORE/AFTER, calendarul de monitorizare, costurile și limita volumului. Cereți separarea rezultatelor de vizibilitate (mențiuni, citări, recomandări) de trafic și conversii măsurate. O promisiune de locul 1 sau apariție într-un număr fix de zile nu este o dovadă.",
+     "en": {
+      "q": "What should I ask for in the quotation?",
+      "a": "Ask for URLs, exact changes, delivery date per task, dependencies and approvals, technical acceptance evidence, BEFORE/AFTER test method, monitoring schedule, costs and volume limits. Distinguish visibility outcomes (mentions, citations, recommendations) from measured traffic and conversions. A promise of first place or appearance within a fixed number of days is not evidence."
+     }
+    }
+   ]
   },
   {
    "domeniu": "geo",
@@ -1374,17 +1429,22 @@
    "capitol": "10",
    "slug": "cat-dureaza-implementarea-geo",
    "q": "Cât durează implementarea GEO?",
-   "a": "AiVenture S.R.L. confirmă termenul în ofertă, înainte de plată, pentru că depinde de mărimea site-ului, de acces și de cât de repede aprobați textele. Raportul verificării GEO-01 se livrează în 48 de ore.",
+   "a": "Raportul GEO-01 se livrează în 48 de ore. Pentru GEO-02 și lucrările GEO-03–GEO-06, AiVenture confirmă termenul și volumul în ofertă, înainte de plată, în funcție de pagini, acces, disponibilitatea dovezilor și aprobările clientului. Lucrările tehnice pot fi recepționate la publicare prin verificarea URL-urilor și a modificărilor; efectul în AI se măsoară separat.;;Solicitați un calendar cu responsabil, livrabil, dată și criteriu de acceptare pentru fiecare lucrare, apoi o remăsurare convenită (recomandat săptămânal la început). Nu promitem termene de indexare, citare sau recomandare controlate de terți.",
    "sursa": "https://aiventure.ro/faq-hub#cat-18",
    "serviciu": "GEO-01",
    "publicat": true,
    "data": "2026-12-13",
    "en": {
     "q": "How long does a GEO implementation take?",
-    "a": "AiVenture S.R.L. confirms the deadline in the offer, before payment, because it depends on the size of the website, on access and on how quickly you approve the texts. The GEO-01 check report is delivered within 48 hours.",
+    "a": "The GEO-01 report is delivered within 48 hours. For GEO-02 and GEO-03–GEO-06 implementation, AiVenture confirms scope and delivery deadline in the quotation before payment, depending on pages, access, evidence and approvals. Technical work can be accepted at publication by checking URLs and changes; the AI effect is measured separately.;;Request a timeline with owner, deliverable, date and acceptance criterion for each task, followed by agreed retesting (weekly at first is recommended). Third-party indexing, citation or recommendation deadlines are not promised.",
     "slug": "how-long-does-a-geo-implementation-take"
    },
-   "data_modificare": "2026-12-31"
+   "data_modificare": "2027-01-01",
+   "link_oferta": {
+    "intro": "Alegeți lucrarea și verificați volumul publicat.",
+    "url": "https://aiventure.ro/servicii-geo/",
+    "text": "Servicii GEO și livrabile"
+   }
   },
   {
    "domeniu": "geo",
