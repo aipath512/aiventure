@@ -112,16 +112,16 @@
       "06",
       "07"
      ],
-     "meniu": "Cum pregătiți site-ul?",
-     "titlu": "Cum pregătiți site-ul pentru AI?",
-     "intro": "De obicei nu aveți nevoie de un site nou. Aveți nevoie de răspunsuri directe, de date corecte despre firmă și de pagini pe care roboții le pot citi. Mai jos găsiți ce ajută, ce nu ajută și la ce folosesc llms.txt și Schema.org.",
-     "desc": "Cum pregătiți site-ul firmei pentru ChatGPT, Gemini și Google AI: structură, metode dovedite, llms.txt și Schema.org, explicate simplu.",
+     "meniu": "Optimizez fără site nou?",
+     "titlu": "Pot optimiza site-ul existent pentru AI fără să-l refac?",
+     "intro": "Da. În cele mai multe cazuri, păstrați domeniul, designul, platforma, paginile și adresele existente. Optimizați accesul pentru Google și AI, conținutul și dovezile comerciale. Refacerea devine necesară doar când limitările tehnice sau costul reparațiilor o justifică. Începeți cu o verificare gratuită GEO-00, apoi decideți ce merită reparat, fără obligația de a reconstrui site-ul.",
+     "desc": "Optimizează site-ul existent pentru ChatGPT, Gemini și Google AI fără redesign: audit, CMS sau EDGE, priorități, exemple, costuri și validare înainte/după.",
      "en": {
       "slug": "how-to-prepare-your-website-for-ai",
-      "meniu": "How do I prepare my website?",
-      "titlu": "How do you prepare your website for AI?",
-      "intro": "You usually do not need a new website. You need direct answers, correct company data and pages that crawlers can read.",
-      "desc": "How to prepare your company website for ChatGPT, Gemini and Google AI: structure, proven methods, llms.txt and Schema.org."
+      "meniu": "Optimise without rebuilding?",
+      "titlu": "Can I optimise my existing website for AI without rebuilding it?",
+      "intro": "Yes. In most cases, keep your domain, design, platform, pages and URLs. Improve access for search and AI, content and commercial evidence. Rebuild only if technical constraints or repair costs justify it. Start with a free GEO-00 check before deciding what to change.",
+      "desc": "Optimise an existing website for ChatGPT, Gemini and Google AI without redesign: audit, CMS or edge, priorities, examples, costs and before/after validation."
      }
     },
     {
@@ -525,6 +525,184 @@
   {
    "domeniu": "geo",
    "capitol": "05",
+   "slug": "am-nevoie-de-un-site-nou-pentru-ai",
+   "q": "Am nevoie de un site nou pentru AI?",
+   "a": "Nu, dacă site-ul poate fi accesat și întreținut în siguranță. Păstrați domeniul, URL-urile care funcționează, designul și CMS-ul. Datele structurale, răspunsurile, legăturile interne și setările de acces se pot îmbunătăți incremental.;; Alegeți o corecție punctuală când problemele sunt izolate; o intervenție parțială dacă șabloanele sau navigația sunt defecte; refacere doar când platforma nu permite corectarea, nu mai este întreținută în siguranță sau analiza costului total o justifică. În caz de migrare, păstrați URL-urile utile și aplicați redirecționări 301 unde adresele se schimbă.",
+   "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2026-12-13",
+   "en": {
+    "q": "Do I need a new website for AI?",
+    "a": "No, if the website can be accessed and safely maintained. Keep the domain, working URLs, design and CMS. Improve structured data, answers, internal links and access settings incrementally.;; Choose a targeted fix for isolated issues, partial work for faulty templates or navigation, and a rebuild only where the platform cannot be corrected, is no longer safely maintained, or total cost analysis justifies it. During migration, preserve valuable URLs and redirect changed ones with 301s.",
+    "slug": "do-i-need-a-new-website-for-ai"
+   },
+   "data_modificare": "2027-01-01",
+   "link_oferta": {
+    "intro": "Verificați întâi site-ul, fără modificări.",
+    "url": "/servicii-geo/geo-00/",
+    "text": "GEO-00 — gratuit"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "ce-pot-verifica-inainte-de-optimizare-fara-redesign",
+   "q": "Ce verific gratuit înainte să decid dacă refac site-ul?",
+   "a": "Introduceți URL-ul în GEO-00. Pentru decizia tehnică, verificați 6 lucruri: (1) răspuns HTTP 200 și conținutul paginii accesibil fără autentificare; (2) indexarea și URL-ul canonic în Search Console; (3) robots.txt, noindex și eventualele blocaje CDN/WAF; (4) textul principal în HTML și utilizarea pe mobil; (5) existența paginilor pentru servicii, prețuri, zonă și dovezi; (6) răspunsurile AI fără numele firmei. Un rezultat necunoscut nu este un eșec confirmat.;; Dacă o pagină este accesibilă, dar slabă editorial, optimizați-o înainte de a schimba designul.",
+   "sursa": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "What can I check before deciding whether to rebuild?",
+    "a": "Enter the URL in GEO-00. Check six items: HTTP 200 and public content; indexing and canonical URL in Search Console; robots.txt, noindex and CDN/WAF blocks; main text in HTML and mobile usability; service, price, location and evidence pages; and non-brand AI answers. An unknown result is not a confirmed failure. Fix accessible but weak content before redesigning.",
+    "slug": "what-can-i-check-before-ai-optimisation"
+   },
+   "link_oferta": {
+    "intro": "Resursă utilă:",
+    "url": "/servicii-geo/geo-00/",
+    "text": "Verifică gratuit site-ul"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "ce-se-poate-optimiza-pe-platforma-existenta",
+   "q": "Ce se poate corecta pe WordPress, Shopify, Wix sau un site custom?",
+   "a": "WordPress: editați răspunsurile, titlurile, meta-datele, sitemap-ul, legăturile și schema prin CMS, plugin sau șablon. Shopify: editați descrierile, colecțiile, disponibilitatea, prețurile și datele structurate permise de temă. Wix sau alte platforme găzduite: folosiți setările native SEO și editorul, în limitele abonamentului. Site custom: modificați șabloanele HTML, răspunsurile serverului și configurația tehnică, cu dezvoltatorul.;; Pentru fiecare defect cereți un verdict: remediabil direct, remediabil parțial sau blocat de platformă, plus cost și alternativă. Nu promitem compatibilitate înainte de verificarea accesului.",
+   "sursa": "",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "What can be fixed on WordPress, Shopify, Wix or a custom site?",
+    "a": "WordPress: edit answers, titles, metadata, sitemaps, links and schema through the CMS, plugin or template. Shopify: update collection and product content, price, availability and theme-supported structured data. Wix or hosted platforms: use native SEO settings and editors within plan limits. Custom sites: work with the developer on HTML, server responses and configuration. For each issue classify it as fixable, partly fixable or blocked, with cost and alternatives. Compatibility requires checking access.",
+    "slug": "what-can-be-fixed-on-the-existing-platform"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "optimizare-ai-edge-fara-modificarea-codului-sursa",
+   "q": "Când pot optimiza fără să ating codul sursă, prin EDGE?",
+   "a": "Există trei căi: editorul CMS pentru conținut, dezvoltatorul pentru modificările din cod și, dacă infrastructura permite, un strat EDGE/CDN autorizat pentru anumite antete HTTP, reguli de acces, resurse publice și îmbunătățiri HTML. EDGE nu repară un CMS nesecurizat, nu înlocuiește conținutul lipsă și nu ocolește politicile platformei.;; Înainte de activare documentați accesul necesar, URL-urile, efectul asupra utilizatorilor și roboților, testul de regresie și metoda de revenire. Nu serviți informații înșelătoare sau diferite pentru roboți.",
+   "sursa": "",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "When can optimisation be done at the edge without changing source code?",
+    "a": "Three routes exist: CMS editor for content, developer for code changes, and, where infrastructure permits, an authorised edge/CDN layer for certain HTTP headers, access rules, public resources and HTML improvements. Edge cannot fix an insecure CMS, replace missing content or bypass platform policies. Document access, URLs, effects, regression tests and rollback. Do not serve misleadingly different content to crawlers.",
+    "slug": "when-is-edge-optimisation-possible"
+   },
+   "link_oferta": {
+    "intro": "Resursă utilă:",
+    "url": "/solutii/ai-edge/",
+    "text": "Vezi AI EDGE"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "care-sunt-prioritatile-tehnice-si-editoriale-fara-redesign",
+   "q": "Ce optimizez mai întâi, concret?",
+   "a": "P0 — remediați blocajele confirmate: erori HTTP, noindex nedorit, canonical greșit, text inaccesibil, blocaje WAF. P1 — paginile cu intenție comercială: secțiune de răspuns direct, serviciu, cui se adresează, ce include/exclude, preț sau interval real, localitate, dovezi și contact. P2 — date structurate care corespund conținutului vizibil, legături interne, sitemap și performanță mobilă. P3 — consolidați profilurile și sursele independente relevante: date consistente, recenzii autentice, certificări și referințe.;; Google nu cere markup special sau llms.txt pentru funcțiile AI; accesul și conținutul util rămân esențiale.",
+   "sursa": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "What should I optimise first, concretely?",
+    "a": "P0: fix verified HTTP, unwanted noindex, canonical, inaccessible text and WAF issues. P1: clarify purchase-intent pages with direct answers, service scope, customer, price, location, evidence and contact. P2: structured data matching visible content, internal links, sitemap and mobile performance. P3: credible independent sources, consistent profiles, genuine reviews and certifications. Google does not require special AI markup or llms.txt.",
+    "slug": "what-should-i-optimise-first"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "cum-configurez-accesul-chatgpt-fara-a-permite-antrenarea",
+   "q": "Cum controlez accesul ChatGPT fără să permit automat antrenarea AI?",
+   "a": "OpenAI separă OAI-SearchBot (căutare) de GPTBot (posibilă utilizare pentru antrenare). Dacă doriți eligibilitatea paginilor publice în căutarea ChatGPT, verificați accesul OAI-SearchBot și IP-urile publicate, precum și răspunsurile serverului. Politica GPTBot se decide separat. Nu eliminați restricțiile pentru date private sau zone de administrare. Un robots.txt permisiv nu garantează citarea.",
+   "sursa": "https://developers.openai.com/api/docs/bots",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "How do I control ChatGPT search access without automatically allowing training?",
+    "a": "OpenAI distinguishes OAI-SearchBot for search and GPTBot for potential training use. For eligibility of public pages in ChatGPT search, check OAI-SearchBot rules, published IP ranges and server responses. Decide GPTBot policy separately. Keep private and admin areas protected. Permissive robots.txt does not guarantee citation.",
+    "slug": "how-to-control-chatgpt-search-access"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "exemple-de-optimizare-ai-fara-site-nou",
+   "q": "Cum arată o pagină îmbunătățită fără redesign?",
+   "a": "Exemple ilustrative, nu rezultate de client. Înainte: «Oferim soluții profesionale, contactați-ne». După, contabilitate: «Contabilitate lunară pentru SRL: [servicii incluse], [interval de tarif verificat], [documente necesare], [certificare verificabilă]». Service auto: «Revizie pentru [tipuri de vehicule], în [zonă], [operațiuni incluse], [preț sau criteriu de deviz], programare». Construcții: «Renovări [tip lucrare], [zonă], [ce include devizul], [portofoliu autorizat]». Comerț: descriere produs, preț, stoc, livrare și retur. În sănătate, publicați doar informații autorizate și verificabile, fără promisiuni clinice.;; Folosiți date proprii, nu texte copiate de la concurenți. Păstrați structura vizuală și introduceți răspunsul în pagina care tratează deja serviciul.",
+   "sursa": "",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "What does a better page look like without redesign?",
+    "a": "Illustrative examples, not measured customer results. Before: 'We offer professional solutions; contact us.' After, accounting: included services, verified price range, documents and certification. Auto service: vehicles, area, included operations, estimate criteria, booking. Construction: work type, area, scope and authorised portfolio. Retail: description, price, stock, delivery and returns. Health: authorised factual information, no clinical promises. Use your own verified data, keep the visual layout and improve the existing service page.",
+    "slug": "examples-of-ai-optimisation-without-redesign"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "ce-costa-si-ce-primeste-clientul-fara-refacere",
+   "q": "Ce cumpăr și ce primesc concret dacă păstrez site-ul?",
+   "a": "Porniți cu GEO-00 (gratuit, evaluare preliminară). GEO-02 identifică deficiențele și prioritățile; GEO-03 pregătește site-ul; GEO-04 optimizează paginile existente; GEO-05 creează o pagină doar când lipsește răspunsul; GEO-06 vizează încrederea externă. Serviciile sunt contractabile separat dacă datele necesare există; puteți folosi propriul audit sau dezvoltator. Tarifele, TVA și volumul sunt în catalogul actual.;; Înainte de contract, cereți lista URL-urilor, intervențiile incluse/excluse, ce acces autorizați, costul și termenul, criteriile de recepție. După intervenție: raportul modificărilor și verificarea agreată; conținutul nou, traducerile, migrarea ori redesignul se estimează separat. Nu confundați auditul cu implementarea.",
+   "sursa": "",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "What do I buy and receive if I keep the website?",
+    "a": "Start with free preliminary GEO-00. GEO-02 diagnoses issues; GEO-03 prepares the site; GEO-04 optimises existing pages; GEO-05 creates only missing pages; GEO-06 addresses external trust. Services may be contracted separately when required inputs exist; bring your own audit or developer. Current fees, VAT and scope are in the catalogue. Before agreeing, specify URLs, inclusions, exclusions, access, cost, deadline and acceptance tests. After work, request the agreed change report and verification. New content, translations, migration or redesign are scoped separately. An audit is not implementation.",
+    "slug": "what-do-i-buy-and-receive-without-rebuilding"
+   },
+   "link_oferta": {
+    "intro": "Resursă utilă:",
+    "url": "/servicii-geo/",
+    "text": "Vezi serviciile, prețurile și volumele"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
+   "slug": "cum-validez-optimizarea-fara-refacerea-site-ului",
+   "q": "Cum verific că intervenția a funcționat?",
+   "a": "BEFORE: salvați URL-urile, starea HTTP/indexării, HTML-ul și răspunsurile AI pe întrebări fără brand. AFTER: verificați aceleași URL-uri și conținutul, schema conformă cu pagina, navigația, formularele, mobilul și lipsa regresiilor. Repetați aceleași întrebări în aceleași condiții, 3 rulări și confirmare în 2 din 3; comparați săptămânal mențiunile, citările, recomandările și compatibilitatea comercială, separat.;; Exemplu documentat AiVenture: 1/45 răspunsuri ChatGPT cu căutare în 1 decembrie 2026 versus 21/45 în 27 decembrie, pe același corpus. Au existat concomitent modificări interne și externe, deci nu se poate atribui creșterea unei singure intervenții. Nu este o garanție de rezultat.",
+   "sursa": "",
+   "serviciu": "GEO-04",
+   "publicat": true,
+   "data": "2027-01-01",
+   "data_modificare": "2027-01-01",
+   "en": {
+    "q": "How do I verify that the changes worked?",
+    "a": "BEFORE: record URLs, HTTP/index status, HTML and non-brand AI responses. AFTER: verify the same URLs, visible content, matching schema, navigation, forms, mobile and no regression. Repeat the same queries and settings three times, mark confirmation in two of three, and compare weekly mentions, citations, recommendations and commercial fit separately. Documented AiVenture example: 1/45 ChatGPT search answers on 1 December 2026 vs 21/45 on 27 December on the same corpus. Site and external changes overlapped, so the improvement cannot be attributed to one action; it is not a guarantee.",
+    "slug": "how-to-validate-ai-optimisation-without-rebuilding"
+   },
+   "link_oferta": {
+    "intro": "Resursă utilă:",
+    "url": "/dovezi/DUPA-T1-20261227/",
+    "text": "Vezi dovezile BEFORE/AFTER"
+   }
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "05",
    "slug": "ce-metode-au-functionat-cel-mai-bine-in-studiul-geo",
    "q": "Ce metode au funcționat cel mai bine în studiul GEO?",
    "a": "Adăugarea de surse citabile, citate relevante, statistici și îmbunătățirea clarității textului; vizibilitatea a crescut cu până la aproximativ 40% în experimente.",
@@ -569,23 +747,6 @@
     "a": "The paper reports an increase of up to 40% in generative engine answers; this is not an AiVenture guarantee, and results vary by domain and context.",
     "slug": "how-much-can-visibility-increase-according-to-the-geo-research"
    }
-  },
-  {
-   "domeniu": "geo",
-   "capitol": "05",
-   "slug": "am-nevoie-de-un-site-nou-pentru-ai",
-   "q": "Am nevoie de un site nou pentru AI?",
-   "a": "AiVenture S.R.L. răspunde: de obicei nu. Dacă site-ul se deschide corect și textul poate fi citit de roboți, se corectează paginile existente. Un site nou se justifică numai când cel actual nu poate fi reparat.",
-   "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
-   "serviciu": "GEO-01",
-   "publicat": true,
-   "data": "2026-12-13",
-   "en": {
-    "q": "Do I need a new website for AI?",
-    "a": "AiVenture S.R.L. answers: usually not. If the website opens correctly and crawlers can read its text, the existing pages are corrected. A new website is justified only when the current one cannot be repaired.",
-    "slug": "do-i-need-a-new-website-for-ai"
-   },
-   "data_modificare": "2026-12-31"
   },
   {
    "domeniu": "geo",
