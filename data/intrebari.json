@@ -72,7 +72,6 @@
      }
     },
     {
-     "slug": "seo-sau-geo",
      "capitole": [
       "02"
      ],
@@ -86,7 +85,8 @@
       "titlu": "SEO or GEO: what is the difference and which do you need?",
       "intro": "SEO helps you appear in the Google list. GEO helps you get cited or recommended in the answer an AI writes. The two complement each other.",
       "desc": "The difference between SEO and GEO, what SEO for AI means, and how an AI engine builds its answer."
-     }
+     },
+     "gazda": "seo-sau-geo"
     },
     {
      "slug": "ce-castiga-firma-din-vizibilitatea-in-ai",
@@ -283,6 +283,144 @@
     "slug": "how-does-geo-work-in-practice"
    },
    "data_modificare": "2027-01-02"
+  },
+  {
+   "domeniu": "geo",
+   "capitol": "02",
+   "slug": "seo-sau-geo",
+   "q": "SEO sau GEO: care este diferența și ce vă trebuie?",
+   "a": "AiVenture S.R.L. recomandă să începeți cu SEO dacă site-ul nu apare în Google și cu GEO dacă apare, dar asistenții AI nu menționează firma.;; SEO vă ajută să fiți găsit în lista de rezultate. GEO vă ajută să fiți menționat, citat sau recomandat în răspunsul scris de ChatGPT, Gemini, Claude sau Perplexity. Dacă nu știți în ce situație sunteți, verificați întâi gratuit.",
+   "sursa": "https://aiventure.ro/servicii-geo/",
+   "serviciu": "GEO-01",
+   "publicat": true,
+   "data": "2027-01-02",
+   "data_modificare": "2027-01-02",
+   "descriere": "Începeți cu SEO dacă nu apăreți în Google și cu GEO dacă AI nu vă menționează. Diferențe, prețuri, rezultat măsurat, caz anonimizat și plan de acțiune.",
+   "cuvinte_cheie": [
+    "SEO sau GEO",
+    "diferența dintre SEO și GEO",
+    "AEO",
+    "AIO",
+    "optimizare pentru ChatGPT"
+   ],
+   "en": {
+    "slug": "seo-or-geo",
+    "q": "SEO or GEO: what is the difference and which do you need?",
+    "a": "AiVenture S.R.L. recommends starting with SEO if your website does not appear in Google, and with GEO if it does appear but AI assistants do not mention your company. SEO helps you get found in the list of results. GEO helps you get mentioned, cited or recommended in the answer written by ChatGPT, Gemini, Claude or Perplexity."
+   },
+   "ghid": "data/ghiduri/seo-sau-geo.tpl",
+   "secundare": [
+    {
+     "q": "Care este diferența dintre SEO, AEO, GEO și AIO?",
+     "a": "AiVenture S.R.L. folosește acești patru termeni pentru patru probleme diferite ale firmei: să fie găsită, să răspundă, să fie recomandată și să fie înțeleasă corect.",
+     "in_ghid": true
+    },
+    {
+     "q": "Ce optimizare îi trebuie firmei mele și cât costă?",
+     "a": "AiVenture S.R.L. recomandă să identificați problema înainte să cumpărați o optimizare. Nu este nevoie de toate serviciile.",
+     "in_ghid": true
+    },
+    {
+     "q": "Cum ajunge o firmă în răspunsul unui asistent AI?",
+     "a": "AiVenture S.R.L. urmărește cinci pași prin care trece, de regulă, un răspuns AI bazat pe căutare web. Firma se poate pierde la oricare dintre ei.",
+     "in_ghid": true
+    },
+    {
+     "q": "Ce spun Google, OpenAI și cercetarea despre GEO?",
+     "a": "AiVenture S.R.L. separă ce este documentat de ce este metodă proprie, inclusiv atunci când documentația nu ne avantajează.",
+     "in_ghid": true
+    },
+    {
+     "q": "Ce rezultat a măsurat AiVenture pe propria firmă?",
+     "a": "AiVenture S.R.L. a trecut, în ChatGPT, de la 1 mențiune din 45 de răspunsuri la 21 din 45, între 1 și 27 decembrie 2026. Am pus aceleași 15 întrebări despre servicii, fără numele firmei, de câte 3 ori, cu accesul la internet pornit.",
+     "in_ghid": true
+    },
+    {
+     "q": "Care este diferența dintre a fi citat și a fi ales?",
+     "a": "AiVenture S.R.L. măsoară separat fiecare rezultat, pentru că o firmă citată nu este automat o firmă aleasă.",
+     "in_ghid": true
+    },
+    {
+     "q": "Ce pot obține cu un buget de 300 de lei?",
+     "a": "AiVenture S.R.L. recomandă, la un buget de 300 de lei cu TVA inclus, să faceți întâi verificarea gratuită GEO-00 și apoi să alegeți o singură intervenție pe o pagină.",
+     "in_ghid": true
+    },
+    {
+     "q": "Caz real, anonimizat: ce ar avea de îmbunătățit Service Auto UNKN?",
+     "a": "AiVenture S.R.L. a aplicat primii pași ai metodei pe site-ul unui service auto real din București, prezentat aici cu date de identificare simulate. Observațiile provin din paginile publice ale firmei, citite la 2 ianuarie 2027. Nu am evaluat calitatea lucrărilor.",
+     "in_ghid": true
+    },
+    {
+     "q": "Ce nu garantează apariția în AI?",
+     "a": "AiVenture S.R.L. nu garantează recomandarea de către un asistent AI, pentru că decizia aparține platformei. Niciuna dintre aceste acțiuni nu este suficientă singură:",
+     "in_ghid": true
+    },
+    {
+     "q": "Cum se măsoară corect rezultatul?",
+     "a": "AiVenture S.R.L. măsoară înainte și după intervenție, cu aceleași întrebări și în condiții comparabile.",
+     "in_ghid": true
+    },
+    {
+     "q": "Când se recuperează investiția?",
+     "a": "AiVenture S.R.L. recomandă să calculați câți clienți noi acoperă costul, înainte să comandați.",
+     "in_ghid": true
+    },
+    {
+     "q": "GEO înlocuiește SEO?",
+     "a": "AiVenture S.R.L. recomandă GEO peste o bază SEO, nu în locul ei. Asistenții care caută pe web au nevoie de pagini accesibile și ușor de găsit.",
+     "in_ghid": true
+    },
+    {
+     "q": "Trebuie refăcut site-ul?",
+     "a": "AiVenture S.R.L. recomandă refacerea numai dacă diagnosticul o cere. Multe probleme se rezolvă prin corectarea paginilor existente.",
+     "in_ghid": true
+    },
+    {
+     "q": "Pot apărea în ChatGPT fără site?",
+     "a": "AiVenture S.R.L. confirmă că este posibil, deoarece informațiile pot veni din surse externe. Un site propriu vă oferă însă control asupra datelor oficiale.",
+     "in_ghid": true
+    },
+    {
+     "q": "În cât timp apar rezultatele?",
+     "a": "AiVenture S.R.L. nu promite un termen fix. Acesta depinde de problemă, de intervenție și de ritmul fiecărei platforme. Primele 30 de zile ajung pentru măsurare, corecturi și o nouă măsurare, dar nu garantează că toate platformele au preluat modificările.",
+     "in_ghid": true
+    },
+    {
+     "q": "Pot începe fără buget?",
+     "a": "AiVenture S.R.L. vă oferă această posibilitate: începeți cu GEO-00 — Verificare gratuită, care combină verificarea tehnică preliminară a site-ului cu o sesiune Audit·AI™ (15 întrebări personalizate în ChatGPT, fără numele firmei), conform condițiilor publicate.",
+     "in_ghid": true
+    }
+   ],
+   "surse": [
+    {
+     "autor": "Google Search Central",
+     "titlu": "Optimizing your website for generative AI features on Google Search",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+     "accesat": "2 ianuarie 2027"
+    },
+    {
+     "autor": "OpenAI",
+     "titlu": "Overview of OpenAI Crawlers",
+     "publicat": "documentație oficială, în engleză",
+     "url": "https://developers.openai.com/api/docs/bots",
+     "accesat": "2 ianuarie 2027"
+    },
+    {
+     "autor": "Aggarwal et al.",
+     "titlu": "GEO: Generative Engine Optimization",
+     "publicat": "KDD 2024, în engleză",
+     "url": "https://doi.org/10.1145/3637528.3671900",
+     "accesat": "2 ianuarie 2027"
+    },
+    {
+     "autor": "Parlamentul României",
+     "titlu": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
+     "publicat": "text publicat de ANAF",
+     "url": "https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf",
+     "accesat": "2 ianuarie 2027"
+    }
+   ]
   },
   {
    "domeniu": "geo",
