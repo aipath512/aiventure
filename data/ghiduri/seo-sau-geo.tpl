@@ -110,7 +110,6 @@
 </tbody>
 </table></div>
 <p>* Prețurile sunt fără TVA.</p>
-<p>La GEO-08, GEO-10 și GEO-11, configurarea inițială se tarifează separat. Cereți valoarea ei înainte de comandă.</p>
 <p>Volumele și condițiile complete sunt în <a href="/servicii-geo/">catalogul serviciilor</a>. Dacă tarifele se modifică, este valabil catalogul.</p>
 <h2 id="cum-ajunge">Cum ajunge o firmă în răspunsul unui asistent AI?</h2>
 <p><strong>AiVenture S.R.L. urmărește cinci pași prin care trece, de regulă, un răspuns AI bazat pe căutare web.</strong> Firma se poate pierde la oricare dintre ei.</p>
@@ -560,7 +559,7 @@
 <h3>Ce face deja bine?</h3>
 <ul>
 <li>Apare în ChatGPT la 11 din 15 întrebări despre serviciile sale, puse fără numele firmei, la 27 decembrie 2026.</li>
-<li>Publică prețurile, fără TVA, pe pagina principală.</li>
+<li>Publică prețul fiecărui serviciu, fără TVA.</li>
 <li>Publică denumirea legală, CUI-ul, adresa și contactul.</li>
 <li>Publică măsurările, inclusiv limitele lor.</li>
 </ul>
@@ -590,11 +589,6 @@
 <td>GEO</td>
 </tr>
 <tr>
-<td>La trei servicii lunare, taxa de configurare nu are o valoare publicată</td>
-<td>Costul complet nu poate fi comparat</td>
-<td>GEO-ECONOMICS</td>
-</tr>
-<tr>
 <td>Măsurarea acoperă un singur asistent AI</td>
 <td>Situația în ceilalți asistenți rămâne necunoscută în acest test</td>
 <td>Măsurare</td>
@@ -613,38 +607,32 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Taxe de configurare publicate</td>
-<td>0 din 3</td>
-<td>3 din 3</td>
-<td>ziua 14</td>
-</tr>
-<tr>
-<td>2. Asistenți AI măsurați cu aceleași 15 întrebări</td>
+<td>1. Asistenți AI măsurați cu aceleași 15 întrebări</td>
 <td>1</td>
 <td>4</td>
 <td>ziua 30</td>
 </tr>
 <tr>
-<td>3. Recenzii reale afișate, cu acordul clienților</td>
+<td>2. Recenzii reale afișate, cu acordul clienților</td>
 <td>0</td>
 <td>3</td>
 <td>ziua 60</td>
 </tr>
 <tr>
-<td>4. Întrebări la care firma apare în ChatGPT (țintă)</td>
+<td>3. Întrebări la care firma apare în ChatGPT (țintă)</td>
 <td>11 din 15</td>
 <td>13 din 15</td>
 <td>ziua 90</td>
 </tr>
 <tr>
-<td>5. Răspunsuri ChatGPT care menționează firma (țintă)</td>
+<td>4. Răspunsuri ChatGPT care menționează firma (țintă)</td>
 <td>21 din 45</td>
 <td>27 din 45</td>
 <td>ziua 90</td>
 </tr>
 </tbody>
 </table></div>
-<p>Primele două depind de firmă. Al treilea depinde și de clienți, iar ultimele două depind de platformă și nu sunt garantate.</p>
+<p>Primul depinde de firmă. Al doilea depinde și de clienți, iar ultimele două depind de platformă și nu sunt garantate.</p>
 <h3>Care este planul de acțiune?</h3>
 <div class="g-tab"><table>
 <thead>
@@ -657,34 +645,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Zilele 1–14</td>
-<td>Stabilește și publică taxa de configurare pentru cele trei servicii lunare</td>
-<td>Catalogul actualizat</td>
-<td>1</td>
-</tr>
-<tr>
 <td>Zilele 1–21</td>
 <td>Completează paginile existente care răspund la cele 4 întrebări pierdute. Nu creează pagini duble</td>
 <td>Cele patru răspunsuri live</td>
-<td>4, 5</td>
+<td>3, 4</td>
 </tr>
 <tr>
 <td>Zilele 14–30</td>
 <td>Pune aceleași 15 întrebări și în Gemini, Claude și Perplexity</td>
 <td>Raportul pe fiecare asistent</td>
-<td>2</td>
+<td>1</td>
 </tr>
 <tr>
 <td>Zilele 14–60</td>
 <td>Cere recenzii clienților reali, fără recompensă</td>
 <td>Numărul cererilor trimise</td>
-<td>3</td>
+<td>2</td>
 </tr>
 <tr>
 <td>Ziua 90</td>
 <td>Repetă aceleași întrebări, de câte 3 ori</td>
 <td>Raportul comparativ, oricare ar fi rezultatul</td>
-<td>4, 5</td>
+<td>3, 4</td>
 </tr>
 </tbody>
 </table></div>
@@ -907,13 +889,13 @@
 <tr>
 <td>Prima acțiune</td>
 <td>Măsurarea inițială</td>
-<td>Completarea costurilor</td>
+<td>Completarea celor 4 răspunsuri lipsă</td>
 <td>Măsurarea fără numele firmei</td>
 </tr>
 <tr>
-<td>Preț complet și vizibil</td>
+<td>Preț vizibil</td>
 <td>Nu</td>
-<td>Parțial</td>
+<td>Da</td>
 <td>Parțial</td>
 </tr>
 <tr>
@@ -985,7 +967,7 @@
 <p>Repetarea contează: același asistent poate da răspunsuri diferite la aceeași întrebare. Trei repetări arată mai bine stabilitatea decât una, dar nu sunt o dovadă statistică.</p>
 <h2 id="investitie">Când se recuperează investiția?</h2>
 <p><strong>AiVenture S.R.L. recomandă să calculați câți clienți noi acoperă costul, înainte să comandați.</strong></p>
-<p>Exemplu ilustrativ: GEO-11 timp de trei luni costă 3 × 390 = 1.170 lei*, fără configurarea inițială. Fiecare client nou aduce o contribuție de 300 de lei, adică ce rămâne din încasare după costurile directe ale lucrării.</p>
+<p>Exemplu ilustrativ: GEO-11 timp de trei luni costă 3 × 390 = 1.170 lei*. Fiecare client nou aduce o contribuție de 300 de lei, adică ce rămâne din încasare după costurile directe ale lucrării.</p>
 <div class="g-tab"><table>
 <thead>
 <tr>
