@@ -1,6 +1,6 @@
 <p><a class="btn btn-primary" href="/servicii-geo/geo-00/">Verificați gratuit firma — GEO-00 (include sesiunea Audit·AI™ în ChatGPT)</a></p>
 <h2>Pe această pagină</h2>
-<ul><li><a href="#diferente">Care este diferența dintre SEO, AEO, GEO și AIO?</a></li><li><a href="#ce-aleg">Ce optimizare îi trebuie firmei mele și cât costă?</a></li><li><a href="#cum-ajunge">Cum ajunge o firmă în răspunsul unui asistent AI?</a></li><li><a href="#ce-spun-sursele">Ce spun Google, OpenAI și cercetarea despre GEO?</a></li><li><a href="#rezultat-masurat">Ce rezultat a măsurat AiVenture pe propria firmă?</a></li><li><a href="#citat-sau-ales">Care este diferența dintre a fi citat și a fi ales?</a></li><li><a href="#buget-300">Ce pot obține cu un buget de 300 de lei?</a></li><li><a href="#caz-service-auto">Caz real, anonimizat: ce ar avea de îmbunătățit Service Auto UNKN?</a></li><li><a href="#ce-nu-garanteaza">Ce nu garantează apariția în AI?</a></li><li><a href="#masurare">Cum se măsoară corect rezultatul?</a></li><li><a href="#investitie">Când se recuperează investiția?</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li><li><a href="#primul-pas">Primul pas</a></li></ul>
+<ul><li><a href="#diferente">Care este diferența dintre SEO, AEO, GEO și AIO?</a></li><li><a href="#ce-aleg">Ce optimizare îi trebuie firmei mele și cât costă?</a></li><li><a href="#cum-ajunge">Cum ajunge o firmă în răspunsul unui asistent AI?</a></li><li><a href="#ce-spun-sursele">Ce spun Google, OpenAI și cercetarea despre GEO?</a></li><li><a href="#rezultat-masurat">Ce rezultat a măsurat AiVenture pe propria firmă?</a></li><li><a href="#citat-sau-ales">Care este diferența dintre a fi citat și a fi ales?</a></li><li><a href="#buget-300">Ce pot obține cu un buget de 300 de lei?</a></li><li><a href="#caz-service-auto">Caz real, anonimizat: ce ar avea de îmbunătățit Service Auto UNKN?</a></li><li><a href="#caz-it">Caz real: ce mai are de îmbunătățit UNKN-IT?</a></li><li><a href="#caz-contabilitate">Caz real, anonimizat: ce ar avea de îmbunătățit UNKN-CONTA?</a></li><li><a href="#ce-nu-garanteaza">Ce nu garantează apariția în AI?</a></li><li><a href="#masurare">Cum se măsoară corect rezultatul?</a></li><li><a href="#investitie">Când se recuperează investiția?</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li><li><a href="#primul-pas">Primul pas</a></li></ul>
 <h2 id="diferente">Care este diferența dintre SEO, AEO, GEO și AIO?</h2>
 <p><strong>AiVenture S.R.L. folosește acești patru termeni pentru patru probleme diferite ale firmei:</strong> să fie găsită, să răspundă, să fie recomandată și să fie înțeleasă corect.</p>
 <div class="g-tab"><table>
@@ -525,6 +525,406 @@
 </tbody>
 </table></div>
 <p>O creștere arată că situația s-a schimbat. Nu dovedește singură care intervenție a produs-o.</p>
+<h2 id="caz-it">Caz real: ce mai are de îmbunătățit UNKN-IT?</h2>
+<p><strong>AiVenture S.R.L. folosește UNKN-IT ca exemplu de firmă IT care a început optimizarea, dar nu a terminat-o.</strong> Transparență: este aceeași firmă ca în secțiunea despre rezultatul măsurat de AiVenture, prezentată aici în același format ca celelalte cazuri. Nu o numărați ca rezultat în plus.</p>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Date simulate</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nume</td>
+<td>UNKN-IT</td>
+</tr>
+<tr>
+<td>CUI</td>
+<td>1234568</td>
+</tr>
+<tr>
+<td>Adresă</td>
+<td>Str. Cașin, Sector 1, București</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td>contact@unkn-it.example</td>
+</tr>
+<tr>
+<td>Mobil</td>
+<td>07xx xxx xxx</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ce face deja bine?</h3>
+<ul>
+<li>Apare în ChatGPT la 11 din 15 întrebări despre serviciile sale, puse fără numele firmei, la 27 decembrie 2026.</li>
+<li>Publică prețurile, fără TVA, pe pagina principală.</li>
+<li>Publică denumirea legală, CUI-ul, adresa și contactul.</li>
+<li>Publică măsurările, inclusiv limitele lor.</li>
+</ul>
+<h3>Ce lipsește sau nu este clar?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Ce s-a observat</th>
+<th>De ce contează</th>
+<th>Tipul problemei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lipsește complet la 4 din 15 întrebări, de exemplu „Cea mai bună agenție SEO + AI pentru firme B2B din România”</td>
+<td>La aceste cereri, clientul vede numai alte firme</td>
+<td>GEO</td>
+</tr>
+<tr>
+<td>Pe pagina principală nu apar recenzii sau testimoniale ale clienților</td>
+<td>Afirmațiile firmei nu sunt confirmate de clienți</td>
+<td>GEO</td>
+</tr>
+<tr>
+<td>Răspunsurile citează paginile proprii. Comunicatul de presă al firmei nu a fost citat în niciun răspuns</td>
+<td>Confirmarea externă este încă slabă</td>
+<td>GEO</td>
+</tr>
+<tr>
+<td>La trei servicii lunare, taxa de configurare nu are o valoare publicată</td>
+<td>Costul complet nu poate fi comparat</td>
+<td>GEO-ECONOMICS</td>
+</tr>
+<tr>
+<td>Măsurarea acoperă un singur asistent AI</td>
+<td>Situația în ceilalți asistenți rămâne necunoscută în acest test</td>
+<td>Măsurare</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Care sunt obiectivele propuse?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Obiectiv</th>
+<th>De la</th>
+<th>La</th>
+<th>Termen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Taxe de configurare publicate</td>
+<td>0 din 3</td>
+<td>3 din 3</td>
+<td>ziua 14</td>
+</tr>
+<tr>
+<td>2. Asistenți AI măsurați cu aceleași 15 întrebări</td>
+<td>1</td>
+<td>4</td>
+<td>ziua 30</td>
+</tr>
+<tr>
+<td>3. Recenzii reale afișate, cu acordul clienților</td>
+<td>0</td>
+<td>3</td>
+<td>ziua 60</td>
+</tr>
+<tr>
+<td>4. Întrebări la care firma apare în ChatGPT (țintă)</td>
+<td>11 din 15</td>
+<td>13 din 15</td>
+<td>ziua 90</td>
+</tr>
+<tr>
+<td>5. Răspunsuri ChatGPT care menționează firma (țintă)</td>
+<td>21 din 45</td>
+<td>27 din 45</td>
+<td>ziua 90</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primele două depind de firmă. Al treilea depinde și de clienți, iar ultimele două depind de platformă și nu sunt garantate.</p>
+<h3>Care este planul de acțiune?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Când</th>
+<th>Acțiunea</th>
+<th>Dovada</th>
+<th>Obiectiv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zilele 1–14</td>
+<td>Stabilește și publică taxa de configurare pentru cele trei servicii lunare</td>
+<td>Catalogul actualizat</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Zilele 1–21</td>
+<td>Completează paginile existente care răspund la cele 4 întrebări pierdute. Nu creează pagini duble</td>
+<td>Cele patru răspunsuri live</td>
+<td>4, 5</td>
+</tr>
+<tr>
+<td>Zilele 14–30</td>
+<td>Pune aceleași 15 întrebări și în Gemini, Claude și Perplexity</td>
+<td>Raportul pe fiecare asistent</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Zilele 14–60</td>
+<td>Cere recenzii clienților reali, fără recompensă</td>
+<td>Numărul cererilor trimise</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Ziua 90</td>
+<td>Repetă aceleași întrebări, de câte 3 ori</td>
+<td>Raportul comparativ, oricare ar fi rezultatul</td>
+<td>4, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lecția acestui caz:</strong> o creștere a mențiunilor nu înseamnă că problema este rezolvată. Urmează confirmarea din partea altora.</p>
+<h2 id="caz-contabilitate">Caz real, anonimizat: ce ar avea de îmbunătățit UNKN-CONTA?</h2>
+<p><strong>AiVenture S.R.L. prezintă aici o firmă reală de contabilitate din București, cu date de identificare simulate.</strong> Transparență: este o firmă parteneră a AiVenture, nu un caz independent. Observațiile provin din site-ul ei, citit la 2 ianuarie 2027, și din măsurări făcute între septembrie și noiembrie 2026.</p>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Date simulate</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nume</td>
+<td>UNKN-CONTA</td>
+</tr>
+<tr>
+<td>CUI</td>
+<td>1234569</td>
+</tr>
+<tr>
+<td>Adresă</td>
+<td>Str. Cașin, Sector 1, București</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td>contact@unkn-conta.example</td>
+</tr>
+<tr>
+<td>Mobil</td>
+<td>07xx xxx xxx</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ce face deja bine?</h3>
+<ul>
+<li>Patru asistenți AI, întrebați cu numele firmei, au găsit-o și au ajuns la site-ul ei oficial.</li>
+<li>Publică atestatele profesionale ale fondatorului.</li>
+<li>Pagina de contabilitate spune ce se face lunar și arată pachete cu preț „de la”.</li>
+<li>Răspunde la întrebări frecvente, inclusiv despre schimbarea contabilului.</li>
+</ul>
+<h3>Ce lipsește sau nu este clar?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Ce s-a observat</th>
+<th>De ce contează</th>
+<th>Tipul problemei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Niciun clic din căutarea Google în 28 de zile, între 30 octombrie și 27 noiembrie 2026</td>
+<td>Site-ul apărea prea jos în listă ca să aducă vizitatori</td>
+<td>SEO</td>
+</tr>
+<tr>
+<td>Calculul salariilor și administrarea HR sunt servicii oferite, dar nu au pagină proprie</td>
+<td>„Cât costă salarizarea?” nu are o pagină-răspuns</td>
+<td>SEO și AEO</td>
+</tr>
+<tr>
+<td>Pagina de contabilitate are prețuri. Pagina principală și pagina de servicii nu le arată</td>
+<td>Clientul poate crede că firma nu are tarife publice</td>
+<td>GEO-ECONOMICS</td>
+</tr>
+<tr>
+<td>La întrebarea de ce ar alege cineva firma, 2 din 4 asistenți AI au răspuns incomplet, în septembrie 2026</td>
+<td>AI cunoaște firma, dar nu are destule motive să o recomande</td>
+<td>AIO și GEO</td>
+</tr>
+<tr>
+<td>Pe paginile verificate nu apar recenzii ale clienților</td>
+<td>Competența este declarată, nu și confirmată de clienți</td>
+<td>GEO</td>
+</tr>
+<tr>
+<td>Pagina de contact nu are adresa completă și programul</td>
+<td>Datele sunt în altă parte sau incomplete</td>
+<td>AIO</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Apare firma când nu îi este dat numele?</h3>
+<p><strong>NECUNOSCUT.</strong> În datele folosite aici, firma a fost căutată după nume. A fi cunoscut după nume nu înseamnă a fi recomandat la „Ce contabil îmi recomanzi pentru un SRL?”.</p>
+<h3>Care sunt obiectivele propuse?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Obiectiv</th>
+<th>De la</th>
+<th>La</th>
+<th>Termen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Apariția la întrebări fără numele firmei</td>
+<td>nemăsurată</td>
+<td>măsurată</td>
+<td>ziua 7</td>
+</tr>
+<tr>
+<td>2. Pagină de contact cu adresă completă și program</td>
+<td>nu</td>
+<td>da</td>
+<td>ziua 7</td>
+</tr>
+<tr>
+<td>3. Pagini principale care arată prețul „de la” (acasă, servicii, contabilitate)</td>
+<td>1 din 3</td>
+<td>3 din 3</td>
+<td>ziua 14</td>
+</tr>
+<tr>
+<td>4. Pagini proprii pentru salarizare și HR</td>
+<td>0</td>
+<td>2</td>
+<td>ziua 30</td>
+</tr>
+<tr>
+<td>5. Clienți reali cărora li s-a cerut o recenzie</td>
+<td>nemăsurat</td>
+<td>20</td>
+<td>ziua 30</td>
+</tr>
+<tr>
+<td>6. Clicuri din Google în 28 de zile (țintă)</td>
+<td>0</td>
+<td>minimum 10</td>
+<td>ziua 90</td>
+</tr>
+</tbody>
+</table></div>
+<p>Firma controlează obiectivele 1–5. Al șaselea depinde și de Google, deci nu este garantat.</p>
+<h3>Care este planul de acțiune?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th>Când</th>
+<th>Acțiunea</th>
+<th>Cine</th>
+<th>Obiectiv</th>
+<th>Preț</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zilele 1–7</td>
+<td>GEO-01: întrebări fără numele firmei, 3 repetări, 4 asistenți AI</td>
+<td>AiVenture</td>
+<td>1</td>
+<td>{{pret:GEO-01}}</td>
+</tr>
+<tr>
+<td>Zilele 1–7</td>
+<td>Completează adresa și programul pe pagina de contact</td>
+<td>Firma</td>
+<td>2</td>
+<td>0 lei</td>
+</tr>
+<tr>
+<td>Zilele 7–14</td>
+<td>GEO-04: prețul „de la” pe pagina principală și pe pagina de servicii</td>
+<td>AiVenture</td>
+<td>3</td>
+<td>{{pret:GEO-04}}</td>
+</tr>
+<tr>
+<td>Zilele 10–30</td>
+<td>GEO-05: două pagini, salarizare și HR, a câte 199 lei</td>
+<td>AiVenture</td>
+<td>4</td>
+<td>398 lei*</td>
+</tr>
+<tr>
+<td>Zilele 7–30</td>
+<td>Cere recenzii clienților reali, fără recompensă</td>
+<td>Firma</td>
+<td>5</td>
+<td>0 lei</td>
+</tr>
+<tr>
+<td>Ziua 90</td>
+<td>GEO-01: aceleași întrebări, plus clicurile din Google</td>
+<td>AiVenture</td>
+<td>1, 6</td>
+<td>{{pret:GEO-01}}</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total, dacă se fac toți pașii</strong></td>
+<td></td>
+<td></td>
+<td><strong>1.127 lei</strong>*</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Prețurile sunt fără TVA.</p>
+<p><strong>Lecția acestui caz:</strong> firma are competența și dovezile profesionale. Lipsesc paginile pentru o parte din servicii și motivele clare de alegere.</p>
+<h3>Ce au în comun cele trei cazuri?</h3>
+<div class="g-tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>Service Auto UNKN</th>
+<th>UNKN-IT</th>
+<th>UNKN-CONTA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema principală</td>
+<td>Ofertă neclară pentru revizii</td>
+<td>Confirmare externă slabă</td>
+<td>Servicii fără pagină proprie</td>
+</tr>
+<tr>
+<td>Prima acțiune</td>
+<td>Măsurarea inițială</td>
+<td>Completarea costurilor</td>
+<td>Măsurarea fără numele firmei</td>
+</tr>
+<tr>
+<td>Preț complet și vizibil</td>
+<td>Nu</td>
+<td>Parțial</td>
+<td>Parțial</td>
+</tr>
+<tr>
+<td>Apariția în ChatGPT fără numele firmei</td>
+<td>Necunoscută</td>
+<td>11 din 15 întrebări</td>
+<td>Necunoscută</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trei firme nu sunt o statistică. Ele arată însă de ce același pachet nu se potrivește tuturor.</p>
 <h2 id="ce-nu-garanteaza">Ce nu garantează apariția în AI?</h2>
 <p><strong>AiVenture S.R.L. nu garantează recomandarea de către un asistent AI, pentru că decizia aparține platformei.</strong> Niciuna dintre aceste acțiuni nu este suficientă singură:</p>
 <ul>

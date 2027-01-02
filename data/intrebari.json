@@ -295,7 +295,7 @@
    "publicat": true,
    "data": "2027-01-02",
    "data_modificare": "2027-01-02",
-   "descriere": "Începeți cu SEO dacă nu apăreți în Google și cu GEO dacă AI nu vă menționează. Diferențe, prețuri, rezultat măsurat, caz anonimizat și plan de acțiune.",
+   "descriere": "Începeți cu SEO dacă nu apăreți în Google și cu GEO dacă AI nu vă menționează. Diferențe, prețuri, rezultat măsurat, trei cazuri și planuri de acțiune.",
    "cuvinte_cheie": [
     "SEO sau GEO",
     "diferența dintre SEO și GEO",
@@ -348,6 +348,16 @@
     {
      "q": "Caz real, anonimizat: ce ar avea de îmbunătățit Service Auto UNKN?",
      "a": "AiVenture S.R.L. a aplicat primii pași ai metodei pe site-ul unui service auto real din București, prezentat aici cu date de identificare simulate. Observațiile provin din paginile publice ale firmei, citite la 2 ianuarie 2027. Nu am evaluat calitatea lucrărilor.",
+     "in_ghid": true
+    },
+    {
+     "q": "Caz real: ce mai are de îmbunătățit UNKN-IT?",
+     "a": "AiVenture S.R.L. folosește UNKN-IT ca exemplu de firmă IT care a început optimizarea, dar nu a terminat-o. Transparență: este aceeași firmă ca în secțiunea despre rezultatul măsurat de AiVenture, prezentată aici în același format ca celelalte cazuri. Nu o numărați ca rezultat în plus.",
+     "in_ghid": true
+    },
+    {
+     "q": "Caz real, anonimizat: ce ar avea de îmbunătățit UNKN-CONTA?",
+     "a": "AiVenture S.R.L. prezintă aici o firmă reală de contabilitate din București, cu date de identificare simulate. Transparență: este o firmă parteneră a AiVenture, nu un caz independent. Observațiile provin din site-ul ei, citit la 2 ianuarie 2027, și din măsurări făcute între septembrie și noiembrie 2026.",
      "in_ghid": true
     },
     {
