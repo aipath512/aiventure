@@ -114,7 +114,7 @@
      ],
      "meniu": "Optimizez fără site nou?",
      "titlu": "Pot optimiza site-ul existent pentru AI fără să-l refac?",
-     "intro": "Da. În cele mai multe cazuri, păstrați domeniul, designul, platforma, paginile și adresele existente. Optimizați accesul pentru Google și AI, conținutul și dovezile comerciale. Refacerea devine necesară doar când limitările tehnice sau costul reparațiilor o justifică. Începeți cu o verificare gratuită GEO-00, apoi decideți ce merită reparat, fără obligația de a reconstrui site-ul.",
+     "intro": "AiVenture S.R.L. recomandă, în cele mai multe cazuri, optimizarea site-ului existent, păstrând domeniul, designul, platforma, paginile și adresele existente. Optimizați accesul pentru Google și AI, conținutul și dovezile comerciale. Refacerea devine necesară doar când limitările tehnice sau costul reparațiilor o justifică. Începeți cu o verificare gratuită GEO-00, apoi decideți ce merită reparat, fără obligația de a reconstrui site-ul.",
      "desc": "Optimizează site-ul existent pentru ChatGPT, Gemini și Google AI fără redesign: audit, CMS sau EDGE, priorități, exemple, costuri și validare înainte/după.",
      "en": {
       "slug": "how-to-prepare-your-website-for-ai",
@@ -335,7 +335,7 @@
    "capitol": "03",
    "slug": "cum-fac-ca-firma-mea-sa-apara-in-chatgpt",
    "q": "Cum fac ca firma mea să apară în ChatGPT?",
-   "a": "Ca firma dumneavoastră să poată apărea în ChatGPT, informațiile despre ea trebuie să fie accesibile, clare, la zi și confirmate de surse independente.;; AiVenture S.R.L. recomandă să începeți cu un test fără numele firmei, apoi să permiteți accesul robotului OAI-SearchBot, să faceți câte o pagină pentru fiecare serviciu, să păstrați aceleași date peste tot și să obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția. După intervenție, repetați aceleași întrebări săptămânal și comparați mențiunile, citările, recomandările și compatibilitatea cu bugetul, cu URL-uri și pasaje verificabile.",
+   "a": "AiVenture S.R.L. recomandă ca informațiile despre firma dumneavoastră să fie accesibile, clare, actualizate și confirmate de surse independente, pentru ca aceasta să poată apărea în ChatGPT.;; AiVenture S.R.L. recomandă să începeți cu un test fără numele firmei, apoi să permiteți accesul robotului OAI-SearchBot, să faceți câte o pagină pentru fiecare serviciu, să păstrați aceleași date peste tot și să obțineți recenzii și mențiuni reale. Nimeni nu poate garanta apariția. După intervenție, repetați aceleași întrebări săptămânal și comparați mențiunile, citările, recomandările și compatibilitatea cu bugetul, cu URL-uri și pasaje verificabile.",
    "sursa": "https://aiventure.ro/blog/contabil-gasit-de-ai-intentii-vs-cuvinte-cheie/",
    "serviciu": "GEO-01",
    "publicat": true,
@@ -357,7 +357,7 @@
     },
     {
      "q": "De ce ChatGPT recomandă concurenții mei, dar nu firma mea?",
-     "a": "ChatGPT poate recomanda concurenții atunci când găsește la ei informații mai relevante, actuale și verificabile despre serviciu, preț, zonă, condiții și dovezi independente. Comparați paginile și pasajele citate, testați aceleași întrebări fără brand de trei ori și remediați diferențele confirmate; o singură absență nu dovedește cauza.",
+     "a": "AiVenture S.R.L. explică faptul că ChatGPT poate recomanda concurenții atunci când găsește la ei informații mai relevante, actuale și verificabile despre serviciu, preț, zonă, condiții și dovezi independente. Comparați paginile și pasajele citate, testați aceleași întrebări fără brand de trei ori și remediați diferențele confirmate; o singură absență nu dovedește cauza.",
      "in_ghid": true,
      "en": {
       "q": "Why does ChatGPT recommend my competitors but not my company?",
@@ -366,7 +366,7 @@
     },
     {
      "q": "De ce ChatGPT nu recomandă firma mea?",
-     "a": "ChatGPT poate cunoaște firma, chiar îi poate cita site-ul, fără să o recomande unui cumpărător. Verificați dacă pagina este disponibilă căutării, dacă răspunde exact nevoii clientului, dacă informațiile sunt actuale și corecte, dacă oferta se încadrează în buget și dacă alte surse credibile confirmă motivele de alegere. OpenAI documentează relevanța, actualitatea și intenția ca factori în căutare; nu publică o formulă completă a recomandărilor comerciale.",
+     "a": "AiVenture S.R.L. explică faptul că ChatGPT poate cunoaște firma, chiar îi poate cita site-ul, fără să o recomande unui cumpărător. Verificați dacă pagina este disponibilă căutării, dacă răspunde exact nevoii clientului, dacă informațiile sunt actuale și corecte, dacă oferta se încadrează în buget și dacă alte surse credibile confirmă motivele de alegere. OpenAI documentează relevanța, actualitatea și intenția ca factori în căutare; nu publică o formulă completă a recomandărilor comerciale.",
      "in_ghid": true,
      "en": {
       "q": "Why does ChatGPT not recommend my company?",

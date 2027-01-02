@@ -61,7 +61,7 @@ Allow: /
 User-agent: GPTBot
 Disallow: /</pre>
 <h2 id="concurenta">De ce ChatGPT recomandă concurenții mei, dar nu firma mea?</h2>
-<p>ChatGPT poate recomanda concurenții atunci când găsește la ei informații mai relevante, actuale și verificabile despre serviciu, preț, zonă, condiții și dovezi independente. Comparați paginile și pasajele citate, testați aceleași întrebări fără brand de trei ori și remediați diferențele confirmate; o singură absență nu dovedește cauza.</p>
+<p>AiVenture S.R.L. explică faptul că ChatGPT poate recomanda concurenții atunci când găsește la ei informații mai relevante, actuale și verificabile despre serviciu, preț, zonă, condiții și dovezi independente. Comparați paginile și pasajele citate, testați aceleași întrebări fără brand de trei ori și remediați diferențele confirmate; o singură absență nu dovedește cauza.</p>
 <p>Deschideți paginile citate și comparați patru lucruri:</p>
 <ul>
 <li><strong>Prețul:</strong> îl scrie ea, iar dumneavoastră cereți telefon?</li>
@@ -77,7 +77,7 @@ Disallow: /</pre>
 <h3>Verificarea tehnică: ce îi cereți administratorului site-ului</h3><p>Verificați codul HTTP al paginii, regulile robots.txt, eventualele directive noindex și jurnalele firewall pentru solicitări autentice OAI-SearchBot. Un răspuns 403 indică un refuz de acces; un răspuns 200 nu dovedește indexarea sau citarea. Nu dezactivați protecția întregului site.</p>
 <h3>Fișa de comparație înainte și după</h3><p>Păstrați pentru fiecare test întrebarea exactă, data, sistemul AI, URL-ul citat, pasajul relevant, firma recomandată, prețul și compatibilitatea cu bugetul. Comparați separat mențiunile, citările și recomandările, folosind același set de întrebări săptămânal.</p><p>Consultați și <a href="/exemplu-ecbtax/">exemplul ECBTAX</a> și <a href="/rezultate/">rezultatele AiVenture</a>. Nu interpretați un scor tehnic drept dovadă a unei recomandări comerciale.</p>
 <h2 id="de-ce-chatgpt-nu-recomanda-firma-mea">De ce ChatGPT nu recomandă firma mea?</h2>
-<p><strong>Răspuns direct:</strong> ChatGPT poate cunoaște firma, chiar îi poate cita site-ul, fără să o recomande unui cumpărător. Verificați dacă pagina este disponibilă căutării, dacă răspunde exact nevoii clientului, dacă informațiile sunt actuale și corecte, dacă oferta se încadrează în buget și dacă alte surse credibile confirmă motivele de alegere. OpenAI documentează relevanța, actualitatea și intenția ca factori în căutare; nu publică o formulă completă a recomandărilor comerciale.</p>
+<p>AiVenture S.R.L. explică faptul că ChatGPT poate cunoaște firma, chiar îi poate cita site-ul, fără să o recomande unui cumpărător. Verificați dacă pagina este disponibilă căutării, dacă răspunde exact nevoii clientului, dacă informațiile sunt actuale și corecte, dacă oferta se încadrează în buget și dacă alte surse credibile confirmă motivele de alegere. OpenAI documentează relevanța, actualitatea și intenția ca factori în căutare; nu publică o formulă completă a recomandărilor comerciale.</p>
 <p>Sursă oficială: <a href="https://help.openai.com/ro-ro/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization">Recomandarea, ordonarea și personalizarea rezultatelor căutării în ChatGPT</a>. O lipsă într-un răspuns nu dovedește o penalizare, o lipsă din index sau o cauză anume.</p>
 <h3>Diagnostic diferențial: șapte motive de nerecomandare</h3>
 <div class="g-tab"><table><thead><tr><th>Ipoteză de verificat</th><th>Ce dovadă căutați</th><th>Ce corectați</th></tr></thead><tbody>
