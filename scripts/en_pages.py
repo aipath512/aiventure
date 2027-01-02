@@ -37,7 +37,7 @@ def price(s):
     lei = s.get('pret_lei') or 0
     if not lei:
         return 'Free'
-    return f'€{s.get("pret_eur") or round(lei / G.CURS)}*' + (' / month' if s.get('recurenta') == 'lunar' else '')
+    return f'€{s.get("pret_eur") or round(lei / G.CURS)}*' + (' / month' if s.get('recurenta') == 'lunar' else '') + (f' + €{round(s["setup_lei"] / G.CURS)}* one-time setup' if s.get('setup_lei') else '')
 
 
 def page(path, title, desc, ro_path, ld, main, extra_css=''):

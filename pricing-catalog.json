@@ -1236,6 +1236,18 @@
           },
           "valueAddedTaxIncluded": false
         },
+        "addOn": {
+          "@type": "Offer",
+          "name": "Setup GEO-08, o singură dată",
+          "price": 290,
+          "priceCurrency": "RON",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": 290,
+            "priceCurrency": "RON",
+            "valueAddedTaxIncluded": false
+          }
+        },
         "@id": "https://aiventure.ro/servicii-geo/#offer-geo-08"
       },
       "position": 38
@@ -1277,6 +1289,18 @@
           },
           "valueAddedTaxIncluded": false
         },
+        "addOn": {
+          "@type": "Offer",
+          "name": "Setup GEO-10, o singură dată",
+          "price": 390,
+          "priceCurrency": "RON",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": 390,
+            "priceCurrency": "RON",
+            "valueAddedTaxIncluded": false
+          }
+        },
         "@id": "https://aiventure.ro/servicii-geo/#offer-geo-10"
       },
       "position": 39
@@ -1317,6 +1341,18 @@
             "unitCode": "MON"
           },
           "valueAddedTaxIncluded": false
+        },
+        "addOn": {
+          "@type": "Offer",
+          "name": "Setup GEO-11, o singură dată",
+          "price": 490,
+          "priceCurrency": "RON",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": 490,
+            "priceCurrency": "RON",
+            "valueAddedTaxIncluded": false
+          }
         },
         "@id": "https://aiventure.ro/servicii-geo/#offer-geo-11"
       },

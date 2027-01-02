@@ -156,6 +156,9 @@ def catalog(d):
         else:
             o['price'] = s['pret_lei']; o['priceCurrency'] = 'RON'
             o['priceSpecification'] = {"@type": "PriceSpecification", "price": s['pret_lei'], "priceCurrency": "RON", "valueAddedTaxIncluded": tva}
+        if s.get('setup_lei'):   # 2.01.2027: setup-ul se plătește o singură dată, separat de abonament
+            o['addOn'] = {"@type": "Offer", "name": f"Setup {s['id']}, o singură dată", "price": s['setup_lei'], "priceCurrency": "RON",
+                          "priceSpecification": {"@type": "PriceSpecification", "price": s['setup_lei'], "priceCurrency": "RON", "valueAddedTaxIncluded": tva}}
         items.append(o)
     return items
 
@@ -225,13 +228,20 @@ def page_issues(d, html, fix=False):
             else: err.append(f'Parcursul diferă de registru: {start}')
     for s in d['servicii']:
         if not s.get('card'): continue
-        m = re.search(r'(<article class="card" id="%s">.*?<h3>)(.*?)(</h3>.*?<div class="prices">.*?)(<strong>[^<]*\d[^<]*</strong>)' % s['card'], html, re.S)
+        m = re.search(r'(<article class="card" id="%s">.*?<h3>)(.*?)(</h3>.*?<div class="prices">(?:<div><span>Setup, o dată</span><strong>[^<]*</strong></div>)?.*?)(<strong>[^<]*\d[^<]*</strong>)' % s['card'], html, re.S)
         if not m: err.append(f"{s['id']}: cardul #{s['card']} lipsește"); continue
         if m.group(2) != s['nume']: err.append(f"{s['id']}: nume diferit pe pagină: {m.group(2)}")
         want = f"<strong>{lei(s['pret_lei'], s['recurenta'])}</strong>"
         if m.group(4) != want:
             if fix: html = html[:m.start(4)] + want + html[m.end(4):]
             else: err.append(f"{s['id']}: preț pe pagină {m.group(4)} ≠ registru {want}")
+        if s.get('setup_lei'):
+            ms = re.search(r'(<article class="card" id="%s">(?:(?!</article>).)*?<span>Setup, o dată</span>)(<strong>[^<]*</strong>)' % s['card'], html, re.S)
+            ws = f"<strong>{lei(s['setup_lei'], 'unic')}</strong>"
+            if not ms: err.append(f"{s['id']}: lipsește setup-ul pe card")
+            elif ms.group(2) != ws:
+                if fix: html = html[:ms.start(2)] + ws + html[ms.end(2):]
+                else: err.append(f"{s['id']}: setup pe pagină {ms.group(2)} ≠ registru {ws}")
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     data = json.loads(m.group(1))
     cat = next(g for g in data['@graph'] if g.get('@type') == 'OfferCatalog')

@@ -18,7 +18,7 @@ for rand in re.findall(r'<tr\b.*?</tr>', ai, re.S):
     if m and len(c) >= 3: desc[m.group(1)] = c[1]
 servicii = []
 for s in sorted(reg['servicii'], key=lambda s: s['id']):
-    pret = 'gratuit' if not s.get('pret_lei') else f"{s['pret_lei']} lei" + ('/lună' if s['id'] in LUNAR else '')
+    pret = 'gratuit' if not s.get('pret_lei') else f"{s['pret_lei']} lei" + ('/lună' if s['id'] in LUNAR else '') + (f", plus setup {s['setup_lei']} lei, o singură dată" if s.get('setup_lei') else '')
     servicii.append(f"- [{s['id']} · {s['nume']}]({s['url']}): {desc[s['id']]}. Preț: {pret}.")
 assert len(servicii) == 12
 

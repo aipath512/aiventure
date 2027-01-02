@@ -110,7 +110,7 @@
 </tbody>
 </table></div>
 <p>* Prețurile sunt fără TVA.</p>
-<p>La GEO-08, GEO-10 și GEO-11, setup-ul și abonamentul sunt două costuri diferite. Setup-ul este pregătirea de la început. Prețul din tabel este abonamentul lunar și nu include setup-ul.</p>
+<p>La GEO-08, GEO-10 și GEO-11, setup-ul și abonamentul sunt două costuri diferite. Setup-ul este pregătirea de la început. Se plătește o singură dată: 290 lei<em> la GEO-08, 390 lei</em> la GEO-10 și 490 lei* la GEO-11. Prețul din tabel este abonamentul lunar.</p>
 <p>Volumele și condițiile complete sunt în <a href="/servicii-geo/">catalogul serviciilor</a>. Dacă tarifele se modifică, este valabil catalogul.</p>
 <h2 id="cum-ajunge">Cum ajunge o firmă în răspunsul unui asistent AI?</h2>
 <p><strong>AiVenture S.R.L. urmărește cinci pași prin care trece, de regulă, un răspuns AI bazat pe căutare web.</strong> Firma se poate pierde la oricare dintre ei.</p>
@@ -560,7 +560,7 @@
 <h3>Ce face deja bine?</h3>
 <ul>
 <li>Apare în ChatGPT la 11 din 15 întrebări despre serviciile sale, puse fără numele firmei, la 27 decembrie 2026.</li>
-<li>Publică prețurile serviciilor și ale abonamentelor lunare, fără TVA.</li>
+<li>Publică prețurile serviciilor, ale setup-ului și ale abonamentelor lunare, fără TVA.</li>
 <li>Publică denumirea legală, CUI-ul, adresa și contactul.</li>
 <li>Publică măsurările, inclusiv limitele lor.</li>
 </ul>
@@ -896,7 +896,7 @@
 <tr>
 <td>Preț vizibil</td>
 <td>Nu</td>
-<td>Da, mai puțin setup-ul</td>
+<td>Da</td>
 <td>Parțial</td>
 </tr>
 <tr>
@@ -968,7 +968,7 @@
 <p>Repetarea contează: același asistent poate da răspunsuri diferite la aceeași întrebare. Trei repetări arată mai bine stabilitatea decât una, dar nu sunt o dovadă statistică.</p>
 <h2 id="investitie">Când se recuperează investiția?</h2>
 <p><strong>AiVenture S.R.L. recomandă să calculați câți clienți noi acoperă costul, înainte să comandați.</strong></p>
-<p>Exemplu ilustrativ: GEO-11 timp de trei luni costă 3 × 390 = 1.170 lei* în abonamente lunare. Setup-ul este separat și se adaugă la cost. Fiecare client nou aduce o contribuție de 300 de lei, adică ce rămâne din încasare după costurile directe ale lucrării.</p>
+<p>Exemplu ilustrativ: GEO-11 timp de trei luni costă 490 lei<em> setup, plus 3 × 390 = 1.170 lei</em> abonamente, în total 1.660 lei*. Fiecare client nou aduce o contribuție de 300 de lei, adică ce rămâne din încasare după costurile directe ale lucrării.</p>
 <div class="g-tab"><table>
 <thead>
 <tr>
@@ -982,31 +982,31 @@
 <tr>
 <td>0</td>
 <td>0 lei</td>
-<td>−1.170 lei</td>
+<td>−1.660 lei</td>
 <td>−100%</td>
 </tr>
 <tr>
-<td>2</td>
-<td>600 lei</td>
-<td>−570 lei</td>
-<td>−48,7%</td>
-</tr>
-<tr>
-<td>4</td>
-<td>1.200 lei</td>
-<td>+30 lei</td>
-<td>+2,6%</td>
+<td>3</td>
+<td>900 lei</td>
+<td>−760 lei</td>
+<td>−45,8%</td>
 </tr>
 <tr>
 <td>6</td>
 <td>1.800 lei</td>
-<td>+630 lei</td>
-<td>+53,8%</td>
+<td>+140 lei</td>
+<td>+8,4%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2.400 lei</td>
+<td>+740 lei</td>
+<td>+44,6%</td>
 </tr>
 </tbody>
 </table></div>
 <p>* Preț fără TVA. Dacă firma nu deduce TVA-ul, includeți-l în cost.</p>
-<p>În acest exemplu, pragul este de <strong>4 clienți noi</strong>. Formula: costul total împărțit la contribuția per client, rotunjit în sus.</p>
+<p>În acest exemplu, pragul este de <strong>6 clienți noi</strong>. Formula: costul total împărțit la contribuția per client, rotunjit în sus.</p>
 <p>Este o simulare, nu o prognoză. Un audit sau o strategie nu aduce clienți singur. Arată ce trebuie modificat.</p>
 <h2 id="intrebari-frecvente">Întrebări frecvente</h2>
 <h3>GEO înlocuiește SEO?</h3>
