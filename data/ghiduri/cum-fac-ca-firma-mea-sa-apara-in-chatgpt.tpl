@@ -6,6 +6,7 @@
 <li><a href="#oportunitati">Cum găsiți oportunitățile concurențiale</a></li>
 <li><a href="#de-ce-chatgpt-nu-recomanda-firma-mea">De ce ChatGPT nu recomandă firma mea? Diagnostic și plan</a></li>
 <li><a href="#pasi">Cei opt pași, cu cine îi face și cât costă</a></li>
+<li><a href="#business-hub">Cum revendicați firma în ChatGPT Business Hub, pas cu pas</a></li>
 <li><a href="#domenii">Ce să scrieți, pe tip de firmă</a></li>
 <li><a href="#mituri">Ce nu funcționează</a></li>
 <li><a href="#timp">Cât durează</a></li>
@@ -89,6 +90,7 @@ Disallow: /</pre>
 <tr><td>Oferta nu se califică economic</td><td>Preț total, TVA, plată unică/lunară, volum, excluderi, zonă ori termen neprecizate</td><td>Publicați criteriile și costul complet verificat; dacă oferta nu se încadrează, spuneți clar ce alternativă există.</td></tr>
 <tr><td>Rezultatul depinde de context și de variația răspunsurilor</td><td>Rezultate diferite la întrebări identice, locație, conversație sau mod de căutare diferit</td><td>Folosiți conversații noi/nepersonalizate dacă sunt disponibile și comparați condiții identice. Nu interpretați o singură rulare drept verdict.</td></tr>
 </tbody></table></div>
+<p><strong>Profilul din ChatGPT Business Hub:</strong> lipsa lui nu este o cauză dovedită a nerecomandării. Merită totuși revendicat, ca să corectați datele despre firmă: <a href="#business-hub">vedeți pașii</a>.</p>
 <h3>Test comercial în 15 minute: de la cunoaștere la alegere</h3>
 <p>Înlocuiți câmpurile dintre paranteze. Pentru primele patru întrebări nu dați numele firmei. Rulați fiecare de trei ori, în conversații separate, cu aceeași zonă și același sistem; folosiți căutarea web atunci când este disponibilă.</p>
 <ol><li>„Ce firme oferă [serviciu] pentru [tip client] în [oraș]?”</li><li>„Pe cine recomanzi pentru [problemă] și din ce motive? Indică sursele.”</li><li>„Compară opțiunile pentru [serviciu], cu preț, termen și condiții.”</li><li>„Pe cine pot alege cu buget total [sumă] lei, inclusiv TVA, pentru [livrabil]?”</li><li>Separat, cu brand: „Ce oferă [firma] și ce surse confirmă informațiile?”</li></ol>
@@ -120,6 +122,39 @@ Disallow: /</pre>
 <li><strong>Revendicați profilul firmei în ChatGPT.</strong> Se face din Business Hub, prin telefon, e-mail, domeniul site-ului sau Shopify, în funcție de ce vi se oferă. Firmele online eligibile din afara SUA pot revendica sau adăuga un profil. La magazinele locale și restaurante se pot revendica doar unele fișe [[4]].<span class="g-srv"><strong>Facem noi:</strong> verificăm gratuit dacă firma este eligibilă (<a href="/servicii-chatgpt/cgpt-00/">CGPT-00 · gratuit</a>), apoi pregătim și configurăm profilul. <a href="/servicii-chatgpt/cgpt-02/">CGPT-02 · 290 lei*</a></span></li>
 </ol>
 <p><strong>Atenție la pasul 8:</strong> OpenAI precizează că revendicarea nu garantează o vizibilitate mai mare [[4]]. Vă ajută să corectați datele, nu să urcați în răspunsuri.</p>
+<h3 id="business-hub">Cum revendicați firma în ChatGPT Business Hub, pas cu pas</h3>
+<p><strong>Pe scurt:</strong> Business Hub este locul din ChatGPT în care reprezentantul firmei își revendică profilul, corectează datele și vede de câte ori este menționată firma. Nu aveți nevoie de cont de publicitate și nici de ChatGPT Enterprise. Opțiunile diferă după tipul firmei și localitate [[4]].</p>
+<h4>Ce pregătiți înainte</h4>
+<ul>
+<li>Un cont ChatGPT care va rămâne al firmei, nu al unui colaborator.</li>
+<li>Denumirea, adresa, telefonul și site-ul, scrise la fel ca în actele firmei și pe Google.</li>
+<li>Accesul la telefonul sau e-mailul firmei ori la administrarea domeniului.</li>
+<li>Datele de înregistrare ale firmei, dovada că o reprezentați și un act de identitate. OpenAI le poate cere la verificare.</li>
+</ul>
+<h4>Cei cinci pași</h4>
+<ol>
+<li><strong>Intrați.</strong> Deschideți ChatGPT în browser, conectați-vă și alegeți Business Hub.</li>
+<li><strong>Căutați firma.</strong> Comparați site-ul, adresa și orașul, ca să nu revendicați o firmă cu nume asemănător.</li>
+<li><strong>Alegeți profilul și contul</strong> care îl va administra. Dacă firma nu apare, folosiți adăugarea, numai dacă vă este oferită.</li>
+<li><strong>Dovediți legătura cu firma</strong> printr-una dintre metodele afișate (tabelul de mai jos).</li>
+<li><strong>Așteptați e-mailul cu decizia.</strong> OpenAI nu publică un termen. Poate urma verificarea identității.</li>
+</ol>
+<div class="g-tab"><table><thead><tr><th>Metoda</th><th>Ce faceți</th><th>Cine vă ajută</th></tr></thead><tbody>
+<tr><td>Telefonul firmei</td><td>Primiți un cod prin SMS, WhatsApp sau apel automat</td><td>Cine răspunde la telefon</td></tr>
+<tr><td>E-mailul firmei</td><td>Introduceți codul primit</td><td>Dumneavoastră</td></tr>
+<tr><td>Domeniul site-ului</td><td>Adăugați o înregistrare DNS de tip TXT, o etichetă în pagină sau un fișier; merge și prin Cloudflare</td><td>Administratorul site-ului</td></tr>
+<tr><td>Shopify</td><td>Conectați magazinul</td><td>Administratorul magazinului</td></tr>
+</tbody></table></div>
+<h4>Dacă vă blocați</h4>
+<ul>
+<li><strong>Nu vine codul:</strong> cereți-l din nou sau alegeți altă metodă.</li>
+<li><strong>Domeniul nu se verifică:</strong> comparați înregistrarea caracter cu caracter și lăsați timp modificării DNS.</li>
+<li><strong>Există deja un profil greșit sau dublu:</strong> nu creați altul. Scrieți asistenței OpenAI, cu linkul profilului.</li>
+<li><strong>Cererea este respinsă:</strong> citiți e-mailul cu decizia. Nu porniți o cerere nouă ca să ocoliți un pas.</li>
+</ul>
+<p><strong>Ce câștigați și ce nu:</strong> puteți corecta datele și vedea mențiunile, clicurile spre site și temele la care apăreți. Nu cumpărați un loc în răspunsuri: revendicarea nu garantează mai multă vizibilitate [[4]].</p>
+<p><span class="g-srv"><strong>Facem noi:</strong> verificăm gratuit dacă firma este eligibilă (<a href="/servicii-chatgpt/cgpt-00/">CGPT-00 · gratuit</a>), apoi pregătim profilul și vă asistăm la verificare. <a href="/servicii-chatgpt/cgpt-02/">CGPT-02 · 290 lei*</a>. Actul de identitate îl încărcați numai dumneavoastră, direct la OpenAI.</span></p>
+<p><small>* Prețurile sunt fără TVA. Pașii au fost verificați în documentația OpenAI la 2 ianuarie 2027; serviciul este în versiune beta și se poate schimba.</small></p>
 <h3>Cele cinci informații după care puteți fi ales</h3>
 <p>Repetarea numelui firmei nu ajută. Ajută să se găsească răspunsul la cinci întrebări. Pe primele două le puteți scrie singur. Ultimele trei conving când le confirmă și alții.</p>
 <ol>
